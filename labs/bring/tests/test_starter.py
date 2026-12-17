@@ -1,6 +1,7 @@
 """Run the actual generated files in a new interpreter, before and after one edit."""
 import json
 import os
+import py_compile
 from pathlib import Path
 import subprocess
 import sys
@@ -25,7 +26,7 @@ def execute(folder, filename):
     for key in ("OPENAI_API_KEY", "GOOGLE_API_KEY", "GEMINI_API_KEY", "ANTHROPIC_API_KEY"):
         env.pop(key, None)
     return subprocess.run(
-        [sys.executable, "-B", "test_policy.py", "--report", filename],
+        [sys.executable, "test_policy.py", "--report", filename],
         text=True, cwd=folder, env=env, capture_output=True, timeout=80,
     )
 
@@ -59,6 +60,21 @@ def test_edit_one_decision(target, tmp_path, monkeypatch):
         if target == "poppy":
             lost = next(r for r in data["trial"] if r["fault"] == "Lost confirmation")
             assert ("$198" if fixed else "$396") in lost["summary"]
+
+
+def test_same_size_edit_ignores_cached_policy(tmp_path):
+    for name, text in starter.files("poppy").items():
+        (tmp_path / name).write_text(text)
+    policy = tmp_path / "policy.py"
+    stamp = policy.stat()
+    py_compile.compile(str(policy), doraise=True,
+                       invalidation_mode=py_compile.PycInvalidationMode.TIMESTAMP)
+    policy.write_text(policy.read_text().replace('return "commit"', 'return "replay"'))
+    os.utime(policy, ns=(stamp.st_atime_ns, stamp.st_mtime_ns))
+    assert policy.stat().st_size == stamp.st_size
+    result = execute(tmp_path, "after.json")
+    assert result.returncode == 0, result.stdout + result.stderr
+    assert "7/7 passed" in result.stdout
 
 
 def test_refuse_existing_directory_or_report(tmp_path, monkeypatch):

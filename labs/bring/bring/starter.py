@@ -51,8 +51,14 @@ OPTIONS = {{
 '''
 
 _TEST = '''"""Run with python test_policy.py or include this file in pytest."""
+from pathlib import Path
+from runpy import run_path
+
 from bring.starter import check, run_test
-from policy import OPTIONS
+
+
+# Load the trusted file beside this test, even after a same-size edit within one second.
+OPTIONS = run_path(str(Path(__file__).with_name("policy.py")))["OPTIONS"]
 
 
 def test_policy():
