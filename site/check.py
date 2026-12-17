@@ -1,4 +1,5 @@
 """Smoke-test the built site offline or pass the published root URL."""
+from base64 import b64encode
 import os
 import sys
 from pathlib import Path
@@ -57,8 +58,16 @@ with sync_playwright() as pw:
                 failed = duplicate and check == "full"
                 assert ("failed" in page.inner_text("#verdict")) == failed
                 assert ("2 rooms" in page.inner_text("#summary")) == duplicate
+    png = ROOT.parents[1] / "src/winnilab/viewer/winni.png"
+    expected = "data:image/png;base64," + b64encode(png.read_bytes()).decode("ascii")
     for name in ("m1", "m2", "m3", "m4", "m5", "m6", "m6-matrix", "m6-study"):
         visit(f"demos/{name}.html")
+        logo = page.locator("header img.logo")
+        assert logo.get_attribute("src") == expected, name
+        assert page.locator('link[rel="icon"]').get_attribute("href") == expected, name
+        for width in (390, 1360):
+            page.set_viewport_size({"width": width, "height": 900})
+            assert logo.is_visible() and logo.evaluate("img => img.naturalWidth > 0"), name
     browser.close()
 assert not errors, errors
 print("Passed: 5 viewport sizes, 8 tutorials, 12 retry checks, 8 demo pages")

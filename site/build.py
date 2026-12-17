@@ -10,7 +10,7 @@ from lessons import LESSONS
 HERE = Path(__file__).resolve().parent
 ROOT = HERE.parent
 OUT = ROOT / "dist/site"
-LABS = "00c39496439ad14edd0e6ceb4d564f654cd05a99"
+LABS = "6e3700cd31bec179b21cfca747c8a1dd8e57c5ed"
 GIT = "https://github.com/ArielSmoliar/Winnilab"
 URL = "https://arielsmoliar.github.io/Winnilab/"
 ISSUE = GIT + "/issues/new?template=field-test.yml"
