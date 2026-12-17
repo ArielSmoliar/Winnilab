@@ -1,5 +1,15 @@
 # Winnilab product demos
 
+## Milestone 4 · Swap a service
+
+[Download the interactive preview](https://github.com/ArielSmoliar/Winnilab/raw/refs/heads/milestone-4/docs/demos/m4.html) · [Run the live lab](../tutorials/06-port-agent.md) · [12 outcomes](m4-results.md) · [Component guide](../component-guide.md)
+
+Start with the lost response, click **Compare keys**, then switch from **Ferry seat** to **Workshop place**. The same retry that holds two seats on the ferry leaves the workshop caller with no receipt. Select **Shared key** to recover the original reservation in both cases.
+
+The preview uses precomputed traces. The installed lab runs Google ADK locally, scripts the model turns and substitutes simulated inventory for the tool body. Verify an exported trace with `winnilab-lab verify`. The Milestone 3 candidate and human checks stay separate.
+
+![A real ADK session with two ferry reservations and one receipt](../images/m4-lab.png)
+
 ## Milestone 3 · Verify an offline handoff
 
 [Download the standalone preview](https://github.com/ArielSmoliar/Winnilab/raw/refs/heads/main/docs/demos/m3.html) · [Install the candidate](../tutorials/05-offline.md) · [Review limitations and pilot status](../release-notes.md)
@@ -73,6 +83,7 @@ Before closing a milestone, present a live or downloadable demo to the project o
 | 1 · Replay | Inspect the crash, retrace the missing key and reproduce the duplicate | [Interactive demo](m1.html), [run and report](results.md), pilot status above |
 | 2 · Fork and compare | Rewind to day 4, run an unchanged control and preserve the booking key in a second branch | [Interactive comparison](m2.html), [child histories and report](comparison.md), recording mismatch and independent review above |
 | 3 · Release v0.1 | Install on a clean machine and reopen a shared case offline | Verified package, checksums, independent reproduction and supported platforms |
+| 4 · Reuse across frameworks | Switch inventories and inspect a lost confirmation | [ADK lab](m4.html), [trace](m4-ferry.json) and [outcomes](m4-results.md) |
 
 To regenerate the first demo after reviewing a change, run these commands from the repository root.
 

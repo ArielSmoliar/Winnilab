@@ -2,6 +2,8 @@
 
 [Live milestones](https://github.com/ArielSmoliar/Winnilab/milestones) · [Engineering plan](docs/engineering-plan.md) · [Acceptance tests](docs/test-plan.md) · [Tutorials](docs/tutorials/README.md)
 
+**Milestone 4 · Portability Lab** · [Try the ADK demo](docs/demos/README.md#milestone-4--swap-a-service) · [Port an agent](docs/tutorials/06-port-agent.md) · [Write a component](docs/component-guide.md) · [Results](docs/demos/m4-results.md)
+
 **Milestone 3 engineering preview** · [Install and share a run](docs/tutorials/05-offline.md) · [Candidate notes and pilot status](docs/release-notes.md). The human diagnosis, handoff and reuse checks remain open. Publishing requires an approved tag.
 
 ## What each phase delivers
@@ -12,7 +14,8 @@
 | **1 · [Replay](https://github.com/ArielSmoliar/Winnilab/milestone/1)** · Pilot pending | Generate the double booking locally and inspect the failure | 100 fresh runs produce one behavioral digest. The timeline shows two rooms and one saved receipt. |
 | **2 · [Fork and compare](https://github.com/ArielSmoliar/Winnilab/milestone/2)** · Independent handoff pending | Rewind to day 4 and test a fix for the day 21 duplicate | The corrected fork matches a fresh run, holds one room and leaves the parent file intact. |
 | **3 · [Release v0.1](https://github.com/ArielSmoliar/Winnilab/milestone/3)** · Candidate under review | Install the debugger, share a case and replay it offline | Tested artifacts, checksums, a portable example and published limitations |
-| **4–6 · [Research](#after-v01)** · Proposed | Bring an existing agent, compare architectures and model larger worlds | Decide whether to proceed using evidence from each experiment. |
+| **4 · [Reuse across frameworks](docs/tutorials/06-port-agent.md)** · Working lab | Map one ADK function to two service models and compare retries | [12 repeatable cases](docs/demos/m4-results.md) with a fixed agent profile and the unchanged scheduler |
+| **5–6 · [Research](#after-v01)** · Proposed | Compare architectures and model larger worlds | Decide whether to proceed using evidence from each experiment. |
 
 GitHub tracks current work. The criteria below define completion. Before closing each milestone, link the acceptance evidence and [show a working product demo](docs/demos/README.md#demo-at-every-milestone). A time box ending or a prototype screenshot alone cannot demonstrate working software.
 
@@ -56,11 +59,11 @@ GitHub tracks current work. The criteria below define completion. Before closing
 
 ## After v0.1
 
-These are proposed experiments in dependency order. They have no committed versions or dates.
+Milestone 4 is available as a separate [experiment branch](https://github.com/ArielSmoliar/Winnilab/tree/milestone-4). It leaves the v0.1 candidate and its human checks open. Phases 5 and 6 remain proposals without committed dates.
 
 | Phase | Candidate deliverables | Evidence for the next investment |
 |---|---|---|
-| **4 · Reuse across frameworks** | Component authoring guide, two independent service models, one adapter selected with contributors and a porting tutorial | Reproduce a sanitized failure with a real agent. Swap a service model without editing the kernel and document which calls are simulated. |
+| **4 · Reuse across frameworks** | [Component guide](docs/component-guide.md), simulated ferry and workshop, [ADK adapter](labs/portability) and [porting tutorial](docs/tutorials/06-port-agent.md) | Real ADK dispatch with scripted model turns reproduced a fictional lost confirmation. Changing only the retry key recovered one matching receipt in both services. [Inspect the traces](docs/demos/m4-results.md). |
 | **5 · Compare architectures and find failures** | Visual experiment builder, parameter sweeps, fault exploration, minimal failing case and regression tutorial | An engineer can explain why one policy wins under a fixed workload. A second person can replay a previously unknown failure found by the search. |
 | **6 · Simulate living worlds** | Synthetic people, personal and enterprise agents, changing permissions, mixed-fidelity workloads and a month-long tutorial | Show where cheaper models preserve or reverse a decision. Validate assumptions about human trust with user research before making adoption claims. |
 
