@@ -139,6 +139,17 @@ def results(reports):
     return "\n".join(rows).encode()
 
 
+def study(lost, verified):
+    """Use the same two measured months in the paired exercise."""
+    cases = {"token": lost["runs"]["mixed"], "verify": verified["runs"]["mixed"],
+             "calendar": verified["runs"]["snapshot"]["days"][1]}
+    if not cases["calendar"]["conflict"]:
+        raise ValueError("Missing calendar transfer case")
+    template = Path(__file__).with_name("study.html").read_text(encoding="utf-8")
+    data = bundle.canonical(cases).decode().replace("<", r"\u003c")
+    return template.replace("@@CASES@@", data).encode()
+
+
 def artifacts():
     reports = experiments()
     lost = reports[key(dict(DEFAULT, signal="lost"))]
@@ -147,7 +158,8 @@ def artifacts():
             or verified["runs"]["mixed"]["days"][14]["effect"] != "blocked"):
         raise ValueError("The documented example changed")
     return {"m6-lost.json": bundle.canonical(lost), "m6-verified.json": bundle.canonical(verified),
-            "m6-results.md": results(reports), "m6.html": offline(reports)}
+            "m6-results.md": results(reports), "m6.html": offline(reports),
+            "m6-study.html": study(lost, verified)}
 
 
 if __name__ == "__main__":

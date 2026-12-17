@@ -2,6 +2,10 @@
 
 ## Milestone 6 · Simulate living worlds
 
+[Download the 292-case matrix](https://github.com/ArielSmoliar/Winnilab/raw/refs/heads/milestone-6/docs/demos/m6-matrix.html) · [Download the participant exercise](https://github.com/ArielSmoliar/Winnilab/raw/refs/heads/milestone-6/docs/demos/m6-study.html) · [Run the checks](../../labs/compatibility)
+
+For engineering review, filter **SDKs** to **Findings only**. For the human exercise, show participants the paired walkthrough first and withhold the matrix and tutorial until the debrief.
+
 [Download the interactive month](https://github.com/ArielSmoliar/Winnilab/raw/refs/heads/milestone-6/docs/demos/m6.html) · [Run the local simulator](../tutorials/08-living-worlds.md) · [Matched results](m6-results.md) · [Lost alert](m6-lost.json) · [Verified checkout](m6-verified.json)
 
 Select **Mixed**, lose the revocation alert and click **Run month**. On September 15, Pip requests a $12 ferry ticket after Maya has withdrawn permission. Change the enterprise guard to **Verify** and run again. The decision stays the same, but the charge is blocked.

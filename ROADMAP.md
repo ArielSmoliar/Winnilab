@@ -2,7 +2,7 @@
 
 [Live milestones](https://github.com/ArielSmoliar/Winnilab/milestones) · [Engineering plan](docs/engineering-plan.md) · [Acceptance tests](docs/test-plan.md) · [Tutorials](docs/tutorials/README.md)
 
-**Milestone 6 · Living Worlds** · [Interactive month](labs/worlds) · [Tutorial](docs/tutorials/08-living-worlds.md) · [Matched decisions](docs/demos/m6-results.md) · [Study plan](docs/trust-study.md)
+**Milestone 6 · Living Worlds** · [Interactive month](labs/worlds) · [Tutorial](docs/tutorials/08-living-worlds.md) · [Matched decisions](docs/demos/m6-results.md) · [292-case matrix](labs/compatibility) · [Paired exercise](docs/trust-study.md)
 
 **Milestone 5 · Experiment Studio** · [Interactive experiment](labs/studio) · [Regression tutorial](docs/tutorials/07-regression.md) · [Matched results and failure trace](docs/demos/m5-results.md)
 
@@ -20,7 +20,7 @@
 | **3 · [Release v0.1](https://github.com/ArielSmoliar/Winnilab/milestone/3)** · Candidate under review | Install the debugger, share a case and replay it offline | Tested artifacts, checksums, a portable example and published limitations |
 | **4 · [Reuse across frameworks](docs/tutorials/06-port-agent.md)** · Working lab | Map one ADK function to two service models and compare retries | [12 repeatable cases](docs/demos/m4-results.md) with a fixed agent profile and the unchanged scheduler |
 | **5 · [Compare architectures and find failures](labs/studio)** · Working studio | Sweep faults and timings, find a counterexample and test a fix | [384 matched runs](docs/demos/m5-results.md) and [replayable regression](docs/demos/m5-regression.json). Human handoff pending. |
-| **6 · [Simulate living worlds](labs/worlds)** · Working demo | Compare 30 days of personal and enterprise decisions under changing permissions | [72 matched months](docs/demos/m6-results.md) and a [lost alert replay](docs/demos/m6-lost.json). Human trust research pending. |
+| **6 · [Simulate living worlds](labs/worlds)** · Engineering complete | Compare 30 days of personal and enterprise decisions under changing permissions | [72 matched months](docs/demos/m6-results.md) and a [lost alert replay](docs/demos/m6-lost.json). [Offline and live histories match](labs/worlds/tests/test_browser.py) across all settings. Human trust research pending. |
 
 GitHub tracks current work. The criteria below define completion. Before closing each milestone, link the acceptance evidence and [show a working product demo](docs/demos/README.md#demo-at-every-milestone). A time box ending or a prototype screenshot alone cannot demonstrate working software.
 

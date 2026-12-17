@@ -6,6 +6,8 @@ What if a personal agent sees a change too late? Follow two fictional people thr
 
 ![A personal agent and a ferry agent respond to a change in permission](../../docs/images/m6-worlds.png)
 
+[Download the 292-case matrix](https://github.com/ArielSmoliar/Winnilab/raw/refs/heads/milestone-6/docs/demos/m6-matrix.html) · [Download the participant exercise](https://github.com/ArielSmoliar/Winnilab/raw/refs/heads/milestone-6/docs/demos/m6-study.html) · [Test coverage](../compatibility)
+
 ## Contract
 
 The [simulation](src/winnilab_worlds/simulation.py) schedules a fictional September 2026 on the existing Winnilab clock. Each run has an inbox, a calendar, a user grant, a per-offer cap, two service ledgers and a running total. All events are local and scripted. Both profiles start with permission on. Ordinary bookings happen at 17:06 for an 18:30 activity.

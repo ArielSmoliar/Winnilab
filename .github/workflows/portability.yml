@@ -50,3 +50,10 @@ jobs:
           winnilab-worlds check "$RUNNER_TEMP/month.json" --mode mixed || status=$?
           test "$status" -eq 1
           winnilab-worlds check "$RUNNER_TEMP/month.json" --mode mixed --guard verify
+
+      - name: Verify four SDKs, personal agent outcomes and Poppy Operations fixtures
+        run: |
+          python -m pip install -r labs/compatibility/requirements.txt
+          python -m pip check
+          python -m pytest -o pythonpath= -q labs/compatibility
+          python labs/compatibility/verify.py

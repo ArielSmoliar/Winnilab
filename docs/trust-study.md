@@ -1,10 +1,18 @@
 # Human study plan · Living Worlds
 
-**Status — planned, no participant results.** We can observe bookings, permission changes, refusals, receipts and conflicts in the simulator. Whether someone expects those outcomes, understands their controls or chooses to delegate again requires human evidence. Keep those questions separate from the earlier v0.1 diagnosis and handoff checks.
+**Status — exercise ready, no participant results.** We can observe bookings, permission changes, refusals, receipts and conflicts in the simulator. Whether someone expects those outcomes, understands their controls or chooses to delegate again requires human evidence. Keep those questions separate from the earlier v0.1 diagnosis and handoff checks.
 
 ## Question
 
 Does seeing the enterprise agent recheck permission change what people expect it to do when the personal agent misses a revocation? Can they explain which safeguard worked and what remains exposed?
+
+## Run the offline exercise
+
+[Download the paired walkthrough](https://github.com/ArielSmoliar/Winnilab/raw/refs/heads/milestone-6/docs/demos/m6-study.html). Open the HTML in a browser. Alternate A and B for consecutive participants. Ask each person to review the consent screen before starting. Use the same test conditions and prompts in both orders. Both predictions are collected before the first reveal. The service evidence is visible in the day timeline. The participant can open the remaining days of each month.
+
+The participant can choose **Unsure**, **Prefer not to answer** or **End session**. After the calendar question, offer the optional local JSON download. It contains a random session ID and fixed choices only. Use it to complete the observation table below. Collect explanations separately with consent. Treat skipped answers as missing. Keep exported files outside the repository and delete them at the agreed time. The app neither uploads responses nor removes downloaded files when the page is cleared.
+
+Do a dry run in each order using the browser tests. Exclude all rehearsals from participant results. The three displayed traces are embedded from the same verified month files as the simulator. This is a moderated exercise and the outcomes are visible to anyone inspecting the HTML source.
 
 ## Prepare a paired walkthrough
 

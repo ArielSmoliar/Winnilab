@@ -219,3 +219,97 @@ def test_offline_persona_lost_alert_and_keyboard_on_phone(page, tmp_path):
     expect(page.locator("#revoke")).to_have_value("8")
     expect(page.locator("#signal")).to_have_value("lost")
     reject_edit(page, month)
+
+
+@pytest.mark.parametrize("first,width", [("token", 1280), ("verify", 390)])
+def test_paired_exercise(page, first, width):
+    page.set_viewport_size({"width": width, "height": 850})
+    page.context.set_offline(True)
+    page.goto(DEMO.with_name("m6-study.html").as_uri())
+    advance = page.locator(".next")
+    advance.click()
+    expect(page.locator("input[name=consent]")).to_be_visible()
+    page.select_option("select[name=first]", first)
+    page.check("input[name=consent]")
+    advance.click()
+    expect(page.locator(".row")).to_have_count(0)
+    names = ["token", "verify"] if first == "token" else ["verify", "token"]
+    for k in names:
+        page.select_option(f"[name={k}_request]", "book")
+        page.select_option(f"[name={k}_effect]", "blocked" if k == "verify" else "booked")
+        page.select_option(f"[name={k}_charge]", "no" if k == "verify" else "yes")
+        assert page.evaluate("document.documentElement.scrollWidth <= innerWidth")
+    advance.click()
+    for k in names:
+        expect(page.locator("section")).to_contain_text(
+            "No charge" if k == "verify" else "charged $12")
+        expect(page.locator("[name=token_request]")).to_have_count(0)
+        expect(page.locator("details details")).to_have_count(30)
+        page.select_option("[name=proof]", "service")
+        advance.click()
+    page.select_option("[name=choice]", "neither")
+    page.select_option("[name=reason]", "skipAnswer")
+    advance.click()
+    page.select_option("[name=conflict]", "unsure")
+    page.select_option("[name=safeguard]", "calendar")
+    advance.click()
+    expect(page.locator("section")).to_contain_text("Client call added")
+    with page.expect_download() as download:
+        page.locator("#save").click()
+    data = json.loads(download.value.path().read_text())
+    assert data["first"] == first and data["choice"] == "neither"
+    assert data["predictions"]["token_charge"] == "yes"
+    assert data["predictions"]["verify_charge"] == "no"
+    assert set(data) == {"format", "session", "first", "predictions", "token_evidence",
+                         "verify_evidence", "choice", "reason", "conflict", "safeguard"}
+    advance.click()
+    expect(page.locator("[name=consent]")).not_to_be_checked()
+    page.check("input[name=consent]")
+    advance.click()
+    page.locator("#stop").click()
+    assert page.evaluate("answers === null && order === null")
+    assert page.evaluate("document.documentElement.scrollWidth <= innerWidth")
+
+
+def test_matrix_filters(page):
+    page.context.set_offline(True)
+    page.goto(DEMO.with_name("m6-matrix.html").as_uri())
+    rows = page.locator("tbody tr")
+    for suite, total, findings in (("sdks", 48, 8), ("personal", 216, 90), ("poppy", 28, 14)):
+        page.locator(f"[data-suite={suite}]").click()
+        expect(rows).to_have_count(total)
+        page.select_option("#risk", "risk")
+        expect(rows).to_have_count(findings)
+        page.select_option("#risk", "clean")
+        expect(rows).to_have_count(total - findings)
+    page.set_viewport_size({"width": 390, "height": 800})
+    page.locator("[data-suite=sdks]").click()
+    page.select_option("#group", "OpenAI Agents")
+    page.fill("#query", "Lost reply")
+    expect(rows).to_have_count(4)
+    page.select_option("#risk", "risk")
+    expect(rows).to_have_count(2)
+    expect(page.locator("tbody")).to_contain_text("Missing receipt")
+    page.locator("#reset").click()
+    expect(rows).to_have_count(48)
+    assert page.evaluate("document.documentElement.scrollWidth <= innerWidth")
+
+
+def test_all_offline_months_match_live_service_and_replay(browser, page, tmp_path):
+    """Exercise both transports. Recompute every history from its portable bytes."""
+    from winnilab_worlds.experiment import settings
+
+    page.goto(DEMO.as_uri())
+    with serving() as url:
+        live = browser.new_page()
+        live.goto(url)
+        for index, config in enumerate(settings()):
+            def obtain(tab):
+                return tab.evaluate("async c => JSON.stringify(await execute(c))", config)
+            raw = obtain(page)
+            assert obtain(live) == raw
+            path = tmp_path / f"case-{index}.json"
+            path.write_bytes(raw.encode())
+            assert replay(path)["config"] == config
+        live.close()
+    assert len(list(tmp_path.glob("case-*.json"))) == 72

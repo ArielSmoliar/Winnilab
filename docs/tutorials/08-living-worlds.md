@@ -85,6 +85,14 @@ python labs/worlds/verify_demo.py
 
 These commands should exit **0**. The override leaves the original file intact. The check tests permission breaches only. Exit **2** indicates invalid input, a replay mismatch or an existing output path. Use fresh paths when rerunning the examples.
 
+## Compare test evidence
+
+[Download the 292-case matrix](https://github.com/ArielSmoliar/Winnilab/raw/refs/heads/milestone-6/docs/demos/m6-matrix.html) · [Download the participant exercise](https://github.com/ArielSmoliar/Winnilab/raw/refs/heads/milestone-6/docs/demos/m6-study.html).
+
+Open **Personal agent** in the test matrix, select **mixed** and choose **Findings only**. The 18 flagged months share two settings, a lost revocation alert and a checkout that trusts the old token. Clear the filters and search for **verify**. Compare Snapshot with Mixed to see which conflicts persist after checkout checks. See [how to rerun the matrix](../../labs/compatibility).
+
+The paired exercise asks for two predictions before revealing either result. Anyone who knows this tutorial can rehearse the walkthrough, but should not be counted as a first-time participant.
+
 ## What remains unknown
 
 The scripts model the consequences of stale observations. Detailed is a reference strategy inside this experiment. Real model quality, human preferences, trust and adoption need independent evidence. See the [experiment contract](../../labs/worlds/README.md) and [proposed human study](../trust-study.md).
