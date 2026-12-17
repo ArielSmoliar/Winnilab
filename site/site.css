@@ -145,3 +145,5 @@ select {display:block;max-width:100%;width:100%;margin-top:.35rem;border-radius:
   .row {grid-template-columns:1.55rem 1fr 50px}
   .row span:last-child {display:none}
 }
+
+.latest {margin-top:.8rem}

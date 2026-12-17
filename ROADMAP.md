@@ -2,6 +2,8 @@
 
 [Live milestones](https://github.com/ArielSmoliar/Winnilab/milestones) · [Engineering plan](docs/engineering-plan.md) · [Acceptance tests](docs/test-plan.md) · [Tutorials](docs/tutorials/README.md)
 
+**Milestone 7 · Incident to Regression** · [Open refund replay](https://arielsmoliar.github.io/Winnilab/demos/m7.html) · [Bring a handler](https://github.com/ArielSmoliar/Winnilab/tree/milestone-7/labs/regression) · [Tutorial 9](https://arielsmoliar.github.io/Winnilab/regression.html) · [42 outcomes](https://github.com/ArielSmoliar/Winnilab/blob/milestone-7/docs/demos/m7-results.md)
+
 **Milestone 6 · Living Worlds** · [Run the month](https://github.com/ArielSmoliar/Winnilab/raw/refs/heads/milestone-6/docs/demos/m6.html) · [Explore the 292-case matrix](https://github.com/ArielSmoliar/Winnilab/raw/refs/heads/milestone-6/docs/demos/m6-matrix.html) · [Read the lab roadmap](https://github.com/ArielSmoliar/Winnilab/blob/milestone-6/ROADMAP.md)
 
 **Milestone 3 engineering preview** · [Install and share a run](docs/tutorials/05-offline.md) · [Candidate notes and pilot status](docs/release-notes.md). The human diagnosis, handoff and reuse checks remain open. Publishing requires an approved tag.
@@ -17,6 +19,7 @@
 | **4 · [Portability Lab](https://github.com/ArielSmoliar/Winnilab/blob/milestone-6/docs/tutorials/06-port-agent.md)** · Working lab | Run an ADK reservation through two simulated services | [12 retry cases](https://github.com/ArielSmoliar/Winnilab/blob/milestone-6/docs/demos/m4-results.md) |
 | **5 · [Experiment Studio](https://github.com/ArielSmoliar/Winnilab/blob/milestone-6/docs/tutorials/07-regression.md)** · Working lab | Compare three strategies and find a timing failure | [384 runs and a reduced regression](https://github.com/ArielSmoliar/Winnilab/blob/milestone-6/docs/demos/m5-results.md) |
 | **6 · [Living Worlds](https://github.com/ArielSmoliar/Winnilab/blob/milestone-6/docs/tutorials/08-living-worlds.md)** · Engineering complete | Test a month of delegated purchases and permission changes | [72 matched months](https://github.com/ArielSmoliar/Winnilab/blob/milestone-6/docs/demos/m6-results.md) and a [paired exercise](https://github.com/ArielSmoliar/Winnilab/blob/milestone-6/docs/trust-study.md). Human research remains open. |
+| **7 · [Incident to Regression](https://arielsmoliar.github.io/Winnilab/regression.html)** · Engineering complete | Reproduce disputed refund effects, compare fixes and check your own Python handler in CI | [14 matched inputs × 3 handlers](https://github.com/ArielSmoliar/Winnilab/blob/milestone-7/docs/demos/m7-results.md), [independent checks](https://github.com/ArielSmoliar/Winnilab/blob/milestone-7/labs/regression/tests/test_acceptance.py) and [a portable replay](https://github.com/ArielSmoliar/Winnilab/blob/milestone-7/docs/demos/m7.json). External incident validation remains open. |
 
 GitHub tracks current work. The criteria below define completion. Before closing each milestone, link the acceptance evidence and [show a working product demo](docs/demos/README.md#demo-at-every-milestone). A time box ending or a prototype screenshot alone cannot demonstrate working software.
 
@@ -67,6 +70,18 @@ The [experimental branch](https://github.com/ArielSmoliar/Winnilab/tree/mileston
 | Portability | The SDKs run locally with scripted calls. Independent engineers still need to try adapting their own workflows. |
 | Recovery strategies | Automated checks can replay the reduced case. A second person should reproduce the late duplicate and verify the fix. |
 | Living Worlds | The simulator records actions, bookings and conflicts. The [human study](https://github.com/ArielSmoliar/Winnilab/blob/milestone-6/docs/trust-study.md) will examine what people expect and understand. No participant results are available yet. |
+
+## 7 · Turn a disputed action into a regression test
+
+**Question** — Can a team show what happened after the caller received a valid refund receipt and keep a check for the fix in its own test suite?
+
+| Deliverable | Acceptance evidence |
+|---|---|
+| [Python handler interface](https://github.com/ArielSmoliar/Winnilab/blob/milestone-7/labs/regression/README.md) | Inject the virtual service into an application function. Match separate caller and service records for one synthetic incident. |
+| [Visual comparison](https://arielsmoliar.github.io/Winnilab/demos/m7.html) | Inspect the original, same-key retry and reconciliation under late, lost, dropped and normal delivery. Browser exports match local Python runs. |
+| [CI checks](https://github.com/ArielSmoliar/Winnilab/blob/milestone-7/.github/workflows/regression.yml) | Require a failing unchanged control, a passing candidate and benign controls. Keep exact replay separate from outcome checks. Demonstrate the candidate’s limit at 560 ms. |
+
+**Next evidence.** Have an outside engineer reproduce an authorized, de-identified incident, measure the time to verify a fix and repeat the test independently. The examples prove the behavior of this refund model only. Existing release and human pilot checks remain open.
 
 ## How we’ll deliver and share it
 

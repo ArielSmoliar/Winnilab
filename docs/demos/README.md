@@ -1,5 +1,11 @@
 # Winnilab product demos
 
+## Milestone 7 · Incident to Regression
+
+[Open refund replay](https://arielsmoliar.github.io/Winnilab/demos/m7.html) · [Download HTML](https://github.com/ArielSmoliar/Winnilab/raw/refs/heads/milestone-7/docs/demos/m7.html) · [Replay JSON](https://github.com/ArielSmoliar/Winnilab/blob/milestone-7/docs/demos/m7.json) · [Tutorial 9](https://arielsmoliar.github.io/Winnilab/regression.html) · [Results](https://github.com/ArielSmoliar/Winnilab/blob/milestone-7/docs/demos/m7-results.md)
+
+Inspect the second $48 refund after the caller has returned. Compare **Shared** and **Reconcile**, then try **Beyond the deadline**. The browser reopens saved examples. Use the [Python lab](https://github.com/ArielSmoliar/Winnilab/tree/milestone-7/labs/regression) to run your own handler.
+
 ## Experiments on the milestone-6 branch
 
 Download an HTML file and open it locally. The previews contain precomputed runs. [Tutorials 6–8](../tutorials/README.md#experimental-labs) cover fresh runs.

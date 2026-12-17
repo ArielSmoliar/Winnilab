@@ -64,4 +64,12 @@ LESSONS = [
       "Keep Verify and switch to Snapshot. Inspect September 2 to check whether the service caught the client call."],
      "Which risk remains after checkout verification?",
      "Verification blocks the unauthorized booking on September 15 and reduces the month total from $211 to $199. It cannot see a calendar conflict. To avoid that conflict, Pip needs a fresh calendar observation."),
+    ("regression", "Turn a refund incident into a regression test", "5 min", "Open refund replay",
+     "m7.html", "09-regression",
+     "A retry returns a $48 receipt. The service posts $96. Check what happened after the handler returned and see which fix holds up.",
+     ["In Original, find the receipt at 110 ms and the second commit at 370 ms. Compare the amounts in the final ledger.",
+      "Select Shared. Change the key lifetime from 150 to 300 ms. Check whether the first request now reuses the refund.",
+      "Select Reset and compare Reconcile with Original. Change the arrival time to 560 ms. Export the failing run, then use Open JSON to restore it after a reset."],
+     "Why does reconciliation fail at 560 ms?",
+     "The lookup at 400 ms finds no refund. A retry posts at 410 ms. Its 150 ms key expires exactly when the first request arrives, so the service posts a second refund. A longer lifetime covers this case. The full guide shows how to test your own handler."),
 ]

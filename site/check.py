@@ -32,7 +32,7 @@ with sync_playwright() as pw:
         page.set_viewport_size({"width": width, "height": 920})
         visit("index.html")
         fits()
-        assert page.locator(".row").count() == 8
+        assert page.locator(".row").count() == len(LESSONS)
         if os.getenv("PREVIEW") and width in (1360, 390):
             page.screenshot(path=f"{os.environ['PREVIEW']}-{width}.png")
         page.locator('[aria-controls="run1"]').press("Enter")
@@ -60,7 +60,7 @@ with sync_playwright() as pw:
                 assert ("2 rooms" in page.inner_text("#summary")) == duplicate
     png = ROOT.parents[1] / "src/winnilab/viewer/winni.png"
     expected = "data:image/png;base64," + b64encode(png.read_bytes()).decode("ascii")
-    for name in ("m1", "m2", "m3", "m4", "m5", "m6", "m6-matrix", "m6-study"):
+    for name in ("m1", "m2", "m3", "m4", "m5", "m6", "m6-matrix", "m6-study", "m7"):
         visit(f"demos/{name}.html")
         logo = page.locator("header img.logo")
         assert logo.get_attribute("src") == expected, name
@@ -68,6 +68,10 @@ with sync_playwright() as pw:
         for width in (390, 1360):
             page.set_viewport_size({"width": width, "height": 900})
             assert logo.is_visible() and logo.evaluate("img => img.naturalWidth > 0"), name
+    page.click("#beyond")
+    assert page.inner_text("#reconcile-status") == "Fail"
+    page.click("#longer")
+    assert page.inner_text("#shared-status") == "Pass"
     browser.close()
 assert not errors, errors
-print("Passed: 5 viewport sizes, 8 tutorials, 12 retry checks, 8 demo pages")
+print("Passed: 5 viewport sizes, 9 tutorials, 12 retry checks, 9 demo pages")
