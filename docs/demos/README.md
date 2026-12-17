@@ -1,5 +1,13 @@
 # Winnilab product demos
 
+## Milestone 8 · Evidence Lab
+
+[Open Evidence Lab](https://arielsmoliar.github.io/Winnilab/demos/m8.html) · [Tutorial 10](https://arielsmoliar.github.io/Winnilab/evidence.html) · [Bring two records](https://github.com/ArielSmoliar/Winnilab/tree/milestone-8/labs/evidence) · [Results](https://github.com/ArielSmoliar/Winnilab/blob/milestone-8/docs/demos/m8-results.md)
+
+[Download HTML](https://github.com/ArielSmoliar/Winnilab/raw/refs/heads/milestone-8/docs/demos/m8.html) · [Handoff](https://github.com/ArielSmoliar/Winnilab/blob/milestone-8/docs/demos/m8.json) · [560 ms replay](https://github.com/ArielSmoliar/Winnilab/blob/milestone-8/docs/demos/m8-boundary.json)
+
+Select **First failure** under Reconcile and step back one millisecond. Compare a deadline of 430 ms with 431 ms, then export the full window and verify it with Python.
+
 ## Milestone 7 · Incident to Regression
 
 [Open refund replay](https://arielsmoliar.github.io/Winnilab/demos/m7.html) · [Download HTML](https://github.com/ArielSmoliar/Winnilab/raw/refs/heads/milestone-7/docs/demos/m7.html) · [Replay JSON](https://github.com/ArielSmoliar/Winnilab/blob/milestone-7/docs/demos/m7.json) · [Tutorial 9](https://arielsmoliar.github.io/Winnilab/regression.html) · [Results](https://github.com/ArielSmoliar/Winnilab/blob/milestone-7/docs/demos/m7-results.md)
@@ -117,6 +125,7 @@ Before closing a milestone, present a live or downloadable demo to the project o
 | 5 · Compare architectures | Search for a failure and replay the reduced case | [Experiment Studio](m5.html), [results](m5-results.md) and [regression](m5-regression.json) |
 | 6 · Simulate living worlds | Change an alert and verify the downstream decision | [Living Worlds](m6.html), [results](m6-results.md) and [checkout comparison](m6-verified.json) |
 | 7 · Incident to Regression | Reproduce a late duplicate refund and check a candidate | [Offline demo](m7.html), [archive](m7.json), [results](m7-results.md) and [walkthrough](../tutorials/09-regression.md) |
+| 8 · Evidence Lab | Check a policy across an uncertain arrival window | [Offline demo](m8.html), [handoff](m8.json), [results](m8-results.md) and [walkthrough](../tutorials/10-evidence.md) |
 
 To regenerate the first demo after reviewing a change, run these commands from the repository root.
 

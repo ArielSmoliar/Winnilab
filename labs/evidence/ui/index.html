@@ -1,0 +1,122 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Winnilab · Evidence Lab</title>
+<link rel="icon" type="image/png" href="/winni.png">
+<link rel="stylesheet" href="/style.css">
+</head>
+<body>
+<svg width="0" height="0" class="symbols" aria-hidden="true">
+  <symbol id="load" viewBox="0 0 20 20"><path d="M10 13V3m-4 4 4-4 4 4M3 13v4h14v-4"/></symbol>
+  <symbol id="save" viewBox="0 0 20 20"><path d="M10 2v11m-4-4 4 4 4-4M3 13v4h14v-4"/></symbol>
+  <symbol id="sliders" viewBox="0 0 20 20">
+    <path d="M2 5h5m4 0h7M2 10h10m4 0h2M2 15h2m4 0h10"/>
+    <circle cx="9" cy="5" r="2"/><circle cx="14" cy="10" r="2"/><circle cx="6" cy="15" r="2"/>
+  </symbol>
+  <symbol id="caller-icon" viewBox="0 0 20 20"><rect x="2" y="3" width="16" height="14" rx="2"/><path d="m5 7 3 3-3 3m5 0h4"/></symbol>
+  <symbol id="ledger-icon" viewBox="0 0 20 20"><ellipse cx="10" cy="5" rx="7" ry="3"/><path d="M3 5v10a7 3 0 0 0 14 0V5M3 10a7 3 0 0 0 14 0"/></symbol>
+  <symbol id="jump" viewBox="0 0 20 20"><path d="M4 10h12m-5-5 5 5-5 5"/></symbol>
+</svg>
+<header>
+  <img class="logo" src="/winni.png" width="36" height="36" alt="">
+  <strong>Winnilab</strong><span class="slash">/</span><b>Evidence Lab</b>
+  <span id="mode">Offline · Browser model</span>
+  <button id="open" aria-describedby="import-help"><svg aria-hidden="true"><use href="#load"/></svg>Open records</button>
+  <input type="file" id="file" accept=".json,application/json" multiple aria-label="Two JSON records or one evidence handoff" hidden>
+  <button id="export" class="primary"><svg aria-hidden="true"><use href="#save"/></svg>Export evidence</button>
+</header>
+<div class="workspace">
+  <aside>
+    <div class="line"><svg aria-hidden="true"><use href="#sliders"/></svg>
+      <h2>Case settings</h2><button id="reset" class="push text">Reset</button>
+    </div>
+    <div class="inputs">
+      <fieldset><legend>Original arrival</legend>
+        <label>Earliest <span><input type="number" id="earliest" min="1" max="1000000" required>ms</span></label>
+        <label>Latest <span><input type="number" id="latest" min="1" max="1000000" required>ms</span></label>
+        <p>Test every millisecond, including both endpoints.</p>
+      </fieldset>
+      <fieldset><legend>Recovery policy</legend>
+        <label>Key lifetime <span><input type="number" id="ttl" min="1" max="1000000" required>ms</span></label>
+        <label>Deadline <span><input type="number" id="deadline" min="1" max="1000000" required>ms</span></label>
+        <p>Keys expire at the exact lifetime. A retry takes 10 ms to arrive.</p>
+      </fieldset>
+    </div>
+    <section class="files">
+      <h3>Evidence files</h3>
+      <p id="import-help">Open caller and ledger JSON together, or one exported handoff. Files stay in this tab.</p>
+      <div class="downloads">
+        <button id="caller-file"><svg aria-hidden="true"><use href="#save"/></svg>Sample caller.json</button>
+        <button id="ledger-file"><svg aria-hidden="true"><use href="#save"/></svg>Sample ledger.json</button>
+      </div>
+    </section>
+  </aside>
+  <main>
+    <div class="intro line">
+      <div>
+        <div class="line"><h1>Refund investigation</h1><code id="request-id"></code></div>
+        <p id="source"></p>
+      </div>
+      <div class="coverage"><strong id="matched"></strong> / <span id="tested"></span><small>Matching arrival times</small></div>
+    </div>
+    <p id="import-note" class="notice" role="status" hidden></p>
+    <p id="error" class="notice" role="alert" hidden></p>
+    <section class="evidence" aria-label="Observed evidence">
+      <div><span class="tile"><svg aria-hidden="true"><use href="#caller-icon"/></svg></span>
+        <div><h3>Caller</h3><strong id="caller-facts"></strong><p id="caller-detail"></p></div>
+      </div>
+      <div><span class="tile"><svg aria-hidden="true"><use href="#ledger-icon"/></svg></span>
+        <div><h3>Service ledger</h3><strong id="ledger-facts"></strong><p id="ledger-detail"></p></div>
+      </div>
+    </section>
+    <section id="conflicts" class="notice" hidden role="alert">
+      <h2>Inconclusive</h2><p>No arrival time fits both records. Inspect these fields before comparing policies.</p>
+      <ul></ul>
+    </section>
+    <div id="results">
+      <section class="chart" aria-label="Outcomes for matching arrival times">
+        <div class="line chart-title">
+          <h2>Timing bands</h2><small id="window"></small>
+          <div class="legend line"><i class="safe"></i>Pass<i class="unsafe"></i>Fail</div>
+        </div>
+        <div class="row labels">
+          <span>Handler</span><span>Original arrival (ms)</span>
+          <span>Pass</span><span>Fail</span><span>Latest return</span>
+        </div>
+        <div id="bands"></div>
+        <div class="row axis">
+          <label for="arrival">Inspect arrival</label>
+          <div><input type="range" id="arrival" min="1" step="1"><div id="ticks"></div></div>
+          <div class="steps line"><button id="prev" aria-label="Previous millisecond">−</button>
+            <output for="arrival" id="cursor"></output>
+            <button id="next" aria-label="Next millisecond">+</button></div>
+        </div>
+        <p id="scope"></p>
+      </section>
+      <div class="bottom">
+        <section class="boundary">
+          <div class="line"><h2 id="boundary-title"></h2></div>
+          <p id="range-summary"></p>
+          <button id="first-failure"></button>
+          <div class="repair">
+            <h3 id="fix-title">Test a change</h3>
+            <p id="tradeoff"></p>
+            <button id="fix" class="primary"></button>
+          </div>
+        </section>
+        <section id="inspector" aria-live="polite">
+          <div class="line"><h2 id="probe-title"></h2><b id="status"></b></div>
+          <p id="explanation"></p>
+          <div id="outcome" class="line"></div>
+          <ol id="trace"></ol>
+        </section>
+      </div>
+    </div>
+    <footer>Check the exported file independently with the Python simulator.<code>python -m evidence_lab verify evidence.json</code></footer>
+  </main>
+</div>
+<script src="/app.js"></script>
+</body>
+</html>

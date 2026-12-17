@@ -28,7 +28,15 @@ On day 21, Maya gets one receipt. The hotel holds two $198 rooms. A worker crash
 
 ![The debugger compares a failed two-room booking with a one-room fork and highlights the changed key at event 6.](docs/images/replay.png)
 
-The browser demos work offline with precomputed runs and fictional data. No API key is needed. [Run the Python engine](#run-it-locally) to generate a new fork.
+The browser demos work offline with fictional data. No API key is needed. [Run the Python engine](#run-it-locally) to generate a new fork.
+
+## Would the fix still work one millisecond later?
+
+A refund appears twice. The service can only narrow the original arrival to 350–590 ms. Check all 241 possibilities, inspect the exact moment a retry key expires and compare two ways to prevent the duplicate. Export the evidence for a teammate to verify independently.
+
+[Open Evidence Lab](https://arielsmoliar.github.io/Winnilab/demos/m8.html) · [Tutorial 10](https://arielsmoliar.github.io/Winnilab/evidence.html) · [Bring two records](https://github.com/ArielSmoliar/Winnilab/tree/milestone-8/labs/evidence) · [Results](https://github.com/ArielSmoliar/Winnilab/blob/milestone-8/docs/demos/m8-results.md)
+
+![At 560 ms the key expires and a second refund posts. Reconcile fails at 31 possible arrival times.](docs/images/m8-evidence.png)
 
 ## Did the customer get refunded twice?
 
@@ -104,11 +112,11 @@ A passing test can reproduce an unsafe outcome. Choose **Findings only** to insp
 
 ## Help test Winnilab
 
-Try [one of nine browser tutorials](https://arielsmoliar.github.io/Winnilab/#tutorials) and [tell us where you got stuck](https://github.com/ArielSmoliar/Winnilab/issues/new?template=field-test.yml). Product teams can propose a failure using fictional data. Developers can contribute a regression test, a service or a fix. See the [contribution guide](CONTRIBUTING.md) for the branch and test commands.
+Try [one of ten browser tutorials](https://arielsmoliar.github.io/Winnilab/#tutorials) and [tell us where you got stuck](https://github.com/ArielSmoliar/Winnilab/issues/new?template=field-test.yml). Product teams can propose a failure using fictional data. Developers can contribute a regression test, a service or a fix. See the [contribution guide](CONTRIBUTING.md) for the branch and test commands.
 
 ## Project status
 
-The [core debugger](docs/release-notes.md) is an untagged v0.1 candidate. The [experimental labs](https://github.com/ArielSmoliar/Winnilab/tree/milestone-7/labs) are available separately on `milestone-7`. Independent human pilots and release approval remain open.
+The [core debugger](docs/release-notes.md) is an untagged v0.1 candidate. The [experimental labs](https://github.com/ArielSmoliar/Winnilab/tree/milestone-8/labs) are available separately on `milestone-8`. Independent human pilots and release approval remain open.
 
 [Full tutorials](docs/tutorials/README.md) · [Read the run format](docs/run-format.md) · [Follow the roadmap](ROADMAP.md) · [Apache 2.0](LICENSE)
 

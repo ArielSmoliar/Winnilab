@@ -1,0 +1,7 @@
+{
+  "id": "refund-482",
+  "amount_cents": 4800,
+  "timeout_ms": 100,
+  "returned_ms": 110,
+  "receipt": "R-1"
+}
