@@ -1,5 +1,17 @@
 # Winnilab product demos
 
+## Experiments on the milestone-6 branch
+
+Download an HTML file and open it locally. The previews contain precomputed runs. [Tutorials 6–8](../tutorials/README.md#experimental-labs) cover fresh runs.
+
+| Demo | What to try |
+| --- | --- |
+| [Living Worlds](https://github.com/ArielSmoliar/Winnilab/raw/refs/heads/milestone-6/docs/demos/m6.html) | Lose a permission alert, then verify the current grant at checkout. |
+| [Test matrix](https://github.com/ArielSmoliar/Winnilab/raw/refs/heads/milestone-6/docs/demos/m6-matrix.html) | Filter 292 recorded cases by SDK, scenario or finding. |
+| [Paired exercise](https://github.com/ArielSmoliar/Winnilab/raw/refs/heads/milestone-6/docs/demos/m6-study.html) | Predict both outcomes before opening either trace. |
+| [Experiment Studio](https://github.com/ArielSmoliar/Winnilab/raw/refs/heads/milestone-6/docs/demos/m5.html) | Find a delayed duplicate despite a successful lookup and retry. |
+| [Portability Lab](https://github.com/ArielSmoliar/Winnilab/raw/refs/heads/milestone-6/docs/demos/m4.html) | Compare lost confirmations with one or two places available. |
+
 ## Milestone 3 · Verify an offline handoff
 
 [Download the standalone preview](https://github.com/ArielSmoliar/Winnilab/raw/refs/heads/main/docs/demos/m3.html) · [Install the candidate](../tutorials/05-offline.md) · [Review limitations and pilot status](../release-notes.md)

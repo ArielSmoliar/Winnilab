@@ -1,0 +1,40 @@
+name: Share a Winnilab test
+description: Tell us where a tutorial worked, where it broke, or what failure to simulate next.
+title: "[Field test] "
+body:
+  - type: markdown
+    attributes:
+      value: |
+        Thanks for testing Winnilab. This report is public. Use fictional examples only.
+        Leave out credentials, private URLs, personal details, pilot responses and production logs.
+  - type: dropdown
+    id: area
+    attributes:
+      label: Which area did you try?
+      options:
+        - Booking replay or fork
+        - Offline handoff
+        - ADK or another SDK
+        - Experiment Studio
+        - Living Worlds
+        - Poppy Operations
+        - Documentation or setup
+        - New scenario
+    validations:
+      required: true
+  - type: textarea
+    id: reproduce
+    attributes:
+      label: How can someone repeat the test?
+      description: Include the tutorial number, settings or command and the order of events. Browser or Python version helps.
+      placeholder: "Tutorial 7. I chose Reconcile and Find failure, then selected a 250 ms key lifetime."
+    validations:
+      required: true
+  - type: textarea
+    id: outcome
+    attributes:
+      label: What did you expect and what happened?
+      description: Include the agent's answer and what the service actually recorded, if you can see both.
+      placeholder: "I expected one seat. The ledger shows 2A, and the receipt matches. I had trouble finding the second timing control."
+    validations:
+      required: true
