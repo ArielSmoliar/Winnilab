@@ -6,7 +6,7 @@
   <strong><a href="https://arielsmoliar.github.io/Winnilab/">Try Winnilab</a></strong> &nbsp;·&nbsp;
   <a href="https://arielsmoliar.github.io/Winnilab/#tutorials">Tutorials</a> &nbsp;·&nbsp;
   <a href="https://arielsmoliar.github.io/Winnilab/demos/m6-matrix.html">Test matrix</a> &nbsp;·&nbsp;
-  <a href="https://arielsmoliar.github.io/Winnilab/demos/m9.html">Agent lab</a> &nbsp;·&nbsp;
+  <a href="https://arielsmoliar.github.io/Winnilab/demos/m10.html">Regression Studio</a> &nbsp;·&nbsp;
   <a href="ROADMAP.md">Roadmap</a> &nbsp;·&nbsp;
   <a href="CONTRIBUTING.md">Contribute</a>
 </p>
@@ -21,7 +21,15 @@
 
 Winnilab is an open-source simulator and visual debugger for AI agents. Run weeks of activity on a virtual clock, trace a failure back to an earlier decision, then test a change against the same events.
 
-All [nine milestones](docs/demos/README.md#demo-at-every-milestone) ship in one checkout. `pip install .` installs the core debugger. Choose an [optional lab](labs/README.md) to run your own experiments.
+All [ten milestones](docs/demos/README.md#demo-at-every-milestone) ship in one checkout. `pip install .` installs the core debugger. Choose an [optional lab](labs/README.md) to run your own experiments.
+
+## Does the fix hold up?
+
+A hotel stops charging twice, but still accepts a price increase without asking the user. Compare the quick fix with the full policy across seven scenarios, then download a small failing test and try your own decision. Five starter projects cover Poppy, Muse-style personal agents, Google ADK, OpenAI Agents SDK and Anthropic Messages.
+
+[Open Regression Studio](https://arielsmoliar.github.io/Winnilab/demos/m10.html) · [Tutorial 12](https://arielsmoliar.github.io/Winnilab/suite.html) · [Try a starter](labs/bring/STARTER.md) · [Inspect 35 cases](docs/demos/m10-results.md)
+
+![The quick fix recovers one receipt, but five Poppy decision tests still fail.](docs/images/m10-studio.png)
 
 ## Bring your own agent
 
@@ -125,7 +133,7 @@ A passing test can reproduce an unsafe outcome. Choose **Findings only** to insp
 
 ## Help test Winnilab
 
-Try [one of eleven browser tutorials](https://arielsmoliar.github.io/Winnilab/#tutorials) and [tell us where you got stuck](https://github.com/ArielSmoliar/Winnilab/issues/new?template=field-test.yml). Product teams can propose a failure using fictional data. Developers can contribute a regression test, a service or a fix. See the [contribution guide](CONTRIBUTING.md) for setup and test commands.
+Try [one of twelve browser tutorials](https://arielsmoliar.github.io/Winnilab/#tutorials) and [tell us where you got stuck](https://github.com/ArielSmoliar/Winnilab/issues/new?template=field-test.yml). Product teams can propose a failure using fictional data. Developers can contribute a regression test, a service or a fix. See the [contribution guide](CONTRIBUTING.md) for setup and test commands.
 
 ## Project status
 

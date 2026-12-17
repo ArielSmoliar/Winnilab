@@ -1,6 +1,8 @@
 """Smoke-test the built site offline or pass the published root URL."""
 from base64 import b64encode
+import json
 import os
+from zipfile import ZipFile
 import sys
 from pathlib import Path
 from urllib.parse import urljoin
@@ -34,8 +36,8 @@ with sync_playwright() as pw:
         visit("index.html")
         fits()
         assert page.locator(".row").count() == len(LESSONS)
-        assert page.locator('.latest a[href="demos/m9.html"]').first.is_visible()
-        assert page.locator('.latest a[href="bring.html"]').is_visible()
+        assert page.locator('.latest a[href="demos/m10.html"]').first.is_visible()
+        assert page.locator('.latest a[href="suite.html"]').is_visible()
         assert page.locator('.install a[href$="/tree/main/labs"]').is_visible()
         if os.getenv("PREVIEW") and width in (1360, 390):
             page.screenshot(path=f"{os.environ['PREVIEW']}-{width}.png")
@@ -70,7 +72,7 @@ with sync_playwright() as pw:
                 assert ("2 rooms" in page.inner_text("#summary")) == duplicate
     png = ROOT.parents[1] / "src/winnilab/viewer/winni.png"
     expected = "data:image/png;base64," + b64encode(png.read_bytes()).decode("ascii")
-    for name in ("m1", "m2", "m3", "m4", "m5", "m6", "m6-matrix", "m6-study", "m7", "m8", "m9"):
+    for name in ("m1", "m2", "m3", "m4", "m5", "m6", "m6-matrix", "m6-study", "m7", "m8", "m9", "m10"):
         visit(f"demos/{name}.html")
         logo = page.locator("header img.logo")
         assert logo.get_attribute("src") == expected, name
@@ -113,6 +115,58 @@ with sync_playwright() as pw:
             with page.expect_download() as info:
                 page.click("#export")
             assert info.value.path().read_bytes() == (ROOT / "demos/m9.json").read_bytes()
+        if name == "m10":
+            assert "2 / 7 passed" in page.inner_text("#tally")
+            assert "$396" in page.inner_text("#comparison")
+            page.click("#nextFail")
+            assert page.inner_text("#caseName") == "Terms change"
+            assert "Approve current terms" in page.inner_text("#checks")
+            page.click("#candidate")
+            assert "7 / 7 passed" in page.inner_text("#tally")
+            page.click("#events summary")
+            assert "Reapprove" in page.inner_text("#logs")
+            page.click("#events summary")
+            for target, total in (("muse", 4), ("adk", 8), ("openai", 8), ("anthropic", 8)):
+                page.click("#" + target)
+                page.click("#candidate")
+                assert f"{total} / {total} passed" in page.inner_text("#tally")
+                fits()
+            page.click("#poppy")
+            with page.expect_download() as info:
+                page.click("#save")
+            expected_report = (ROOT / "demos/m10.json").read_bytes()
+            assert info.value.path().read_bytes() == expected_report
+            page.click("#start")
+            with page.expect_download() as kit:
+                page.click("#download")
+            with ZipFile(kit.value.path()) as zipfile:
+                assert set(zipfile.namelist()) == {"policy.py", "test_policy.py", "README.md"}
+            page.keyboard.press("Escape")
+            page.set_input_files("#file", ROOT / "demos/m10.json")
+            page.get_by_text("Matches this demo", exact=False).wait_for()
+            report = json.loads(expected_report)
+            report["trial"][1]["summary"] = "Stale result"
+
+            def upload(data, filename):
+                page.set_input_files("#file", {"name": filename, "mimeType": "application/json",
+                                               "buffer": json.dumps(data).encode()})
+
+            upload(report, "stale.json")
+            page.get_by_text("Could not open this report", exact=False).wait_for()
+            local = dict(format="winnilab.local/1", target="poppy", trial=report["baseline"])
+            upload(local, "before.json")
+            page.get_by_text("before.json", exact=False).first.wait_for()
+            assert page.locator("#save").is_hidden()
+            local["trial"] = report["trial"]
+            upload(local, "after.json")
+            page.get_by_text("after.json", exact=False).first.wait_for()
+            assert page.locator("#usePrior").is_checked()
+            assert "Unverified" in page.inner_text("#explanation")
+            page.locator("#usePrior").uncheck()
+            assert page.text_content("#reference") == "Baseline"
+            local["trial"].pop()
+            upload(local, "incomplete.json")
+            page.get_by_text("Could not open this report", exact=False).wait_for()
     browser.close()
 assert not errors, errors
-print("Passed: 5 viewport sizes, 11 tutorials, 12 retry checks, 11 standalone demo pages")
+print("Passed: 5 viewport sizes, 12 tutorials, 12 retry checks, 12 standalone demo pages")

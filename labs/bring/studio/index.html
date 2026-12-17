@@ -1,0 +1,49 @@
+<!doctype html>
+<html lang="en"><head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; img-src data:; script-src 'unsafe-inline'; style-src 'unsafe-inline'">
+<title>Regression Studio · Winnilab</title>
+<link rel="icon" type="image/png" href="/winni.png">
+<style>@@CSS@@</style></head>
+<body>
+<header><div class="wrap bar">
+<div class="brand"><img class="logo" src="/winni.png" width="38" height="38" alt=""><b>Winnilab</b><span>/</span> Regression Studio</div>
+<div class="buttons"><input type="file" id="file" accept=".json,application/json" hidden>
+<button id="open">Open report</button><button id="start" class="primary">Test your code ↗</button></div>
+</div></header>
+<main class="wrap">
+<nav id="targets" aria-label="Test target">
+<button id="poppy">Poppy</button><button id="muse">Muse-style agent</button>
+<button id="adk">Google ADK</button><button id="openai">OpenAI Agents SDK</button>
+<button id="anthropic">Anthropic SDK</button></nav>
+<p id="notice" role="status" hidden></p>
+<div class="overview">
+<div><div class="meta" id="meta"></div><h1 id="question"></h1><p id="explanation"></p></div>
+<div class="picker"><span id="compareLabel">Compare baseline with</span>
+<div class="options" role="group" aria-label="Compare baseline with"><button id="patch">Quick fix</button><button id="candidate">Full fix</button><button hidden id="local">Local</button></div>
+</div></div>
+<div class="workspace">
+<section class="suite">
+<div class="line"><h2>Test suite</h2><span class="spacer"></span>
+<button class="link" id="nextFail">Next failure →</button></div>
+<label id="prior" hidden><input type="checkbox" id="usePrior"> Compare against previous local report</label>
+<div id="tally" aria-live="polite"></div>
+<div class="grid heading"><span>Scenario</span><span id="reference">Baseline</span><span id="trialName"></span></div>
+<div id="rows" role="group" aria-label="Test cases"></div>
+<div class="line actions"><button id="save">Export report ↓</button><button class="link" id="ci">Check in CI ↗</button></div>
+</section>
+<section class="inspector" aria-labelledby="caseName">
+<div class="line"><div class="meta" id="service"></div><div class="spacer"></div>
+<button id="prev" aria-label="Previous case">↑</button><button id="next" aria-label="Next case">↓</button></div>
+<div id="inspect" aria-live="polite"><h2 id="caseName"></h2><div id="comparison"></div>
+<div id="checks"></div></div>
+<details id="events"><summary>View both event logs</summary><div id="logs"></div></details>
+</section></div>
+<footer><p id="source"></p><a href="https://arielsmoliar.github.io/Winnilab/suite.html" target="_blank" rel="noopener">Tutorial 12 ↗</a></footer>
+</main>
+<dialog id="modal" aria-labelledby="modalTitle">
+<form method="dialog"><button aria-label="Close">×</button></form>
+<h2 id="modalTitle"></h2><div id="guide"></div>
+</dialog>
+<script type="application/json" id="data">@@DATA@@</script>
+<script>@@JS@@</script></body></html>

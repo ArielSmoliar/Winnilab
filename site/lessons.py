@@ -88,4 +88,12 @@ LESSONS = [
       "Choose OpenAI Agents SDK and Late arrival. Clear Exactly one booking. Both runs now pass. Restore All and export the scenario for the Python guide."],
      "Why does a matching receipt miss the bug?",
      "At 115 ms the caller has receipt 2A. At 355 ms the delayed request arrives. With a new retry key, the ferry books seat 2B as well. Checking the final ledger catches the duplicate. Try Late arrival in Google ADK and Anthropic SDK too."),
+    ("suite", "Check a fix against the whole suite", "6 min", "Open Regression Studio",
+     "m10.html", "12-suite",
+     "A hotel fixed a duplicate charge. Find the failure it missed, compare a second policy and take a test home.",
+     ["Start in Poppy with Quick fix. Lost confirmation passes. Choose Next failure and inspect Approve current terms.",
+      "Switch to Full fix. Both policies charged $218. Expand the event logs and find the request for fresh approval.",
+      "Choose Quick fix and export its report. Try Test your code to download a starter with one failing hotel test. The full guide shows how to run it locally."],
+     "Can a report verify successfully while the fix fails?",
+     "Yes. Verification checks whether the recorded observations reproduce. The quick fix passes only two of seven cases. The CI check requires a failing baseline and a passing trial across every scenario."),
 ]

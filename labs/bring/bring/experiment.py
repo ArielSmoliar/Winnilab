@@ -85,7 +85,9 @@ class Trial:
                 if fault == "Lost confirmation":
                     self.record("Network", "Reply lost", "The booking remains on the ledger.")
                     continue
-                self.record("Agent", "Reply", result.get("receipt", "No capacity"))
+                detail = ("Duplicate rejected · No receipt returned" if result.get("status") == "duplicate"
+                          else result.get("receipt", "No capacity"))
+                self.record("Agent", "Reply", detail)
             self.clock.cancel(deadline)
             self.responses.append(deepcopy(result))
             return deepcopy(result)
@@ -94,6 +96,11 @@ class Trial:
     def commit(self, key):
         known = key in self.service.ledger()
         result = self.service.reserve(key)
+        if result.get("status") == "duplicate":
+            if not known or result.get("receipt") is not None:
+                raise ValueError("Expected a repeated key without a receipt")
+            self.record("Service", "Duplicate rejected", "Key already used · No receipt returned")
+            return result
         receipt = result.get("receipt")
         action = ("Reuse" if known else "Book") if receipt else "Full"
         self.record("Service", action, f"{key} · {receipt or 'No capacity'}")

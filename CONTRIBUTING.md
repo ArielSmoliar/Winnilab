@@ -2,6 +2,8 @@
 
 A small, reproducible failure is a useful contribution. You can also try a tutorial with fresh eyes or add a test that catches a misleading result.
 
+Want to test your own policy? Try the [one-hour contributor trial](labs/bring/STARTER.md) and tell us where you needed help.
+
 First time here? [Try a five-minute exercise](https://arielsmoliar.github.io/Winnilab/investigate.html) and tell us which step was unclear.
 
 ## Share a failure
@@ -14,7 +16,7 @@ Replace customer details, tokens, production traces and private URLs with synthe
 
 ## Choose a starting point
 
-Start from `main` and target `main` in your pull request. All nine milestones are in the same checkout. The [lab setup guide](labs/README.md) lists the optional installations and checks.
+Start from `main` and target `main` in your pull request. All ten milestones are in the same checkout. The [lab setup guide](labs/README.md) lists the optional installations and checks.
 
 | Area | Guide | Check |
 | --- | --- | --- |

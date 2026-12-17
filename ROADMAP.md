@@ -2,6 +2,8 @@
 
 [Live milestones](https://github.com/ArielSmoliar/Winnilab/milestones) · [Engineering plan](docs/engineering-plan.md) · [Acceptance tests](docs/test-plan.md) · [Tutorials](docs/tutorials/README.md)
 
+**Milestone 10 · Regression Studio** · [Open Regression Studio](https://arielsmoliar.github.io/Winnilab/demos/m10.html) · [Tutorial 12](https://arielsmoliar.github.io/Winnilab/suite.html) · [First contributor trial](labs/bring/STARTER.md) · [Results](docs/demos/m10-results.md)
+
 **Milestone 9 · Bring your own agent** · [Open agent lab](https://arielsmoliar.github.io/Winnilab/demos/m9.html) · [Tutorial 11](https://arielsmoliar.github.io/Winnilab/bring.html) · [Integrations](labs/bring) · [70 runs](docs/demos/m9-results.md)
 
 **Milestone 8 · Evidence Lab** · [Open Evidence Lab](https://arielsmoliar.github.io/Winnilab/demos/m8.html) · [Tutorial 10](https://arielsmoliar.github.io/Winnilab/evidence.html) · [Bring two records](https://github.com/ArielSmoliar/Winnilab/tree/main/labs/evidence) · [Results](https://github.com/ArielSmoliar/Winnilab/blob/main/docs/demos/m8-results.md)
@@ -30,6 +32,7 @@
 | **7 · [Incident to Regression](https://arielsmoliar.github.io/Winnilab/regression.html)** · Engineering complete | Reproduce disputed refund effects, compare fixes and check your own Python handler in CI | [14 matched inputs × 3 handlers](https://github.com/ArielSmoliar/Winnilab/blob/main/docs/demos/m7-results.md), [independent checks](https://github.com/ArielSmoliar/Winnilab/blob/main/labs/regression/tests/test_acceptance.py) and [a portable replay](https://github.com/ArielSmoliar/Winnilab/blob/main/docs/demos/m7.json). External incident validation remains open. |
 | **8 · [Evidence Lab](https://arielsmoliar.github.io/Winnilab/evidence.html)** · Engineering complete | Reconstruct a refund from two records, compare policies across uncertain timings and share a verifiable report | [241 compatible timings](https://github.com/ArielSmoliar/Winnilab/blob/main/docs/demos/m8-results.md), [independent checks](https://github.com/ArielSmoliar/Winnilab/blob/main/labs/evidence/tests/test_evidence_acceptance.py) and an [exact counterexample](https://github.com/ArielSmoliar/Winnilab/blob/main/docs/demos/m8-boundary.json). External trial pending. |
 | **9 · [Bring your own agent](docs/tutorials/11-bring.md)** · Engineering complete | Map ADK and OpenAI tools, test Anthropic Messages and substitute Poppy or Muse-style policies | [35 matched pairs](docs/demos/m9-results.md), [SDK and callback tests](labs/bring/tests), [offline demo](https://arielsmoliar.github.io/Winnilab/demos/m9.html). First independent contributor trial pending. |
+| **10 · [Regression Studio](docs/tutorials/12-suite.md)** · Engineering complete | Check a partial fix across a suite, change a local policy and compare before and after | [105 executions](docs/demos/m10-results.md), [five starters](labs/bring/STARTER.md) and [CI checks](.github/workflows/bring.yml). Timed independent trial pending. |
 
 GitHub tracks current work. The criteria below define completion. Before closing each milestone, link the acceptance evidence and [show a working product demo](docs/demos/README.md#demo-at-every-milestone). A time box ending or a prototype screenshot alone cannot demonstrate working software.
 
@@ -73,7 +76,7 @@ GitHub tracks current work. The criteria below define completion. Before closing
 
 ## Optional labs
 
-Milestones 4–9 are [optional experiments](labs/README.md) in the same checkout as the debugger. Each lab has its own installation instructions. The core v0.1 candidate still needs independent human pilots and release approval.
+Milestones 4–10 are [optional experiments](labs/README.md) in the same checkout as the debugger. Each lab has its own installation instructions. The core v0.1 candidate still needs independent human pilots and release approval.
 
 | Phase | Candidate deliverables | Evidence for the next investment |
 |---|---|---|
@@ -104,6 +107,18 @@ Can someone reproduce a disputed refund without picking a convenient arrival tim
 | [Independent handoff](https://github.com/ArielSmoliar/Winnilab/blob/main/.github/workflows/evidence.yml) | Recompute browser exports with the Python simulator, reject stale results and extract a single replay for the regression lab. |
 
 **Next evidence.** Measure how long an outside engineer needs to normalize an authorized incident and have someone else repeat it. Record any behavior the model cannot express. Only synthetic evidence has been tested so far.
+
+## 10 · First contributor regression
+
+Can someone new to the project reproduce a failure, change a decision and leave a repeatable regression test within one hour?
+
+| Deliverable | Evidence |
+| --- | --- |
+| Compare a quick fix and a full policy | [35 scenarios across five targets](docs/demos/m10-results.md) with visible counts and event logs |
+| Test trusted code offline | [Starter projects](labs/bring/STARTER.md) with an editable policy, failing control and repeatable command |
+| Hand off a regression | [Report verification](labs/bring/bring/regression.py) for built-in examples, local observation comparison for custom policies |
+
+**Next evidence.** Measure independent setup and diagnosis, then have a teammate rerun the policy. Automated starter tests leave these human checks open.
 
 ## How we’ll deliver and share it
 

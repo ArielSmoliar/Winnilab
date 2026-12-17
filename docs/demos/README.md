@@ -1,5 +1,11 @@
 # Winnilab product demos
 
+## Milestone 10 · Regression Studio
+
+[Open Regression Studio](https://arielsmoliar.github.io/Winnilab/demos/m10.html) · [Tutorial 12](https://arielsmoliar.github.io/Winnilab/suite.html) · [Download HTML](https://github.com/ArielSmoliar/Winnilab/raw/refs/heads/main/docs/demos/m10.html) · [Quick fix report](m10.json) · [Results](m10-results.md)
+
+Start with Lost confirmation. Choose Next failure, inspect the new price and switch to Full fix. Download a failing starter with Test your code.
+
 ## Milestone 9 · Bring your own agent
 
 [Open agent lab](https://arielsmoliar.github.io/Winnilab/demos/m9.html) · [Tutorial 11](https://arielsmoliar.github.io/Winnilab/bring.html) · [Download HTML](https://github.com/ArielSmoliar/Winnilab/raw/refs/heads/main/docs/demos/m9.html) · [Scenario JSON](m9.json) · [Results](m9-results.md)
@@ -133,6 +139,7 @@ Before closing a milestone, present a live or downloadable demo to the project o
 | 7 · Incident to Regression | Reproduce a late duplicate refund and check a candidate | [Offline demo](m7.html), [archive](m7.json), [results](m7-results.md) and [walkthrough](../tutorials/09-regression.md) |
 | 8 · Evidence Lab | Check a policy across an uncertain arrival window | [Offline demo](m8.html), [handoff](m8.json), [results](m8-results.md) and [walkthrough](../tutorials/10-evidence.md) |
 | 9 · Bring your own agent | Reproduce a fault with local tools or substitute a policy | [Offline demo](m9.html), [case](m9.json), [results](m9-results.md) and [walkthrough](../tutorials/11-bring.md) |
+| 10 · Regression Studio | Compare quick and full fixes, then run your policy | [Offline demo](m10.html), [report](m10.json), [results](m10-results.md) and [guide](../tutorials/12-suite.md) |
 
 To regenerate the first demo after reviewing a change, run these commands from the repository root.
 

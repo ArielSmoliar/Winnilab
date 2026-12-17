@@ -22,10 +22,18 @@ jobs:
           winnilab-bring check docs/demos/m9.json --policy baseline --strict || status=$?
           test "$status" -eq 1
           python labs/bring/example.py
+          winnilab-start poppy "$RUNNER_TEMP/first-case"
+          winnilab-suite verify docs/demos/m10.json
+          code=0
+          winnilab-suite check docs/demos/m10.json || code=$?
+          test "$code" -eq 1
+          winnilab-suite run poppy --strategy candidate -o "$RUNNER_TEMP/pass.json"
+          winnilab-suite check "$RUNNER_TEMP/pass.json"
       - name: Exercise installed SDKs and verify every saved result
         run: |
           python -m pip install pytest==9.0.3 './labs/bring[adk,openai,anthropic]'
           python -m pip check
           python -m pytest -q -o pythonpath= labs/bring/tests
           python labs/bring/verify_demo.py
+          python labs/bring/verify_studio.py
           python labs/bring/sdk_example.py

@@ -2,6 +2,8 @@
 
 [Try the browser lab](https://arielsmoliar.github.io/Winnilab/demos/m9.html) · [Tutorial 11](../../docs/tutorials/11-bring.md) · [Results](../../docs/demos/m9-results.md) · [CI](../../.github/workflows/bring.yml)
 
+[Regression Studio](https://arielsmoliar.github.io/Winnilab/demos/m10.html) · [Download a failing test](STARTER.md) · [Verify a whole suite](../../docs/tutorials/12-suite.md)
+
 Start with a question about an observable effect. A receipt arrived, but was a second booking made? Did a personal agent keep spending after a permission change? Was a price increase approved?
 
 Use Python 3.13 in a fresh environment at the repository root. `python -m pip install . ./labs/bring` is enough for Poppy and Muse-style testing. The core debugger does not depend on this lab.
