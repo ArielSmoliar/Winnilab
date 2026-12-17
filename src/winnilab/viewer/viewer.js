@@ -68,7 +68,7 @@ function renderBranch() {
     }
     $("#boundary").textContent = atBoundary ? "Checkpoint · Before #" + pad(cursor) + " watch.create" : "Day 4 handoff";
     $("#branch-note").textContent = preview
-      ? "Offline demo · Compare precomputed forks."
+      ? "Compare saved runs with different booking keys."
       : atBoundary ? "The fork inherits the recording and earlier events."
                    : "Fork before the handoff to test a different booking key.";
   }
@@ -234,6 +234,8 @@ async function navigate(id, playing = false, run = activeRun) {
   controller?.abort();
   controller = new AbortController();
   const {signal} = controller;
+  const focus = document.activeElement;
+  const follow = focus.closest("#events, .causes");
   target = id;
   $("main").setAttribute("aria-busy", "true");
   try {
@@ -247,6 +249,10 @@ async function navigate(id, playing = false, run = activeRun) {
     $("#error").hidden = true;
     if (changed) renderPage();
     renderSelection();
+    if (follow && (document.activeElement === focus || !focus.isConnected)) {
+      const destination = follow.id === "events" ? $("#events [aria-current]") : $("#inspector-title");
+      destination.focus({preventScroll: true});
+    }
     playback(playing && cursor < data.count);
     return true;
   } catch (error) {
@@ -278,6 +284,14 @@ function clearSelection() {
   renderSelection();
 }
 $("#clear").onclick = clearSelection;
+$("#to-inspector").onclick = () => {
+  $("#inspector-title").focus({preventScroll: true});
+  $("aside").scrollIntoView({block: "start"});
+};
+$("#to-events").onclick = () => {
+  $("#events [tabindex='0']").focus({preventScroll: true});
+  $(".transport").scrollIntoView({block: "start"});
+};
 document.addEventListener("keydown", e => {
   if (forking || e.target === $("#policy") || $("main").hidden || e.altKey || e.metaKey || e.ctrlKey) return;
   switch (e.key) {
@@ -333,6 +347,8 @@ function renderPage() {
     row.append(element("code", pad(e.id)), element("code", pad(day(e))),
       element("code", clock(e), "time"), element("strong", op, "op " + kind),
       element("span", e.component), element("code", summary(e)));
+    row.tabIndex = -1;
+    row.title = "#" + e.id + " · Day " + day(e) + " · " + clock(e) + " · " + e.component + " · " + op + " · " + summary(e);
     return row;
   }));
 }
@@ -344,24 +360,31 @@ function renderSelection() {
   $("#position").textContent = (cursor ?? "–") + " / " + data.count;
   $("#scrub").value = cursor ?? data.start + 1;
   $("#stamp").textContent = event ? "Day " + day(event) + " · " + clock(event) : "No selection";
+  renderBranch();
   const list = $("#events");
   list.querySelector("[aria-current]")?.removeAttribute("aria-current");
+  const prior = list.querySelector("[tabindex='0']");
+  if (prior) prior.tabIndex = -1;
+  const current = event ? list.children[cursor - 1 - data.start] : prior || list.firstElementChild;
+  current.tabIndex = 0;
+  $("#to-inspector").textContent = event ? "Inspect #" + pad(cursor) + " ↓" : "Inspector ↓";
+  $("#scrub").setAttribute("aria-valuetext", event ? "Event " + cursor + " of " + data.count + ", " + event.operation : "No selection");
   if (event) {
-    const row = list.children[cursor - 1 - data.start];
+    const row = current;
     row.setAttribute("aria-current", "true");
     const top = row.offsetTop, bottom = top + row.offsetHeight;
     if (top < list.scrollTop || bottom > list.scrollTop + list.clientHeight) {
-      list.scrollTop = top - list.clientHeight / 2;
+      list.scrollTop = top - Math.floor(list.clientHeight / row.offsetHeight / 2) * row.offsetHeight;
     }
   }
   drawChart();
   inspect(event);
-  renderBranch();
 }
 
 function inspect(event) {
   const panel = $("#inspector");
   panel.replaceChildren();
+  panel.scrollTop = 0;
   if (!event) {
     delete panel.dataset.event;
     const empty = element("p", "Select an event to inspect its state and causes.");
@@ -437,7 +460,7 @@ function inspect(event) {
 
 function drawChart() {
   const plot = $("#plot");
-  const width = plot.clientWidth;
+  const width = plot.clientWidth, height = plot.clientHeight;
   if (!width || !data?.quotes.length) return;
   const {quotes, markers, request} = data;
   const selected = cursor && day(data.events[cursor - data.start - 1]);
@@ -445,21 +468,22 @@ function drawChart() {
   const rates = quotes.map(q => q[1]);
   const low = Math.min(limit, ...rates), high = Math.max(limit, ...rates);
   const x = i => quotes.length === 1 ? width / 2 : 24 + i * (width - 48) / (quotes.length - 1);
-  const y = rate => 140 - 90 * (rate - low) / (high - low || 1);
+  const bottom = height - 26;
+  const y = rate => bottom - 10 - (bottom - 60) * (rate - low) / (high - low || 1);
   function svg(tag, attrs, label) {
     const node = document.createElementNS("http://www.w3.org/2000/svg", tag);
     for (const [k,v] of Object.entries(attrs)) node.setAttribute(k, v);
     if (label != null) node.textContent = label;
     return node;
   }
-  const chart = svg("svg", {width, height: 176, "aria-label": "Daily room quotes"});
+  const chart = svg("svg", {width, height, role:"group", "aria-label": "Daily room quotes"});
   const gradient = svg("linearGradient", {id:"wash", x1:0, y1:0, x2:0, y2:1});
   for (const stop of [0,1]) gradient.append(svg("stop", {offset:stop, "stop-color":"#2884ff", "stop-opacity":stop ? .015 : .16}));
   chart.append(gradient);
   const last = quotes.length - 1;
   const line = quotes.map((q,i) => x(i) + "," + y(q[1])).join(" ");
-  for (const h of [48,82,116,150]) chart.append(svg("path", {d:"M0 " + h + "H" + width, stroke:"#e9eef4"}));
-  chart.append(svg("polygon", {points:x(0)+",150 "+line+" "+x(last)+",150", fill:"url(#wash)"}),
+  for (const h of [48, 48+(bottom-48)/3, 48+2*(bottom-48)/3, bottom]) chart.append(svg("path", {d:"M0 " + h + "H" + width, stroke:"#e9eef4"}));
+  chart.append(svg("polygon", {points:x(0)+","+bottom+" "+line+" "+x(last)+","+bottom, fill:"url(#wash)"}),
     svg("path", {d:"M0 "+y(limit)+"H"+width, stroke:"#6d89ad","stroke-dasharray":"4 4"}),
     svg("polyline", {points:line, stroke:"#0866ff", "stroke-width":2, fill:"none"}));
   const stride = Math.max(1, Math.ceil(quotes.length * 24 / width));
@@ -469,12 +493,12 @@ function drawChart() {
     points.set(d,i);
     const active = d === selected;
     const cx = x(i), cy = y(rate);
-    if (active) chart.append(svg("path", {d:"M"+cx+" 32V150", stroke:"#0866ff", opacity:.5}));
+    if (active) chart.append(svg("path", {d:"M"+cx+" 32V"+bottom, stroke:"#0866ff", opacity:.5}));
     if (active || quotes.length <= width / 10) {
       chart.append(svg("circle", {cx,cy,r:active ? 5 : 3,stroke:"#0866ff",fill:active ? "#0866ff":"white"}));
     }
     if (active || (i % stride === 0 && (selectedIndex < 0 || Math.abs(cx - x(selectedIndex)) > 20))) {
-      chart.append(svg("text", {x:cx, y:168, fill:active?"#005be8":"#55667b", "font-weight":active ? 700:400}, d));
+      chart.append(svg("text", {x:cx, y:height-8, fill:active?"#005be8":"#55667b", "font-weight":active ? 700:400}, d));
     }
     if (active || (!i && (selectedIndex < 0 || x(selectedIndex) - cx > 50))) {
       chart.append(svg("text", {
@@ -483,7 +507,7 @@ function drawChart() {
       }, money(rate)));
     }
   });
-  const overlay = svg("rect", {width,height:176,fill:"transparent", cursor:"pointer"});
+  const overlay = svg("rect", {width,height,fill:"transparent", cursor:"pointer"});
   const at = e => Math.min(last, Math.max(0, Math.round(last * (e.clientX - plot.getBoundingClientRect().left - 24) / (width - 48))));
   overlay.onclick = e => navigate(quotes[at(e)][2]);
   overlay.onpointermove = e => {
@@ -501,7 +525,7 @@ function drawChart() {
     const w = 18 + label.length * 6.4, left = Math.min(width - w, Math.max(0, cx - w/2));
     if (left < edge) continue;
     edge = left + w + 4;
-    const marker = svg("g", {cursor:"pointer", role:"button", tabindex:0, "aria-label":"Day "+d+" "+label});
+    const marker = svg("g", {"data-marker":id, cursor:"pointer", role:"button", tabindex:0, "aria-label":"Day "+d+" "+label});
     marker.append(svg("path", {d:"M"+cx+" 22V"+(y(rates[points.get(d)])-20),stroke:"#a8c8f8"}),
       svg("rect",{x:left,y:1,width:w,height:22,rx:5,fill:"#eaf2ff"}),
       svg("text",{x:left+w/2,y:16,fill:"#0054d9","font-weight":600},label));
@@ -509,7 +533,9 @@ function drawChart() {
     marker.onkeydown = e => { if (e.key === "Enter" || e.key === " ") { e.preventDefault(); navigate(id); } };
     chart.append(marker);
   }
+  const focused = document.activeElement.dataset.marker;
   plot.replaceChildren(chart);
+  if (focused) chart.querySelector('[data-marker="' + focused + '"]')?.focus({preventScroll: true});
 }
 new ResizeObserver(drawChart).observe($("#plot"));
 navigate();

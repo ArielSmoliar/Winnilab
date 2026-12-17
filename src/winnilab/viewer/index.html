@@ -12,7 +12,7 @@
   <div class="wrap">
     <img class="logo" src="/winni.png" width="36" height="36" alt="">
     <strong>Winnilab</strong><span class="divider"></span>
-    Incident replay<span class="spacer"></span>
+    <span class="title">Incident replay</span><span class="spacer"></span>
     <small id="mode">Local · Read only</small>
   </div>
 </header>
@@ -28,10 +28,10 @@
       <div class="line"><h1 id="hotel"></h1><strong id="status"></strong></div>
       <p id="description"></p>
     </div>
-    <div class="stats">
+    <div class="stats" role="group" aria-label="Final outcome">
       <div>Requested<b>1 room</b></div>
-      <div>Hotel holds<b id="held"></b></div>
-      <div>Saved locally<b id="saved"></b></div>
+      <div>Held at end<b id="held"></b></div>
+      <div>Saved at end<b id="saved"></b></div>
     </div>
   </section>
   <section id="branch" hidden aria-label="Fork at checkpoint">
@@ -42,7 +42,7 @@
         <circle cx="18" cy="5" r="2.5"/><path d="M6 7.5v9m0 0C6 11 18 16 18 7.5"/>
       </svg>
       <div>
-        <h4 id="boundary">Day 4 handoff</h4>
+        <h2 id="boundary">Day 4 handoff</h2>
         <p id="branch-note"></p>
       </div>
     </div>
@@ -80,7 +80,7 @@
         <button id="child" type="button"></button>
       </div>
       <div class="difference">
-        <h4 id="equality"></h4>
+        <h3 id="equality"></h3>
         <div id="first-change"></div>
         <div id="unmatched"></div>
       </div>
@@ -108,7 +108,7 @@
         </div>
         <div id="plot"></div>
       </section>
-      <div class="transport">
+      <div class="transport" role="group" aria-label="Playback controls">
         <button id="prev" aria-label="Previous event" title="Previous event (←)">
           <svg viewBox="0 0 20 20"><path d="M4 4v12m12-12-9 6 9 6z"/></svg>
         </button>
@@ -123,23 +123,25 @@
         <code id="stamp"></code>
       </div>
       <div class="line heading">
-        <h2>Events</h2><span id="count"></span><span class="spacer"></span>
+        <h2 id="events-title">Events</h2><span id="count"></span><span class="spacer"></span>
         <div id="pager" hidden>
           <button id="previous-page" aria-label="Previous page">‹</button>
           <span id="page"></span>
           <button id="next-page" aria-label="Next page">›</button>
         </div>
+        <button class="jump" id="to-inspector"></button>
         <span class="keys"><kbd>←</kbd> <kbd>→</kbd> Step</span>
       </div>
       <div class="row columns">
         <span>ID</span><span>Day</span><span class="time">Time</span>
         <span>Operation</span><span>Component</span><span>Result</span>
       </div>
-      <div id="events" aria-label="Events"></div>
+      <div id="events" role="group" aria-labelledby="events-title"></div>
     </div>
     <aside>
       <div class="line">
-        <h2>Inspector</h2><span class="spacer"></span>
+        <h2 id="inspector-title" tabindex="-1">Inspector</h2><span class="spacer"></span>
+        <button class="jump" id="to-events">↑ Events</button>
         <button id="clear" title="Clear selection (Esc)">Clear</button>
       </div>
       <div id="inspector" aria-live="polite"></div>

@@ -26,7 +26,8 @@ with sync_playwright() as pw:
         assert page.evaluate("Array.from(document.images).every(i => !i.complete || i.naturalWidth > 0)"), path
 
     def fits():
-        assert page.evaluate("document.documentElement.scrollWidth <= innerWidth"), page.url
+        # The debugger redraws its chart after ResizeObserver fires.
+        page.wait_for_function("document.documentElement.scrollWidth <= innerWidth", timeout=2500)
 
     for width in (1360, 390, 320, 820, 1024):
         page.set_viewport_size({"width": width, "height": 920})
@@ -37,7 +38,9 @@ with sync_playwright() as pw:
             page.screenshot(path=f"{os.environ['PREVIEW']}-{width}.png")
         page.locator('[aria-controls="run1"]').press("Enter")
         assert page.locator(".count:visible").inner_text() == "1"
+        assert page.inner_text("#room-count") == "One room."
         page.locator('[aria-controls="run0"]').click()
+        assert page.inner_text("#room-count") == "Two rooms."
         assert page.locator(".count:visible").inner_text() == "2"
         page.locator(".trace summary").press("Space")
         assert page.locator(".trace ol").is_visible()
@@ -47,6 +50,7 @@ with sync_playwright() as pw:
                 assert page.locator(".primary").get_attribute("href") == "demos/" + file
                 page.locator("summary").click()
                 assert page.locator("details p").is_visible()
+                assert page.locator(".steps li").count() == 3
                 fits()
     visit("demos/retry.html")
     for crash in ("after", "before", "none"):
@@ -67,6 +71,7 @@ with sync_playwright() as pw:
         assert page.locator('link[rel="icon"]').get_attribute("href") == expected, name
         for width in (390, 1360):
             page.set_viewport_size({"width": width, "height": 900})
+            fits()
             assert logo.is_visible() and logo.evaluate("img => img.naturalWidth > 0"), name
         if name == "m7":
             page.click("#beyond")
