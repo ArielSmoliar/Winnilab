@@ -4,7 +4,7 @@
 
 ## Next up
 
-**Milestone 11 · Test an existing agent in 15 minutes.** Start with a Google ADK agent in its own repository. Simulate a lost confirmation, inspect what the service actually booked and keep the test in CI. The target is **zero edits to production code**. [See the demo plan and acceptance tests](#milestone-11).
+**Milestone 11 · Test an existing agent in 15 minutes.** Start with a Google ADK agent in its own repository. Simulate a lost confirmation, inspect what the service actually booked and keep the test in CI. Aim for **zero production edits** and [move from 14/18 toward 17/18](#milestone-11) by improving integration and fault injection.
 
 Milestones 11–18 are planned. Timings and pilot counts are targets. [Regression Studio](https://arielsmoliar.github.io/Winnilab/demos/m10.html) and the [five starter projects](labs/bring/STARTER.md) are available today.
 
@@ -13,7 +13,7 @@ Milestones 11–18 are planned. Timings and pilot counts are targets. [Regressio
 | Milestone | Deliverable | How we’ll check it |
 |---|---|---|
 | **[11 · Connect an existing agent](#milestone-11)** | A test fixture that maps existing tools to local services. Start with Google ADK, then cover the OpenAI Agents SDK and Anthropic Messages. | Run the agent’s own retry logic. Show the first result within 15 minutes, with no production edits. Record the setup cost for each integration separately. |
-| **12 · Configure simulated services** | Describe tool inputs, replies, state changes and faults in a reusable file. Expose the same service over local MCP and HTTP. | Model a new inventory without editing the engine. Run normal delivery, a lost reply after commit and a stale read through both interfaces. Compare the resulting ledgers. |
+| **12 · Configure simulated services** | Extend M11’s reservation service to user-defined tools, replies and state changes. Support both local MCP and HTTP. | Model a new inventory without editing the engine. Run normal delivery, a lost reply after commit and a stale read through both interfaces. Compare the resulting ledgers. |
 | **13 · Reconstruct an incident from traces** | Import an authorized, sanitized OpenTelemetry trace and service record locally. Link attempts to committed effects and flag missing or contradictory evidence. | Reconstruct a duplicate from a redacted example. Remove the service record and require an inconclusive result. Check that exports omit sensitive fields. |
 | **14 · Fork a user-defined scenario** | Restore agent and service state at a supported checkpoint, change one policy and compare branches outside the built-in booking example. | An unchanged fork reproduces the parent. A changed fork matches a fresh corrected run. Show unmatched operations and stop on changed recorded model inputs with a field-level explanation. |
 | **15 · Validate adoption with independent teams** | Start recruiting at M11. Publish aggregate setup times, code changes, failed attempts, assistance and repeat use with permission. | Invite three independent teams with existing agents. At least two must add a regression to their own CI and rerun it on a later change. Report every attempt, including missed targets. |
@@ -28,13 +28,23 @@ Milestones 11–18 are planned. Timings and pilot counts are targets. [Regressio
 
 ## Milestone 11
 
-**First demo.** An engineer brings a working ADK reservation agent. The service reserves a seat but the reply disappears. The engineer sees whether the agent recovered the original receipt, booked twice or gave up. The only new file lives in the agent’s test directory.
+**Capability target · 17/18.** Our internal assessment gives M10 14/18. Each dimension carries equal weight, from 0 (unverified) to 3 (strong support). Start with agent setup. Award points only after an independent engineer reproduces the workflows below.
+
+| Capability | M10 → target | Evidence required |
+|---|---|---|
+| Integration | 1 → 3 | Connect an existing ADK agent and a second framework to the same local reservation service over HTTP by changing test configuration alone. Both must meet the 15-minute target. Report any adapter code separately. |
+| Fault injection | 2 → 3 | Select a fault, operation, attempt and timing in configuration. Demonstrate a failure before commit, a lost reply after commit, a delayed reply and a stale read. Verify when each fault fired and check the final ledger against a normal run. |
+| Business outcomes, simulated worlds, replay and branching, CI | 3, 2, 3, 3 → unchanged | Rerun the existing outcome, personal month, checkpoint and CI tests. Record any regressions before scoring. |
+
+Publish the before-and-after ratings with the demo, setup diffs, timings and limitations. Report partial results. Adoption and production reliability require separate evidence.
+
+**First demo.** An engineer brings a working ADK reservation agent with a configurable service URL. The service reserves a seat but the reply disappears. The engineer sees whether the agent recovered the original receipt, booked twice or gave up. The only new file lives in the agent’s test directory.
 
 The [current SDK examples](labs/bring/README.md) script the tool sequence and require a read tool and a reservation tool with one `key` argument each. M11 must let the application choose its own next action. Keep the existing examples as controls.
 
 | Step | Acceptance test |
 |---|---|
-| **1. Connect** | Load a trusted local agent or factory from a test. Preserve its tool names, argument shapes and return types. Map a multi-argument tool by name, independent of registration order. Aim for configuration alone or at most ten lines of adapter code in one test file. Count configuration and adapter code separately. |
+| **1. Connect** | Point an agent’s configurable service URL at the local HTTP simulator. For in-process tools, load a trusted local agent or factory and map a multi-argument tool by name, independent of registration order. Preserve argument shapes and return types. Aim for at most ten lines of adapter code in one test file on this fallback path. |
 | **2. Check the setup** | Preview the selected agent, model fixture and tool mappings. Block unmapped tools and unsupported configurations with an actionable error before execution. Run offline with no credentials. Verify that no real model or service receives a request. |
 | **3. Exercise the agent** | Run normal delivery and a lost confirmation against the same initial inventory. Script model responses where needed and show which decisions came from the application. Changing the application’s retry policy must change the observed calls without changing the scenario. |
 | **4. Verify the outcome** | Check for one committed reservation and a matching receipt. Demonstrate a failing control, a passing fix and a passing normal run. A fault that never fired is inconclusive. Export the event history and rerun the test in CI with an explicit failure status. |
