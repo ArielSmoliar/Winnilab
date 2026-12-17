@@ -1,4 +1,4 @@
-"""Version 1 data-only run contract. No engine or UI dependencies."""
+"""Data-only run contracts for scripted (v1) and recorded (v2) bookings."""
 from hashlib import sha256
 import json
 from pathlib import Path
@@ -9,6 +9,7 @@ MAX_EVENTS = 10_000
 MAX_INTEGER = 2**53 - 1
 MAX_DEPTH = 32
 COMPONENTS = {"engine": "1", "booking": "1"}
+RECORDED_COMPONENTS = {"engine": "2", "booking": "2", "recording": "1"}
 PROVENANCE = {"computed", "recorded", "inherited"}
 
 
@@ -95,10 +96,10 @@ def _number(value, path, minimum=0):
              f"{path}: expected safe integer >= {minimum}")
 
 
-def _version(obj, path):
+def _version(obj, path, supported=(1,)):
     _require(isinstance(obj, dict), f"{path}: expected object")
     v = obj.get("version")
-    _require(type(v) is int and v == 1, f"{path}.version: unsupported version")
+    _require(type(v) is int and v in supported, f"{path}.version: unsupported version")
 
 
 def validate_scenario(s):
@@ -202,7 +203,7 @@ def integrity_digest(bundle):
 
 
 def compatible(bundle):
-    return bundle["components"] == COMPONENTS
+    return bundle["components"] == (RECORDED_COMPONENTS if bundle["version"] == 2 else COMPONENTS)
 
 
 def _validate_outcome(b):
@@ -229,7 +230,7 @@ def _validate_outcome(b):
 
 
 def validate_bundle(b, *, execute=False):
-    _version(b, "bundle")
+    _version(b, "bundle", (1, 2))
     _fields(b, "bundle", "version label components scenario initial_state events checks "
                          "checkpoint recordings lineage behavior_digest integrity_digest")
     _require(len(canonical(b)) <= MAX_BYTES, "Bundle exceeds 16 MiB")
@@ -245,21 +246,34 @@ def validate_bundle(b, *, execute=False):
     _fields(checks, "checks", "status reason")
     _require(checks["status"] in ("pass", "fail", "inconclusive"), "Invalid checks.status")
     _string(checks["reason"], "checks.reason")
-    # M1 does not know how to validate or execute recorded calls or restored state.
-    for field, empty in (("checkpoint", None), ("lineage", None), ("recordings", [])):
-        _require(b[field] == empty, f"{field}: unsupported in version 1")
+    if b["version"] == 1:
+        for field, empty in (("checkpoint", None), ("lineage", None), ("recordings", [])):
+            _require(b[field] == empty, f"{field}: unsupported in version 1")
     _require(b["integrity_digest"] == integrity_digest(b), "Bundle integrity_digest mismatch")
     _require(b["behavior_digest"] == behavior_digest(b), "Bundle behavior_digest mismatch")
+    if b["version"] == 2:
+        from .checkpoint import validate
+        validate(b)
     _validate_outcome(b)
     if execute and not compatible(b):
         raise ContractError("Component version mismatch: inspect only")
     return b
 
 
-def make_bundle(scenario, events, checks, *, label="Booking run"):
-    b = {"version": 1, "label": label, "components": dict(COMPONENTS), "scenario": scenario,
-         "initial_state": initial_state(), "events": events, "checks": checks,
-         "checkpoint": None, "recordings": [], "lineage": None}
+def envelope(scenario, events, checks, *, label="Booking run", recordings=None,
+             checkpoint=None, lineage=None):
+    """Unsigned bundle, with fixed-size digest slots for incremental accounting."""
+    recorded = recordings is not None
+    return {"version": 2 if recorded else 1, "label": label,
+            "components": dict(RECORDED_COMPONENTS if recorded else COMPONENTS),
+            "scenario": scenario, "initial_state": initial_state(), "events": events,
+            "checks": checks, "checkpoint": checkpoint, "lineage": lineage,
+            "recordings": recordings if recorded else [],
+            "behavior_digest": "0" * 64, "integrity_digest": "0" * 64}
+
+
+def make_bundle(scenario, events, checks, **options):
+    b = envelope(scenario, events, checks, **options)
     b["behavior_digest"] = behavior_digest(b)
     b["integrity_digest"] = integrity_digest(b)
     return validate_bundle(b)
