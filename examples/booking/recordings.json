@@ -1,0 +1,23 @@
+[
+  {
+    "source": "synthetic",
+    "call": {
+      "component": "Planner",
+      "operation": "model.plan",
+      "occurrence": 1,
+      "request": {
+        "prompt": "Schedule a daily room watch",
+        "hotel": "Harbor House",
+        "limit_cents": 22000
+      },
+      "settings": {
+        "model": "synthetic-planner-v1",
+        "temperature": 0
+      }
+    },
+    "response": {
+      "action": "watch",
+      "confirm_key": false
+    }
+  }
+]
