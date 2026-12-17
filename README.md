@@ -1,0 +1,49 @@
+# Winnilab
+
+**Reproduce agent failures, trace them across simulated time, and test a fix.**
+
+Winnilab is an open-source project for a discrete-event simulation engine and visual debugger. It is for engineers who need to understand what an agent tried to do, what it remembered after a restart, and what an external system actually did.
+
+> **Project status · Design stage.** The first release is in planning. You can investigate a synthetic incident below. The screenshot shows a design prototype. There is no installable engine or SDK yet.
+
+## Investigate a double booking
+
+Maya asks for one room if the price falls to $220 or less. Three weeks later she has one confirmation. The hotel has two reservations for $198 each.
+
+[Read the 32-event incident log](examples/booking/incident.txt). Find the earliest event you would change and decide how to verify your fix. No setup or model key is needed.
+
+<details>
+<summary>See the diagnosis and the experiment we want Winnilab to run</summary>
+
+On day 4 the planner transfers the price watch without the original booking key. On day 21 the hotel accepts a reservation. The primary worker crashes before saving the receipt. Its replacement retries with a different key, so the hotel treats the retry as a new request.
+
+Restore the state just before the handoff. Preserve the key, keep the prices and crash fixed, then compare both runs. In this example the hotel returns the first receipt when it sees the same key again.
+
+| Expected result | Original | Preserve the key |
+| --- | ---: | ---: |
+| Reservation attempts | 2 | 2 |
+| Rooms held | 2 | 1 |
+| Receipts saved by the agent | 1 | 1 |
+
+Counting receipts alone misses the failure. The test needs to inspect hotel records too.
+
+![Visual debugger concept showing the timeline and hotel records for the synthetic incident](docs/images/incident-replay.png)
+
+</details>
+
+## First release
+
+- **Simulate** a workload locally with a virtual clock, scripted agents and a stateful service.
+- **Replay** a recorded run offline. Stop when a required recording is missing or no longer matches.
+- **Inspect** the event sequence, saved state and external effects in the browser.
+- **Fork** from a checkpoint, change one policy and compare the resulting state with the original.
+
+The same event history will power automated tests and visual investigation. The project is independent of OMNeT++ and specific agent frameworks.
+
+## Get involved
+
+[Open an issue](https://github.com/ArielSmoliar/winnilab/issues/new) with a minimal, synthetic failure case. Include the intended outcome, the ordering of events and which system can confirm what happened. Omit real customer data, credentials and production traces.
+
+## License
+
+[Apache License 2.0](LICENSE).
