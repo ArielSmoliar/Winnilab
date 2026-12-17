@@ -1,0 +1,88 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Winnilab · Incident replay</title>
+<link rel="stylesheet" href="/viewer.css">
+</head>
+<body>
+<header>
+  <div class="wrap">
+    <svg class="logo" width="26" height="26" viewBox="0 0 26 26" aria-hidden="true">
+      <rect width="26" height="26" rx="7" fill="#0866ff"/>
+      <path d="M5 7l4 13 4-13 4 13 4-13" fill="none" stroke="white" stroke-linejoin="round" stroke-width="2.6"/>
+    </svg>
+    <strong>Winnilab</strong><span class="divider"></span>
+    Incident replay<span class="spacer"></span>
+    <small id="mode">Local · Read only</small>
+  </div>
+</header>
+<div id="error" hidden role="alert" class="wrap">
+  <h2>Replay unavailable</h2>
+  <p id="reason"></p>
+  <button id="retry" class="primary">Retry</button>
+</div>
+<main class="wrap" hidden>
+  <section id="summary">
+    <div>
+      <div class="crumb"><code id="scenario"></code><span id="label"></span></div>
+      <div class="line"><h1 id="hotel"></h1><strong id="status"></strong></div>
+      <p id="description"></p>
+    </div>
+    <div class="stats">
+      <div>Requested<b>1 room</b></div>
+      <div>Hotel holds<b id="held"></b></div>
+      <div>Saved locally<b id="saved"></b></div>
+    </div>
+  </section>
+  <div class="layout">
+    <div class="history">
+      <section id="rates">
+        <div class="line">
+          <h2>Room rate</h2><span id="days"></span>
+          <span class="spacer"></span><span class="legend" id="limit"></span>
+        </div>
+        <div id="plot"></div>
+      </section>
+      <div class="transport">
+        <button id="prev" aria-label="Previous event" title="Previous event (←)">
+          <svg viewBox="0 0 20 20"><path d="M4 4v12m12-12-9 6 9 6z"/></svg>
+        </button>
+        <button id="play" class="primary" aria-label="Play" title="Play">
+          <svg viewBox="0 0 20 20"><path d="M5 3v14l12-7z"/></svg>
+        </button>
+        <button id="next" aria-label="Next event" title="Next event (→)">
+          <svg viewBox="0 0 20 20"><path d="M16 4v12M4 4l9 6-9 6z"/></svg>
+        </button>
+        <span id="position"></span>
+        <input type="range" id="scrub" aria-label="Event number" min="1" value="1">
+        <code id="stamp"></code>
+      </div>
+      <div class="line heading">
+        <h2>Events</h2><span id="count"></span><span class="spacer"></span>
+        <div id="pager" hidden>
+          <button id="previous-page" aria-label="Previous page">‹</button>
+          <span id="page"></span>
+          <button id="next-page" aria-label="Next page">›</button>
+        </div>
+        <span class="keys"><kbd>←</kbd> <kbd>→</kbd> Step</span>
+      </div>
+      <div class="row columns">
+        <span>ID</span><span>Day</span><span class="time">Time</span>
+        <span>Operation</span><span>Component</span><span>Result</span>
+      </div>
+      <div id="events" aria-label="Events"></div>
+    </div>
+    <aside>
+      <div class="line">
+        <h2>Inspector</h2><span class="spacer"></span>
+        <button id="clear" title="Clear selection (Esc)">Clear</button>
+      </div>
+      <div id="inspector" aria-live="polite"></div>
+    </aside>
+  </div>
+</main>
+<script src="/viewer.js"></script>
+</body>
+</html>
