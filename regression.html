@@ -24,13 +24,13 @@
 <h1>Turn a refund incident into a regression test</h1><p class="lead">A retry returns a $48 receipt. The service posts $96. Check what happened after the handler returned and see which fix holds up.</p>
 <div class="actions"><a class="primary" target="_blank" rel="noopener" href="demos/m7.html">Open refund replay ↗</a>
 </div><small>Opens in a new tab with fictional data.</small>
-<div class="resources"><a href="https://github.com/ArielSmoliar/Winnilab/tree/milestone-7/labs/regression">Test your Python handler ↗</a></div></div>
+<div class="resources"><a href="https://github.com/ArielSmoliar/Winnilab/tree/main/labs/regression">Test your Python handler ↗</a></div></div>
 <section>
 <h2>Try it</h2><ol class="steps"><li>In Original, find the receipt at 110 ms and the second commit at 370 ms. Compare the amounts in the final ledger.</li><li>Select Shared. Change the key lifetime from 150 to 300 ms. Check whether the first request now reuses the refund.</li><li>Select Reset, then Reconcile. Set arrival to 560 ms. Export the failing run, reset and use Open JSON to restore it.</li></ol>
 <div class="answer"><h3>Why does reconciliation fail at 560 ms?</h3><details><summary>Check your answer</summary><p>The lookup at 400 ms finds no refund. A retry posts at 410 ms. Its 150 ms key expires exactly when the first request arrives, so the service posts a second refund. A longer lifetime covers this case. The full guide shows how to test your own handler.</p></details></div>
 </section></div>
 <a class="screen" href="m7-regression.png"><img width="1380" height="970" src="m7-regression.png" alt="Enlarge the Regression example" loading="lazy"></a>
-<div class="guide-links"><a href="https://github.com/ArielSmoliar/Winnilab/blob/4c11b694b3cb203c3bfbb17941e151ba0a7ca9b2/docs/tutorials/09-regression.md">Read the full guide ↗</a><a href="https://github.com/ArielSmoliar/Winnilab/issues/new?template=field-test.yml">Report a lesson issue ↗</a></div>
+<div class="guide-links"><a href="https://github.com/ArielSmoliar/Winnilab/blob/main/docs/tutorials/09-regression.md">Read the full guide ↗</a><a href="https://github.com/ArielSmoliar/Winnilab/issues/new?template=field-test.yml">Report a lesson issue ↗</a></div>
 <a class="next" href="evidence.html">Next · Would the fix work one millisecond later? →</a></article></main>
 <footer><div class="wrap"><span>Winnilab · <a href="https://github.com/ArielSmoliar/Winnilab/blob/main/LICENSE">Apache 2.0</a></span>
 <a href="https://github.com/ArielSmoliar/Winnilab/blob/main/ROADMAP.md">Roadmap</a>

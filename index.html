@@ -104,9 +104,15 @@
 <li><b>Two seconds later · Retry</b>The backup uses its own key. The hotel reserves HH-832. Only that receipt reaches Maya.</li>
 <li><b>Replay · Shared key</b>Preserve <code>trip-482</code> at the handoff. Both workers now get HH-831, even with the same crash.</li></ol>
 <p><a href="fork.html">Compare the fork →</a> · Download the <a download href="demos/release.json">original</a> or <a download href="demos/handoff.json">corrected run</a>.</p></details>
+<section class="matrix latest" aria-labelledby="evidence-title">
+<div><div class="eyebrow">Milestone 8 · Evidence Lab</div>
+<h2 id="evidence-title">Can one millisecond break a fix?</h2>
+<p>The agent reports a $48 refund. The ledger shows $96. Check 241 possible arrival times and find the first one that triggers a second refund.</p>
+<div class="actions"><a href="demos/m8.html">Open Evidence Lab →</a>
+<a href="evidence.html">Follow tutorial 10 →</a></div></div>
+<a href="demos/m8.html"><img loading="lazy" width="1380" height="931" src="m8-evidence.png" alt="Explore the 560 ms refund failure in Evidence Lab"></a></section>
 <section id="tutorials"><h2>Choose a tutorial</h2>
 <p>Start anywhere. Each exercise uses saved runs or fictional records. No account or API key required.</p>
-<p class="latest"><a href="evidence.html">New · Can one millisecond break a fix? →</a></p>
 <div class="directory"><a class="row" href="investigate.html"><span class="num">01</span>
 <strong>Investigate a double booking</strong><span class="topic">Investigation</span><span>5 min</span>
 <span aria-hidden="true">→</span></a><a class="row" href="retry.html"><span class="num">02</span>
@@ -134,7 +140,8 @@
 <a href="worlds.html"><img loading="lazy" width="1839" height="1554" src="worlds.png" alt="Explore the September permission failure in Living Worlds"></a></section>
 <section class="install"><h2>Run your own fork</h2>
 <p>Use Python 3.12 or 3.13 on macOS or Linux. The core debugger is a v0.1 candidate.
-The <a href="https://github.com/ArielSmoliar/Winnilab/tree/milestone-8/labs">experimental labs</a> live on a separate branch.</p>
+One clone includes all eight milestones. The command below installs only the core debugger.
+<a href="https://github.com/ArielSmoliar/Winnilab/tree/main/labs">Choose an optional lab ↗</a></p>
 <pre tabindex="0"><code>git clone https://github.com/ArielSmoliar/Winnilab.git
 cd Winnilab
 python3 -m venv .venv
