@@ -1,6 +1,7 @@
 """Build a self-contained tutorial site from reviewable Winnilab examples."""
 import json
 import shutil
+import struct
 import subprocess
 from html import escape
 from pathlib import Path
@@ -10,7 +11,7 @@ from lessons import LESSONS
 HERE = Path(__file__).resolve().parent
 ROOT = HERE.parent
 OUT = ROOT / "dist/site"
-LABS = "c80525fc01d861b69ec508fd04645750bef787b8"
+LABS = "4c11b694b3cb203c3bfbb17941e151ba0a7ca9b2"
 GIT = "https://github.com/ArielSmoliar/Winnilab"
 URL = "https://arielsmoliar.github.io/Winnilab/"
 ISSUE = GIT + "/issues/new?template=field-test.yml"
@@ -97,6 +98,13 @@ def comparison():
 {svg}<div aria-live="polite">{''.join(rows)}</div></section>"""
 
 
+def screenshot_size(name):
+    # Reserve the correct space even for images below the fold.
+    with (OUT / f"{name}.png").open("rb") as stream:
+        width, height = struct.unpack(">II", stream.read(24)[16:])
+    return f'width="{width}" height="{height}"'
+
+
 def home():
     links = "".join(f"""<a class="row" href="{slug}.html"><span class="num">{n:02}</span>
 <strong>{title}</strong><span class="topic">{GROUPS[n-1]}</span><span>{time}</span>
@@ -104,7 +112,7 @@ def home():
     page("index", "AI agent simulation and replay", f"""
 <section class="hero"><div>
 <div class="eyebrow">AI agent simulation &amp; replay</div>
-<h1>One receipt.<br><em>Two rooms.</em></h1>
+<h1>One receipt.<br><em id="room-count">Two rooms.</em></h1>
 <p>Why did an AI agent book twice? Rewind 21 simulated days, find the missing booking key and test a fix in your browser.</p>
 <div class="actions"><a class="primary" href="investigate.html">Start the investigation →</a>
 <a href="#tutorials">All tutorials ↓</a></div>
@@ -115,14 +123,14 @@ def home():
 <li><b>Two seconds later · Retry</b>The backup uses its own key. The hotel reserves HH-832. Only that receipt reaches Maya.</li>
 <li><b>Replay · Shared key</b>Preserve <code>trip-482</code> at the handoff. Both workers now get HH-831, even with the same crash.</li></ol>
 <p><a href="fork.html">Compare the fork →</a> · Download the <a download href="demos/release.json">original</a> or <a download href="demos/handoff.json">corrected run</a>.</p></details>
-<section id="tutorials"><div class="eyebrow">Hands-on learning</div><h2>Choose a tutorial</h2>
+<section id="tutorials"><h2>Choose a tutorial</h2>
 <p>Start anywhere. Each exercise uses saved runs or fictional records. No account or API key required.</p>
 <p class="latest"><a href="evidence.html">New · Can one millisecond break a fix? →</a></p>
 <div class="directory">{links}</div></section>
-<section class="matrix"><div><div class="eyebrow">Compatibility</div><h2>What do 292 tests cover?</h2>
+<section class="matrix"><div><h2>What do 292 tests cover?</h2>
 <p>Inspect 48 local SDK cases, 216 Muse-style personal agent simulations and 28 selected Poppy Operations checks. The personal agents are fictional. Protocol coverage is partial.</p>
 <a href="demos/m6-matrix.html">Explore the test matrix →</a></div>
-<a href="worlds.html"><img loading="lazy" src="worlds.png" alt="Explore the September permission failure in Living Worlds"></a></section>
+<a href="worlds.html"><img loading="lazy" {screenshot_size("worlds")} src="worlds.png" alt="Explore the September permission failure in Living Worlds"></a></section>
 <section class="install"><h2>Run your own fork</h2>
 <p>Use Python 3.12 or 3.13 on macOS or Linux. The core debugger is a v0.1 candidate.
 The <a href="{GIT}/tree/milestone-8/labs">experimental labs</a> live on a separate branch.</p>
@@ -152,21 +160,26 @@ def lessons():
         }.get(slug, "")
         preview = {"sweep": "studio", "worlds": "worlds", "handoff": "replay", "regression": "m7-regression",
                    "evidence": "m8-evidence"}.get(slug)
-        screenshot = (f'<a class="screen" href="{preview}.png"><img src="{preview}.png" '
+        screenshot = (f'<a class="screen" href="{preview}.png"><img {screenshot_size(preview)} src="{preview}.png" '
                       f'alt="Enlarge the {GROUPS[i]} example" loading="lazy"></a>') if preview else ""
         following = "index.html#contribute", "Help test Winnilab"
         if i + 1 < len(LESSONS):
             following = LESSONS[i+1][0] + ".html", LESSONS[i+1][1]
-        page(slug, title, f"""<article>
+        page(slug, title, f"""<article class="lesson">
 <a href="index.html#tutorials">← All tutorials</a>
-<div class="eyebrow">Tutorial {i+1:02} / {len(LESSONS):02} · {duration} · {GROUPS[i]}</div>
+<div class="lesson-grid">
+<div class="lesson-intro">
+<div class="lesson-meta">Tutorial {i+1:02} of {len(LESSONS):02} · {duration} · {GROUPS[i]}</div>
 <h1>{title}</h1><p class="lead">{intro}</p>
 <div class="actions"><a class="primary" target="_blank" rel="noopener" href="demos/{file}">{label} ↗</a>
-{extra}</div><small>The exercise opens in a new tab and uses fictional data.</small>
+</div><small>Opens in a new tab with fictional data.</small>
+{f'<div class="resources">{extra}</div>' if extra else ''}</div>
+<section>
 <h2>Try it</h2><ol class="steps">{''.join(f'<li>{step}</li>' for step in steps)}</ol>
 <div class="answer"><h3>{q}</h3><details><summary>Check your answer</summary><p>{answer}</p></details></div>
+</section></div>
 {screenshot}
-<p><a href="{source}">Read the full guide ↗</a> · <a href="{ISSUE}">Report an issue with this lesson ↗</a></p>
+<div class="guide-links"><a href="{source}">Read the full guide ↗</a><a href="{ISSUE}">Report a lesson issue ↗</a></div>
 <a class="next" href="{following[0]}">Next · {following[1]} →</a></article>""",
              intro, preview or "winnilab")
 
