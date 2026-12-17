@@ -1,0 +1,28 @@
+name: Portability Lab
+on: [push, pull_request, workflow_dispatch]
+permissions:
+  contents: read
+jobs:
+  adk:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 12
+    steps:
+      - uses: actions/checkout@de0fac2e4500dabe0009e67214ff5f5447ce83dd
+        with:
+          persist-credentials: false
+      - uses: actions/setup-python@a309ff8b426b58ec0e2a45f0f869d46889d02405
+        with:
+          python-version: "3.13"
+      - name: Build the unchanged kernel and install the optional lab
+        run: |
+          echo '4a89959c04440935285d45ef7cc2f081be2365c4cc09f59c24a0a0af3853a610  src/winnilab/engine.py' | sha256sum -c -
+          python -m pip install -r tools/build-requirements.txt
+          python tools/build_candidate.py --out dist
+          python -m pip install dist/*.whl ./labs/portability pytest==9.0.3 playwright==1.60.0
+          python -m pip check
+          python -m playwright install --with-deps chromium --only-shell
+      - name: Check installed ADK dispatch, browser exports and repeatability
+        run: |
+          python -m pytest -o pythonpath= -q labs/portability/tests
+          python labs/portability/verify_demo.py
+          winnilab-lab verify docs/demos/m4-ferry.json

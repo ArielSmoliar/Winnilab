@@ -60,16 +60,20 @@ class Workshop:
 SERVICES: dict[str, type[ReservationService]] = {"ferry": Ferry, "workshop": Workshop}
 
 
+def validate_config(service: str, policy: str, fault: str):
+    if not isinstance(service, str) or service not in SERVICES:
+        raise ValueError("Unknown service")
+    if policy not in ("local", "shared"):
+        raise ValueError("Expected local or shared policy")
+    if fault not in ("none", "before", "after"):
+        raise ValueError("Expected none, before or after fault")
+
+
 class Simulation:
     """Own one virtual clock, a persistent service and a separate caller receipt."""
 
     def __init__(self, service: str, policy: str, fault: str):
-        if not isinstance(service, str) or service not in SERVICES:
-            raise ValueError("Unknown service")
-        if policy not in ("local", "shared"):
-            raise ValueError("Expected local or shared policy")
-        if fault not in ("none", "before", "after"):
-            raise ValueError("Expected none, before or after fault")
+        validate_config(service, policy, fault)
         self.service, self.policy, self.fault = service, policy, fault
         self._inventory = SERVICES[service]()
         self._clock = Scheduler()
