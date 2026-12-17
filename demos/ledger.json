@@ -1,0 +1,14 @@
+{
+  "id": "refund-482",
+  "retry": {
+    "at_ms": 110,
+    "amount_cents": 4800,
+    "receipt": "R-1"
+  },
+  "original": {
+    "earliest_ms": 350,
+    "latest_ms": 590,
+    "amount_cents": 4800,
+    "receipt": "R-2"
+  }
+}
