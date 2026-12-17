@@ -21,7 +21,9 @@
 
 Winnilab is an open-source simulator and visual debugger for AI agents. Run weeks of activity on a virtual clock, trace a failure back to an earlier decision, then test a change against the same events.
 
-All [ten milestones](docs/demos/README.md#demo-at-every-milestone) ship in one checkout. `pip install .` installs the core debugger. Choose an [optional lab](labs/README.md) to run your own experiments.
+[Milestones 1–10](docs/demos/README.md#demo-at-every-milestone) ship in one checkout. `pip install .` installs the core debugger. Choose an [optional lab](labs/README.md) to run your own experiments.
+
+**Next on the [roadmap](ROADMAP.md#next-up)** · [Milestone 11](ROADMAP.md#milestone-11) aims to get an existing Google ADK agent under test in 15 minutes without editing production code. See [current SDK support and limits](labs/bring/README.md) for what works today.
 
 ## Does the fix hold up?
 

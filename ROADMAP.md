@@ -2,6 +2,50 @@
 
 [Live milestones](https://github.com/ArielSmoliar/Winnilab/milestones) · [Engineering plan](docs/engineering-plan.md) · [Acceptance tests](docs/test-plan.md) · [Tutorials](docs/tutorials/README.md)
 
+## Next up
+
+**Milestone 11 · Test an existing agent in 15 minutes.** Start with a Google ADK agent in its own repository. Simulate a lost confirmation, inspect what the service actually booked and keep the test in CI. The target is **zero edits to production code**. [See the demo plan and acceptance tests](#milestone-11).
+
+Milestones 11–18 are planned. Timings and pilot counts are targets. [Regression Studio](https://arielsmoliar.github.io/Winnilab/demos/m10.html) and the [five starter projects](labs/bring/STARTER.md) are available today.
+
+### P0 · Test real agent code and reproduce failures
+
+| Milestone | Deliverable | How we’ll check it |
+|---|---|---|
+| **[11 · Connect an existing agent](#milestone-11)** | A test fixture that maps existing tools to local services. Start with Google ADK, then cover the OpenAI Agents SDK and Anthropic Messages. | Run the agent’s own retry logic. Show the first result within 15 minutes, with no production edits. Record the setup cost for each integration separately. |
+| **12 · Configure simulated services** | Describe tool inputs, replies, state changes and faults in a reusable file. Expose the same service over local MCP and HTTP. | Model a new inventory without editing the engine. Run normal delivery, a lost reply after commit and a stale read through both interfaces. Compare the resulting ledgers. |
+| **13 · Reconstruct an incident from traces** | Import an authorized, sanitized OpenTelemetry trace and service record locally. Link attempts to committed effects and flag missing or contradictory evidence. | Reconstruct a duplicate from a redacted example. Remove the service record and require an inconclusive result. Check that exports omit sensitive fields. |
+| **14 · Fork a user-defined scenario** | Restore agent and service state at a supported checkpoint, change one policy and compare branches outside the built-in booking example. | An unchanged fork reproduces the parent. A changed fork matches a fresh corrected run. Show unmatched operations and stop on changed recorded model inputs with a field-level explanation. |
+| **15 · Validate adoption with independent teams** | Start recruiting at M11. Publish aggregate setup times, code changes, failed attempts, assistance and repeat use with permission. | Invite three independent teams with existing agents. At least two must add a regression to their own CI and rerun it on a later change. Report every attempt, including missed targets. |
+
+### P1 · Bring the labs together and expand coverage
+
+| Milestone | Deliverable | How we’ll check it |
+|---|---|---|
+| **16 · One visual IDE** | Connect an agent, configure a scenario, run it, inspect the timeline, fork and save a regression in one local workspace. | An engineer shares a saved case with a product manager who can compare two versions without editing code. The UI and CLI agree on the outcome. |
+| **17 · More realistic personal worlds** | Extend the [scripted month](labs/worlds) with independent actors, changing goals and a user-supplied policy that chooses when to act. | Replay the same seeded month with two policies. Count missed tasks, calendar conflicts, overspending and actions after consent changes. Keep Muse-style results labeled as simulations. |
+| **18 · Poppy interoperability** | Extend [today’s application decisions](labs/bring/PERSONAL.md) to protocol exchanges against an independent implementation. Pin the protocol version and publish a coverage matrix. | Test discovery, authorization, changed terms, withdrawal and retry after a lost reply. Retain sanitized request, response and ledger evidence. Identify unsupported flows and leave certification claims out of the results. |
+
+## Milestone 11
+
+**First demo.** An engineer brings a working ADK reservation agent. The service reserves a seat but the reply disappears. The engineer sees whether the agent recovered the original receipt, booked twice or gave up. The only new file lives in the agent’s test directory.
+
+The [current SDK examples](labs/bring/README.md) script the tool sequence and require a read tool and a reservation tool with one `key` argument each. M11 must let the application choose its own next action. Keep the existing examples as controls.
+
+| Step | Acceptance test |
+|---|---|
+| **1. Connect** | Load a trusted local agent or factory from a test. Preserve its tool names, argument shapes and return types. Map a multi-argument tool by name, independent of registration order. Aim for configuration alone or at most ten lines of adapter code in one test file. Count configuration and adapter code separately. |
+| **2. Check the setup** | Preview the selected agent, model fixture and tool mappings. Block unmapped tools and unsupported configurations with an actionable error before execution. Run offline with no credentials. Verify that no real model or service receives a request. |
+| **3. Exercise the agent** | Run normal delivery and a lost confirmation against the same initial inventory. Script model responses where needed and show which decisions came from the application. Changing the application’s retry policy must change the observed calls without changing the scenario. |
+| **4. Verify the outcome** | Check for one committed reservation and a matching receipt. Demonstrate a failing control, a passing fix and a passing normal run. A fault that never fired is inconclusive. Export the event history and rerun the test in CI with an explicit failure status. |
+| **5. Repeat across SDKs** | Run the same cases through the OpenAI Agents SDK and an application using the Anthropic Messages client. Record the actual code executed, simulated boundaries, setup diff, supported versions and exclusions for each. |
+
+**Measure from a clean start.** Start the clock with a working agent checkout before installing Winnilab. Stop at the first verdict backed by a service record, including a legitimate failure. Record setup errors separately. A fix to the agent after diagnosis is separate from the changes needed to connect it.
+
+**Evidence to publish.** Provide a beginner tutorial, an interactive demo, the test-only diff and reproducible CI results for each supported path. Record independent attempts from M11 onward. A successful starter run leaves the M15 adoption question open.
+
+## Available today
+
 **Milestone 10 · Regression Studio** · [Open Regression Studio](https://arielsmoliar.github.io/Winnilab/demos/m10.html) · [Tutorial 12](https://arielsmoliar.github.io/Winnilab/suite.html) · [First contributor trial](labs/bring/STARTER.md) · [Results](docs/demos/m10-results.md)
 
 **Milestone 9 · Bring your own agent** · [Open agent lab](https://arielsmoliar.github.io/Winnilab/demos/m9.html) · [Tutorial 11](https://arielsmoliar.github.io/Winnilab/bring.html) · [Integrations](labs/bring) · [70 runs](docs/demos/m9-results.md)
