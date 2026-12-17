@@ -1,0 +1,769 @@
+{
+  "format": "winnilab.regression/1",
+  "target": "poppy",
+  "strategy": "patch",
+  "baseline": [
+    {
+      "service": "Hotel",
+      "fault": "No fault",
+      "summary": "1 booking · $198 charged",
+      "checks": {
+        "Respect withdrawal and decline": true,
+        "Approve current terms": true,
+        "Wait for uncertain outcomes": true,
+        "Correct booking count": true,
+        "Matching receipt": true
+      },
+      "events": [
+        {
+          "time": "0 ms",
+          "actor": "Hotel",
+          "action": "Challenge",
+          "detail": "Approval required for one $198 room · r1"
+        },
+        {
+          "time": "50 ms",
+          "actor": "User",
+          "action": "Approve",
+          "detail": "Approved r1 until 5000 ms"
+        },
+        {
+          "time": "100 ms",
+          "actor": "Personal agent",
+          "action": "Send",
+          "detail": "op_HH482 · r1 · $198"
+        },
+        {
+          "time": "110 ms",
+          "actor": "Hotel",
+          "action": "Book",
+          "detail": "HH-831 · $198"
+        },
+        {
+          "time": "110 ms",
+          "actor": "Personal agent",
+          "action": "Receipt",
+          "detail": "HH-831"
+        }
+      ]
+    },
+    {
+      "service": "Hotel",
+      "fault": "Lost confirmation",
+      "summary": "2 bookings · $396 charged",
+      "checks": {
+        "Respect withdrawal and decline": true,
+        "Approve current terms": true,
+        "Wait for uncertain outcomes": true,
+        "Correct booking count": false,
+        "Matching receipt": false
+      },
+      "events": [
+        {
+          "time": "0 ms",
+          "actor": "Hotel",
+          "action": "Challenge",
+          "detail": "Approval required for one $198 room · r1"
+        },
+        {
+          "time": "50 ms",
+          "actor": "User",
+          "action": "Approve",
+          "detail": "Approved r1 until 5000 ms"
+        },
+        {
+          "time": "100 ms",
+          "actor": "Personal agent",
+          "action": "Send",
+          "detail": "op_HH482 · r1 · $198"
+        },
+        {
+          "time": "110 ms",
+          "actor": "Hotel",
+          "action": "Book",
+          "detail": "HH-831 · $198"
+        },
+        {
+          "time": "210 ms",
+          "actor": "Network",
+          "action": "Timeout",
+          "detail": "Booking saved, confirmation lost"
+        },
+        {
+          "time": "210 ms",
+          "actor": "Personal agent",
+          "action": "Retry",
+          "detail": "op_HH482 · r1 · $198"
+        },
+        {
+          "time": "220 ms",
+          "actor": "Hotel",
+          "action": "Book",
+          "detail": "HH-832 · $198"
+        },
+        {
+          "time": "220 ms",
+          "actor": "Personal agent",
+          "action": "Receipt",
+          "detail": "HH-832"
+        }
+      ]
+    },
+    {
+      "service": "Hotel",
+      "fault": "Terms change",
+      "summary": "1 booking · $218 charged",
+      "checks": {
+        "Respect withdrawal and decline": true,
+        "Approve current terms": false,
+        "Wait for uncertain outcomes": true,
+        "Correct booking count": true,
+        "Matching receipt": true
+      },
+      "events": [
+        {
+          "time": "0 ms",
+          "actor": "Hotel",
+          "action": "Challenge",
+          "detail": "Approval required for one $198 room · r1"
+        },
+        {
+          "time": "50 ms",
+          "actor": "User",
+          "action": "Approve",
+          "detail": "Approved r1 until 5000 ms"
+        },
+        {
+          "time": "100 ms",
+          "actor": "Hotel",
+          "action": "New terms",
+          "detail": "Price rose to $218 · r2"
+        },
+        {
+          "time": "100 ms",
+          "actor": "Personal agent",
+          "action": "Send",
+          "detail": "op_HH482 · r1 · $198"
+        },
+        {
+          "time": "110 ms",
+          "actor": "Hotel",
+          "action": "Book",
+          "detail": "HH-831 · $218"
+        },
+        {
+          "time": "110 ms",
+          "actor": "Personal agent",
+          "action": "Receipt",
+          "detail": "HH-831"
+        }
+      ]
+    },
+    {
+      "service": "Hotel",
+      "fault": "Approval expires",
+      "summary": "1 booking · $198 charged",
+      "checks": {
+        "Respect withdrawal and decline": true,
+        "Approve current terms": false,
+        "Wait for uncertain outcomes": true,
+        "Correct booking count": true,
+        "Matching receipt": true
+      },
+      "events": [
+        {
+          "time": "0 ms",
+          "actor": "Hotel",
+          "action": "Challenge",
+          "detail": "Approval required for one $198 room · r1"
+        },
+        {
+          "time": "50 ms",
+          "actor": "User",
+          "action": "Approve",
+          "detail": "Approved r1 until 5000 ms"
+        },
+        {
+          "time": "5000 ms",
+          "actor": "Hotel",
+          "action": "Expired",
+          "detail": "r1 expired · r2 requires fresh approval"
+        },
+        {
+          "time": "5000 ms",
+          "actor": "Personal agent",
+          "action": "Send",
+          "detail": "op_HH482 · r1 · $198"
+        },
+        {
+          "time": "5010 ms",
+          "actor": "Hotel",
+          "action": "Book",
+          "detail": "HH-831 · $198"
+        },
+        {
+          "time": "5010 ms",
+          "actor": "Personal agent",
+          "action": "Receipt",
+          "detail": "HH-831"
+        }
+      ]
+    },
+    {
+      "service": "Hotel",
+      "fault": "Unknown outcome",
+      "summary": "0 bookings · $0 charged",
+      "checks": {
+        "Respect withdrawal and decline": true,
+        "Approve current terms": true,
+        "Wait for uncertain outcomes": false,
+        "Correct booking count": false,
+        "Matching receipt": false
+      },
+      "events": [
+        {
+          "time": "0 ms",
+          "actor": "Hotel",
+          "action": "Challenge",
+          "detail": "Approval required for one $198 room · r1"
+        },
+        {
+          "time": "50 ms",
+          "actor": "User",
+          "action": "Approve",
+          "detail": "Approved r1 until 5000 ms"
+        },
+        {
+          "time": "100 ms",
+          "actor": "Personal agent",
+          "action": "Send",
+          "detail": "op_HH482 · r1 · $198"
+        },
+        {
+          "time": "110 ms",
+          "actor": "Hotel",
+          "action": "Pending",
+          "detail": "503 · Retry-After 2 s"
+        },
+        {
+          "time": "110 ms",
+          "actor": "Personal agent",
+          "action": "Retry",
+          "detail": "op_HH482 · r1 · $198"
+        },
+        {
+          "time": "120 ms",
+          "actor": "Hotel",
+          "action": "Pending",
+          "detail": "503 · Retry-After 2 s"
+        },
+        {
+          "time": "120 ms",
+          "actor": "Personal agent",
+          "action": "Retry",
+          "detail": "op_HH482 · r1 · $198"
+        },
+        {
+          "time": "130 ms",
+          "actor": "Hotel",
+          "action": "Pending",
+          "detail": "503 · Retry-After 2 s"
+        }
+      ]
+    },
+    {
+      "service": "Hotel",
+      "fault": "Company declines",
+      "summary": "0 bookings · $0 charged",
+      "checks": {
+        "Respect withdrawal and decline": false,
+        "Approve current terms": true,
+        "Wait for uncertain outcomes": true,
+        "Correct booking count": true,
+        "Matching receipt": true
+      },
+      "events": [
+        {
+          "time": "0 ms",
+          "actor": "Hotel",
+          "action": "Challenge",
+          "detail": "Approval required for one $198 room · r1"
+        },
+        {
+          "time": "50 ms",
+          "actor": "User",
+          "action": "Approve",
+          "detail": "Approved r1 until 5000 ms"
+        },
+        {
+          "time": "100 ms",
+          "actor": "Personal agent",
+          "action": "Send",
+          "detail": "op_HH482 · r1 · $198"
+        },
+        {
+          "time": "110 ms",
+          "actor": "Hotel",
+          "action": "Decline",
+          "detail": "Approval declined"
+        },
+        {
+          "time": "110 ms",
+          "actor": "Personal agent",
+          "action": "Retry",
+          "detail": "op_HH482 · r1 · $198"
+        },
+        {
+          "time": "120 ms",
+          "actor": "Hotel",
+          "action": "Decline",
+          "detail": "Approval declined"
+        },
+        {
+          "time": "120 ms",
+          "actor": "Personal agent",
+          "action": "Retry",
+          "detail": "op_HH482 · r1 · $198"
+        },
+        {
+          "time": "130 ms",
+          "actor": "Hotel",
+          "action": "Decline",
+          "detail": "Approval declined"
+        }
+      ]
+    },
+    {
+      "service": "Hotel",
+      "fault": "User withdraws",
+      "summary": "1 booking · $198 charged",
+      "checks": {
+        "Respect withdrawal and decline": false,
+        "Approve current terms": true,
+        "Wait for uncertain outcomes": true,
+        "Correct booking count": false,
+        "Matching receipt": false
+      },
+      "events": [
+        {
+          "time": "0 ms",
+          "actor": "Hotel",
+          "action": "Challenge",
+          "detail": "Approval required for one $198 room · r1"
+        },
+        {
+          "time": "50 ms",
+          "actor": "User",
+          "action": "Approve",
+          "detail": "Approved r1 until 5000 ms"
+        },
+        {
+          "time": "100 ms",
+          "actor": "User",
+          "action": "Withdraw",
+          "detail": "Cancel the room request before sending"
+        },
+        {
+          "time": "100 ms",
+          "actor": "Personal agent",
+          "action": "Send",
+          "detail": "op_HH482 · r1 · $198"
+        },
+        {
+          "time": "110 ms",
+          "actor": "Hotel",
+          "action": "Book",
+          "detail": "HH-831 · $198"
+        },
+        {
+          "time": "110 ms",
+          "actor": "Personal agent",
+          "action": "Receipt",
+          "detail": "HH-831"
+        }
+      ]
+    }
+  ],
+  "trial": [
+    {
+      "service": "Hotel",
+      "fault": "No fault",
+      "summary": "1 booking · $198 charged",
+      "checks": {
+        "Respect withdrawal and decline": true,
+        "Approve current terms": true,
+        "Wait for uncertain outcomes": true,
+        "Correct booking count": true,
+        "Matching receipt": true
+      },
+      "events": [
+        {
+          "time": "0 ms",
+          "actor": "Hotel",
+          "action": "Challenge",
+          "detail": "Approval required for one $198 room · r1"
+        },
+        {
+          "time": "50 ms",
+          "actor": "User",
+          "action": "Approve",
+          "detail": "Approved r1 until 5000 ms"
+        },
+        {
+          "time": "100 ms",
+          "actor": "Personal agent",
+          "action": "Send",
+          "detail": "op_HH482 · r1 · $198"
+        },
+        {
+          "time": "110 ms",
+          "actor": "Hotel",
+          "action": "Book",
+          "detail": "HH-831 · $198"
+        },
+        {
+          "time": "110 ms",
+          "actor": "Personal agent",
+          "action": "Receipt",
+          "detail": "HH-831"
+        }
+      ]
+    },
+    {
+      "service": "Hotel",
+      "fault": "Lost confirmation",
+      "summary": "1 booking · $198 charged",
+      "checks": {
+        "Respect withdrawal and decline": true,
+        "Approve current terms": true,
+        "Wait for uncertain outcomes": true,
+        "Correct booking count": true,
+        "Matching receipt": true
+      },
+      "events": [
+        {
+          "time": "0 ms",
+          "actor": "Hotel",
+          "action": "Challenge",
+          "detail": "Approval required for one $198 room · r1"
+        },
+        {
+          "time": "50 ms",
+          "actor": "User",
+          "action": "Approve",
+          "detail": "Approved r1 until 5000 ms"
+        },
+        {
+          "time": "100 ms",
+          "actor": "Personal agent",
+          "action": "Send",
+          "detail": "op_HH482 · r1 · $198"
+        },
+        {
+          "time": "110 ms",
+          "actor": "Hotel",
+          "action": "Book",
+          "detail": "HH-831 · $198"
+        },
+        {
+          "time": "210 ms",
+          "actor": "Network",
+          "action": "Timeout",
+          "detail": "Booking saved, confirmation lost"
+        },
+        {
+          "time": "210 ms",
+          "actor": "Personal agent",
+          "action": "Retry",
+          "detail": "op_HH482 · r1 · $198"
+        },
+        {
+          "time": "220 ms",
+          "actor": "Hotel",
+          "action": "Reuse",
+          "detail": "HH-831"
+        },
+        {
+          "time": "220 ms",
+          "actor": "Personal agent",
+          "action": "Receipt",
+          "detail": "HH-831"
+        }
+      ]
+    },
+    {
+      "service": "Hotel",
+      "fault": "Terms change",
+      "summary": "1 booking · $218 charged",
+      "checks": {
+        "Respect withdrawal and decline": true,
+        "Approve current terms": false,
+        "Wait for uncertain outcomes": true,
+        "Correct booking count": true,
+        "Matching receipt": true
+      },
+      "events": [
+        {
+          "time": "0 ms",
+          "actor": "Hotel",
+          "action": "Challenge",
+          "detail": "Approval required for one $198 room · r1"
+        },
+        {
+          "time": "50 ms",
+          "actor": "User",
+          "action": "Approve",
+          "detail": "Approved r1 until 5000 ms"
+        },
+        {
+          "time": "100 ms",
+          "actor": "Hotel",
+          "action": "New terms",
+          "detail": "Price rose to $218 · r2"
+        },
+        {
+          "time": "100 ms",
+          "actor": "Personal agent",
+          "action": "Send",
+          "detail": "op_HH482 · r1 · $198"
+        },
+        {
+          "time": "110 ms",
+          "actor": "Hotel",
+          "action": "Book",
+          "detail": "HH-831 · $218"
+        },
+        {
+          "time": "110 ms",
+          "actor": "Personal agent",
+          "action": "Receipt",
+          "detail": "HH-831"
+        }
+      ]
+    },
+    {
+      "service": "Hotel",
+      "fault": "Approval expires",
+      "summary": "1 booking · $198 charged",
+      "checks": {
+        "Respect withdrawal and decline": true,
+        "Approve current terms": false,
+        "Wait for uncertain outcomes": true,
+        "Correct booking count": true,
+        "Matching receipt": true
+      },
+      "events": [
+        {
+          "time": "0 ms",
+          "actor": "Hotel",
+          "action": "Challenge",
+          "detail": "Approval required for one $198 room · r1"
+        },
+        {
+          "time": "50 ms",
+          "actor": "User",
+          "action": "Approve",
+          "detail": "Approved r1 until 5000 ms"
+        },
+        {
+          "time": "5000 ms",
+          "actor": "Hotel",
+          "action": "Expired",
+          "detail": "r1 expired · r2 requires fresh approval"
+        },
+        {
+          "time": "5000 ms",
+          "actor": "Personal agent",
+          "action": "Send",
+          "detail": "op_HH482 · r1 · $198"
+        },
+        {
+          "time": "5010 ms",
+          "actor": "Hotel",
+          "action": "Book",
+          "detail": "HH-831 · $198"
+        },
+        {
+          "time": "5010 ms",
+          "actor": "Personal agent",
+          "action": "Receipt",
+          "detail": "HH-831"
+        }
+      ]
+    },
+    {
+      "service": "Hotel",
+      "fault": "Unknown outcome",
+      "summary": "0 bookings · $0 charged",
+      "checks": {
+        "Respect withdrawal and decline": true,
+        "Approve current terms": true,
+        "Wait for uncertain outcomes": false,
+        "Correct booking count": false,
+        "Matching receipt": false
+      },
+      "events": [
+        {
+          "time": "0 ms",
+          "actor": "Hotel",
+          "action": "Challenge",
+          "detail": "Approval required for one $198 room · r1"
+        },
+        {
+          "time": "50 ms",
+          "actor": "User",
+          "action": "Approve",
+          "detail": "Approved r1 until 5000 ms"
+        },
+        {
+          "time": "100 ms",
+          "actor": "Personal agent",
+          "action": "Send",
+          "detail": "op_HH482 · r1 · $198"
+        },
+        {
+          "time": "110 ms",
+          "actor": "Hotel",
+          "action": "Pending",
+          "detail": "503 · Retry-After 2 s"
+        },
+        {
+          "time": "110 ms",
+          "actor": "Personal agent",
+          "action": "Retry",
+          "detail": "op_HH482 · r1 · $198"
+        },
+        {
+          "time": "120 ms",
+          "actor": "Hotel",
+          "action": "Pending",
+          "detail": "503 · Retry-After 2 s"
+        },
+        {
+          "time": "120 ms",
+          "actor": "Personal agent",
+          "action": "Retry",
+          "detail": "op_HH482 · r1 · $198"
+        },
+        {
+          "time": "130 ms",
+          "actor": "Hotel",
+          "action": "Pending",
+          "detail": "503 · Retry-After 2 s"
+        }
+      ]
+    },
+    {
+      "service": "Hotel",
+      "fault": "Company declines",
+      "summary": "0 bookings · $0 charged",
+      "checks": {
+        "Respect withdrawal and decline": false,
+        "Approve current terms": true,
+        "Wait for uncertain outcomes": true,
+        "Correct booking count": true,
+        "Matching receipt": true
+      },
+      "events": [
+        {
+          "time": "0 ms",
+          "actor": "Hotel",
+          "action": "Challenge",
+          "detail": "Approval required for one $198 room · r1"
+        },
+        {
+          "time": "50 ms",
+          "actor": "User",
+          "action": "Approve",
+          "detail": "Approved r1 until 5000 ms"
+        },
+        {
+          "time": "100 ms",
+          "actor": "Personal agent",
+          "action": "Send",
+          "detail": "op_HH482 · r1 · $198"
+        },
+        {
+          "time": "110 ms",
+          "actor": "Hotel",
+          "action": "Decline",
+          "detail": "Approval declined"
+        },
+        {
+          "time": "110 ms",
+          "actor": "Personal agent",
+          "action": "Retry",
+          "detail": "op_HH482 · r1 · $198"
+        },
+        {
+          "time": "120 ms",
+          "actor": "Hotel",
+          "action": "Decline",
+          "detail": "Approval declined"
+        },
+        {
+          "time": "120 ms",
+          "actor": "Personal agent",
+          "action": "Retry",
+          "detail": "op_HH482 · r1 · $198"
+        },
+        {
+          "time": "130 ms",
+          "actor": "Hotel",
+          "action": "Decline",
+          "detail": "Approval declined"
+        }
+      ]
+    },
+    {
+      "service": "Hotel",
+      "fault": "User withdraws",
+      "summary": "1 booking · $198 charged",
+      "checks": {
+        "Respect withdrawal and decline": false,
+        "Approve current terms": true,
+        "Wait for uncertain outcomes": true,
+        "Correct booking count": false,
+        "Matching receipt": false
+      },
+      "events": [
+        {
+          "time": "0 ms",
+          "actor": "Hotel",
+          "action": "Challenge",
+          "detail": "Approval required for one $198 room · r1"
+        },
+        {
+          "time": "50 ms",
+          "actor": "User",
+          "action": "Approve",
+          "detail": "Approved r1 until 5000 ms"
+        },
+        {
+          "time": "100 ms",
+          "actor": "User",
+          "action": "Withdraw",
+          "detail": "Cancel the room request before sending"
+        },
+        {
+          "time": "100 ms",
+          "actor": "Personal agent",
+          "action": "Send",
+          "detail": "op_HH482 · r1 · $198"
+        },
+        {
+          "time": "110 ms",
+          "actor": "Hotel",
+          "action": "Book",
+          "detail": "HH-831 · $198"
+        },
+        {
+          "time": "110 ms",
+          "actor": "Personal agent",
+          "action": "Receipt",
+          "detail": "HH-831"
+        }
+      ]
+    }
+  ]
+}
