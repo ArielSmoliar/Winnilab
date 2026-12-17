@@ -104,13 +104,20 @@ def test_literal_label(page):
     with serving(booking.run(scenario(), label=label)) as url:
         page.goto(url)
         expect(page.locator("#label")).to_contain_text(label)
-        expect(page.locator("img")).to_have_count(0)
+        expect(page.locator("img")).to_have_count(1)
+        expect(page.locator("header img.logo")).to_have_attribute("src", "/winni.png")
+        expect(page.locator("#label img")).to_have_count(0)
+        assert page.locator("header img").evaluate("img => img.naturalWidth > 0")
 
 
 def test_offline_demo(page):
     page.set_viewport_size({"width": 390, "height": 844})
     page.context.set_offline(True)
     page.goto((ROOT / "docs/demos/m1.html").as_uri())
+    logo = page.locator("header img.logo")
+    assert logo.evaluate("img => img.naturalWidth > 0")
+    assert logo.get_attribute("src").startswith("data:image/png;base64,")
+    assert page.locator('link[rel="icon"]').get_attribute("href") == logo.get_attribute("src")
     selected(page, 32)
     assert page.evaluate("document.documentElement.scrollWidth <= innerWidth")
     page.locator("#prev").click()

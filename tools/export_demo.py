@@ -7,7 +7,7 @@ from winnilab import bundle, viewer
 
 def render(run, branches=None):
     assets = Path(viewer.__file__).parent
-    page = (assets / "index.html").read_text(encoding="utf-8")
+    page = viewer.embed_logo((assets / "index.html").read_text(encoding="utf-8"))
     snapshot = viewer.snapshot(run)
     if branches:
         snapshot["branches"] = branches

@@ -3,3 +3,4 @@ include tools/build_candidate.py tools/check_candidate.py
 include examples/booking/scenario.json examples/booking/recordings.json examples/booking/recordings-real.json
 include docs/demos/parent.json docs/demos/release.json
 recursive-include src/winnilab/viewer *.html *.css *.js
+include src/winnilab/viewer/winni.png

@@ -45,12 +45,15 @@ def test_loopback_and_static_assets(history):
     with serving(history) as server:
         assert server.server_address[0] == "127.0.0.1"
         assert server.url.startswith(f"http://127.0.0.1:{server.server_port}/#")
-        for path in ("/", "/viewer.css", "/viewer.js"):
+        for path in ("/", "/viewer.css", "/viewer.js", "/winni.png"):
             status, headers, content = request(server, path, auth=False)
             assert status == 200
             assert headers["Cache-Control"] == "no-store"
             assert "default-src 'self'" in headers["Content-Security-Policy"]
             assert server.token.encode() not in content
+            if path == "/winni.png":
+                assert headers["Content-Type"] == "image/png"
+                assert content.startswith(b"\x89PNG\r\n\x1a\n")
         for path in ("/../bundle.py", "/__init__.py", "/api/runs/other", API + "?path=/"):
             assert request(server, path)[0] == 404
         assert request(server, method="POST")[0] >= 400

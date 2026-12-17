@@ -26,7 +26,7 @@ winnilab = "winnilab.cli:main"
 
 [tool.setuptools.package-data]
 "winnilab" = ["data/*.json"]
-"winnilab.viewer" = ["*.html", "*.css", "*.js"]
+"winnilab.viewer" = ["*.html", "*.css", "*.js", "winni.png"]
 
 [tool.setuptools.package-dir]
 "" = "src"
