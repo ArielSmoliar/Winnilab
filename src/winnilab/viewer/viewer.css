@@ -136,3 +136,78 @@ pre { white-space:pre-wrap; background:#f6f8fb; padding:10px; margin:0 0 8px; fo
   #summary { padding:14px 0 }
   .wrap { padding-inline:14px }
 }
+
+/* The checkpoint and comparison stay above both columns of the replay. */
+.crumb { flex-wrap:wrap; row-gap:4px }
+#recording { display:inline-flex; align-items:center; gap:5px }
+#recording::before { content:""; width:5px; height:5px; background:#7a8ca3; border-radius:50% }
+#branch,#comparison,#action-error { margin-bottom:18px; border:1px solid #d8e4f8; border-radius:9px }
+#branch,#policies,#first-change { display:flex; align-items:center; flex-wrap:wrap; gap:9px }
+#branch { justify-content:space-between; padding:12px 16px; background:#f4f8ff }
+#branch h4 { color:#19396f; font-size:14px; letter-spacing:-.15px }
+#branch p { margin-top:1px; font-size:12px; color:#455f84 }
+.branch-icon { color:var(--blue); flex-shrink:0; margin-right:2px }
+#branch button,#export { min-height:34px; padding:6px 13px; font-weight:550; gap:7px }
+#policies label { color:#465d7d; font-size:12px }
+#policy {
+  font:inherit; color:inherit; min-height:34px; border-radius:6px;
+  padding:5px 8px; border:1px solid #c2d1e6; background:white; cursor:pointer;
+}
+#comparison { padding:12px 16px 16px }
+#comparison > .line { margin-bottom:12px }
+#comparison h2:focus { outline:none }
+#export { font-size:12px; padding:4px 10px; min-height:30px }
+.compare-grid { display:grid; grid-template-columns:1.9fr minmax(270px,1fr); gap:20px }
+.runs { display:grid; gap:10px; grid-template-columns:repeat(2,minmax(0,1fr)) }
+.runs button {
+  display:flex; flex-direction:column; align-items:stretch; padding:12px 14px;
+  gap:8px; justify-content:space-between; text-align:left; font-size:12px; color:var(--sub);
+}
+.runs button[aria-pressed="true"] {
+  border-color:var(--blue); box-shadow:inset 0 0 0 .5px var(--blue); background:#f2f7ff;
+}
+.runs button[aria-pressed="true"] strong:first-child { color:#034ebd }
+.runs .line { flex-wrap:wrap; gap:7px; overflow-wrap:anywhere }
+.runs button strong { color:#182233; font-size:14px; letter-spacing:-.15px }
+.runs .line:first-child strong::before {
+  display:inline-block; content:""; width:9px; height:9px; margin-right:7px;
+  border:1px solid #a8b5c6; border-radius:50%; background:white;
+}
+.runs button[aria-pressed="true"] strong::before {
+  border-color:var(--blue); box-shadow:inset 0 0 0 2px white; background:var(--blue)
+}
+.runs b { padding:2px 7px; border-radius:5px; font-size:11px; text-transform:capitalize }
+.runs code { margin-left:auto }
+.difference { overflow-wrap:anywhere; align-self:center; min-width:0 }
+#first-change { margin:6px 0; font-size:12px; color:var(--sub) }
+#first-change button { font:12px/1.4 ui-monospace, monospace; padding:3px 6px; color:#004eba; background:#eef5ff; border-color:#d6e6fc }
+#first-change button:hover { border-color:#97befe }
+#first-change code { color:#182233 }
+#unmatched { font-size:12px; color:var(--sub) }
+#unmatched summary { padding:2px 0 }
+#unmatched details { max-height:160px; overflow:auto; border:none }
+#action-error { background:#fff5f4; border-color:#f4c8c4; color:#a01f13; padding:10px 15px }
+@media(max-width:1100px) {
+  #branch { padding:12px }
+  #policies { flex:1; justify-content:flex-end }
+  #policies label { position:absolute; width:1px; height:1px; overflow:hidden; clip-path:inset(50%) }
+}
+@media(max-width:960px) {
+  .compare-grid { grid-template-columns:1fr; gap:12px }
+  #policies { flex-basis:100% }
+  #policy { flex:1 }
+}
+@media(max-width:640px) {
+  #branch,#comparison { padding:12px; margin-bottom:12px }
+  #policies,#policy,#branch button { width:100%; min-width:0 }
+  #branch button,#policy { min-height:40px }
+  #comparison h2 { font-size:14px }
+  #export { padding:5px 8px; flex-shrink:0; min-height:36px }
+  .runs { gap:7px }
+  .runs button { padding:9px; gap:6px }
+  .runs .line { gap:5px }
+  .runs .line:first-child > span:nth-child(2) { order:1; width:100% }
+  .runs code { margin:0; width:100% }
+  .runs button strong { font-size:13px }
+  .runs .line:first-child strong::before { margin-right:4px }
+}
