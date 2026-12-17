@@ -1,5 +1,15 @@
 # Winnilab product demos
 
+## Milestone 5 · Compare architectures and find failures
+
+[Download Experiment Studio](https://github.com/ArielSmoliar/Winnilab/raw/refs/heads/milestone-5/docs/demos/m5.html) · [Run the live experiment](../tutorials/07-regression.md) · [Matched results](m5-results.md) · [Failing case](m5-regression.json) · [Passing control](m5-control.json)
+
+Select **Reconcile**, then **Find failure**. The ledger was empty at lookup time, the retry booked 2A and the original request booked 2B later. Inspect the reduced case. Keep the delay at zero and change the key lifetime from 150 to 250 ms. The original request now recovers 2A.
+
+The standalone version contains 384 precomputed runs. The installed server executes the chosen experiments locally. **Open case** checks an unmodified export against the full grid. During automated handoff testing, a second agent independently reproduced the failure and the passing control. A second human has yet to repeat the exercise.
+
+![Experiment Studio opens a reduced timing failure](../images/m5-studio.png)
+
 ## Milestone 4 · Swap a service
 
 [Download the interactive preview](https://github.com/ArielSmoliar/Winnilab/raw/refs/heads/milestone-4/docs/demos/m4.html) · [Run the live lab](../tutorials/06-port-agent.md) · [12 outcomes](m4-results.md) · [Component guide](../component-guide.md)
@@ -84,6 +94,7 @@ Before closing a milestone, present a live or downloadable demo to the project o
 | 2 · Fork and compare | Rewind to day 4, run an unchanged control and preserve the booking key in a second branch | [Interactive comparison](m2.html), [child histories and report](comparison.md), recording mismatch and independent review above |
 | 3 · Release v0.1 | Install on a clean machine and reopen a shared case offline | Verified package, checksums, independent reproduction and supported platforms |
 | 4 · Reuse across frameworks | Switch inventories and inspect a lost confirmation | [ADK lab](m4.html), [trace](m4-ferry.json) and [outcomes](m4-results.md) |
+| 5 · Compare architectures | Search for a failure and replay the reduced case | [Experiment Studio](m5.html), [results](m5-results.md) and [regression](m5-regression.json) |
 
 To regenerate the first demo after reviewing a change, run these commands from the repository root.
 

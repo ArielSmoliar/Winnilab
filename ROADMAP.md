@@ -2,6 +2,8 @@
 
 [Live milestones](https://github.com/ArielSmoliar/Winnilab/milestones) · [Engineering plan](docs/engineering-plan.md) · [Acceptance tests](docs/test-plan.md) · [Tutorials](docs/tutorials/README.md)
 
+**Milestone 5 · Experiment Studio** · [Interactive experiment](labs/studio) · [Regression tutorial](docs/tutorials/07-regression.md) · [Matched results and failure trace](docs/demos/m5-results.md)
+
 **Milestone 4 · Portability Lab** · [Try the ADK demo](docs/demos/README.md#milestone-4--swap-a-service) · [Port an agent](docs/tutorials/06-port-agent.md) · [Write a component](docs/component-guide.md) · [Results](docs/demos/m4-results.md)
 
 **Milestone 3 engineering preview** · [Install and share a run](docs/tutorials/05-offline.md) · [Candidate notes and pilot status](docs/release-notes.md). The human diagnosis, handoff and reuse checks remain open. Publishing requires an approved tag.
@@ -15,7 +17,8 @@
 | **2 · [Fork and compare](https://github.com/ArielSmoliar/Winnilab/milestone/2)** · Independent handoff pending | Rewind to day 4 and test a fix for the day 21 duplicate | The corrected fork matches a fresh run, holds one room and leaves the parent file intact. |
 | **3 · [Release v0.1](https://github.com/ArielSmoliar/Winnilab/milestone/3)** · Candidate under review | Install the debugger, share a case and replay it offline | Tested artifacts, checksums, a portable example and published limitations |
 | **4 · [Reuse across frameworks](docs/tutorials/06-port-agent.md)** · Working lab | Map one ADK function to two service models and compare retries | [12 repeatable cases](docs/demos/m4-results.md) with a fixed agent profile and the unchanged scheduler |
-| **5–6 · [Research](#after-v01)** · Proposed | Compare architectures and model larger worlds | Decide whether to proceed using evidence from each experiment. |
+| **5 · [Compare architectures and find failures](labs/studio)** · Working studio | Sweep faults and timings, find a counterexample and test a fix | [384 matched runs](docs/demos/m5-results.md) and [replayable regression](docs/demos/m5-regression.json). Human handoff pending. |
+| **6 · [Research](#after-v01)** · Proposed | Model larger worlds | Decide whether to proceed using evidence from each experiment. |
 
 GitHub tracks current work. The criteria below define completion. Before closing each milestone, link the acceptance evidence and [show a working product demo](docs/demos/README.md#demo-at-every-milestone). A time box ending or a prototype screenshot alone cannot demonstrate working software.
 
@@ -59,12 +62,12 @@ GitHub tracks current work. The criteria below define completion. Before closing
 
 ## After v0.1
 
-Milestone 4 is available as a separate [experiment branch](https://github.com/ArielSmoliar/Winnilab/tree/milestone-4). It leaves the v0.1 candidate and its human checks open. Phases 5 and 6 remain proposals without committed dates.
+Milestone 4 is available as a separate [experiment branch](https://github.com/ArielSmoliar/Winnilab/tree/milestone-4). It leaves the v0.1 candidate and its human checks open. The [Experiment Studio branch](https://github.com/ArielSmoliar/Winnilab/tree/milestone-5) builds on it. Phase 6 remains a proposal without a committed date.
 
 | Phase | Candidate deliverables | Evidence for the next investment |
 |---|---|---|
 | **4 · Reuse across frameworks** | [Component guide](docs/component-guide.md), simulated ferry and workshop, [ADK adapter](labs/portability) and [porting tutorial](docs/tutorials/06-port-agent.md) | Real ADK dispatch with scripted model turns reproduced a fictional lost confirmation. Changing only the retry key recovered one matching receipt in both services. [Inspect the traces](docs/demos/m4-results.md). |
-| **5 · Compare architectures and find failures** | Visual experiment builder, parameter sweeps, fault exploration, minimal failing case and regression tutorial | An engineer can explain why one policy wins under a fixed workload. A second person can replay a previously unknown failure found by the search. |
+| **5 · Compare architectures and find failures** | [Visual experiment builder](labs/studio), parameter sweeps, fault exploration, [reduced failure](docs/demos/m5-regression.json) and [regression tutorial](docs/tutorials/07-regression.md) | Compare reliability and service calls on a fixed workload. A second person should replay the unexpected duplicate after a successful ledger check and retry. Independent automated replay passed. Human confirmation remains open. |
 | **6 · Simulate living worlds** | Synthetic people, personal and enterprise agents, changing permissions, mixed-fidelity workloads and a month-long tutorial | Show where cheaper models preserve or reverse a decision. Validate assumptions about human trust with user research before making adoption claims. |
 
 ## How we’ll deliver and share it

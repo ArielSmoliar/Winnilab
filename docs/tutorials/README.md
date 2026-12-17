@@ -12,8 +12,9 @@ Maya received one hotel confirmation. The hotel held two rooms. Follow the same 
 | [4 · Fork and compare](04-compare.md) | Test a control, preserve a booking key and reopen a child | Ten minutes, Python 3.12+ and a browser |
 | [5 · Verify an offline handoff](05-offline.md) | Install the candidate, export a child and verify its bytes | A browser, Python 3.12 or 3.13 and the wheel |
 | [6 · Port a Google ADK agent](06-port-agent.md) | Swap inventories, inject a lost confirmation and verify the retry against both services | A browser for the preview, Python 3.13 and Git for the live lab |
+| [7 · Capture a timing regression](07-regression.md) | Compare three architectures, find a delayed duplicate and test a change | A browser for the offline grid, Python 3.13 and Git for fresh runs |
 
-All examples use fictional data. Tutorials 3–6 include downloadable browser demos.
+All examples use fictional data. Tutorials 3–7 include downloadable browser demos.
 
 ## Adding a tutorial
 
