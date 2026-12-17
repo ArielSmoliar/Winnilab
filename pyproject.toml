@@ -1,17 +1,21 @@
 [build-system]
-requires = ["setuptools>=68"]
+requires = ["setuptools==80.9.0", "wheel==0.45.1"]
 build-backend = "setuptools.build_meta"
 
 [project]
 name = "winnilab"
-version = "0.1.0.dev1"
+version = "0.1.0"
 description = "Offline discrete-event simulation and visual debugging for agent workflows"
 requires-python = ">=3.12"
-license = {file = "LICENSE"}
+license = "Apache-2.0"
+license-files = ["LICENSE"]
 readme = "README.md"
 
 [tool.setuptools.packages.find]
 where = ["src"]
+
+[tool.setuptools.cmdclass]
+build_py = "tools.build_candidate.BuildPy"
 
 [tool.pytest.ini_options]
 pythonpath = ["src"]
@@ -21,4 +25,9 @@ testpaths = ["tests"]
 winnilab = "winnilab.cli:main"
 
 [tool.setuptools.package-data]
+"winnilab" = ["data/*.json"]
 "winnilab.viewer" = ["*.html", "*.css", "*.js"]
+
+[tool.setuptools.package-dir]
+"" = "src"
+tools = "tools"
