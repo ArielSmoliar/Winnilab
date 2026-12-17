@@ -14,9 +14,21 @@ ASSETS = {"/": ("index.html", "text/html"),
 
 
 class Lab(ThreadingHTTPServer):
+    """Local applications share the same session checks and bounded JSON transport."""
+
+    package = __package__
+    resources = ASSETS
+    endpoint = "/api/run"
+
+    @staticmethod
+    def validate(config):
+        if not isinstance(config, dict) or set(config) != {"service", "policy", "fault"}:
+            raise ValueError("Choose a service, policy and fault")
+        validate_config(**config)
+
     def __init__(self, execute, port=0):
-        self.assets = {key: (files(__package__).joinpath(name).read_bytes(), mime)
-                       for key, (name, mime) in ASSETS.items()}
+        self.assets = {key: (files(self.package).joinpath(name).read_bytes(), mime)
+                       for key, (name, mime) in self.resources.items()}
         self.execute = execute
         self.lock = Lock()
         super().__init__(("127.0.0.1", port), Handler)
@@ -67,7 +79,7 @@ class Handler(BaseHTTPRequestHandler):
     def do_POST(self):
         if not self.allowed(write=True):
             return self.reply(403, b'{"error":"Session expired. Reopen the full local URL."}')
-        if self.path != "/api/run":
+        if self.path != self.server.endpoint:
             return self.reply(404)
         lengths = self.headers.get_all("Content-Length", [])
         if (self.headers.get("Transfer-Encoding") or len(lengths) != 1 or len(lengths[0]) > 4
@@ -80,9 +92,7 @@ class Handler(BaseHTTPRequestHandler):
             if len(raw) != int(lengths[0]):
                 return self.reply(400)
             config = bundle.decode(raw)
-            if not isinstance(config, dict) or set(config) != {"service", "policy", "fault"}:
-                raise ValueError("Choose a service, policy and fault")
-            validate_config(**config)
+            self.server.validate(config)
         except ValueError as exc:
             return self.reply(400, json.dumps({"error": str(exc)[:180]}).encode())
         try:
