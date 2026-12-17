@@ -70,7 +70,7 @@ Use one data-only JSON bundle. It contains a format version, component versions,
 | Operation | Required behavior |
 |---|---|
 | Inspect | Verify structure and integrity. Read supported history even when installed component versions differ. Disable execution on incompatible runs. |
-| Replay | Re-execute pinned scripted transitions from initial inputs. Match each recorded call by component, operation, occurrence, normalized request bytes and model settings. Stop on any mismatch. Never call a live model or reuse changed requests. |
+| Replay | Re-execute pinned scripted transitions from initial inputs. Match each recorded call by component, operation, occurrence, normalized request bytes and model settings. On a mismatch, identify the event and changed field paths without printing sensitive values. A post-checkpoint request follows this same rule. Recompute scripted services only. Never call a live model or reuse changed requests. |
 | Restore | At the boundary immediately before day 4 handoff, save clock, next sequence, pending queue, owned state, crash activation state, random generator state and recording cursors. Snapshot only between completed transitions. |
 | Fork | Validate parent and checkpoint, inherit the history up to the boundary, then set the handoff policy. Use identical external inputs. Recompute hotel responses. Keep the parent immutable. Include inherited events and the changed setting so the child opens independently. |
 | Export | Write to a fresh temporary file in the destination directory and publish atomically without replacing an existing run. Retain the original on failure. Show a specific retryable error. |
@@ -193,15 +193,14 @@ After T1, implement T2 and the read-only portion of T3 in parallel. Keep kernel 
 
 | Review | Trigger | Why | Runs | Status | Findings |
 |---|---|---|---:|---|---|
-| Engineering | `/plan-eng-review` | Architecture, code quality, tests, performance | 1 | One open question | Staged implementation. Three design clarifications and 12 test groups to implement. |
-| Independent review | Claude fallback | Challenge the fork semantics | 1 | Recorded | A changed model input can stop a fork. |
+| Engineering | `/plan-eng-review` | Architecture, code quality, tests, performance | 1 | Plan cleared | Staged implementation. Three design clarifications and 12 test groups to implement. |
+| Independent review | Claude fallback | Challenge the fork semantics | 1 | Addressed | A changed model input can stop a fork. |
 | CEO | `/plan-ceo-review` | Product scope | 0 | Optional | No review |
 | Design | `/plan-design-review` | Debugger interaction | 0 | Optional | No review |
 | Developer experience | `/plan-devex-review` | Installation and CLI | 0 | Optional | No review |
 
-The approved example records its only model response before the checkpoint. The simulated hotel is recomputed after it. A future model request after a fork could change when the key changes. The reviewer suggested a deterministic simulator. That proposal remains open and has no effect on the scripted booking case.
+The booking example records its only model response before branching. Recompute the simulated hotel. If a later recorded request changes, show the affected fields and block execution until an exact match is supplied. Never synthesize a response just to finish a comparison.
 
-**VERDICT** — The initial replay milestone is specified. One review question remains for branches that change a recorded model input. All test groups have planned failure handling. None has run against an engine yet.
+**VERDICT** — Engineering plan cleared for staged implementation. All test groups have planned failure handling. None has run against an engine yet.
 
-**UNRESOLVED DECISIONS:**
-- For scenarios with a changed post-checkpoint model request, decide between stopping with a field-level mismatch and using a separately labeled deterministic simulator.
+NO UNRESOLVED DECISIONS

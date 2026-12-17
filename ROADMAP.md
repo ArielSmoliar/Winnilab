@@ -26,7 +26,7 @@ Only the design and synthetic exercise are available today. The milestones below
 
 **Checkpoint and comparison · Planned · T4–T6**
 
-- [ ] Replay a recorded model response offline. Stop visibly when a request differs.
+- [ ] Replay a recorded model response offline. If a fork changes a recorded input, stop and identify the fields that changed. Only scripted services recompute.
 - [ ] Expose the same validated checkpoint fork through a local button and the CLI.
 - [ ] Compare matched, added and removed operations. Export a child that opens independently.
 

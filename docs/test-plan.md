@@ -38,7 +38,7 @@ Verify a single recovery two virtual seconds after each injected crash. An expec
 | Changed content with original integrity digest | Reject the damaged file, preserve original |
 | Changed component version with otherwise valid file | Compatible history remains readable, rerun and fork disabled |
 | Unknown format version | Reject before rendering or executing |
-| Missing recorded response, changed prompt or model settings in a valid test input | Block at the call with the mismatch reason. No network request or invented answer |
+| Missing recorded response, changed prompt or model settings in a valid test input | Block at the call with the mismatch reason and changed field names. Add a separate fixture where the new key alters a post-checkpoint request. Require the same stop, with the parent intact. No network request or invented answer |
 | Matched recording, outbound services disabled | Use the stored response and show its provenance |
 | HTML-like string in a valid label | Show literal text, no execution or external loading |
 | Unsupported origin, missing session token or arbitrary path | Deny access. No state changes or file disclosure |
