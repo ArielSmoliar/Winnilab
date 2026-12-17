@@ -18,6 +18,7 @@ Replace customer details, tokens, production traces and private URLs with synthe
 | --- | --- | --- |
 | Scheduler, replay, checkpoints and browser debugger | `main` | [Run format](docs/run-format.md) · [Acceptance tests](docs/test-plan.md) |
 | ADK, Experiment Studio and Living Worlds | `milestone-6` | [Tutorials 6–8](https://github.com/ArielSmoliar/Winnilab/blob/milestone-6/docs/tutorials/README.md) |
+| Two records and uncertain timings | `milestone-8` | [Evidence format and checks](https://github.com/ArielSmoliar/Winnilab/tree/milestone-8/labs/evidence) · [Browser exercise](https://arielsmoliar.github.io/Winnilab/evidence.html) |
 | Disputed refunds and regression tests | `milestone-7` | [Python handler example](https://github.com/ArielSmoliar/Winnilab/tree/milestone-7/labs/regression) · [Browser exercise](https://arielsmoliar.github.io/Winnilab/regression.html) |
 | SDK and protocol checks | `milestone-6` | [Compatibility matrix](https://github.com/ArielSmoliar/Winnilab/tree/milestone-6/labs/compatibility) |
 

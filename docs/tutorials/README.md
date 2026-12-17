@@ -14,6 +14,10 @@ Maya received one hotel confirmation. The hotel held two rooms. Follow the same 
 | [4 · Fork and compare](04-compare.md) | Test a control, preserve a booking key and reopen a child | Ten minutes, Python 3.12+ and a browser |
 | [5 · Verify an offline handoff](05-offline.md) | Install the candidate, export a child and verify its bytes | A browser, Python 3.12 or 3.13 and the wheel |
 
+## Evidence Lab
+
+[10 · Check a fix across uncertain timings](https://github.com/ArielSmoliar/Winnilab/blob/milestone-8/docs/tutorials/10-evidence.md) · [Open the interactive comparison](https://arielsmoliar.github.io/Winnilab/demos/m8.html). Recompute the exported report with Python on `milestone-8`.
+
 ## Incident to Regression
 
 [9 · Turn a disputed refund into a regression test](https://github.com/ArielSmoliar/Winnilab/blob/milestone-7/docs/tutorials/09-regression.md) · [Open the interactive comparison](https://arielsmoliar.github.io/Winnilab/demos/m7.html). The `milestone-7` branch has the local Python handler example and independent ledger fixture.

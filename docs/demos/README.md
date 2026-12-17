@@ -1,5 +1,13 @@
 # Winnilab product demos
 
+## Milestone 8 · Evidence Lab
+
+[Open Evidence Lab](https://arielsmoliar.github.io/Winnilab/demos/m8.html) · [Tutorial 10](https://arielsmoliar.github.io/Winnilab/evidence.html) · [Bring two records](https://github.com/ArielSmoliar/Winnilab/tree/milestone-8/labs/evidence) · [Results](https://github.com/ArielSmoliar/Winnilab/blob/milestone-8/docs/demos/m8-results.md)
+
+[Download HTML](https://github.com/ArielSmoliar/Winnilab/raw/refs/heads/milestone-8/docs/demos/m8.html) · [Handoff](https://github.com/ArielSmoliar/Winnilab/blob/milestone-8/docs/demos/m8.json) · [560 ms replay](https://github.com/ArielSmoliar/Winnilab/blob/milestone-8/docs/demos/m8-boundary.json)
+
+Select **First failure** under Reconcile and step back one millisecond. Compare a deadline of 430 ms with 431 ms, then export the full window and verify it with Python.
+
 ## Milestone 7 · Incident to Regression
 
 [Open refund replay](https://arielsmoliar.github.io/Winnilab/demos/m7.html) · [Download HTML](https://github.com/ArielSmoliar/Winnilab/raw/refs/heads/milestone-7/docs/demos/m7.html) · [Replay JSON](https://github.com/ArielSmoliar/Winnilab/blob/milestone-7/docs/demos/m7.json) · [Tutorial 9](https://arielsmoliar.github.io/Winnilab/regression.html) · [Results](https://github.com/ArielSmoliar/Winnilab/blob/milestone-7/docs/demos/m7-results.md)
