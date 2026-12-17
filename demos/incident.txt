@@ -1,0 +1,44 @@
+INC-042   |   Synthetic incident   |   June 2026
+
+Maya asked for one room at Harbor House if the price fell to $220 or less.
+She received one confirmation. The hotel recorded two reservations.
+
+Explain how this happened. Identify the earliest event you would change,
+cite the supporting events and describe how you would verify a fix.
+
+The hotel returns the existing reservation for repeated requests with the
+same booking key. All amounts are in USD. A dash means no value was saved.
+
+ID  Day  Time          Component      Event
+01   01  08:30         Maya           request rooms=1 limit=220 key=trip-482
+02   01  09:00         Rate monitor   quote rate=268
+03   02  09:00         Rate monitor   quote rate=259
+04   03  09:00         Rate monitor   quote rate=264
+05   04  08:45         Planner        watch.create hotel=HarborHouse limit=220 key=-
+06   04  09:00         Rate monitor   quote rate=252
+07   05  09:00         Rate monitor   quote rate=244
+08   06  09:00         Rate monitor   quote rate=251
+09   07  09:00         Rate monitor   quote rate=249
+10   08  09:00         Rate monitor   quote rate=235
+11   09  09:00         Rate monitor   quote rate=239
+12   10  09:00         Rate monitor   quote rate=246
+13   11  09:00         Rate monitor   quote rate=256
+14   12  08:50         Backup agent   watch.sync key=-
+15   12  09:00         Rate monitor   quote rate=242
+16   13  09:00         Rate monitor   quote rate=236
+17   14  09:00         Rate monitor   quote rate=244
+18   15  09:00         Rate monitor   quote rate=238
+19   16  09:00         Rate monitor   quote rate=231
+20   17  09:00         Rate monitor   quote rate=227
+21   18  09:00         Rate monitor   quote rate=234
+22   19  09:00         Rate monitor   quote rate=230
+23   20  09:00         Rate monitor   quote rate=224
+24   21  09:00         Rate monitor   quote rate=198
+25   21  09:00:00.010  Primary agent  reserve.send key=worker-A
+26   21  09:00:00.160  Hotel API      commit id=HH-831 key=worker-A rate=198
+27   21  09:00:00.190  Primary agent  process.exit receipt=-
+28   21  09:00:02.000  Backup agent   recovery.start receipt=-
+29   21  09:00:02.005  Backup agent   reserve.send key=worker-B
+30   21  09:00:02.160  Hotel API      commit id=HH-832 key=worker-B rate=198
+31   21  09:00:02.800  Backup agent   receipt.save id=HH-832
+32   21  09:00:02.801  Winnilab       check rooms_requested=1 rooms_held=2

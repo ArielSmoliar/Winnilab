@@ -1,0 +1,148 @@
+<!doctype html>
+<html lang="en"><head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>AI agent simulation and replay · Winnilab</title>
+<meta name="description" content="Simulate weeks of AI agent activity, replay a failure and compare a fix. Try eight hands-on browser tutorials with fictional data.">
+<meta property="og:title" content="AI agent simulation and replay · Winnilab">
+<meta property="og:image" content="https://arielsmoliar.github.io/Winnilab/winnilab.png">
+<meta property="og:description" content="Simulate weeks of AI agent activity, replay a failure and compare a fix. Try eight hands-on browser tutorials with fictional data.">
+<meta property="og:url" content="https://arielsmoliar.github.io/Winnilab/">
+<link rel="icon" type="image/png" href="winni.png">
+<link rel="stylesheet" href="site.css"><script defer src="site.js"></script>
+</head><body><a href="#main" class="skip">Skip to content</a>
+<header><div class="wrap top">
+<a class="brand" href="index.html"><img src="winni.png" width="48" height="48" alt="">Winnilab</a>
+<nav aria-label="Main"><a href="index.html#tutorials">Tutorials</a>
+<a href="demos/m6-matrix.html">Test matrix</a>
+<a href="index.html#contribute">Contribute</a></nav>
+<a class="git" href="https://github.com/ArielSmoliar/Winnilab">GitHub ↗</a></div></header>
+<main id="main" class="wrap">
+<section class="hero"><div>
+<div class="eyebrow">AI agent simulation &amp; replay</div>
+<h1>One receipt.<br><em>Two rooms.</em></h1>
+<p>Why did an AI agent book twice? Rewind 21 simulated days, find the missing booking key and test a fix in your browser.</p>
+<div class="actions"><a class="primary" href="investigate.html">Start the investigation →</a>
+<a href="#tutorials">All tutorials ↓</a></div>
+</div><section class="compare" aria-label="Compare saved booking runs">
+<div class="toolbar"><span>Booking key</span><div role="group" aria-label="Booking key policy">
+<button aria-pressed="true" aria-controls="run0">Worker keys</button>
+<button aria-pressed="false" aria-controls="run1">Shared key</button></div></div>
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="692 0 712 372" role="img" aria-labelledby="title desc">
+  <title id="title">Winnilab · Agent simulation and replay</title>
+  <desc id="desc">A booking trace forks at day four. On day twenty-one, the original run holds two rooms and the corrected run holds one.</desc>
+  <defs>
+    <linearGradient id="night" x1="0" y1="0" x2="1" y2=".6">
+      <stop stop-color="#071429"/><stop offset=".68" stop-color="#0c1f42"/><stop offset="1" stop-color="#07162f"/>
+    </linearGradient>
+    <radialGradient id="glow">
+      <stop stop-color="#1675ff" stop-opacity=".44"/><stop offset="1" stop-color="#1368fc" stop-opacity="0"/>
+    </radialGradient>
+    <linearGradient id="path">
+      <stop stop-color="#388eff" stop-opacity="0"/><stop offset=".45" stop-color="#449eff"/><stop offset="1" stop-color="#90e0ff"/>
+    </linearGradient>
+    <linearGradient id="branch">
+      <stop stop-color="#8fdfff"/><stop offset=".55" stop-color="#309cff"/><stop offset="1" stop-color="#47e4c0"/>
+    </linearGradient>
+    <linearGradient id="icon" x1=".1" y1="0" x2=".9" y2="1">
+      <stop stop-color="#459fff"/><stop offset=".6" stop-color="#1467ff"/><stop offset="1" stop-color="#244cfc"/>
+    </linearGradient>
+    <pattern id="grid" width="48" height="48" patternUnits="userSpaceOnUse" x="18" y="-6">
+      <path d="M48 0H0V48" stroke="#93bdff" stroke-opacity=".12" fill="none"/>
+      <circle r="1.6" fill="#a6ceff" opacity=".24"/>
+    </pattern>
+    <filter id="blur" x="-.5" y="-.5" width="2" height="2"><feGaussianBlur stdDeviation="7"/></filter>
+    <path id="upper" d="M882 186 C966 186 964 90 1050 90 H1194"/>
+    <path id="lower" d="M882 186 C966 186 964 282 1050 282 H1194"/>
+    <g id="point"><circle r="9" fill="#123c76"/><circle r="5" fill="#a1deff"/></g>
+  </defs>
+  <path fill="url(#night)" d="M0 0H1440V372H0Z"/>
+  <ellipse cx="921" cy="180" rx="525" ry="358" fill="url(#glow)"/>
+  <ellipse cx="120" cy="25" rx="420" ry="325" fill="url(#glow)" opacity=".44"/>
+  <path fill="url(#grid)" d="M0 0H1440V372H0Z"/>
+  <g fill="none" stroke="#62aaff">
+    <circle cx="882" cy="186" r="138" opacity=".15" stroke-dasharray="2 8" stroke-width="2"/>
+    <circle cx="882" cy="186" r="100" opacity=".22"/>
+    <circle cx="882" cy="186" r="70" opacity=".36" stroke-dasharray="2 6" stroke-width="2"/>
+    <path d="M882 0V372M1194 0V372" opacity=".42" stroke-dasharray="5 7"/>
+    <path d="M692 161H842C972 161 898 15 1076 15H1490M710 211H842C972 211 898 357 1076 357H1490" opacity=".23" stroke-width="2"/>
+    <path d="M730 186H1440" opacity=".35" stroke-width="2" stroke-dasharray="4 9"/>
+    <g stroke-width="12" opacity=".62" filter="url(#blur)"><use href="#upper"/><use href="#lower"/></g>
+    <g stroke-width="5">
+      <path d="M639 186H882" stroke="url(#path)"/>
+      <use href="#upper" stroke="#74baff"/><use href="#lower" stroke="url(#branch)"/>
+    </g>
+  </g>
+  <use href="#point" x="738" y="186"/><use href="#point" x="810" y="186"/>
+  <use href="#point" x="1050" y="90"/><use href="#point" x="1122" y="90"/>
+  <use href="#point" x="1050" y="282"/><use href="#point" x="1122" y="282"/>
+  <circle cx="882" cy="186" r="53" fill="#288aff" opacity=".28"/>
+  <circle cx="882" cy="186" r="39" fill="url(#icon)" stroke="#b0e1ff" stroke-width="2.5"/>
+  <path d="M898 169L876 186L898 203ZM876 169L854 186L876 203Z" transform="translate(5)" fill="white"/>
+  <circle cx="1194" cy="90" r="31" fill="#ff8b71" opacity=".12"/>
+  <circle cx="1194" cy="90" r="21" fill="#462839" stroke="#ff998d" stroke-width="3"/>
+  <path d="M1187 83L1201 97M1201 83L1187 97" stroke="#ffc1af" stroke-width="4" stroke-linecap="round"/>
+  <circle cx="1194" cy="282" r="31" fill="#46f4cb" opacity=".13"/>
+  <circle cx="1194" cy="282" r="21" fill="#0d3e49" stroke="#51ebc8" stroke-width="3"/>
+  <path d="M1185 282L1191 288L1204 275" fill="none" stroke="#8fffdf" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"/>
+  <g font-family="Inter, -apple-system, BlinkMacSystemFont, 'Segoe UI', Arial, sans-serif">
+    <g font-size="29" font-weight="600" fill="#f0f7ff">
+      <text x="1236" y="100">2 rooms</text><text x="1236" y="292">1 room</text>
+    </g>
+    <g font-family="ui-monospace, Menlo, monospace" font-size="19" letter-spacing="2.5" font-weight="600" fill="#9dcbff" text-anchor="middle">
+      <text x="882" y="44">DAY 4</text><text x="1194" y="44">DAY 21</text>
+    </g>
+</g></svg><div aria-live="polite"><section class="result" id="run0" >
+<h3>Worker keys</h3><div><span>Hotel calls <b>2</b></span>
+<span>Receipt <b>HH-832</b></span>
+<span>Rooms held <b class="count">2</b></span></div></section><section class="result" id="run1" hidden>
+<h3>Shared key</h3><div><span>Hotel calls <b>2</b></span>
+<span>Receipt <b>HH-831</b></span>
+<span>Rooms held <b class="count">1</b></span></div></section></div></section></section>
+<details class="trace"><summary>What happened between day 4 and day 21?</summary>
+<ol><li><b>Day 4 · Handoff</b>The planner provides <code>trip-482</code>. The rate monitor drops the booking key.</li>
+<li><b>Day 21 · First attempt</b>The price hits $198. The hotel reserves HH-831. The worker stops before saving a receipt.</li>
+<li><b>Two seconds later · Retry</b>The backup uses its own key. The hotel reserves HH-832. Only that receipt reaches Maya.</li>
+<li><b>Replay · Shared key</b>Preserve <code>trip-482</code> at the handoff. Both workers now get HH-831, even with the same crash.</li></ol>
+<p><a href="fork.html">Compare the fork →</a> · Download the <a download href="demos/release.json">original</a> or <a download href="demos/handoff.json">corrected run</a>.</p></details>
+<section id="tutorials"><div class="eyebrow">Hands-on learning</div><h2>Choose a tutorial</h2>
+<p>Start anywhere. Each exercise uses saved runs or fictional records. No account or API key required.</p>
+<div class="directory"><a class="row" href="investigate.html"><span class="num">01</span>
+<strong>Investigate a double booking</strong><span class="topic">Investigation</span><span>5 min</span>
+<span aria-hidden="true">→</span></a><a class="row" href="retry.html"><span class="num">02</span>
+<strong>Test a retry policy</strong><span class="topic">Experiment</span><span>5 min</span>
+<span aria-hidden="true">→</span></a><a class="row" href="replay.html"><span class="num">03</span>
+<strong>Trace the crash in the debugger</strong><span class="topic">Debugger</span><span>5 min</span>
+<span aria-hidden="true">→</span></a><a class="row" href="fork.html"><span class="num">04</span>
+<strong>Rewind and compare a fix</strong><span class="topic">Debugger</span><span>6 min</span>
+<span aria-hidden="true">→</span></a><a class="row" href="handoff.html"><span class="num">05</span>
+<strong>Verify a teammate’s run</strong><span class="topic">Debugger</span><span>5 min</span>
+<span aria-hidden="true">→</span></a><a class="row" href="adk.html"><span class="num">06</span>
+<strong>Test a Google ADK reservation</strong><span class="topic">Google ADK</span><span>6 min</span>
+<span aria-hidden="true">→</span></a><a class="row" href="sweep.html"><span class="num">07</span>
+<strong>Find a late duplicate</strong><span class="topic">Experiment Studio</span><span>6 min</span>
+<span aria-hidden="true">→</span></a><a class="row" href="worlds.html"><span class="num">08</span>
+<strong>Simulate a month of delegation</strong><span class="topic">Living Worlds</span><span>7 min</span>
+<span aria-hidden="true">→</span></a></div></section>
+<section class="matrix"><div><div class="eyebrow">Compatibility</div><h2>What do 292 tests cover?</h2>
+<p>Inspect 48 local SDK cases, 216 Muse-style personal agent simulations and 28 selected Poppy Operations checks. The personal agents are fictional. Protocol coverage is partial.</p>
+<a href="demos/m6-matrix.html">Explore the test matrix →</a></div>
+<a href="worlds.html"><img loading="lazy" src="worlds.png" alt="Explore the September permission failure in Living Worlds"></a></section>
+<section class="install"><h2>Run your own fork</h2>
+<p>Use Python 3.12 or 3.13 on macOS or Linux. The core debugger is a v0.1 candidate.
+The <a href="https://github.com/ArielSmoliar/Winnilab/tree/milestone-6/labs">experimental labs</a> live on a separate branch.</p>
+<pre tabindex="0"><code>git clone https://github.com/ArielSmoliar/Winnilab.git
+cd Winnilab
+python3 -m venv .venv
+. .venv/bin/activate
+python -m pip install .
+winnilab sample -o booking.local.json
+winnilab view booking.local.json</code></pre>
+<p>Open the local URL. Select <strong>Rewind to day 4</strong>, <strong>Shared</strong>, then <strong>Fork &amp; compare</strong>.
+<a href="https://github.com/ArielSmoliar/Winnilab#run-it-locally">See the terminal walkthrough ↗</a></p></section>
+<section id="contribute"><img src="winni.png" alt="Winni, the Cavapoo who gave Winnilab her name">
+<div><h2>Help test Winnilab</h2><p>Try one lesson and tell us where you got stuck. Or propose a case where the agent reported success but the service did something else. GitHub reports are public. Use fictional data only.</p>
+<div class="actions"><a class="primary" href="https://github.com/ArielSmoliar/Winnilab/issues/new?template=field-test.yml">Share a test report ↗</a><a href="https://github.com/ArielSmoliar/Winnilab/blob/main/CONTRIBUTING.md">Contribute code ↗</a></div></div></section></main>
+<footer><div class="wrap"><span>Winnilab · <a href="https://github.com/ArielSmoliar/Winnilab/blob/main/LICENSE">Apache 2.0</a></span>
+<a href="https://github.com/ArielSmoliar/Winnilab/blob/main/ROADMAP.md">Roadmap</a>
+<a href="https://github.com/ArielSmoliar/Winnilab/blob/main/CONTRIBUTING.md">Contribution guide ↗</a></div></footer>
+</body></html>
