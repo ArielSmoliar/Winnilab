@@ -6,13 +6,16 @@ Winnilab is an open-source project for a discrete-event simulation engine and vi
 
 > **Project status · Design stage.** The first release is planned in three stages. You can investigate a synthetic incident below. The screenshot shows a design prototype. There is no installable engine or SDK yet.
 
-[Roadmap](ROADMAP.md) · [v0.1 engineering plan](docs/engineering-plan.md) · [Acceptance tests](docs/test-plan.md)
+[Tutorials](docs/tutorials/README.md) · [Roadmap](ROADMAP.md) · [v0.1 engineering plan](docs/engineering-plan.md) · [Acceptance tests](docs/test-plan.md)
 
 ## Investigate a double booking
 
 Maya asks for one room if the price falls to $220 or less. Three weeks later she has one confirmation. The hotel has two reservations for $198 each.
 
-[Read the 32-event incident log](examples/booking/incident.txt). Find the earliest event you would change and decide how to verify your fix. No setup or model key is needed.
+[Try the 32-event log on your own](examples/booking/incident.txt) or follow the tutorials before opening the diagnosis.
+
+1. [Investigate a double booking](docs/tutorials/01-investigate.md) · Trace the handoff and worker crash in five minutes. No code required.
+2. [Test a retry policy](docs/tutorials/02-retry-policy.md) · Run six cases in standalone Python and see how a passing test can miss a duplicate room.
 
 <details>
 <summary>See the diagnosis and the experiment we want Winnilab to run</summary>
@@ -44,7 +47,7 @@ The same event history will power automated tests and visual investigation. The 
 
 ## Get involved
 
-[Open an issue](https://github.com/ArielSmoliar/winnilab/issues/new) with a minimal, synthetic failure case. Include the intended outcome, the ordering of events and which system can confirm what happened. Omit real customer data, credentials and production traces.
+[Open an issue](https://github.com/ArielSmoliar/Winnilab/issues/new) with a minimal, synthetic failure case. Include the intended outcome, the ordering of events and which system can confirm what happened. Omit real customer data, credentials and production traces.
 
 ## License
 
