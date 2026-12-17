@@ -2,7 +2,7 @@
 
 [Open the site](https://arielsmoliar.github.io/Winnilab/) · [Report a tutorial problem](https://github.com/ArielSmoliar/Winnilab/issues/new?template=field-test.yml)
 
-Use a full Git clone of `main` and Python 3.12 or 3.13. The builder reads the first five exercises from the checkout and retrieves the lab HTML from a pinned commit on `milestone-6` using local Git objects. In a shallow clone, fetch the lab history first. The build needs no API keys or remote services.
+Use a full Git clone of `main` and Python 3.12 or 3.13. The builder reads the first five exercises from the checkout and retrieves the lab HTML from a pinned commit on `milestone-7` using local Git objects. In a shallow clone, fetch the lab history first. The build needs no API keys or remote services.
 
 ```sh
 python3 site/build.py

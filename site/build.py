@@ -10,14 +10,14 @@ from lessons import LESSONS
 HERE = Path(__file__).resolve().parent
 ROOT = HERE.parent
 OUT = ROOT / "dist/site"
-LABS = "6e3700cd31bec179b21cfca747c8a1dd8e57c5ed"
+LABS = "bcdbbfe612fd937391b8e4155f751d222b8ce825"
 GIT = "https://github.com/ArielSmoliar/Winnilab"
 URL = "https://arielsmoliar.github.io/Winnilab/"
 ISSUE = GIT + "/issues/new?template=field-test.yml"
-SUMMARY = "Simulate weeks of AI agent activity, replay a failure and compare a fix. Try eight hands-on browser tutorials with fictional data."
+SUMMARY = "Simulate weeks of AI agent activity, replay a failure and compare a fix. Try nine hands-on browser tutorials with fictional data."
 LOGO = '<img src="winni.png" width="48" height="48" alt="">'
 GROUPS = ("Investigation", "Experiment", "Debugger", "Debugger", "Debugger",
-          "Google ADK", "Experiment Studio", "Living Worlds")
+          "Google ADK", "Experiment Studio", "Living Worlds", "Regression")
 
 
 def write(name, content):
@@ -30,12 +30,12 @@ def assets():
     write(".nojekyll", "")
     for name in ("site.css", "site.js"):
         shutil.copy(HERE / name, OUT)
-    for name in ("winni", "winnilab", "studio", "worlds", "replay"):
+    for name in ("winni", "winnilab", "studio", "worlds", "replay", "m7-regression"):
         shutil.copy(ROOT / f"docs/images/{name}.png", OUT)
     for name in ("release.json", "handoff.json", "m1.html", "m2.html", "m3.html"):
         shutil.copy(ROOT / "docs/demos" / name, demos)
     shutil.copy(ROOT / "examples/booking/incident.txt", demos)
-    for name in ("m4", "m5", "m6", "m6-matrix", "m6-study"):
+    for name in ("m4", "m5", "m6", "m6-matrix", "m6-study", "m7"):
         content = subprocess.check_output(
             ["git", "show", f"{LABS}:docs/demos/{name}.html"], cwd=ROOT)
         (demos / f"{name}.html").write_bytes(content)
@@ -114,6 +114,7 @@ def home():
 <p><a href="fork.html">Compare the fork →</a> · Download the <a download href="demos/release.json">original</a> or <a download href="demos/handoff.json">corrected run</a>.</p></details>
 <section id="tutorials"><div class="eyebrow">Hands-on learning</div><h2>Choose a tutorial</h2>
 <p>Start anywhere. Each exercise uses saved runs or fictional records. No account or API key required.</p>
+<p class="latest"><a href="regression.html">New · Can a $48 refund cost $96? →</a></p>
 <div class="directory">{links}</div></section>
 <section class="matrix"><div><div class="eyebrow">Compatibility</div><h2>What do 292 tests cover?</h2>
 <p>Inspect 48 local SDK cases, 216 Muse-style personal agent simulations and 28 selected Poppy Operations checks. The personal agents are fictional. Protocol coverage is partial.</p>
@@ -121,7 +122,7 @@ def home():
 <a href="worlds.html"><img loading="lazy" src="worlds.png" alt="Explore the September permission failure in Living Worlds"></a></section>
 <section class="install"><h2>Run your own fork</h2>
 <p>Use Python 3.12 or 3.13 on macOS or Linux. The core debugger is a v0.1 candidate.
-The <a href="{GIT}/tree/milestone-6/labs">experimental labs</a> live on a separate branch.</p>
+The <a href="{GIT}/tree/milestone-7/labs">experimental labs</a> live on a separate branch.</p>
 <pre tabindex="0"><code>git clone {GIT}.git
 cd Winnilab
 python3 -m venv .venv
@@ -141,9 +142,10 @@ def lessons():
         source = f"{GIT}/blob/{branch}/docs/tutorials/{guide}.md"
         extra = {
             "handoff": '<a download href="demos/release.json">Download the parent JSON</a>',
+            "regression": f'<a href="{GIT}/tree/milestone-7/labs/regression">Test your Python handler ↗</a>',
             "worlds": '<a href="demos/m6-study.html">Try the paired exercise →</a>',
         }.get(slug, "")
-        preview = {"sweep": "studio", "worlds": "worlds", "handoff": "replay"}.get(slug)
+        preview = {"sweep": "studio", "worlds": "worlds", "handoff": "replay", "regression": "m7-regression"}.get(slug)
         screenshot = (f'<a class="screen" href="{preview}.png"><img src="{preview}.png" '
                       f'alt="Enlarge the {GROUPS[i]} example" loading="lazy"></a>') if preview else ""
         following = "index.html#contribute", "Help test Winnilab"
@@ -151,7 +153,7 @@ def lessons():
             following = LESSONS[i+1][0] + ".html", LESSONS[i+1][1]
         page(slug, title, f"""<article>
 <a href="index.html#tutorials">← All tutorials</a>
-<div class="eyebrow">Tutorial {i+1:02} / 08 · {duration} · {GROUPS[i]}</div>
+<div class="eyebrow">Tutorial {i+1:02} / {len(LESSONS):02} · {duration} · {GROUPS[i]}</div>
 <h1>{title}</h1><p class="lead">{intro}</p>
 <div class="actions"><a class="primary" target="_blank" rel="noopener" href="demos/{file}">{label} ↗</a>
 {extra}</div><small>The exercise opens in a new tab and uses fictional data.</small>
