@@ -94,7 +94,7 @@ def _simulate(scenario, label, records, *, saved=None, prefix=(), lineage=None):
             output = {"rooms": 1, "key": data["id"], "hotel": data["hotel"],
                       "limit_cents": data["limit_cents"]}
             if records is not None:
-                send(now + 1, "Planner", "model.plan", [event], recording.planner_call(request))
+                send(now + 1, "Planner", "model.plan", [event], recording.planner_call(request, records))
             send(540 * MINUTE, "Rate monitor", "quote", [event], {"day": 1})
             if records is None and len(rates) >= 4:
                 send(3 * DAY + 525 * MINUTE, "Planner", "watch.create", [event], output)

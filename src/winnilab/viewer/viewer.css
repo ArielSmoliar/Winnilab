@@ -211,3 +211,15 @@ pre { white-space:pre-wrap; background:#f6f8fb; padding:10px; margin:0 0 8px; fo
   .runs button strong { font-size:13px }
   .runs .line:first-child strong::before { margin-right:4px }
 }
+
+#handoff { display:flex; justify-content:space-between; align-items:center; flex-wrap:wrap;
+  border-top:1px solid #e4ebf5; padding-top:12px; margin-top:13px; font-size:12px; gap:10px }
+#handoff > div { min-width:0 }
+#handoff strong { margin-right:8px }
+#handoff code { display:block; overflow-wrap:anywhere; font-size:11px; margin-top:4px; color:#425775 }
+#handoff .line { flex-wrap:wrap }
+#handoff span { color:var(--sub) }
+#handoff .pass,#handoff .fail { padding:4px 8px; border-radius:5px; font-weight:600 }
+#handoff .pass { color:#056341 }
+#handoff .fail { color:#972815 }
+#verify { padding:6px 12px; font-size:12px }

@@ -74,6 +74,8 @@ def replay(path):
 def main(argv=None):
     parser = argparse.ArgumentParser(prog="winnilab")
     commands = parser.add_subparsers(dest="command", required=True)
+    sample = commands.add_parser("sample", help="export the packaged offline booking run")
+    sample.add_argument("-o", "--output", required=True, type=Path)
     run = commands.add_parser("run", help="simulate a booking scenario")
     run.add_argument("scenario", type=Path)
     run.add_argument("-o", "--output", required=True, type=Path)
@@ -94,6 +96,12 @@ def main(argv=None):
     view.add_argument("--port", type=int, default=0)
     args = parser.parse_args(argv)
     try:
+        if args.command == "sample":
+            from .sample import example
+            parent = example()
+            _publish(args.output, bundle.canonical(parent))
+            print(f"Saved {args.output}. Inspect with winnilab view or verify with winnilab replay.")
+            return 0
         if args.command == "view":
             if not 0 <= args.port <= 65535:
                 parser.error("port must be between 0 and 65535")

@@ -51,7 +51,7 @@ def validate(b):
         _require(isinstance(digest, str) and re.fullmatch("[0-9a-f]{64}", digest),
                  "Invalid lineage.parent_digest")
 
-    call = recording.planner_call(request)
+    call = recording.planner_call(request, records)
     plan = recording.validate_record(records, 0, call, 2)
     handoff = {"rooms": 1, "key": request["id"], "hotel": request["hotel"],
                "limit_cents": request["limit_cents"]}

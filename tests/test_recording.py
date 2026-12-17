@@ -45,3 +45,33 @@ def test_changed_handoff_key():
     assert recording.play(records, 1, recording.confirmation_call(None), 7)["action"] == "continue"
     with pytest.raises(bundle.ContractError, match=r"Event 7 recording mismatch at request.key"):
         recording.play(records, 1, recording.confirmation_call("secret"), 7)
+
+
+def test_reviewed_capture_and_offline_forks():
+    from winnilab import booking
+    records = recording.load(EXAMPLE / "recordings-real.json")
+    assert len(records) == 1 and records[0]["source"] == "model"
+    scenario = bundle.load_scenario(EXAMPLE / "scenario.json")
+    parent = booking.run(scenario, recordings=records)
+    assert parent["events"][1]["provenance"] == "recorded"
+    assert parent["events"][1]["input"]["settings"]["model"] == recording.MODEL
+    assert booking.fork(parent, "local")["behavior_digest"] == parent["behavior_digest"]
+    assert booking.fork(parent, "shared")["checks"]["status"] == "pass"
+
+
+@pytest.mark.parametrize("path,value,expected", [
+    ("source", "synthetic", "mismatch"),
+    ("call.settings.temperature", 1, "settings.temperature"),
+    ("call.request.messages.0.content", "other", "request.messages"),
+    ("response.confirm_key", True, "reviewed fixture"),
+])
+def test_real_capture_mutation_blocks(path, value, expected):
+    from winnilab import booking
+    records = recording.load(EXAMPLE / "recordings-real.json")
+    target = records[0]
+    *parents, key = path.split(".")
+    for parent in parents:
+        target = target[int(parent)] if isinstance(target, list) else target[parent]
+    target[key] = value
+    with pytest.raises(bundle.ContractError, match=expected):
+        booking.run(bundle.load_scenario(EXAMPLE / "scenario.json"), recordings=records)

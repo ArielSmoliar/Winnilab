@@ -180,3 +180,36 @@ def test_offline_comparison_mobile(page):
     with page.expect_download() as download:
         page.locator("#export").click()
     assert bundle.load_bundle(download.value.path()) == bundle.load_bundle(ROOT / "docs/demos/shared.json")
+
+
+@pytest.mark.parametrize("offline", [False, True])
+def test_release_handoff(page, tmp_path, offline):
+    from contextlib import nullcontext
+    from hashlib import sha256
+    example = ROOT / "docs/demos"
+    session = (nullcontext((example / "m3.html").as_uri()) if offline
+               else serving(bundle.load_bundle(example / "release.json")))
+    with session as url:
+        page.context.set_offline(offline)
+        page.goto(url)
+        expect(page.locator("#recording")).to_contain_text("Qwen")
+        page.locator("#rewind").click()
+        page.locator("#fork").click()
+        expect(page.locator("#child")).to_have_attribute("aria-pressed", "true")
+        with page.expect_download() as download:
+            page.locator("#export").click()
+        child = tmp_path / "shared.json"
+        download.value.save_as(child)
+        assert child.read_bytes() == (example / "handoff.json").read_bytes()
+        expect(page.locator("#fingerprint")).to_have_text(sha256(child.read_bytes()).hexdigest())
+        page.locator("#verify-input").set_input_files(child)
+        expect(page.locator("#verification")).to_contain_text("exact match")
+        child.write_bytes(child.read_bytes() + b" ")
+        page.locator("#verify-input").set_input_files(child)
+        expect(page.locator("#verification")).to_contain_text("Mismatch")
+        page.locator("#parent").click()
+        page.locator("#rewind").click()
+        page.locator("#policy").select_option("local")
+        page.locator("#fork").click()
+        expect(page.locator("#child")).to_have_attribute("aria-pressed", "true")
+        expect(page.locator("#verification")).to_have_text("")

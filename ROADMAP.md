@@ -2,7 +2,7 @@
 
 [Live milestones](https://github.com/ArielSmoliar/Winnilab/milestones) · [Engineering plan](docs/engineering-plan.md) · [Acceptance tests](docs/test-plan.md) · [Tutorials](docs/tutorials/README.md)
 
-**Milestone 2 preview** · [Try the comparison](docs/tutorials/04-compare.md) · [Verify the outcomes](docs/demos/comparison.md) · [See demo and pilot status](docs/demos/README.md). Engineering work proceeded while the first independent human diagnosis pilot remains open. The release gates still apply in order.
+**Milestone 3 engineering preview** · [Install and share a run](docs/tutorials/05-offline.md) · [Candidate notes and pilot status](docs/release-notes.md). The human diagnosis, handoff and reuse checks remain open. Publishing requires an approved tag.
 
 ## What each phase delivers
 
@@ -11,7 +11,7 @@
 | **0 · [Design](docs/engineering-plan.md)** · Complete | Investigate a synthetic incident and try two retry policies in Python | [Incident log](examples/booking/incident.txt), [visual concept](docs/images/incident-replay.png), reviewed plan and [two tutorials](docs/tutorials/README.md) |
 | **1 · [Replay](https://github.com/ArielSmoliar/Winnilab/milestone/1)** · Pilot pending | Generate the double booking locally and inspect the failure | 100 fresh runs produce one behavioral digest. The timeline shows two rooms and one saved receipt. |
 | **2 · [Fork and compare](https://github.com/ArielSmoliar/Winnilab/milestone/2)** · Independent handoff pending | Rewind to day 4 and test a fix for the day 21 duplicate | The corrected fork matches a fresh run, holds one room and leaves the parent file intact. |
-| **3 · [Release v0.1](https://github.com/ArielSmoliar/Winnilab/milestone/3)** · Planned | Install the debugger, share a case and replay it offline | Tested artifacts, checksums, a portable example and published limitations |
+| **3 · [Release v0.1](https://github.com/ArielSmoliar/Winnilab/milestone/3)** · Candidate under review | Install the debugger, share a case and replay it offline | Tested artifacts, checksums, a portable example and published limitations |
 | **4–6 · [Research](#after-v01)** · Proposed | Bring an existing agent, compare architectures and model larger worlds | Decide whether to proceed using evidence from each experiment. |
 
 GitHub tracks current work. The criteria below define completion. Before closing each milestone, link the acceptance evidence and [show a working product demo](docs/demos/README.md#demo-at-every-milestone). A time box ending or a prototype screenshot alone cannot demonstrate working software.

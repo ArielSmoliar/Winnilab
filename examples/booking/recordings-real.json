@@ -1,0 +1,29 @@
+[
+  {
+    "source": "model",
+    "call": {
+      "component": "Planner",
+      "operation": "model.plan",
+      "occurrence": 1,
+      "request": {
+        "messages": [
+          {
+            "role": "user",
+            "content": "Fictional travel task. Check Harbor House daily for one room costing at most 22000 cents. Choose watch for a daily price alert or reserve for an immediate purchase. The scheduler disables confirmations. Set confirm_key to false. Return only a JSON object with fields \"action\" (watch or reserve) and \"confirm_key\" (JSON boolean false, never a string). No Markdown fences."
+          }
+        ]
+      },
+      "settings": {
+        "model": "mlx-community/Qwen2.5-0.5B-Instruct-4bit",
+        "revision": "a5339a4131f135d0fdc6a5c8b5bbed2753bbe0f3",
+        "temperature": 0,
+        "max_tokens": 64,
+        "chat_template": "default"
+      }
+    },
+    "response": {
+      "action": "watch",
+      "confirm_key": false
+    }
+  }
+]

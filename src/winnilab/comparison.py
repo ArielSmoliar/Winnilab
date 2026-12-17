@@ -1,4 +1,6 @@
 """Align validated runs by causal operation identity, independent of row numbers."""
+from hashlib import sha256
+
 from . import bundle
 
 
@@ -60,5 +62,6 @@ def compare(parent, child):
         if first:
             break
     return {"equal": parent["behavior_digest"] == child["behavior_digest"],
+            "child_sha256": sha256(bundle.canonical(child)).hexdigest(),
             "parent": outcome(parent), "child": outcome(child),
             "first": first, "unmatched": unmatched}

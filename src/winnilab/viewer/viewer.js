@@ -51,8 +51,9 @@ function renderBranch() {
   $("#mode").textContent = snapshot
     ? (preview ? "Offline · Precomputed" : "Offline · Read only")
     : (enabled || comparison ? "Local simulation" : "Local · Read only");
-  $("#recording").hidden = !data.synthetic;
-  $("#recording").textContent = data.lineage ? "Inherited synthetic recording" : "Synthetic recording";
+  $("#recording").hidden = data.synthetic === undefined;
+  const recording = data.synthetic ? "Synthetic recording" : "Recorded model · Qwen2.5 0.5B";
+  $("#recording").textContent = data.lineage ? "Inherited · " + recording : recording;
   $("#branch").hidden = !enabled;
   $("#policies").hidden = !atBoundary;
   $("#rewind").hidden = Boolean(atBoundary);
@@ -116,6 +117,8 @@ function renderComparison() {
   } else {
     list.textContent = "No unmatched operations";
   }
+  $("#fingerprint").textContent = comparison.child_sha256;
+  $("#verification").textContent = "";
   $("#comparison").hidden = false;
 }
 
@@ -162,15 +165,47 @@ $("#policies").onsubmit = async e => {
 };
 $("#parent").onclick = () => navigate(undefined, false, "current");
 $("#child").onclick = () => navigate(undefined, false, childId);
+async function sha256(file) {
+  if (file.size > 16 * 1024 * 1024) throw Error("File exceeds 16 MiB");
+  const bytes = await crypto.subtle.digest("SHA-256", await file.arrayBuffer());
+  return Array.from(new Uint8Array(bytes), n => n.toString(16).padStart(2, "0")).join("");
+}
+$("#verify").onclick = () => $("#verify-input").click();
+$("#verify-input").onchange = async e => {
+  const file = e.target.files[0];
+  if (!file) return;
+  e.target.value = "";
+  const expected = comparison;
+  const status = $("#verification");
+  status.className = "";
+  status.textContent = "Checking…";
+  $("#verify").disabled = true;
+  try {
+    const digest = await sha256(file);
+    if (comparison !== expected) return;
+    const match = digest === expected.child_sha256;
+    status.className = match ? "pass" : "fail";
+    status.textContent = match ? "Verified · exact match" : "Mismatch · check the selected child";
+  } catch (error) {
+    if (comparison === expected) {
+      status.className = "fail";
+      status.textContent = "Cannot verify · " + error.message;
+    }
+  } finally {
+    $("#verify").disabled = false;
+  }
+};
 $("#export").onclick = async () => {
   const id = childId;
+  const expected = comparison;
   $("#export").disabled = true;
   $("#action-error").hidden = true;
   try {
     const blob = snapshot
       ? new Blob([JSON.stringify(snapshot.branches[id].bundle)], {type:"application/json"})
       : await (await api("/api/export/" + id)).blob();
-    // Wait for a complete, parseable bundle before offering the download.
+    if (await sha256(blob) !== expected.child_sha256) throw Error("Export checksum mismatch");
+    if (comparison !== expected) return;
     if (!JSON.parse(await blob.text()).integrity_digest) throw Error("Incomplete bundle");
     const link = element("a");
     link.href = URL.createObjectURL(blob);

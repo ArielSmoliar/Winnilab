@@ -10,14 +10,9 @@ Maya received one hotel confirmation. The hotel held two rooms. Follow the same 
 | [2 · Test a retry policy](02-retry-policy.md) | Run six cases and find the one that breaks a seemingly successful recovery. | Ten minutes and Python 3 |
 | [3 · Replay a failure](03-replay.md) | Generate a run and inspect the timeline, ledger and receipt | Five minutes, Python 3.12+ and a browser |
 | [4 · Fork and compare](04-compare.md) | Test a control, preserve a booking key and reopen a child | Ten minutes, Python 3.12+ and a browser |
+| [5 · Verify an offline handoff](05-offline.md) | Install the candidate, export a child and verify its bytes | A browser, Python 3.12 or 3.13 and the wheel |
 
-All exercises use fictional data. Each of the last two includes a downloadable demo that runs offline without installing Python.
-
-## Coming with each milestone
-
-| [Roadmap milestone](../../ROADMAP.md) | Planned tutorial | Evidence you’ll produce |
-|---|---|---|
-| [Release](https://github.com/ArielSmoliar/Winnilab/issues/10) | Install the wheel and share an offline case | A second person can reopen the case without your environment or credentials |
+All examples use fictional data. Tutorials 3–5 include downloadable browser demos.
 
 ## Adding a tutorial
 

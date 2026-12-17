@@ -4,13 +4,13 @@
 
 Winnilab is an open-source project for a discrete-event simulation engine and visual debugger. It is for engineers who need to understand what an agent tried to do, what it remembered after a restart, and what an external system actually did.
 
-**Milestone 2 preview.** Rewind a failed booking to day 4 and change how workers share a booking key. The backup still retries on day 21, but the hotel now holds one room. This build uses a synthetic planner recording and scripted services.
+**Milestone 3 · Untagged 0.1.0 candidate.** Install the local debugger, replay a real recorded planning decision, repair a double booking and send the corrected history to another machine. Human pilots and release approval are pending.
 
-[Download the comparison demo](https://github.com/ArielSmoliar/Winnilab/raw/refs/heads/main/docs/demos/m2.html) · [Run live forks](docs/tutorials/04-compare.md) · [Verify all six cases](docs/demos/comparison.md)
+[Download the offline demo](https://github.com/ArielSmoliar/Winnilab/raw/refs/heads/main/docs/demos/m3.html) · [Install the wheel and verify a handoff](docs/tutorials/05-offline.md) · [Candidate notes](docs/release-notes.md)
 
-Open the saved HTML file, choose **Rewind to day 4**, then **Compare saved fork**. Switch between the parent and child to inspect each run. The standalone page uses precomputed branches. The local viewer and CLI restore the checkpoint and execute the chosen policy.
+Open the saved HTML file. Choose **Rewind to day 4**, then **Compare saved fork**. Export the child and use **Verify file** to check its bytes. The preview embeds the results of both policies. The installed viewer executes new forks on your machine.
 
-![Parent and child compared in the local debugger](docs/images/m2-comparison.png)
+![The corrected child with its offline file verification](docs/images/m3-handoff.png)
 
 [Tutorials](docs/tutorials/README.md) · [Roadmap](ROADMAP.md) · [GitHub milestones](https://github.com/ArielSmoliar/Winnilab/milestones) · [v0.1 engineering plan](docs/engineering-plan.md) · [Acceptance tests](docs/test-plan.md)
 
@@ -24,6 +24,7 @@ Maya asks for one room if the price falls to $220 or less. Three weeks later she
 2. [Test a retry policy](docs/tutorials/02-retry-policy.md) · Run six cases in standalone Python and see how a passing test can miss a duplicate room.
 3. [Replay the failure](docs/tutorials/03-replay.md) · Generate the trace, inspect the hotel ledger and try a fresh run with a shared key.
 4. [Fork and compare](docs/tutorials/04-compare.md) · Restore the checkpoint, verify a control and export a corrected child.
+5. [Share a run offline](docs/tutorials/05-offline.md) · Verify an exported file and replay it without the parent.
 
 <details>
 <summary>See the diagnosis and the experiment we want Winnilab to run</summary>

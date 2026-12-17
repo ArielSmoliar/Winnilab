@@ -87,6 +87,18 @@
         <div id="unmatched"></div>
       </div>
     </div>
+    <div id="handoff">
+      <div>
+        <strong>Offline handoff</strong>
+        <span>Check the saved child against its SHA-256. The file stays on this device.</span>
+        <code id="fingerprint"></code>
+      </div>
+      <div class="line">
+        <span id="verification" role="status"></span>
+        <input type="file" accept=".json" id="verify-input" hidden>
+        <button id="verify">Verify file</button>
+      </div>
+    </div>
   </section>
   <p role="alert" id="action-error" hidden></p>
   <div class="layout">

@@ -43,7 +43,7 @@ def snapshot(bundle, neutral=False):
             "checkpoint": {k: checkpoint[k] for k in ("id", "event")},
             "policy": bundle["scenario"]["policy"], "lineage": bundle["lineage"],
             "canFork": compatible(bundle) and not neutral and bundle["lineage"] is None,
-            "synthetic": True,
+            "synthetic": bundle["recordings"][0]["source"] == "synthetic",
         }
     return {
         **extra,

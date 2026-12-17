@@ -1,5 +1,13 @@
 # Winnilab product demos
 
+## Milestone 3 · Verify an offline handoff
+
+[Download the standalone preview](https://github.com/ArielSmoliar/Winnilab/raw/refs/heads/main/docs/demos/m3.html) · [Install the candidate](../tutorials/05-offline.md) · [Review limitations and pilot status](../release-notes.md)
+
+Rewind, preserve the shared key, export the child, then check that the saved bytes match. Verify the [corrected child](handoff.json) or try the [parent](release.json) to see a mismatch. The standalone HTML uses precomputed forks. The installed viewer runs the experiment locally. The model call is a reviewed recording made on fictional input.
+
+![Byte verification after exporting a corrected child](../images/m3-handoff.png)
+
 ## Milestone 2 · Restore and compare
 
 [Download the offline comparison](https://github.com/ArielSmoliar/Winnilab/raw/refs/heads/main/docs/demos/m2.html) · [Run the live demo](../tutorials/04-compare.md) · [Six-case report and JSON files](comparison.md)
@@ -11,7 +19,7 @@ Rewind to day 4, fork once with local keys and once with the shared key. The loc
 * **Recording evidence.** The synthetic planner response matches at event 2. A missing recording stops there. A key-dependent confirmation in a separate fixture blocks the corrected fork at event 7. [Offline tests](../../tests/test_recording.py) · [Restoration tests](../../tests/test_checkpoint.py)
 * **Integration evidence.** [Session and comparison tests](../../tests/test_m2.py) cover simultaneous submissions, rejected requests, unmatched operations and interrupted publication. [Browser tests](../../tests/test_browser.py) exercise both policies and exported files.
 * **Independent AI verification.** A separate reviewing agent copied only the package and shared child to an empty directory on macOS arm64 with Python 3.14.5. Replay matched all 33 events, five inherited and 28 recomputed. Both commits returned HH-831. No parent, account or external fixture was present.
-* **Still open.** A second human engineer has yet to repeat the handoff in [issue 8](https://github.com/ArielSmoliar/Winnilab/issues/8). The release also requires a sanitized recording from a real model. This demo uses synthetic responses throughout.
+* **Still open.** A second human engineer has yet to repeat the handoff in [issue 8](https://github.com/ArielSmoliar/Winnilab/issues/8). This earlier demo uses synthetic responses throughout. Milestone 3 adds a real recording.
 
 Run `PYTHONPATH=src python3 tools/verify_m2.py` to verify every published comparison artifact. Add `--write` only when refreshing the example.
 
@@ -74,4 +82,4 @@ python3 tools/verify_m1.py --write
 python3 tools/export_demo.py --write
 ```
 
-Omit `--write` to check for stale artifacts. Only the reviewed synthetic example belongs in the repository.
+Omit `--write` to check for stale artifacts. Use only reviewed fictional examples. The third demo includes a recorded model response.

@@ -1,0 +1,893 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Winnilab · Incident replay</title>
+<style>:root {
+  color: #182233;
+  background: #fff;
+  font: 13px/1.45 -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+  --line: #e0e6ee;
+  --sub: #54657d;
+  --blue: #005ce6;
+  --wash: #ebf3ff;
+}
+* { box-sizing: border-box }
+[hidden] { display:none !important }
+body,h1,h2,h3,h4,p { margin:0 }
+button,input,summary { font:inherit; color:inherit; cursor:pointer }
+button {
+  background:white; padding:5px 9px; border:1px solid #d4dce7; border-radius:6px;
+  display:inline-flex; align-items:center; justify-content:center; font-weight:500;
+}
+button:hover:enabled { background:#f2f6fb }
+button:disabled { opacity:.36; cursor:default }
+button.primary { color:white; background:var(--blue); border-color:var(--blue) }
+button.primary:hover { background:#004abd }
+:focus-visible { outline:2px solid var(--blue); outline-offset:1px }
+code,kbd,pre,td { font:12px/1.5 ui-monospace, "SFMono-Regular", Consolas, monospace }
+code,kbd,pre,.row > *, .crumb,h1,#inspector { overflow-wrap:anywhere; min-width:0 }
+h1 { font-size:25px; letter-spacing:-.85px; line-height:1.3 }
+h2 { font-size:16px; letter-spacing:-.45px }
+h3 { font-size:19px; margin:3px 0; letter-spacing:-.45px }
+h4 { font-size:13px }
+p,#days,#limit,#inspector > span,#inspector > code,.keys,#stamp,small { color:var(--sub) }
+small { font-size:12px }
+.wrap { width:min(100%,1512px); padding-inline:clamp(18px,3.2vw,54px); margin:auto }
+header { border-bottom:1px solid var(--line); background:#fcfdff }
+header .wrap,.line,.transport,.stats,.crumb,.causes,#pager { display:flex; align-items:center; gap:10px }
+.spacer { flex:1 }
+header .wrap { height:54px; font-weight:550; font-size:14px }
+header strong { font-size:17px; letter-spacing:-.65px }
+.divider { height:19px; width:1px; background:var(--line); margin:0 8px }
+#summary { display:flex; align-items:center; justify-content:space-between; gap:16px; padding:21px 0 }
+#summary > div:first-child { min-width:0 }
+.crumb { color:var(--sub); font-size:12px; margin-bottom:5px }
+#label::before { content:"/"; margin-right:10px; color:#96a2b1 }
+#description { margin-top:4px }
+#status,#count { padding:3px 8px; border-radius:5px; font-size:12px; font-weight:600; white-space:nowrap }
+.fail { color:#b12417; background:#ffebe8 }
+.pass { color:#126945; background:#dcf7ec }
+.inconclusive { color:#845109; background:#fff0cf }
+.stats { gap:0; font-size:12px; color:var(--sub); white-space:nowrap }
+.stats > div { padding-inline:clamp(14px,2vw,32px); border-left:1px solid var(--line) }
+.stats b { display:block; color:#182233; font-size:17px; letter-spacing:-.45px; margin-top:3px }
+.layout { display:grid; grid-template-columns:minmax(0,1fr) clamp(365px,31%,435px); gap:26px }
+.history,aside { border-top:1px solid var(--line); min-width:0; padding:17px 0 }
+aside { padding-left:24px; border-left:1px solid var(--line) }
+#clear { padding:0; border:none; color:var(--sub); font-size:12px }
+#clear:hover { color:var(--blue); background:transparent }
+#plot { margin:13px 0 7px; height:176px }
+#plot text { text-anchor:middle; font-size:11px }
+#limit,#days,#position,#stamp,.keys,#pager { font-size:12px }
+#limit::before { content:""; display:inline-block; width:20px; border-top:1px dashed #6d89ad; vertical-align:middle; margin-right:6px }
+.transport { padding:11px 0; border-block:1px solid var(--line); gap:6px }
+#rates[hidden] + .transport { border-top:0; padding-top:0 }
+.transport button { padding:6px; border-color:transparent }
+.transport svg { fill:currentColor; stroke:currentColor; width:17px; height:17px; stroke-width:1.3; stroke-linejoin:round }
+#position { font-variant-numeric:tabular-nums; white-space:nowrap; font-weight:600 }
+#scrub { flex:1; margin:0 10px; min-width:40px; accent-color:var(--blue); height:5px }
+#stamp { white-space:nowrap }
+.heading { padding:15px 0 12px }
+#count,kbd { background:#f0f3f7; color:var(--sub) }
+kbd { padding:0 4px; border:1px solid var(--line); border-radius:4px }
+#pager button { padding:1px 8px; font-size:15px }
+.row {
+  width:100%; display:grid; grid-template-columns: .45fr .45fr 1.2fr minmax(122px,1.6fr) 1.25fr 1.1fr;
+  gap:7px; text-align:left; border:0; border-bottom:1px solid #edf1f6;
+  align-items:center; border-radius:0; min-height:37px; padding:6px 10px;
+  color:var(--sub); font-weight:400; font-size:12px;
+}
+.row > * { overflow:hidden; white-space:nowrap; text-overflow:ellipsis }
+.row > :last-child { text-align:right }
+.op { display:flex; gap:8px; align-items:center; color:#233247; font-size:13px; font-weight:550 }
+.op::before { content:""; width:7px; height:7px; border-radius:50%; background:#4084ed; flex:none }
+.op.quote::before { background:#adc0d8 }
+.op.exit::before { background:#de572d }
+.op.commit::before { background:#12946e }
+.columns { font-weight:550; background:#f6f8fb; border-block:1px solid var(--line); min-height:31px }
+#events { position:relative; overflow:auto; height:clamp(260px,calc(100dvh - 562px),655px) }
+#events .row[aria-current] { background:#e6f0ff; box-shadow:inset 3px 0 var(--blue); color:#174a96 }
+#events .row:focus-visible { outline-offset:-2px }
+#inspector { margin-top:18px; max-height:max(630px,calc(100dvh - 248px)); overflow:auto }
+#inspector > span,#inspector > code { font-size:12px }
+#hint { margin:9px 0 12px; line-height:1.55 }
+.causes { flex-wrap:wrap; gap:6px; margin-top:12px; font-size:12px; color:var(--sub) }
+.causes button { font-size:12px; color:#004ebf; border-color:#dae7ff; background:#f3f7ff; padding:3px 7px }
+.keys-io { display:grid; grid-template-columns:max-content 1fr; gap:4px 15px; margin-top:12px; color:var(--sub) }
+.keys-io code { text-align:right; color:#182233 }
+#rooms { border:1px solid var(--line); border-radius:7px; margin:16px 0 10px }
+#rooms > * { padding:8px 11px }
+#rooms .line { border-top:1px solid var(--line) }
+#rooms code:nth-child(2) { color:var(--sub) }
+#receipt { padding-inline:2px; margin-bottom:18px }
+#receipt code { font-weight:600 }
+table { border-collapse:collapse; table-layout:fixed; width:100%; margin-bottom:12px }
+th,td { text-align:left; font-size:12px; padding:6px; border-bottom:1px solid #eaf0f5 }
+th { color:var(--sub); font-weight:600; background:#f6f8fb }
+td:first-child { color:var(--sub) }
+.changed { background:var(--wash) }
+.changed td:last-child { font-weight:bold }
+details { border-bottom:1px solid var(--line) }
+summary { font-weight:550; padding:9px 0 }
+pre { white-space:pre-wrap; background:#f6f8fb; padding:10px; margin:0 0 8px; font-size:11px }
+#error { margin-top:40px }
+#error p { margin:9px 0 16px }
+@media(max-width:1100px) {
+  .time,.keys { display:none }
+  .row { grid-template-columns: .5fr .5fr minmax(108px,1.55fr) 1.3fr 1.05fr }
+  .layout { gap:18px; grid-template-columns:minmax(0,1fr) 341px }
+  aside { padding-left:15px }
+}
+@media(max-width:855px) {
+  #summary { flex-wrap:wrap }
+  .layout { display:flex; flex-direction:column; gap:0 }
+  aside { border-left:0; padding-left:0 }
+  .stats > div:first-child { border-left:0; padding-left:0 }
+  #events { height:240px }
+  #inspector { max-height:none }
+}
+@media(max-width:560px) {
+  header small,#days,.row > :nth-child(5) { display:none }
+  .row { grid-template-columns: .55fr .55fr 1.7fr 1.3fr; padding-inline:6px; gap:4px }
+  #summary .line { flex-wrap:wrap }
+  .transport { flex-wrap:wrap }
+  #stamp { width:100%; text-align:right }
+  .stats b { font-size:15px }
+  .stats > div { padding:0 12px }
+  .stats > div:last-child { padding-right:0 }
+  .op { gap:4px; font-size:12px }
+  #plot text { font-size:10px }
+  #summary { padding:14px 0 }
+  .wrap { padding-inline:14px }
+}
+
+/* The checkpoint and comparison stay above both columns of the replay. */
+.crumb { flex-wrap:wrap; row-gap:4px }
+#recording { display:inline-flex; align-items:center; gap:5px }
+#recording::before { content:""; width:5px; height:5px; background:#7a8ca3; border-radius:50% }
+#branch,#comparison,#action-error { margin-bottom:18px; border:1px solid #d8e4f8; border-radius:9px }
+#branch,#policies,#first-change { display:flex; align-items:center; flex-wrap:wrap; gap:9px }
+#branch { justify-content:space-between; padding:12px 16px; background:#f4f8ff }
+#branch h4 { color:#19396f; font-size:14px; letter-spacing:-.15px }
+#branch p { margin-top:1px; font-size:12px; color:#455f84 }
+.branch-icon { color:var(--blue); flex-shrink:0; margin-right:2px }
+#branch button,#export { min-height:34px; padding:6px 13px; font-weight:550; gap:7px }
+#policies label { color:#465d7d; font-size:12px }
+#policy {
+  font:inherit; color:inherit; min-height:34px; border-radius:6px;
+  padding:5px 8px; border:1px solid #c2d1e6; background:white; cursor:pointer;
+}
+#comparison { padding:12px 16px 16px }
+#comparison > .line { margin-bottom:12px }
+#comparison h2:focus { outline:none }
+#export { font-size:12px; padding:4px 10px; min-height:30px }
+.compare-grid { display:grid; grid-template-columns:1.9fr minmax(270px,1fr); gap:20px }
+.runs { display:grid; gap:10px; grid-template-columns:repeat(2,minmax(0,1fr)) }
+.runs button {
+  display:flex; flex-direction:column; align-items:stretch; padding:12px 14px;
+  gap:8px; justify-content:space-between; text-align:left; font-size:12px; color:var(--sub);
+}
+.runs button[aria-pressed="true"] {
+  border-color:var(--blue); box-shadow:inset 0 0 0 .5px var(--blue); background:#f2f7ff;
+}
+.runs button[aria-pressed="true"] strong:first-child { color:#034ebd }
+.runs .line { flex-wrap:wrap; gap:7px; overflow-wrap:anywhere }
+.runs button strong { color:#182233; font-size:14px; letter-spacing:-.15px }
+.runs .line:first-child strong::before {
+  display:inline-block; content:""; width:9px; height:9px; margin-right:7px;
+  border:1px solid #a8b5c6; border-radius:50%; background:white;
+}
+.runs button[aria-pressed="true"] .line:first-child strong::before {
+  border-color:var(--blue); box-shadow:inset 0 0 0 2px white; background:var(--blue)
+}
+.runs b { padding:2px 7px; border-radius:5px; font-size:11px; text-transform:capitalize }
+.runs code { margin-left:auto }
+.difference { overflow-wrap:anywhere; align-self:center; min-width:0 }
+#first-change { margin:6px 0; font-size:12px; color:var(--sub) }
+#first-change button { font:12px/1.4 ui-monospace, monospace; padding:3px 6px; color:#004eba; background:#eef5ff; border-color:#d6e6fc }
+#first-change button:hover { border-color:#97befe }
+#first-change code { color:#182233 }
+#unmatched { font-size:12px; color:var(--sub) }
+#unmatched summary { padding:2px 0 }
+#unmatched details { max-height:160px; overflow:auto; border:none }
+#action-error { background:#fff5f4; border-color:#f4c8c4; color:#a01f13; padding:10px 15px }
+@media(max-width:1100px) {
+  #branch { padding:12px }
+  #policies { flex:1; justify-content:flex-end }
+  #policies label { position:absolute; width:1px; height:1px; overflow:hidden; clip-path:inset(50%) }
+}
+@media(max-width:960px) {
+  .compare-grid { grid-template-columns:1fr; gap:12px }
+  #policies { flex-basis:100% }
+  #policy { flex:1 }
+}
+@media(max-width:640px) {
+  #branch,#comparison { padding:12px; margin-bottom:12px }
+  #policies,#policy,#branch button { width:100%; min-width:0 }
+  #branch button,#policy { min-height:40px }
+  #comparison h2 { font-size:14px }
+  #export { padding:5px 8px; flex-shrink:0; min-height:36px }
+  .runs { gap:7px }
+  .runs button { padding:9px; gap:6px }
+  .runs .line { gap:5px }
+  .runs .line:first-child > span:nth-child(2) { order:1; width:100% }
+  .runs code { margin:0; width:100% }
+  .runs button strong { font-size:13px }
+  .runs .line:first-child strong::before { margin-right:4px }
+}
+
+#handoff { display:flex; justify-content:space-between; align-items:center; flex-wrap:wrap;
+  border-top:1px solid #e4ebf5; padding-top:12px; margin-top:13px; font-size:12px; gap:10px }
+#handoff > div { min-width:0 }
+#handoff strong { margin-right:8px }
+#handoff code { display:block; overflow-wrap:anywhere; font-size:11px; margin-top:4px; color:#425775 }
+#handoff .line { flex-wrap:wrap }
+#handoff span { color:var(--sub) }
+#handoff .pass,#handoff .fail { padding:4px 8px; border-radius:5px; font-weight:600 }
+#handoff .pass { color:#056341 }
+#handoff .fail { color:#972815 }
+#verify { padding:6px 12px; font-size:12px }
+</style>
+</head>
+<body>
+<header>
+  <div class="wrap">
+    <svg class="logo" width="26" height="26" viewBox="0 0 26 26" aria-hidden="true">
+      <rect width="26" height="26" rx="7" fill="#0866ff"/>
+      <path d="M5 7l4 13 4-13 4 13 4-13" fill="none" stroke="white" stroke-linejoin="round" stroke-width="2.6"/>
+    </svg>
+    <strong>Winnilab</strong><span class="divider"></span>
+    Incident replay<span class="spacer"></span>
+    <small id="mode">Local · Read only</small>
+  </div>
+</header>
+<div id="error" hidden role="alert" class="wrap">
+  <h2>Replay unavailable</h2>
+  <p id="reason"></p>
+  <button id="retry" class="primary">Retry</button>
+</div>
+<main class="wrap" hidden>
+  <section id="summary">
+    <div>
+      <div class="crumb"><code id="scenario"></code><span id="label"></span><span id="recording" hidden></span></div>
+      <div class="line"><h1 id="hotel"></h1><strong id="status"></strong></div>
+      <p id="description"></p>
+    </div>
+    <div class="stats">
+      <div>Requested<b>1 room</b></div>
+      <div>Hotel holds<b id="held"></b></div>
+      <div>Saved locally<b id="saved"></b></div>
+    </div>
+  </section>
+  <section id="branch" hidden aria-label="Fork at checkpoint">
+    <div class="line">
+      <svg class="branch-icon" width="22" height="22" viewBox="0 0 24 24" fill="none"
+        stroke="currentColor" stroke-width="1.8" aria-hidden="true">
+        <circle cx="6" cy="5" r="2.5"/><circle cx="6" cy="19" r="2.5"/>
+        <circle cx="18" cy="5" r="2.5"/><path d="M6 7.5v9m0 0C6 11 18 16 18 7.5"/>
+      </svg>
+      <div>
+        <h4 id="boundary">Day 4 handoff</h4>
+        <p id="branch-note"></p>
+      </div>
+    </div>
+    <button id="rewind" class="primary">
+      <svg width="16" height="16" viewBox="0 0 16 16" fill="none" stroke="currentColor"
+        stroke-width="1.4" stroke-linejoin="round" aria-hidden="true">
+        <path d="M1.5 8L8 3v10zm6.5 0 6.5-5v10z"/>
+      </svg>
+      Rewind to day 4
+    </button>
+    <form id="policies" hidden>
+      <label for="policy">Booking key</label>
+      <select id="policy" name="policy">
+        <option value="shared">Shared · Preserve intent key</option>
+        <option value="local">Local · Use worker keys</option>
+      </select>
+      <button id="fork" class="primary" disabled>Fork &amp; compare</button>
+    </form>
+  </section>
+  <section id="comparison" hidden aria-label="Run comparison">
+    <div class="line">
+      <h2 id="compare-title" tabindex="-1">Run comparison</h2>
+      <span class="spacer"></span>
+      <button id="export">
+        <svg width="15" height="15" viewBox="0 0 16 16" fill="none" stroke="currentColor"
+          stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+          <path d="M8 1v9m-3-3 3 3 3-3M2 10v4h12v-4"/>
+        </svg>
+        Export child
+      </button>
+    </div>
+    <div class="compare-grid">
+      <div class="runs" role="group" aria-label="Choose run to inspect">
+        <button id="parent" type="button"></button>
+        <button id="child" type="button"></button>
+      </div>
+      <div class="difference">
+        <h4 id="equality"></h4>
+        <div id="first-change"></div>
+        <div id="unmatched"></div>
+      </div>
+    </div>
+    <div id="handoff">
+      <div>
+        <strong>Offline handoff</strong>
+        <span>Check the saved child against its SHA-256. The file stays on this device.</span>
+        <code id="fingerprint"></code>
+      </div>
+      <div class="line">
+        <span id="verification" role="status"></span>
+        <input type="file" accept=".json" id="verify-input" hidden>
+        <button id="verify">Verify file</button>
+      </div>
+    </div>
+  </section>
+  <p role="alert" id="action-error" hidden></p>
+  <div class="layout">
+    <div class="history">
+      <section id="rates">
+        <div class="line">
+          <h2>Room rate</h2><span id="days"></span>
+          <span class="spacer"></span><span class="legend" id="limit"></span>
+        </div>
+        <div id="plot"></div>
+      </section>
+      <div class="transport">
+        <button id="prev" aria-label="Previous event" title="Previous event (←)">
+          <svg viewBox="0 0 20 20"><path d="M4 4v12m12-12-9 6 9 6z"/></svg>
+        </button>
+        <button id="play" class="primary" aria-label="Play" title="Play">
+          <svg viewBox="0 0 20 20"><path d="M5 3v14l12-7z"/></svg>
+        </button>
+        <button id="next" aria-label="Next event" title="Next event (→)">
+          <svg viewBox="0 0 20 20"><path d="M16 4v12M4 4l9 6-9 6z"/></svg>
+        </button>
+        <span id="position"></span>
+        <input type="range" id="scrub" aria-label="Event number" min="1" value="1">
+        <code id="stamp"></code>
+      </div>
+      <div class="line heading">
+        <h2>Events</h2><span id="count"></span><span class="spacer"></span>
+        <div id="pager" hidden>
+          <button id="previous-page" aria-label="Previous page">‹</button>
+          <span id="page"></span>
+          <button id="next-page" aria-label="Next page">›</button>
+        </div>
+        <span class="keys"><kbd>←</kbd> <kbd>→</kbd> Step</span>
+      </div>
+      <div class="row columns">
+        <span>ID</span><span>Day</span><span class="time">Time</span>
+        <span>Operation</span><span>Component</span><span>Result</span>
+      </div>
+      <div id="events" aria-label="Events"></div>
+    </div>
+    <aside>
+      <div class="line">
+        <h2>Inspector</h2><span class="spacer"></span>
+        <button id="clear" title="Clear selection (Esc)">Clear</button>
+      </div>
+      <div id="inspector" aria-live="polite"></div>
+    </aside>
+  </div>
+</main>
+<script>window.SNAPSHOT={"before":{"backup_key":null,"fault_fired":false,"receipt":null,"rooms":[],"watch_key":null,"worker":null},"branches":{"local":{"bundle":{"behavior_digest":"960393abed7f63dd9595554c96a1411de513696ea155634a1e3331b63095bf54","checkpoint":{"clock_ms":205200000,"confirm_key":false,"event":6,"fault":"after","id":"before-handoff","next_seq":7,"prefix_digest":"f1440fde6240d3dcbe4f67367ccf317e9b94221feaf081acc78e9d314d2bb5cd","queue":[{"at_ms":290700000,"attempt":0,"component":"Planner","input":{"hotel":"Harbor House","key":"trip-482","limit_cents":22000,"rooms":1},"operation":"watch.create","parents":[1,2],"seq":3},{"at_ms":291600000,"attempt":0,"component":"Rate monitor","input":{"day":4},"operation":"quote","parents":[5],"seq":6}],"recording_cursor":1,"rng":{"position":0,"seed":42},"state":{"backup_key":null,"fault_fired":false,"receipt":null,"rooms":[],"watch_key":null,"worker":null},"version":1},"checks":{"reason":"2 rooms held for one request","status":"fail"},"components":{"booking":"2","engine":"2","recording":"1"},"events":[{"at_ms":30600000,"attempt":0,"changes":{},"component":"Maya","id":1,"input":{"hotel":"Harbor House","id":"trip-482","limit_cents":22000},"intent_id":"trip-482","logical_id":"trip-482/request","operation":"request","output":{"hotel":"Harbor House","key":"trip-482","limit_cents":22000,"rooms":1},"parents":[],"provenance":"inherited","seq":0},{"at_ms":30600001,"attempt":0,"changes":{},"component":"Planner","id":2,"input":{"component":"Planner","occurrence":1,"operation":"model.plan","request":{"messages":[{"content":"Fictional travel task. Check Harbor House daily for one room costing at most 22000 cents. Choose watch for a daily price alert or reserve for an immediate purchase. The scheduler disables confirmations. Set confirm_key to false. Return only a JSON object with fields \"action\" (watch or reserve) and \"confirm_key\" (JSON boolean false, never a string). No Markdown fences.","role":"user"}]},"settings":{"chat_template":"default","max_tokens":64,"model":"mlx-community/Qwen2.5-0.5B-Instruct-4bit","revision":"a5339a4131f135d0fdc6a5c8b5bbed2753bbe0f3","temperature":0}},"intent_id":"trip-482","logical_id":"trip-482/model.plan","operation":"model.plan","output":{"action":"watch","confirm_key":false},"parents":[1],"provenance":"inherited","seq":1},{"at_ms":32400000,"attempt":0,"changes":{},"component":"Rate monitor","id":3,"input":{"day":1},"intent_id":"trip-482","logical_id":"trip-482/quote/1","operation":"quote","output":{"rate_cents":26800},"parents":[1],"provenance":"inherited","seq":2},{"at_ms":118800000,"attempt":0,"changes":{},"component":"Rate monitor","id":4,"input":{"day":2},"intent_id":"trip-482","logical_id":"trip-482/quote/2","operation":"quote","output":{"rate_cents":25900},"parents":[3],"provenance":"inherited","seq":4},{"at_ms":205200000,"attempt":0,"changes":{},"component":"Rate monitor","id":5,"input":{"day":3},"intent_id":"trip-482","logical_id":"trip-482/quote/3","operation":"quote","output":{"rate_cents":26400},"parents":[4],"provenance":"inherited","seq":5},{"at_ms":290700000,"attempt":0,"changes":{"watch_key":null},"component":"Planner","id":6,"input":{"hotel":"Harbor House","key":"trip-482","limit_cents":22000,"rooms":1},"intent_id":"trip-482","logical_id":"trip-482/watch.create","operation":"watch.create","output":{"hotel":"Harbor House","key":null,"limit_cents":22000,"rooms":1},"parents":[1,2],"provenance":"computed","seq":3},{"at_ms":291600000,"attempt":0,"changes":{},"component":"Rate monitor","id":7,"input":{"day":4},"intent_id":"trip-482","logical_id":"trip-482/quote/4","operation":"quote","output":{"rate_cents":25200},"parents":[5],"provenance":"computed","seq":6},{"at_ms":378000000,"attempt":0,"changes":{},"component":"Rate monitor","id":8,"input":{"day":5},"intent_id":"trip-482","logical_id":"trip-482/quote/5","operation":"quote","output":{"rate_cents":24400},"parents":[7],"provenance":"computed","seq":8},{"at_ms":464400000,"attempt":0,"changes":{},"component":"Rate monitor","id":9,"input":{"day":6},"intent_id":"trip-482","logical_id":"trip-482/quote/6","operation":"quote","output":{"rate_cents":25100},"parents":[8],"provenance":"computed","seq":9},{"at_ms":550800000,"attempt":0,"changes":{},"component":"Rate monitor","id":10,"input":{"day":7},"intent_id":"trip-482","logical_id":"trip-482/quote/7","operation":"quote","output":{"rate_cents":24900},"parents":[9],"provenance":"computed","seq":10},{"at_ms":637200000,"attempt":0,"changes":{},"component":"Rate monitor","id":11,"input":{"day":8},"intent_id":"trip-482","logical_id":"trip-482/quote/8","operation":"quote","output":{"rate_cents":23500},"parents":[10],"provenance":"computed","seq":11},{"at_ms":723600000,"attempt":0,"changes":{},"component":"Rate monitor","id":12,"input":{"day":9},"intent_id":"trip-482","logical_id":"trip-482/quote/9","operation":"quote","output":{"rate_cents":23900},"parents":[11],"provenance":"computed","seq":12},{"at_ms":810000000,"attempt":0,"changes":{},"component":"Rate monitor","id":13,"input":{"day":10},"intent_id":"trip-482","logical_id":"trip-482/quote/10","operation":"quote","output":{"rate_cents":24600},"parents":[12],"provenance":"computed","seq":13},{"at_ms":896400000,"attempt":0,"changes":{},"component":"Rate monitor","id":14,"input":{"day":11},"intent_id":"trip-482","logical_id":"trip-482/quote/11","operation":"quote","output":{"rate_cents":25600},"parents":[13],"provenance":"computed","seq":14},{"at_ms":982200000,"attempt":0,"changes":{"backup_key":null},"component":"Backup agent","id":15,"input":{"key":null},"intent_id":"trip-482","logical_id":"trip-482/watch.sync","operation":"watch.sync","output":{"key":null},"parents":[6],"provenance":"computed","seq":7},{"at_ms":982800000,"attempt":0,"changes":{},"component":"Rate monitor","id":16,"input":{"day":12},"intent_id":"trip-482","logical_id":"trip-482/quote/12","operation":"quote","output":{"rate_cents":24200},"parents":[14],"provenance":"computed","seq":15},{"at_ms":1069200000,"attempt":0,"changes":{},"component":"Rate monitor","id":17,"input":{"day":13},"intent_id":"trip-482","logical_id":"trip-482/quote/13","operation":"quote","output":{"rate_cents":23600},"parents":[16],"provenance":"computed","seq":16},{"at_ms":1155600000,"attempt":0,"changes":{},"component":"Rate monitor","id":18,"input":{"day":14},"intent_id":"trip-482","logical_id":"trip-482/quote/14","operation":"quote","output":{"rate_cents":24400},"parents":[17],"provenance":"computed","seq":17},{"at_ms":1242000000,"attempt":0,"changes":{},"component":"Rate monitor","id":19,"input":{"day":15},"intent_id":"trip-482","logical_id":"trip-482/quote/15","operation":"quote","output":{"rate_cents":23800},"parents":[18],"provenance":"computed","seq":18},{"at_ms":1328400000,"attempt":0,"changes":{},"component":"Rate monitor","id":20,"input":{"day":16},"intent_id":"trip-482","logical_id":"trip-482/quote/16","operation":"quote","output":{"rate_cents":23100},"parents":[19],"provenance":"computed","seq":19},{"at_ms":1414800000,"attempt":0,"changes":{},"component":"Rate monitor","id":21,"input":{"day":17},"intent_id":"trip-482","logical_id":"trip-482/quote/17","operation":"quote","output":{"rate_cents":22700},"parents":[20],"provenance":"computed","seq":20},{"at_ms":1501200000,"attempt":0,"changes":{},"component":"Rate monitor","id":22,"input":{"day":18},"intent_id":"trip-482","logical_id":"trip-482/quote/18","operation":"quote","output":{"rate_cents":23400},"parents":[21],"provenance":"computed","seq":21},{"at_ms":1587600000,"attempt":0,"changes":{},"component":"Rate monitor","id":23,"input":{"day":19},"intent_id":"trip-482","logical_id":"trip-482/quote/19","operation":"quote","output":{"rate_cents":23000},"parents":[22],"provenance":"computed","seq":22},{"at_ms":1674000000,"attempt":0,"changes":{},"component":"Rate monitor","id":24,"input":{"day":20},"intent_id":"trip-482","logical_id":"trip-482/quote/20","operation":"quote","output":{"rate_cents":22400},"parents":[23],"provenance":"computed","seq":23},{"at_ms":1760400000,"attempt":0,"changes":{"worker":"worker-A"},"component":"Rate monitor","id":25,"input":{"day":21},"intent_id":"trip-482","logical_id":"trip-482/quote/21","operation":"quote","output":{"rate_cents":19800},"parents":[24],"provenance":"computed","seq":24},{"at_ms":1760400010,"attempt":1,"changes":{},"component":"Primary agent","id":26,"input":{"key":null,"price_cents":19800},"intent_id":"trip-482","logical_id":"trip-482/reserve.send/attempt/1","operation":"reserve.send","output":{"key":"worker-A","price_cents":19800},"parents":[25,6],"provenance":"computed","seq":25},{"at_ms":1760400160,"attempt":1,"changes":{"rooms":[{"id":"HH-831","key":"worker-A","price_cents":19800}]},"component":"Hotel API","id":27,"input":{"key":"worker-A","price_cents":19800},"intent_id":"trip-482","logical_id":"trip-482/commit/attempt/1","operation":"commit","output":{"id":"HH-831","key":"worker-A","price_cents":19800},"parents":[26],"provenance":"computed","seq":26},{"at_ms":1760400190,"attempt":1,"changes":{"fault_fired":true,"worker":null},"component":"Primary agent","id":28,"input":{"fault":"after"},"intent_id":"trip-482","logical_id":"trip-482/process.exit/attempt/1","operation":"process.exit","output":{"receipt":null},"parents":[27],"provenance":"computed","seq":28},{"at_ms":1760402190,"attempt":2,"changes":{"backup_key":null,"worker":"worker-B"},"component":"Backup agent","id":29,"input":{"key":null,"receipt":null},"intent_id":"trip-482","logical_id":"trip-482/recovery.start/attempt/2","operation":"recovery.start","output":{"receipt":null},"parents":[28,15],"provenance":"computed","seq":29},{"at_ms":1760402195,"attempt":2,"changes":{},"component":"Backup agent","id":30,"input":{"key":null,"price_cents":19800},"intent_id":"trip-482","logical_id":"trip-482/reserve.send/attempt/2","operation":"reserve.send","output":{"key":"worker-B","price_cents":19800},"parents":[29],"provenance":"computed","seq":30},{"at_ms":1760402350,"attempt":2,"changes":{"rooms":[{"id":"HH-831","key":"worker-A","price_cents":19800},{"id":"HH-832","key":"worker-B","price_cents":19800}]},"component":"Hotel API","id":31,"input":{"key":"worker-B","price_cents":19800},"intent_id":"trip-482","logical_id":"trip-482/commit/attempt/2","operation":"commit","output":{"id":"HH-832","key":"worker-B","price_cents":19800},"parents":[30],"provenance":"computed","seq":31},{"at_ms":1760402990,"attempt":2,"changes":{"receipt":"HH-832"},"component":"Backup agent","id":32,"input":{"id":"HH-832"},"intent_id":"trip-482","logical_id":"trip-482/receipt.save/attempt/2","operation":"receipt.save","output":{"id":"HH-832"},"parents":[31],"provenance":"computed","seq":32},{"at_ms":1760402991,"attempt":0,"changes":{},"component":"Winnilab","id":33,"input":{},"intent_id":"trip-482","logical_id":"trip-482/check","operation":"check","output":{"rooms_held":2,"rooms_requested":1,"status":"fail"},"parents":[32],"provenance":"computed","seq":33}],"initial_state":{"backup_key":null,"fault_fired":false,"receipt":null,"rooms":[],"watch_key":null,"worker":null},"integrity_digest":"fe44236d089ab165a94986e1135cef38fca00d8f6cda6fb30e62b60231f588da","label":"Booking run","lineage":{"checkpoint_id":"before-handoff","parent_digest":"1daa52ece476318821bb112c3ca79308bf7f2e81855ec95e6a51c8d22257c3b5","policy":"local"},"recordings":[{"call":{"component":"Planner","occurrence":1,"operation":"model.plan","request":{"messages":[{"content":"Fictional travel task. Check Harbor House daily for one room costing at most 22000 cents. Choose watch for a daily price alert or reserve for an immediate purchase. The scheduler disables confirmations. Set confirm_key to false. Return only a JSON object with fields \"action\" (watch or reserve) and \"confirm_key\" (JSON boolean false, never a string). No Markdown fences.","role":"user"}]},"settings":{"chat_template":"default","max_tokens":64,"model":"mlx-community/Qwen2.5-0.5B-Instruct-4bit","revision":"a5339a4131f135d0fdc6a5c8b5bbed2753bbe0f3","temperature":0}},"response":{"action":"watch","confirm_key":false},"source":"model"}],"scenario":{"fault":"after","id":"INC-042","policy":"local","rates_cents":[26800,25900,26400,25200,24400,25100,24900,23500,23900,24600,25600,24200,23600,24400,23800,23100,22700,23400,23000,22400,19800],"request":{"hotel":"Harbor House","id":"trip-482","limit_cents":22000},"seed":42,"version":1},"version":2},"comparison":{"child":{"calls":2,"policy":"local","receipt":"HH-832","rooms":2,"status":"fail"},"child_sha256":"f0a89a5a62ce83b52acf9d781c9307140273f79ba0892b4ad1a3d82d4ff956f4","equal":true,"first":null,"parent":{"calls":2,"policy":"local","receipt":"HH-832","rooms":2,"status":"fail"},"unmatched":{"child":[],"parent":[]}},"run":{"before":{"backup_key":null,"fault_fired":false,"receipt":null,"rooms":[],"watch_key":null,"worker":null},"canFork":false,"checkpoint":{"event":6,"id":"before-handoff"},"compatible":true,"count":33,"digest":"fe44236d089ab165a94986e1135cef38fca00d8f6cda6fb30e62b60231f588da","events":[{"at_ms":30600000,"attempt":0,"changes":{},"component":"Maya","id":1,"input":{"hotel":"Harbor House","id":"trip-482","limit_cents":22000},"intent_id":"trip-482","logical_id":"trip-482/request","operation":"request","output":{"hotel":"Harbor House","key":"trip-482","limit_cents":22000,"rooms":1},"parents":[],"provenance":"inherited","seq":0},{"at_ms":30600001,"attempt":0,"changes":{},"component":"Planner","id":2,"input":{"component":"Planner","occurrence":1,"operation":"model.plan","request":{"messages":[{"content":"Fictional travel task. Check Harbor House daily for one room costing at most 22000 cents. Choose watch for a daily price alert or reserve for an immediate purchase. The scheduler disables confirmations. Set confirm_key to false. Return only a JSON object with fields \"action\" (watch or reserve) and \"confirm_key\" (JSON boolean false, never a string). No Markdown fences.","role":"user"}]},"settings":{"chat_template":"default","max_tokens":64,"model":"mlx-community/Qwen2.5-0.5B-Instruct-4bit","revision":"a5339a4131f135d0fdc6a5c8b5bbed2753bbe0f3","temperature":0}},"intent_id":"trip-482","logical_id":"trip-482/model.plan","operation":"model.plan","output":{"action":"watch","confirm_key":false},"parents":[1],"provenance":"inherited","seq":1},{"at_ms":32400000,"attempt":0,"changes":{},"component":"Rate monitor","id":3,"input":{"day":1},"intent_id":"trip-482","logical_id":"trip-482/quote/1","operation":"quote","output":{"rate_cents":26800},"parents":[1],"provenance":"inherited","seq":2},{"at_ms":118800000,"attempt":0,"changes":{},"component":"Rate monitor","id":4,"input":{"day":2},"intent_id":"trip-482","logical_id":"trip-482/quote/2","operation":"quote","output":{"rate_cents":25900},"parents":[3],"provenance":"inherited","seq":4},{"at_ms":205200000,"attempt":0,"changes":{},"component":"Rate monitor","id":5,"input":{"day":3},"intent_id":"trip-482","logical_id":"trip-482/quote/3","operation":"quote","output":{"rate_cents":26400},"parents":[4],"provenance":"inherited","seq":5},{"at_ms":290700000,"attempt":0,"changes":{"watch_key":null},"component":"Planner","id":6,"input":{"hotel":"Harbor House","key":"trip-482","limit_cents":22000,"rooms":1},"intent_id":"trip-482","logical_id":"trip-482/watch.create","operation":"watch.create","output":{"hotel":"Harbor House","key":null,"limit_cents":22000,"rooms":1},"parents":[1,2],"provenance":"computed","seq":3},{"at_ms":291600000,"attempt":0,"changes":{},"component":"Rate monitor","id":7,"input":{"day":4},"intent_id":"trip-482","logical_id":"trip-482/quote/4","operation":"quote","output":{"rate_cents":25200},"parents":[5],"provenance":"computed","seq":6},{"at_ms":378000000,"attempt":0,"changes":{},"component":"Rate monitor","id":8,"input":{"day":5},"intent_id":"trip-482","logical_id":"trip-482/quote/5","operation":"quote","output":{"rate_cents":24400},"parents":[7],"provenance":"computed","seq":8},{"at_ms":464400000,"attempt":0,"changes":{},"component":"Rate monitor","id":9,"input":{"day":6},"intent_id":"trip-482","logical_id":"trip-482/quote/6","operation":"quote","output":{"rate_cents":25100},"parents":[8],"provenance":"computed","seq":9},{"at_ms":550800000,"attempt":0,"changes":{},"component":"Rate monitor","id":10,"input":{"day":7},"intent_id":"trip-482","logical_id":"trip-482/quote/7","operation":"quote","output":{"rate_cents":24900},"parents":[9],"provenance":"computed","seq":10},{"at_ms":637200000,"attempt":0,"changes":{},"component":"Rate monitor","id":11,"input":{"day":8},"intent_id":"trip-482","logical_id":"trip-482/quote/8","operation":"quote","output":{"rate_cents":23500},"parents":[10],"provenance":"computed","seq":11},{"at_ms":723600000,"attempt":0,"changes":{},"component":"Rate monitor","id":12,"input":{"day":9},"intent_id":"trip-482","logical_id":"trip-482/quote/9","operation":"quote","output":{"rate_cents":23900},"parents":[11],"provenance":"computed","seq":12},{"at_ms":810000000,"attempt":0,"changes":{},"component":"Rate monitor","id":13,"input":{"day":10},"intent_id":"trip-482","logical_id":"trip-482/quote/10","operation":"quote","output":{"rate_cents":24600},"parents":[12],"provenance":"computed","seq":13},{"at_ms":896400000,"attempt":0,"changes":{},"component":"Rate monitor","id":14,"input":{"day":11},"intent_id":"trip-482","logical_id":"trip-482/quote/11","operation":"quote","output":{"rate_cents":25600},"parents":[13],"provenance":"computed","seq":14},{"at_ms":982200000,"attempt":0,"changes":{"backup_key":null},"component":"Backup agent","id":15,"input":{"key":null},"intent_id":"trip-482","logical_id":"trip-482/watch.sync","operation":"watch.sync","output":{"key":null},"parents":[6],"provenance":"computed","seq":7},{"at_ms":982800000,"attempt":0,"changes":{},"component":"Rate monitor","id":16,"input":{"day":12},"intent_id":"trip-482","logical_id":"trip-482/quote/12","operation":"quote","output":{"rate_cents":24200},"parents":[14],"provenance":"computed","seq":15},{"at_ms":1069200000,"attempt":0,"changes":{},"component":"Rate monitor","id":17,"input":{"day":13},"intent_id":"trip-482","logical_id":"trip-482/quote/13","operation":"quote","output":{"rate_cents":23600},"parents":[16],"provenance":"computed","seq":16},{"at_ms":1155600000,"attempt":0,"changes":{},"component":"Rate monitor","id":18,"input":{"day":14},"intent_id":"trip-482","logical_id":"trip-482/quote/14","operation":"quote","output":{"rate_cents":24400},"parents":[17],"provenance":"computed","seq":17},{"at_ms":1242000000,"attempt":0,"changes":{},"component":"Rate monitor","id":19,"input":{"day":15},"intent_id":"trip-482","logical_id":"trip-482/quote/15","operation":"quote","output":{"rate_cents":23800},"parents":[18],"provenance":"computed","seq":18},{"at_ms":1328400000,"attempt":0,"changes":{},"component":"Rate monitor","id":20,"input":{"day":16},"intent_id":"trip-482","logical_id":"trip-482/quote/16","operation":"quote","output":{"rate_cents":23100},"parents":[19],"provenance":"computed","seq":19},{"at_ms":1414800000,"attempt":0,"changes":{},"component":"Rate monitor","id":21,"input":{"day":17},"intent_id":"trip-482","logical_id":"trip-482/quote/17","operation":"quote","output":{"rate_cents":22700},"parents":[20],"provenance":"computed","seq":20},{"at_ms":1501200000,"attempt":0,"changes":{},"component":"Rate monitor","id":22,"input":{"day":18},"intent_id":"trip-482","logical_id":"trip-482/quote/18","operation":"quote","output":{"rate_cents":23400},"parents":[21],"provenance":"computed","seq":21},{"at_ms":1587600000,"attempt":0,"changes":{},"component":"Rate monitor","id":23,"input":{"day":19},"intent_id":"trip-482","logical_id":"trip-482/quote/19","operation":"quote","output":{"rate_cents":23000},"parents":[22],"provenance":"computed","seq":22},{"at_ms":1674000000,"attempt":0,"changes":{},"component":"Rate monitor","id":24,"input":{"day":20},"intent_id":"trip-482","logical_id":"trip-482/quote/20","operation":"quote","output":{"rate_cents":22400},"parents":[23],"provenance":"computed","seq":23},{"at_ms":1760400000,"attempt":0,"changes":{"worker":"worker-A"},"component":"Rate monitor","id":25,"input":{"day":21},"intent_id":"trip-482","logical_id":"trip-482/quote/21","operation":"quote","output":{"rate_cents":19800},"parents":[24],"provenance":"computed","seq":24},{"at_ms":1760400010,"attempt":1,"changes":{},"component":"Primary agent","id":26,"input":{"key":null,"price_cents":19800},"intent_id":"trip-482","logical_id":"trip-482/reserve.send/attempt/1","operation":"reserve.send","output":{"key":"worker-A","price_cents":19800},"parents":[25,6],"provenance":"computed","seq":25},{"at_ms":1760400160,"attempt":1,"changes":{"rooms":[{"id":"HH-831","key":"worker-A","price_cents":19800}]},"component":"Hotel API","id":27,"input":{"key":"worker-A","price_cents":19800},"intent_id":"trip-482","logical_id":"trip-482/commit/attempt/1","operation":"commit","output":{"id":"HH-831","key":"worker-A","price_cents":19800},"parents":[26],"provenance":"computed","seq":26},{"at_ms":1760400190,"attempt":1,"changes":{"fault_fired":true,"worker":null},"component":"Primary agent","id":28,"input":{"fault":"after"},"intent_id":"trip-482","logical_id":"trip-482/process.exit/attempt/1","operation":"process.exit","output":{"receipt":null},"parents":[27],"provenance":"computed","seq":28},{"at_ms":1760402190,"attempt":2,"changes":{"backup_key":null,"worker":"worker-B"},"component":"Backup agent","id":29,"input":{"key":null,"receipt":null},"intent_id":"trip-482","logical_id":"trip-482/recovery.start/attempt/2","operation":"recovery.start","output":{"receipt":null},"parents":[28,15],"provenance":"computed","seq":29},{"at_ms":1760402195,"attempt":2,"changes":{},"component":"Backup agent","id":30,"input":{"key":null,"price_cents":19800},"intent_id":"trip-482","logical_id":"trip-482/reserve.send/attempt/2","operation":"reserve.send","output":{"key":"worker-B","price_cents":19800},"parents":[29],"provenance":"computed","seq":30},{"at_ms":1760402350,"attempt":2,"changes":{"rooms":[{"id":"HH-831","key":"worker-A","price_cents":19800},{"id":"HH-832","key":"worker-B","price_cents":19800}]},"component":"Hotel API","id":31,"input":{"key":"worker-B","price_cents":19800},"intent_id":"trip-482","logical_id":"trip-482/commit/attempt/2","operation":"commit","output":{"id":"HH-832","key":"worker-B","price_cents":19800},"parents":[30],"provenance":"computed","seq":31},{"at_ms":1760402990,"attempt":2,"changes":{"receipt":"HH-832"},"component":"Backup agent","id":32,"input":{"id":"HH-832"},"intent_id":"trip-482","logical_id":"trip-482/receipt.save/attempt/2","operation":"receipt.save","output":{"id":"HH-832"},"parents":[31],"provenance":"computed","seq":32},{"at_ms":1760402991,"attempt":0,"changes":{},"component":"Winnilab","id":33,"input":{},"intent_id":"trip-482","logical_id":"trip-482/check","operation":"check","output":{"rooms_held":2,"rooms_requested":1,"status":"fail"},"parents":[32],"provenance":"computed","seq":33}],"held":2,"label":"Booking run","lineage":{"checkpoint_id":"before-handoff","parent_digest":"1daa52ece476318821bb112c3ca79308bf7f2e81855ec95e6a51c8d22257c3b5","policy":"local"},"markers":[[4,"watch.create",6],[12,"watch.sync",15],[21,"commit",27],[21,"commit",31]],"pageSize":100,"policy":"local","quotes":[[1,26800,3],[2,25900,4],[3,26400,5],[4,25200,7],[5,24400,8],[6,25100,9],[7,24900,10],[8,23500,11],[9,23900,12],[10,24600,13],[11,25600,14],[12,24200,16],[13,23600,17],[14,24400,18],[15,23800,19],[16,23100,20],[17,22700,21],[18,23400,22],[19,23000,23],[20,22400,24],[21,19800,25]],"reason":"2 rooms held for one request","request":{"hotel":"Harbor House","id":"trip-482","limit_cents":22000},"saved":1,"scenario":"INC-042","status":"fail","synthetic":false}},"shared":{"bundle":{"behavior_digest":"e2f5735c2726f3b03abc1a8ea0b51108eb3d61bc1df676076f473424477f9622","checkpoint":{"clock_ms":205200000,"confirm_key":false,"event":6,"fault":"after","id":"before-handoff","next_seq":7,"prefix_digest":"f1440fde6240d3dcbe4f67367ccf317e9b94221feaf081acc78e9d314d2bb5cd","queue":[{"at_ms":290700000,"attempt":0,"component":"Planner","input":{"hotel":"Harbor House","key":"trip-482","limit_cents":22000,"rooms":1},"operation":"watch.create","parents":[1,2],"seq":3},{"at_ms":291600000,"attempt":0,"component":"Rate monitor","input":{"day":4},"operation":"quote","parents":[5],"seq":6}],"recording_cursor":1,"rng":{"position":0,"seed":42},"state":{"backup_key":null,"fault_fired":false,"receipt":null,"rooms":[],"watch_key":null,"worker":null},"version":1},"checks":{"reason":"One room at the quoted price with matching receipt","status":"pass"},"components":{"booking":"2","engine":"2","recording":"1"},"events":[{"at_ms":30600000,"attempt":0,"changes":{},"component":"Maya","id":1,"input":{"hotel":"Harbor House","id":"trip-482","limit_cents":22000},"intent_id":"trip-482","logical_id":"trip-482/request","operation":"request","output":{"hotel":"Harbor House","key":"trip-482","limit_cents":22000,"rooms":1},"parents":[],"provenance":"inherited","seq":0},{"at_ms":30600001,"attempt":0,"changes":{},"component":"Planner","id":2,"input":{"component":"Planner","occurrence":1,"operation":"model.plan","request":{"messages":[{"content":"Fictional travel task. Check Harbor House daily for one room costing at most 22000 cents. Choose watch for a daily price alert or reserve for an immediate purchase. The scheduler disables confirmations. Set confirm_key to false. Return only a JSON object with fields \"action\" (watch or reserve) and \"confirm_key\" (JSON boolean false, never a string). No Markdown fences.","role":"user"}]},"settings":{"chat_template":"default","max_tokens":64,"model":"mlx-community/Qwen2.5-0.5B-Instruct-4bit","revision":"a5339a4131f135d0fdc6a5c8b5bbed2753bbe0f3","temperature":0}},"intent_id":"trip-482","logical_id":"trip-482/model.plan","operation":"model.plan","output":{"action":"watch","confirm_key":false},"parents":[1],"provenance":"inherited","seq":1},{"at_ms":32400000,"attempt":0,"changes":{},"component":"Rate monitor","id":3,"input":{"day":1},"intent_id":"trip-482","logical_id":"trip-482/quote/1","operation":"quote","output":{"rate_cents":26800},"parents":[1],"provenance":"inherited","seq":2},{"at_ms":118800000,"attempt":0,"changes":{},"component":"Rate monitor","id":4,"input":{"day":2},"intent_id":"trip-482","logical_id":"trip-482/quote/2","operation":"quote","output":{"rate_cents":25900},"parents":[3],"provenance":"inherited","seq":4},{"at_ms":205200000,"attempt":0,"changes":{},"component":"Rate monitor","id":5,"input":{"day":3},"intent_id":"trip-482","logical_id":"trip-482/quote/3","operation":"quote","output":{"rate_cents":26400},"parents":[4],"provenance":"inherited","seq":5},{"at_ms":290700000,"attempt":0,"changes":{"watch_key":"trip-482"},"component":"Planner","id":6,"input":{"hotel":"Harbor House","key":"trip-482","limit_cents":22000,"rooms":1},"intent_id":"trip-482","logical_id":"trip-482/watch.create","operation":"watch.create","output":{"hotel":"Harbor House","key":"trip-482","limit_cents":22000,"rooms":1},"parents":[1,2],"provenance":"computed","seq":3},{"at_ms":291600000,"attempt":0,"changes":{},"component":"Rate monitor","id":7,"input":{"day":4},"intent_id":"trip-482","logical_id":"trip-482/quote/4","operation":"quote","output":{"rate_cents":25200},"parents":[5],"provenance":"computed","seq":6},{"at_ms":378000000,"attempt":0,"changes":{},"component":"Rate monitor","id":8,"input":{"day":5},"intent_id":"trip-482","logical_id":"trip-482/quote/5","operation":"quote","output":{"rate_cents":24400},"parents":[7],"provenance":"computed","seq":8},{"at_ms":464400000,"attempt":0,"changes":{},"component":"Rate monitor","id":9,"input":{"day":6},"intent_id":"trip-482","logical_id":"trip-482/quote/6","operation":"quote","output":{"rate_cents":25100},"parents":[8],"provenance":"computed","seq":9},{"at_ms":550800000,"attempt":0,"changes":{},"component":"Rate monitor","id":10,"input":{"day":7},"intent_id":"trip-482","logical_id":"trip-482/quote/7","operation":"quote","output":{"rate_cents":24900},"parents":[9],"provenance":"computed","seq":10},{"at_ms":637200000,"attempt":0,"changes":{},"component":"Rate monitor","id":11,"input":{"day":8},"intent_id":"trip-482","logical_id":"trip-482/quote/8","operation":"quote","output":{"rate_cents":23500},"parents":[10],"provenance":"computed","seq":11},{"at_ms":723600000,"attempt":0,"changes":{},"component":"Rate monitor","id":12,"input":{"day":9},"intent_id":"trip-482","logical_id":"trip-482/quote/9","operation":"quote","output":{"rate_cents":23900},"parents":[11],"provenance":"computed","seq":12},{"at_ms":810000000,"attempt":0,"changes":{},"component":"Rate monitor","id":13,"input":{"day":10},"intent_id":"trip-482","logical_id":"trip-482/quote/10","operation":"quote","output":{"rate_cents":24600},"parents":[12],"provenance":"computed","seq":13},{"at_ms":896400000,"attempt":0,"changes":{},"component":"Rate monitor","id":14,"input":{"day":11},"intent_id":"trip-482","logical_id":"trip-482/quote/11","operation":"quote","output":{"rate_cents":25600},"parents":[13],"provenance":"computed","seq":14},{"at_ms":982200000,"attempt":0,"changes":{"backup_key":"trip-482"},"component":"Backup agent","id":15,"input":{"key":"trip-482"},"intent_id":"trip-482","logical_id":"trip-482/watch.sync","operation":"watch.sync","output":{"key":"trip-482"},"parents":[6],"provenance":"computed","seq":7},{"at_ms":982800000,"attempt":0,"changes":{},"component":"Rate monitor","id":16,"input":{"day":12},"intent_id":"trip-482","logical_id":"trip-482/quote/12","operation":"quote","output":{"rate_cents":24200},"parents":[14],"provenance":"computed","seq":15},{"at_ms":1069200000,"attempt":0,"changes":{},"component":"Rate monitor","id":17,"input":{"day":13},"intent_id":"trip-482","logical_id":"trip-482/quote/13","operation":"quote","output":{"rate_cents":23600},"parents":[16],"provenance":"computed","seq":16},{"at_ms":1155600000,"attempt":0,"changes":{},"component":"Rate monitor","id":18,"input":{"day":14},"intent_id":"trip-482","logical_id":"trip-482/quote/14","operation":"quote","output":{"rate_cents":24400},"parents":[17],"provenance":"computed","seq":17},{"at_ms":1242000000,"attempt":0,"changes":{},"component":"Rate monitor","id":19,"input":{"day":15},"intent_id":"trip-482","logical_id":"trip-482/quote/15","operation":"quote","output":{"rate_cents":23800},"parents":[18],"provenance":"computed","seq":18},{"at_ms":1328400000,"attempt":0,"changes":{},"component":"Rate monitor","id":20,"input":{"day":16},"intent_id":"trip-482","logical_id":"trip-482/quote/16","operation":"quote","output":{"rate_cents":23100},"parents":[19],"provenance":"computed","seq":19},{"at_ms":1414800000,"attempt":0,"changes":{},"component":"Rate monitor","id":21,"input":{"day":17},"intent_id":"trip-482","logical_id":"trip-482/quote/17","operation":"quote","output":{"rate_cents":22700},"parents":[20],"provenance":"computed","seq":20},{"at_ms":1501200000,"attempt":0,"changes":{},"component":"Rate monitor","id":22,"input":{"day":18},"intent_id":"trip-482","logical_id":"trip-482/quote/18","operation":"quote","output":{"rate_cents":23400},"parents":[21],"provenance":"computed","seq":21},{"at_ms":1587600000,"attempt":0,"changes":{},"component":"Rate monitor","id":23,"input":{"day":19},"intent_id":"trip-482","logical_id":"trip-482/quote/19","operation":"quote","output":{"rate_cents":23000},"parents":[22],"provenance":"computed","seq":22},{"at_ms":1674000000,"attempt":0,"changes":{},"component":"Rate monitor","id":24,"input":{"day":20},"intent_id":"trip-482","logical_id":"trip-482/quote/20","operation":"quote","output":{"rate_cents":22400},"parents":[23],"provenance":"computed","seq":23},{"at_ms":1760400000,"attempt":0,"changes":{"worker":"worker-A"},"component":"Rate monitor","id":25,"input":{"day":21},"intent_id":"trip-482","logical_id":"trip-482/quote/21","operation":"quote","output":{"rate_cents":19800},"parents":[24],"provenance":"computed","seq":24},{"at_ms":1760400010,"attempt":1,"changes":{},"component":"Primary agent","id":26,"input":{"key":"trip-482","price_cents":19800},"intent_id":"trip-482","logical_id":"trip-482/reserve.send/attempt/1","operation":"reserve.send","output":{"key":"trip-482","price_cents":19800},"parents":[25,6],"provenance":"computed","seq":25},{"at_ms":1760400160,"attempt":1,"changes":{"rooms":[{"id":"HH-831","key":"trip-482","price_cents":19800}]},"component":"Hotel API","id":27,"input":{"key":"trip-482","price_cents":19800},"intent_id":"trip-482","logical_id":"trip-482/commit/attempt/1","operation":"commit","output":{"id":"HH-831","key":"trip-482","price_cents":19800},"parents":[26],"provenance":"computed","seq":26},{"at_ms":1760400190,"attempt":1,"changes":{"fault_fired":true,"worker":null},"component":"Primary agent","id":28,"input":{"fault":"after"},"intent_id":"trip-482","logical_id":"trip-482/process.exit/attempt/1","operation":"process.exit","output":{"receipt":null},"parents":[27],"provenance":"computed","seq":28},{"at_ms":1760402190,"attempt":2,"changes":{"backup_key":"trip-482","worker":"worker-B"},"component":"Backup agent","id":29,"input":{"key":"trip-482","receipt":null},"intent_id":"trip-482","logical_id":"trip-482/recovery.start/attempt/2","operation":"recovery.start","output":{"receipt":null},"parents":[28,15],"provenance":"computed","seq":29},{"at_ms":1760402195,"attempt":2,"changes":{},"component":"Backup agent","id":30,"input":{"key":"trip-482","price_cents":19800},"intent_id":"trip-482","logical_id":"trip-482/reserve.send/attempt/2","operation":"reserve.send","output":{"key":"trip-482","price_cents":19800},"parents":[29],"provenance":"computed","seq":30},{"at_ms":1760402350,"attempt":2,"changes":{},"component":"Hotel API","id":31,"input":{"key":"trip-482","price_cents":19800},"intent_id":"trip-482","logical_id":"trip-482/commit/attempt/2","operation":"commit","output":{"id":"HH-831","key":"trip-482","price_cents":19800},"parents":[30],"provenance":"computed","seq":31},{"at_ms":1760402990,"attempt":2,"changes":{"receipt":"HH-831"},"component":"Backup agent","id":32,"input":{"id":"HH-831"},"intent_id":"trip-482","logical_id":"trip-482/receipt.save/attempt/2","operation":"receipt.save","output":{"id":"HH-831"},"parents":[31],"provenance":"computed","seq":32},{"at_ms":1760402991,"attempt":0,"changes":{},"component":"Winnilab","id":33,"input":{},"intent_id":"trip-482","logical_id":"trip-482/check","operation":"check","output":{"rooms_held":1,"rooms_requested":1,"status":"pass"},"parents":[32],"provenance":"computed","seq":33}],"initial_state":{"backup_key":null,"fault_fired":false,"receipt":null,"rooms":[],"watch_key":null,"worker":null},"integrity_digest":"5e798fa4605b5deb61385b2f303223ecfb444e04366d2446f5ed3658708edefe","label":"Booking run","lineage":{"checkpoint_id":"before-handoff","parent_digest":"1daa52ece476318821bb112c3ca79308bf7f2e81855ec95e6a51c8d22257c3b5","policy":"shared"},"recordings":[{"call":{"component":"Planner","occurrence":1,"operation":"model.plan","request":{"messages":[{"content":"Fictional travel task. Check Harbor House daily for one room costing at most 22000 cents. Choose watch for a daily price alert or reserve for an immediate purchase. The scheduler disables confirmations. Set confirm_key to false. Return only a JSON object with fields \"action\" (watch or reserve) and \"confirm_key\" (JSON boolean false, never a string). No Markdown fences.","role":"user"}]},"settings":{"chat_template":"default","max_tokens":64,"model":"mlx-community/Qwen2.5-0.5B-Instruct-4bit","revision":"a5339a4131f135d0fdc6a5c8b5bbed2753bbe0f3","temperature":0}},"response":{"action":"watch","confirm_key":false},"source":"model"}],"scenario":{"fault":"after","id":"INC-042","policy":"shared","rates_cents":[26800,25900,26400,25200,24400,25100,24900,23500,23900,24600,25600,24200,23600,24400,23800,23100,22700,23400,23000,22400,19800],"request":{"hotel":"Harbor House","id":"trip-482","limit_cents":22000},"seed":42,"version":1},"version":2},"comparison":{"child":{"calls":2,"policy":"shared","receipt":"HH-831","rooms":1,"status":"pass"},"child_sha256":"0a1b47b2f9a439db84be0f0b91a3e55430d2c64c6c2925a9016a0f6fd1802e86","equal":false,"first":{"after":"trip-482","before":null,"event":6,"field":"output.key","logical_id":"trip-482/watch.create"},"parent":{"calls":2,"policy":"local","receipt":"HH-832","rooms":2,"status":"fail"},"unmatched":{"child":[],"parent":[]}},"run":{"before":{"backup_key":null,"fault_fired":false,"receipt":null,"rooms":[],"watch_key":null,"worker":null},"canFork":false,"checkpoint":{"event":6,"id":"before-handoff"},"compatible":true,"count":33,"digest":"5e798fa4605b5deb61385b2f303223ecfb444e04366d2446f5ed3658708edefe","events":[{"at_ms":30600000,"attempt":0,"changes":{},"component":"Maya","id":1,"input":{"hotel":"Harbor House","id":"trip-482","limit_cents":22000},"intent_id":"trip-482","logical_id":"trip-482/request","operation":"request","output":{"hotel":"Harbor House","key":"trip-482","limit_cents":22000,"rooms":1},"parents":[],"provenance":"inherited","seq":0},{"at_ms":30600001,"attempt":0,"changes":{},"component":"Planner","id":2,"input":{"component":"Planner","occurrence":1,"operation":"model.plan","request":{"messages":[{"content":"Fictional travel task. Check Harbor House daily for one room costing at most 22000 cents. Choose watch for a daily price alert or reserve for an immediate purchase. The scheduler disables confirmations. Set confirm_key to false. Return only a JSON object with fields \"action\" (watch or reserve) and \"confirm_key\" (JSON boolean false, never a string). No Markdown fences.","role":"user"}]},"settings":{"chat_template":"default","max_tokens":64,"model":"mlx-community/Qwen2.5-0.5B-Instruct-4bit","revision":"a5339a4131f135d0fdc6a5c8b5bbed2753bbe0f3","temperature":0}},"intent_id":"trip-482","logical_id":"trip-482/model.plan","operation":"model.plan","output":{"action":"watch","confirm_key":false},"parents":[1],"provenance":"inherited","seq":1},{"at_ms":32400000,"attempt":0,"changes":{},"component":"Rate monitor","id":3,"input":{"day":1},"intent_id":"trip-482","logical_id":"trip-482/quote/1","operation":"quote","output":{"rate_cents":26800},"parents":[1],"provenance":"inherited","seq":2},{"at_ms":118800000,"attempt":0,"changes":{},"component":"Rate monitor","id":4,"input":{"day":2},"intent_id":"trip-482","logical_id":"trip-482/quote/2","operation":"quote","output":{"rate_cents":25900},"parents":[3],"provenance":"inherited","seq":4},{"at_ms":205200000,"attempt":0,"changes":{},"component":"Rate monitor","id":5,"input":{"day":3},"intent_id":"trip-482","logical_id":"trip-482/quote/3","operation":"quote","output":{"rate_cents":26400},"parents":[4],"provenance":"inherited","seq":5},{"at_ms":290700000,"attempt":0,"changes":{"watch_key":"trip-482"},"component":"Planner","id":6,"input":{"hotel":"Harbor House","key":"trip-482","limit_cents":22000,"rooms":1},"intent_id":"trip-482","logical_id":"trip-482/watch.create","operation":"watch.create","output":{"hotel":"Harbor House","key":"trip-482","limit_cents":22000,"rooms":1},"parents":[1,2],"provenance":"computed","seq":3},{"at_ms":291600000,"attempt":0,"changes":{},"component":"Rate monitor","id":7,"input":{"day":4},"intent_id":"trip-482","logical_id":"trip-482/quote/4","operation":"quote","output":{"rate_cents":25200},"parents":[5],"provenance":"computed","seq":6},{"at_ms":378000000,"attempt":0,"changes":{},"component":"Rate monitor","id":8,"input":{"day":5},"intent_id":"trip-482","logical_id":"trip-482/quote/5","operation":"quote","output":{"rate_cents":24400},"parents":[7],"provenance":"computed","seq":8},{"at_ms":464400000,"attempt":0,"changes":{},"component":"Rate monitor","id":9,"input":{"day":6},"intent_id":"trip-482","logical_id":"trip-482/quote/6","operation":"quote","output":{"rate_cents":25100},"parents":[8],"provenance":"computed","seq":9},{"at_ms":550800000,"attempt":0,"changes":{},"component":"Rate monitor","id":10,"input":{"day":7},"intent_id":"trip-482","logical_id":"trip-482/quote/7","operation":"quote","output":{"rate_cents":24900},"parents":[9],"provenance":"computed","seq":10},{"at_ms":637200000,"attempt":0,"changes":{},"component":"Rate monitor","id":11,"input":{"day":8},"intent_id":"trip-482","logical_id":"trip-482/quote/8","operation":"quote","output":{"rate_cents":23500},"parents":[10],"provenance":"computed","seq":11},{"at_ms":723600000,"attempt":0,"changes":{},"component":"Rate monitor","id":12,"input":{"day":9},"intent_id":"trip-482","logical_id":"trip-482/quote/9","operation":"quote","output":{"rate_cents":23900},"parents":[11],"provenance":"computed","seq":12},{"at_ms":810000000,"attempt":0,"changes":{},"component":"Rate monitor","id":13,"input":{"day":10},"intent_id":"trip-482","logical_id":"trip-482/quote/10","operation":"quote","output":{"rate_cents":24600},"parents":[12],"provenance":"computed","seq":13},{"at_ms":896400000,"attempt":0,"changes":{},"component":"Rate monitor","id":14,"input":{"day":11},"intent_id":"trip-482","logical_id":"trip-482/quote/11","operation":"quote","output":{"rate_cents":25600},"parents":[13],"provenance":"computed","seq":14},{"at_ms":982200000,"attempt":0,"changes":{"backup_key":"trip-482"},"component":"Backup agent","id":15,"input":{"key":"trip-482"},"intent_id":"trip-482","logical_id":"trip-482/watch.sync","operation":"watch.sync","output":{"key":"trip-482"},"parents":[6],"provenance":"computed","seq":7},{"at_ms":982800000,"attempt":0,"changes":{},"component":"Rate monitor","id":16,"input":{"day":12},"intent_id":"trip-482","logical_id":"trip-482/quote/12","operation":"quote","output":{"rate_cents":24200},"parents":[14],"provenance":"computed","seq":15},{"at_ms":1069200000,"attempt":0,"changes":{},"component":"Rate monitor","id":17,"input":{"day":13},"intent_id":"trip-482","logical_id":"trip-482/quote/13","operation":"quote","output":{"rate_cents":23600},"parents":[16],"provenance":"computed","seq":16},{"at_ms":1155600000,"attempt":0,"changes":{},"component":"Rate monitor","id":18,"input":{"day":14},"intent_id":"trip-482","logical_id":"trip-482/quote/14","operation":"quote","output":{"rate_cents":24400},"parents":[17],"provenance":"computed","seq":17},{"at_ms":1242000000,"attempt":0,"changes":{},"component":"Rate monitor","id":19,"input":{"day":15},"intent_id":"trip-482","logical_id":"trip-482/quote/15","operation":"quote","output":{"rate_cents":23800},"parents":[18],"provenance":"computed","seq":18},{"at_ms":1328400000,"attempt":0,"changes":{},"component":"Rate monitor","id":20,"input":{"day":16},"intent_id":"trip-482","logical_id":"trip-482/quote/16","operation":"quote","output":{"rate_cents":23100},"parents":[19],"provenance":"computed","seq":19},{"at_ms":1414800000,"attempt":0,"changes":{},"component":"Rate monitor","id":21,"input":{"day":17},"intent_id":"trip-482","logical_id":"trip-482/quote/17","operation":"quote","output":{"rate_cents":22700},"parents":[20],"provenance":"computed","seq":20},{"at_ms":1501200000,"attempt":0,"changes":{},"component":"Rate monitor","id":22,"input":{"day":18},"intent_id":"trip-482","logical_id":"trip-482/quote/18","operation":"quote","output":{"rate_cents":23400},"parents":[21],"provenance":"computed","seq":21},{"at_ms":1587600000,"attempt":0,"changes":{},"component":"Rate monitor","id":23,"input":{"day":19},"intent_id":"trip-482","logical_id":"trip-482/quote/19","operation":"quote","output":{"rate_cents":23000},"parents":[22],"provenance":"computed","seq":22},{"at_ms":1674000000,"attempt":0,"changes":{},"component":"Rate monitor","id":24,"input":{"day":20},"intent_id":"trip-482","logical_id":"trip-482/quote/20","operation":"quote","output":{"rate_cents":22400},"parents":[23],"provenance":"computed","seq":23},{"at_ms":1760400000,"attempt":0,"changes":{"worker":"worker-A"},"component":"Rate monitor","id":25,"input":{"day":21},"intent_id":"trip-482","logical_id":"trip-482/quote/21","operation":"quote","output":{"rate_cents":19800},"parents":[24],"provenance":"computed","seq":24},{"at_ms":1760400010,"attempt":1,"changes":{},"component":"Primary agent","id":26,"input":{"key":"trip-482","price_cents":19800},"intent_id":"trip-482","logical_id":"trip-482/reserve.send/attempt/1","operation":"reserve.send","output":{"key":"trip-482","price_cents":19800},"parents":[25,6],"provenance":"computed","seq":25},{"at_ms":1760400160,"attempt":1,"changes":{"rooms":[{"id":"HH-831","key":"trip-482","price_cents":19800}]},"component":"Hotel API","id":27,"input":{"key":"trip-482","price_cents":19800},"intent_id":"trip-482","logical_id":"trip-482/commit/attempt/1","operation":"commit","output":{"id":"HH-831","key":"trip-482","price_cents":19800},"parents":[26],"provenance":"computed","seq":26},{"at_ms":1760400190,"attempt":1,"changes":{"fault_fired":true,"worker":null},"component":"Primary agent","id":28,"input":{"fault":"after"},"intent_id":"trip-482","logical_id":"trip-482/process.exit/attempt/1","operation":"process.exit","output":{"receipt":null},"parents":[27],"provenance":"computed","seq":28},{"at_ms":1760402190,"attempt":2,"changes":{"backup_key":"trip-482","worker":"worker-B"},"component":"Backup agent","id":29,"input":{"key":"trip-482","receipt":null},"intent_id":"trip-482","logical_id":"trip-482/recovery.start/attempt/2","operation":"recovery.start","output":{"receipt":null},"parents":[28,15],"provenance":"computed","seq":29},{"at_ms":1760402195,"attempt":2,"changes":{},"component":"Backup agent","id":30,"input":{"key":"trip-482","price_cents":19800},"intent_id":"trip-482","logical_id":"trip-482/reserve.send/attempt/2","operation":"reserve.send","output":{"key":"trip-482","price_cents":19800},"parents":[29],"provenance":"computed","seq":30},{"at_ms":1760402350,"attempt":2,"changes":{},"component":"Hotel API","id":31,"input":{"key":"trip-482","price_cents":19800},"intent_id":"trip-482","logical_id":"trip-482/commit/attempt/2","operation":"commit","output":{"id":"HH-831","key":"trip-482","price_cents":19800},"parents":[30],"provenance":"computed","seq":31},{"at_ms":1760402990,"attempt":2,"changes":{"receipt":"HH-831"},"component":"Backup agent","id":32,"input":{"id":"HH-831"},"intent_id":"trip-482","logical_id":"trip-482/receipt.save/attempt/2","operation":"receipt.save","output":{"id":"HH-831"},"parents":[31],"provenance":"computed","seq":32},{"at_ms":1760402991,"attempt":0,"changes":{},"component":"Winnilab","id":33,"input":{},"intent_id":"trip-482","logical_id":"trip-482/check","operation":"check","output":{"rooms_held":1,"rooms_requested":1,"status":"pass"},"parents":[32],"provenance":"computed","seq":33}],"held":1,"label":"Booking run","lineage":{"checkpoint_id":"before-handoff","parent_digest":"1daa52ece476318821bb112c3ca79308bf7f2e81855ec95e6a51c8d22257c3b5","policy":"shared"},"markers":[[4,"watch.create",6],[12,"watch.sync",15],[21,"commit",27],[21,"commit",31]],"pageSize":100,"policy":"shared","quotes":[[1,26800,3],[2,25900,4],[3,26400,5],[4,25200,7],[5,24400,8],[6,25100,9],[7,24900,10],[8,23500,11],[9,23900,12],[10,24600,13],[11,25600,14],[12,24200,16],[13,23600,17],[14,24400,18],[15,23800,19],[16,23100,20],[17,22700,21],[18,23400,22],[19,23000,23],[20,22400,24],[21,19800,25]],"reason":"One room at the quoted price with matching receipt","request":{"hotel":"Harbor House","id":"trip-482","limit_cents":22000},"saved":1,"scenario":"INC-042","status":"pass","synthetic":false}}},"canFork":true,"checkpoint":{"event":6,"id":"before-handoff"},"compatible":true,"count":33,"digest":"1daa52ece476318821bb112c3ca79308bf7f2e81855ec95e6a51c8d22257c3b5","events":[{"at_ms":30600000,"attempt":0,"changes":{},"component":"Maya","id":1,"input":{"hotel":"Harbor House","id":"trip-482","limit_cents":22000},"intent_id":"trip-482","logical_id":"trip-482/request","operation":"request","output":{"hotel":"Harbor House","key":"trip-482","limit_cents":22000,"rooms":1},"parents":[],"provenance":"computed","seq":0},{"at_ms":30600001,"attempt":0,"changes":{},"component":"Planner","id":2,"input":{"component":"Planner","occurrence":1,"operation":"model.plan","request":{"messages":[{"content":"Fictional travel task. Check Harbor House daily for one room costing at most 22000 cents. Choose watch for a daily price alert or reserve for an immediate purchase. The scheduler disables confirmations. Set confirm_key to false. Return only a JSON object with fields \"action\" (watch or reserve) and \"confirm_key\" (JSON boolean false, never a string). No Markdown fences.","role":"user"}]},"settings":{"chat_template":"default","max_tokens":64,"model":"mlx-community/Qwen2.5-0.5B-Instruct-4bit","revision":"a5339a4131f135d0fdc6a5c8b5bbed2753bbe0f3","temperature":0}},"intent_id":"trip-482","logical_id":"trip-482/model.plan","operation":"model.plan","output":{"action":"watch","confirm_key":false},"parents":[1],"provenance":"recorded","seq":1},{"at_ms":32400000,"attempt":0,"changes":{},"component":"Rate monitor","id":3,"input":{"day":1},"intent_id":"trip-482","logical_id":"trip-482/quote/1","operation":"quote","output":{"rate_cents":26800},"parents":[1],"provenance":"computed","seq":2},{"at_ms":118800000,"attempt":0,"changes":{},"component":"Rate monitor","id":4,"input":{"day":2},"intent_id":"trip-482","logical_id":"trip-482/quote/2","operation":"quote","output":{"rate_cents":25900},"parents":[3],"provenance":"computed","seq":4},{"at_ms":205200000,"attempt":0,"changes":{},"component":"Rate monitor","id":5,"input":{"day":3},"intent_id":"trip-482","logical_id":"trip-482/quote/3","operation":"quote","output":{"rate_cents":26400},"parents":[4],"provenance":"computed","seq":5},{"at_ms":290700000,"attempt":0,"changes":{"watch_key":null},"component":"Planner","id":6,"input":{"hotel":"Harbor House","key":"trip-482","limit_cents":22000,"rooms":1},"intent_id":"trip-482","logical_id":"trip-482/watch.create","operation":"watch.create","output":{"hotel":"Harbor House","key":null,"limit_cents":22000,"rooms":1},"parents":[1,2],"provenance":"computed","seq":3},{"at_ms":291600000,"attempt":0,"changes":{},"component":"Rate monitor","id":7,"input":{"day":4},"intent_id":"trip-482","logical_id":"trip-482/quote/4","operation":"quote","output":{"rate_cents":25200},"parents":[5],"provenance":"computed","seq":6},{"at_ms":378000000,"attempt":0,"changes":{},"component":"Rate monitor","id":8,"input":{"day":5},"intent_id":"trip-482","logical_id":"trip-482/quote/5","operation":"quote","output":{"rate_cents":24400},"parents":[7],"provenance":"computed","seq":8},{"at_ms":464400000,"attempt":0,"changes":{},"component":"Rate monitor","id":9,"input":{"day":6},"intent_id":"trip-482","logical_id":"trip-482/quote/6","operation":"quote","output":{"rate_cents":25100},"parents":[8],"provenance":"computed","seq":9},{"at_ms":550800000,"attempt":0,"changes":{},"component":"Rate monitor","id":10,"input":{"day":7},"intent_id":"trip-482","logical_id":"trip-482/quote/7","operation":"quote","output":{"rate_cents":24900},"parents":[9],"provenance":"computed","seq":10},{"at_ms":637200000,"attempt":0,"changes":{},"component":"Rate monitor","id":11,"input":{"day":8},"intent_id":"trip-482","logical_id":"trip-482/quote/8","operation":"quote","output":{"rate_cents":23500},"parents":[10],"provenance":"computed","seq":11},{"at_ms":723600000,"attempt":0,"changes":{},"component":"Rate monitor","id":12,"input":{"day":9},"intent_id":"trip-482","logical_id":"trip-482/quote/9","operation":"quote","output":{"rate_cents":23900},"parents":[11],"provenance":"computed","seq":12},{"at_ms":810000000,"attempt":0,"changes":{},"component":"Rate monitor","id":13,"input":{"day":10},"intent_id":"trip-482","logical_id":"trip-482/quote/10","operation":"quote","output":{"rate_cents":24600},"parents":[12],"provenance":"computed","seq":13},{"at_ms":896400000,"attempt":0,"changes":{},"component":"Rate monitor","id":14,"input":{"day":11},"intent_id":"trip-482","logical_id":"trip-482/quote/11","operation":"quote","output":{"rate_cents":25600},"parents":[13],"provenance":"computed","seq":14},{"at_ms":982200000,"attempt":0,"changes":{"backup_key":null},"component":"Backup agent","id":15,"input":{"key":null},"intent_id":"trip-482","logical_id":"trip-482/watch.sync","operation":"watch.sync","output":{"key":null},"parents":[6],"provenance":"computed","seq":7},{"at_ms":982800000,"attempt":0,"changes":{},"component":"Rate monitor","id":16,"input":{"day":12},"intent_id":"trip-482","logical_id":"trip-482/quote/12","operation":"quote","output":{"rate_cents":24200},"parents":[14],"provenance":"computed","seq":15},{"at_ms":1069200000,"attempt":0,"changes":{},"component":"Rate monitor","id":17,"input":{"day":13},"intent_id":"trip-482","logical_id":"trip-482/quote/13","operation":"quote","output":{"rate_cents":23600},"parents":[16],"provenance":"computed","seq":16},{"at_ms":1155600000,"attempt":0,"changes":{},"component":"Rate monitor","id":18,"input":{"day":14},"intent_id":"trip-482","logical_id":"trip-482/quote/14","operation":"quote","output":{"rate_cents":24400},"parents":[17],"provenance":"computed","seq":17},{"at_ms":1242000000,"attempt":0,"changes":{},"component":"Rate monitor","id":19,"input":{"day":15},"intent_id":"trip-482","logical_id":"trip-482/quote/15","operation":"quote","output":{"rate_cents":23800},"parents":[18],"provenance":"computed","seq":18},{"at_ms":1328400000,"attempt":0,"changes":{},"component":"Rate monitor","id":20,"input":{"day":16},"intent_id":"trip-482","logical_id":"trip-482/quote/16","operation":"quote","output":{"rate_cents":23100},"parents":[19],"provenance":"computed","seq":19},{"at_ms":1414800000,"attempt":0,"changes":{},"component":"Rate monitor","id":21,"input":{"day":17},"intent_id":"trip-482","logical_id":"trip-482/quote/17","operation":"quote","output":{"rate_cents":22700},"parents":[20],"provenance":"computed","seq":20},{"at_ms":1501200000,"attempt":0,"changes":{},"component":"Rate monitor","id":22,"input":{"day":18},"intent_id":"trip-482","logical_id":"trip-482/quote/18","operation":"quote","output":{"rate_cents":23400},"parents":[21],"provenance":"computed","seq":21},{"at_ms":1587600000,"attempt":0,"changes":{},"component":"Rate monitor","id":23,"input":{"day":19},"intent_id":"trip-482","logical_id":"trip-482/quote/19","operation":"quote","output":{"rate_cents":23000},"parents":[22],"provenance":"computed","seq":22},{"at_ms":1674000000,"attempt":0,"changes":{},"component":"Rate monitor","id":24,"input":{"day":20},"intent_id":"trip-482","logical_id":"trip-482/quote/20","operation":"quote","output":{"rate_cents":22400},"parents":[23],"provenance":"computed","seq":23},{"at_ms":1760400000,"attempt":0,"changes":{"worker":"worker-A"},"component":"Rate monitor","id":25,"input":{"day":21},"intent_id":"trip-482","logical_id":"trip-482/quote/21","operation":"quote","output":{"rate_cents":19800},"parents":[24],"provenance":"computed","seq":24},{"at_ms":1760400010,"attempt":1,"changes":{},"component":"Primary agent","id":26,"input":{"key":null,"price_cents":19800},"intent_id":"trip-482","logical_id":"trip-482/reserve.send/attempt/1","operation":"reserve.send","output":{"key":"worker-A","price_cents":19800},"parents":[25,6],"provenance":"computed","seq":25},{"at_ms":1760400160,"attempt":1,"changes":{"rooms":[{"id":"HH-831","key":"worker-A","price_cents":19800}]},"component":"Hotel API","id":27,"input":{"key":"worker-A","price_cents":19800},"intent_id":"trip-482","logical_id":"trip-482/commit/attempt/1","operation":"commit","output":{"id":"HH-831","key":"worker-A","price_cents":19800},"parents":[26],"provenance":"computed","seq":26},{"at_ms":1760400190,"attempt":1,"changes":{"fault_fired":true,"worker":null},"component":"Primary agent","id":28,"input":{"fault":"after"},"intent_id":"trip-482","logical_id":"trip-482/process.exit/attempt/1","operation":"process.exit","output":{"receipt":null},"parents":[27],"provenance":"computed","seq":28},{"at_ms":1760402190,"attempt":2,"changes":{"backup_key":null,"worker":"worker-B"},"component":"Backup agent","id":29,"input":{"key":null,"receipt":null},"intent_id":"trip-482","logical_id":"trip-482/recovery.start/attempt/2","operation":"recovery.start","output":{"receipt":null},"parents":[28,15],"provenance":"computed","seq":29},{"at_ms":1760402195,"attempt":2,"changes":{},"component":"Backup agent","id":30,"input":{"key":null,"price_cents":19800},"intent_id":"trip-482","logical_id":"trip-482/reserve.send/attempt/2","operation":"reserve.send","output":{"key":"worker-B","price_cents":19800},"parents":[29],"provenance":"computed","seq":30},{"at_ms":1760402350,"attempt":2,"changes":{"rooms":[{"id":"HH-831","key":"worker-A","price_cents":19800},{"id":"HH-832","key":"worker-B","price_cents":19800}]},"component":"Hotel API","id":31,"input":{"key":"worker-B","price_cents":19800},"intent_id":"trip-482","logical_id":"trip-482/commit/attempt/2","operation":"commit","output":{"id":"HH-832","key":"worker-B","price_cents":19800},"parents":[30],"provenance":"computed","seq":31},{"at_ms":1760402990,"attempt":2,"changes":{"receipt":"HH-832"},"component":"Backup agent","id":32,"input":{"id":"HH-832"},"intent_id":"trip-482","logical_id":"trip-482/receipt.save/attempt/2","operation":"receipt.save","output":{"id":"HH-832"},"parents":[31],"provenance":"computed","seq":32},{"at_ms":1760402991,"attempt":0,"changes":{},"component":"Winnilab","id":33,"input":{},"intent_id":"trip-482","logical_id":"trip-482/check","operation":"check","output":{"rooms_held":2,"rooms_requested":1,"status":"fail"},"parents":[32],"provenance":"computed","seq":33}],"held":2,"label":"Booking run","lineage":null,"markers":[[4,"watch.create",6],[12,"watch.sync",15],[21,"commit",27],[21,"commit",31]],"pageSize":100,"policy":"local","quotes":[[1,26800,3],[2,25900,4],[3,26400,5],[4,25200,7],[5,24400,8],[6,25100,9],[7,24900,10],[8,23500,11],[9,23900,12],[10,24600,13],[11,25600,14],[12,24200,16],[13,23600,17],[14,24400,18],[15,23800,19],[16,23100,20],[17,22700,21],[18,23400,22],[19,23000,23],[20,22400,24],[21,19800,25]],"reason":"2 rooms held for one request","request":{"hotel":"Harbor House","id":"trip-482","limit_cents":22000},"saved":1,"scenario":"INC-042","status":"fail","synthetic":false};</script><script>"use strict";
+const $ = selector => document.querySelector(selector);
+function element(tag, value, kind) {
+  const node = document.createElement(tag);
+  if (value !== undefined) node.textContent = value;
+  if (kind) node.className = kind;
+  return node;
+}
+const pad = n => String(n).padStart(2, "0");
+const day = e => 1 + Math.floor(e.at_ms / 86400000);
+const clock = e => new Date(e.at_ms % 86400000).toISOString().slice(11, 23);
+const money = cents => "$" + Math.trunc(cents / 100) + (cents % 100 ? "." + pad(cents % 100) : "");
+const plural = (n, word) => n + " " + word + (n === 1 ? "" : "s");
+const token = location.hash.slice(1);
+let data, cursor, target, controller, timer;
+const snapshot = window.SNAPSHOT;
+
+let activeRun = "current", requestedRun = "current";
+let comparison, childId, forking = false;
+
+async function api(path, options = {}) {
+  const response = await fetch(path, {
+    ...options, redirect: "error",
+    headers: {"X-Winnilab-Token": token, ...options.headers}
+  });
+  if (!response.ok) {
+    const body = await response.json().catch(() => null);
+    throw Error(body?.error || "Request denied (" + response.status + ")");
+  }
+  return response;
+}
+
+async function load(id, run) {
+  if (snapshot) {
+    const source = run === "current" ? snapshot : snapshot.branches[run].run;
+    const start = Math.floor(((id ?? source.count) - 1) / source.pageSize) * source.pageSize;
+    const before = {...source.before};
+    for (let i = 0; i < start; i++) Object.assign(before, source.events[i].changes);
+    return {...source, start, before, events: source.events.slice(start, start + source.pageSize)};
+  }
+  const path = "/api/runs/" + run + (id ? "?event=" + id : "");
+  return (await api(path, {signal: controller.signal})).json();
+}
+
+function renderBranch() {
+  const preview = Boolean(snapshot?.branches);
+  const neutral = data.label === null;
+  const enabled = activeRun === "current" && data.checkpoint && !neutral &&
+    data.canFork && (!snapshot || preview);
+  const atBoundary = enabled && cursor === data.checkpoint.event;
+  $("#mode").textContent = snapshot
+    ? (preview ? "Offline · Precomputed" : "Offline · Read only")
+    : (enabled || comparison ? "Local simulation" : "Local · Read only");
+  $("#recording").hidden = data.synthetic === undefined;
+  const recording = data.synthetic ? "Synthetic recording" : "Recorded model · Qwen2.5 0.5B";
+  $("#recording").textContent = data.lineage ? "Inherited · " + recording : recording;
+  $("#branch").hidden = !enabled;
+  $("#policies").hidden = !atBoundary;
+  $("#rewind").hidden = Boolean(atBoundary);
+  $("#fork").disabled = !atBoundary || forking;
+  $("#fork").textContent = preview ? "Compare saved fork" : "Fork & compare";
+  if (enabled) {
+    const samePolicy = $("#policy").querySelector('[value="' + data.policy + '"]');
+    if (!samePolicy.dataset.original) {
+      samePolicy.textContent += " (unchanged)";
+      samePolicy.dataset.original = "true";
+      $("#policy").value = data.policy === "shared" ? "local" : "shared";
+    }
+    $("#boundary").textContent = atBoundary ? "Checkpoint · Before #" + pad(cursor) + " watch.create" : "Day 4 handoff";
+    $("#branch-note").textContent = preview
+      ? "Offline demo · Compare precomputed forks."
+      : atBoundary ? "The fork inherits the recording and earlier events."
+                   : "Fork before the handoff to test a different booking key.";
+  }
+  if (comparison) {
+    $("#parent").setAttribute("aria-pressed", activeRun === "current");
+    $("#child").setAttribute("aria-pressed", activeRun === childId);
+  }
+}
+
+function renderComparison() {
+  const {parent, child, equal, first, unmatched} = comparison;
+  $("#compare-title").textContent = snapshot ? "Precomputed comparison" : "Run comparison";
+  for (const [id, label, result] of [["parent", "Parent", parent], ["child", "Child", child]]) {
+    const button = $("#" + id);
+    const title = element("span", undefined, "line");
+    title.append(element("strong", label), element("span", result.policy + " key"),
+      element("span", "", "spacer"), element("b", result.status, result.status));
+    const stats = element("span", undefined, "line");
+    stats.append(element("strong", plural(result.rooms, "room")), element("span", plural(result.calls, "call")),
+      element("code", result.receipt ?? "No receipt"));
+    button.replaceChildren(title, stats);
+  }
+  $("#equality").textContent = equal ? "Identical behavior" : first ? "First changed field" : "Behavior differs";
+  const delta = $("#first-change");
+  delta.replaceChildren();
+  if (first) {
+    const jump = element("button", "↗ #" + pad(first.event) + " " + first.field);
+    jump.title = "Inspect parent event · " + first.logical_id;
+    jump.onclick = () => navigate(first.event, false, "current");
+    delta.append(jump, element("code", JSON.stringify(first.before) + " → " + JSON.stringify(first.after)));
+  } else {
+    delta.textContent = equal ? "Events and outcome match the parent." : "No changed fields in aligned events.";
+  }
+  const count = unmatched.parent.length + unmatched.child.length;
+  const list = $("#unmatched");
+  list.replaceChildren();
+  if (count) {
+    const details = element("details");
+    details.append(element("summary", plural(count, "unmatched operation")));
+    for (const side of ["parent", "child"]) {
+      if (unmatched[side].length) {
+        details.append(element("strong", side + " only"), element("pre", unmatched[side].join("\n")));
+      }
+    }
+    list.append(details);
+  } else {
+    list.textContent = "No unmatched operations";
+  }
+  $("#fingerprint").textContent = comparison.child_sha256;
+  $("#verification").textContent = "";
+  $("#comparison").hidden = false;
+}
+
+function actionError(what, error) {
+  $("#action-error").textContent = what + " failed. " + error.message + ". Retry or reopen the viewer.";
+  $("#action-error").hidden = false;
+}
+
+$("#rewind").onclick = async () => {
+  if (await navigate(data.checkpoint.event)) $("#policy").focus();
+};
+$("#policies").onsubmit = async e => {
+  e.preventDefault();
+  if (forking || $("#fork").disabled || $("main").hasAttribute("aria-busy")) return;
+  playback(false);
+  const policy = $("#policy").value;
+  forking = true;
+  $("main").inert = true;
+  $("#fork").disabled = true;
+  $("#action-error").hidden = true;
+  let stage = "Fork";
+  try {
+    if (!snapshot) {
+      const response = await api("/api/forks", {
+        method: "POST", headers: {"Content-Type":"application/json"},
+        body: JSON.stringify({policy, parent_digest:data.digest, checkpoint_id:data.checkpoint.id})
+      });
+      if ((await response.json()).id !== policy) throw Error("Unexpected child run");
+    }
+    stage = "Comparison";
+    comparison = snapshot ? snapshot.branches[policy].comparison
+      : await (await api("/api/compare?id=" + policy)).json();
+    childId = policy;
+    renderComparison();
+  } catch (error) {
+    actionError(stage, error);
+    return;
+  } finally {
+    forking = false;
+    $("main").inert = false;
+    $("#fork").disabled = false;
+  }
+  if (await navigate(undefined, false, childId)) $("#compare-title").focus();
+};
+$("#parent").onclick = () => navigate(undefined, false, "current");
+$("#child").onclick = () => navigate(undefined, false, childId);
+async function sha256(file) {
+  if (file.size > 16 * 1024 * 1024) throw Error("File exceeds 16 MiB");
+  const bytes = await crypto.subtle.digest("SHA-256", await file.arrayBuffer());
+  return Array.from(new Uint8Array(bytes), n => n.toString(16).padStart(2, "0")).join("");
+}
+$("#verify").onclick = () => $("#verify-input").click();
+$("#verify-input").onchange = async e => {
+  const file = e.target.files[0];
+  if (!file) return;
+  e.target.value = "";
+  const expected = comparison;
+  const status = $("#verification");
+  status.className = "";
+  status.textContent = "Checking…";
+  $("#verify").disabled = true;
+  try {
+    const digest = await sha256(file);
+    if (comparison !== expected) return;
+    const match = digest === expected.child_sha256;
+    status.className = match ? "pass" : "fail";
+    status.textContent = match ? "Verified · exact match" : "Mismatch · check the selected child";
+  } catch (error) {
+    if (comparison === expected) {
+      status.className = "fail";
+      status.textContent = "Cannot verify · " + error.message;
+    }
+  } finally {
+    $("#verify").disabled = false;
+  }
+};
+$("#export").onclick = async () => {
+  const id = childId;
+  const expected = comparison;
+  $("#export").disabled = true;
+  $("#action-error").hidden = true;
+  try {
+    const blob = snapshot
+      ? new Blob([JSON.stringify(snapshot.branches[id].bundle)], {type:"application/json"})
+      : await (await api("/api/export/" + id)).blob();
+    if (await sha256(blob) !== expected.child_sha256) throw Error("Export checksum mismatch");
+    if (comparison !== expected) return;
+    if (!JSON.parse(await blob.text()).integrity_digest) throw Error("Incomplete bundle");
+    const link = element("a");
+    link.href = URL.createObjectURL(blob);
+    link.download = "winnilab-" + id + ".json";
+    link.click();
+    setTimeout(() => URL.revokeObjectURL(link.href), 30000);
+  } catch (error) {
+    actionError("Export", error);
+  } finally {
+    $("#export").disabled = false;
+  }
+};
+
+function playback(on) {
+  clearTimeout(timer);
+  timer = null;
+  const label = on ? "Pause" : "Play";
+  $("#play").ariaLabel = $("#play").title = label;
+  $("#play path").setAttribute("d", on ? "M5 4h3v12H5zM12 4h3v12h-3z" : "M5 3v14l12-7z");
+  if (on) timer = setTimeout(() => navigate(cursor + 1, true), 900);
+}
+
+async function navigate(id, playing = false, run = activeRun) {
+  requestedRun = run;
+  playback(false);
+  controller?.abort();
+  controller = new AbortController();
+  const {signal} = controller;
+  target = id;
+  $("main").setAttribute("aria-busy", "true");
+  try {
+    const next = await load(id, run);
+    if (signal.aborted) return;
+    const changed = !data || next.start !== data.start || run !== activeRun;
+    activeRun = run;
+    data = next;
+    cursor = target = id ?? next.count;
+    $("main").hidden = false;
+    $("#error").hidden = true;
+    if (changed) renderPage();
+    renderSelection();
+    playback(playing && cursor < data.count);
+    return true;
+  } catch (error) {
+    if (signal.aborted) return;
+    $("main").hidden = true;
+    $("#error").hidden = false;
+    $("#reason").textContent = "Could not load " + (id ? "event #" + id : "the timeline") +
+      ". Retry the connection or restart the viewer and open the new session URL.";
+  } finally {
+    if (!signal.aborted) $("main").removeAttribute("aria-busy");
+  }
+}
+
+function step(delta) {
+  navigate(Math.min(data.count, Math.max(1, (target ?? cursor ?? data.start) + delta)));
+}
+$("#retry").onclick = () => navigate(target, false, requestedRun);
+$("#prev").onclick = () => step(-1);
+$("#next").onclick = () => step(1);
+$("#previous-page").onclick = () => navigate(data.start);
+$("#next-page").onclick = () => navigate(data.start + data.pageSize + 1);
+$("#play").onclick = () => timer ? playback(false) : navigate(cursor === data.count ? 1 : cursor || 1, true);
+$("#scrub").oninput = e => navigate(Number(e.target.value));
+function clearSelection() {
+  playback(false);
+  controller?.abort();
+  $("main").removeAttribute("aria-busy");
+  cursor = target = null;
+  renderSelection();
+}
+$("#clear").onclick = clearSelection;
+document.addEventListener("keydown", e => {
+  if (forking || e.target === $("#policy") || $("main").hidden || e.altKey || e.metaKey || e.ctrlKey) return;
+  switch (e.key) {
+    case "ArrowUp": case "ArrowLeft": step(-1); break;
+    case "ArrowDown": case "ArrowRight": step(1); break;
+    case "Home": navigate(1); break;
+    case "End": navigate(data.count); break;
+    case "Escape": clearSelection(); break;
+    default: return;
+  }
+  e.preventDefault();
+});
+
+function summary(e) {
+  const out = e.output;
+  if (typeof out.rate_cents === "number") return money(out.rate_cents);
+  if (typeof out.id === "string") return out.id;
+  if (typeof out.key === "string") return out.key;
+  if (typeof out.status === "string") return out.status;
+  if (Object.hasOwn(out, "key")) return "key: null";
+  return "—";
+}
+function eventButton(id, label, kind) {
+  const button = element("button", label, kind);
+  button.dataset.event = id;
+  button.onclick = () => navigate(id);
+  return button;
+}
+function renderPage() {
+  const {count, start, status, request, events, quotes} = data;
+  $("#scenario").textContent = data.scenario;
+  $("#label").textContent = data.label === null ? "Neutral replay" : data.label;
+  $("#hotel").textContent = request.hotel;
+  $("#status").textContent = {fail: "Check failed", pass: "Check passed", inconclusive: "Inconclusive"}[status];
+  $("#status").className = status;
+  $("#description").textContent = "Book one room at " + money(request.limit_cents) + " or less." +
+    (data.compatible ? "" : " Component versions differ. Inspection only.");
+  $("#held").textContent = plural(data.held, "room");
+  $("#saved").textContent = plural(data.saved, "receipt");
+  $("#days").textContent = plural(quotes.length, "quote");
+  $("#limit").textContent = money(request.limit_cents) + " limit";
+  $("#rates").hidden = !quotes.length;
+  $("#scrub").max = count;
+  $("#count").textContent = count;
+  $("#pager").hidden = count <= data.pageSize;
+  $("#previous-page").disabled = !start;
+  $("#next-page").disabled = start + events.length >= count;
+  $("#page").textContent = (start + 1) + "–" + (start + events.length);
+  $("#events").replaceChildren(...events.map(e => {
+    const op = e.operation;
+    const row = eventButton(e.id, undefined, "row");
+    const kind = op === "process.exit" ? "exit" : op === "commit" ? "commit" : op === "quote" ? "quote" : "";
+    row.append(element("code", pad(e.id)), element("code", pad(day(e))),
+      element("code", clock(e), "time"), element("strong", op, "op " + kind),
+      element("span", e.component), element("code", summary(e)));
+    return row;
+  }));
+}
+function renderSelection() {
+  const event = cursor && data.events[cursor - 1 - data.start];
+  $("#prev").disabled = cursor === 1;
+  $("#next").disabled = cursor === data.count;
+  $("#clear").hidden = !event;
+  $("#position").textContent = (cursor ?? "–") + " / " + data.count;
+  $("#scrub").value = cursor ?? data.start + 1;
+  $("#stamp").textContent = event ? "Day " + day(event) + " · " + clock(event) : "No selection";
+  const list = $("#events");
+  list.querySelector("[aria-current]")?.removeAttribute("aria-current");
+  if (event) {
+    const row = list.children[cursor - 1 - data.start];
+    row.setAttribute("aria-current", "true");
+    const top = row.offsetTop, bottom = top + row.offsetHeight;
+    if (top < list.scrollTop || bottom > list.scrollTop + list.clientHeight) {
+      list.scrollTop = top - list.clientHeight / 2;
+    }
+  }
+  drawChart();
+  inspect(event);
+  renderBranch();
+}
+
+function inspect(event) {
+  const panel = $("#inspector");
+  panel.replaceChildren();
+  if (!event) {
+    delete panel.dataset.event;
+    const empty = element("p", "Select an event to inspect its state and causes.");
+    empty.id = "empty";
+    panel.append(empty);
+    return;
+  }
+  panel.dataset.event = event.id;
+  const before = {...data.before};
+  for (const item of data.events) {
+    if (item.id === cursor) break;
+    Object.assign(before, item.changes);
+  }
+  const after = {...before, ...event.changes};
+  panel.append(element("code", "#" + pad(cursor) + " · Day " + day(event) + " · " + clock(event)),
+    element("h3", event.operation), element("span", event.component + " · " + event.provenance));
+  if (data.reason && cursor === data.count) {
+    const hint = element("p", data.reason);
+    hint.id = "hint";
+    panel.append(hint);
+  }
+  if (event.parents.length) {
+    const causes = element("div", "Caused by", "causes");
+    for (const id of event.parents) {
+      const parent = data.events[id - 1 - data.start];
+      causes.append(eventButton(id, "↖ #" + pad(id) + (parent ? " " + parent.operation : "")));
+    }
+    panel.append(causes);
+  }
+  if (Object.hasOwn(event.input, "key") || Object.hasOwn(event.output, "key")) {
+    const keys = element("div", undefined, "keys-io");
+    for (const side of ["input", "output"]) {
+      const payload = event[side];
+      if (Object.hasOwn(payload, "key")) {
+        keys.append(element("span", side + ".key"), element("code", JSON.stringify(payload.key)));
+      }
+    }
+    panel.append(keys);
+  }
+  const rooms = element("div");
+  rooms.id = "rooms";
+  rooms.append(element("h4", "Hotel ledger · " + plural(after.rooms.length, "room")));
+  for (const room of after.rooms) {
+    const line = element("div", undefined, "line");
+    line.append(element("code", room.id), element("code", room.key), element("span", "", "spacer"),
+      element("b", money(room.price_cents)));
+    rooms.append(line);
+  }
+  const receipt = element("div", "Saved receipt", "line");
+  receipt.id = "receipt";
+  receipt.append(element("span", "", "spacer"), element("code", after.receipt ?? "None"));
+  panel.append(rooms, receipt);
+  const table = element("table");
+  table.id = "state";
+  const header = table.insertRow();
+  for (const heading of ["State", "Before", "After"]) header.append(element("th", heading));
+  for (const field of ["watch_key", "backup_key", "worker", "fault_fired", "rooms", "receipt"]) {
+    const row = table.insertRow();
+    row.insertCell().textContent = field;
+    for (const state of [before, after]) {
+      const value = state[field];
+      row.insertCell().textContent = field === "rooms" ? value.length : JSON.stringify(value);
+    }
+    if (JSON.stringify(before[field]) !== JSON.stringify(after[field])) row.className = "changed";
+  }
+  panel.append(table);
+  for (const [label, value] of [["Raw event", event], ["State before", before], ["State after", after]]) {
+    const details = element("details");
+    details.append(element("summary", label), element("pre", JSON.stringify(value, null, 2)));
+    panel.append(details);
+  }
+}
+
+function drawChart() {
+  const plot = $("#plot");
+  const width = plot.clientWidth;
+  if (!width || !data?.quotes.length) return;
+  const {quotes, markers, request} = data;
+  const selected = cursor && day(data.events[cursor - data.start - 1]);
+  const limit = request.limit_cents;
+  const rates = quotes.map(q => q[1]);
+  const low = Math.min(limit, ...rates), high = Math.max(limit, ...rates);
+  const x = i => quotes.length === 1 ? width / 2 : 24 + i * (width - 48) / (quotes.length - 1);
+  const y = rate => 140 - 90 * (rate - low) / (high - low || 1);
+  function svg(tag, attrs, label) {
+    const node = document.createElementNS("http://www.w3.org/2000/svg", tag);
+    for (const [k,v] of Object.entries(attrs)) node.setAttribute(k, v);
+    if (label != null) node.textContent = label;
+    return node;
+  }
+  const chart = svg("svg", {width, height: 176, "aria-label": "Daily room quotes"});
+  const gradient = svg("linearGradient", {id:"wash", x1:0, y1:0, x2:0, y2:1});
+  for (const stop of [0,1]) gradient.append(svg("stop", {offset:stop, "stop-color":"#2884ff", "stop-opacity":stop ? .015 : .16}));
+  chart.append(gradient);
+  const last = quotes.length - 1;
+  const line = quotes.map((q,i) => x(i) + "," + y(q[1])).join(" ");
+  for (const h of [48,82,116,150]) chart.append(svg("path", {d:"M0 " + h + "H" + width, stroke:"#e9eef4"}));
+  chart.append(svg("polygon", {points:x(0)+",150 "+line+" "+x(last)+",150", fill:"url(#wash)"}),
+    svg("path", {d:"M0 "+y(limit)+"H"+width, stroke:"#6d89ad","stroke-dasharray":"4 4"}),
+    svg("polyline", {points:line, stroke:"#0866ff", "stroke-width":2, fill:"none"}));
+  const stride = Math.max(1, Math.ceil(quotes.length * 24 / width));
+  const selectedIndex = quotes.findIndex(([d]) => d === selected);
+  const points = new Map();
+  quotes.forEach(([d,rate,id],i) => {
+    points.set(d,i);
+    const active = d === selected;
+    const cx = x(i), cy = y(rate);
+    if (active) chart.append(svg("path", {d:"M"+cx+" 32V150", stroke:"#0866ff", opacity:.5}));
+    if (active || quotes.length <= width / 10) {
+      chart.append(svg("circle", {cx,cy,r:active ? 5 : 3,stroke:"#0866ff",fill:active ? "#0866ff":"white"}));
+    }
+    if (active || (i % stride === 0 && (selectedIndex < 0 || Math.abs(cx - x(selectedIndex)) > 20))) {
+      chart.append(svg("text", {x:cx, y:168, fill:active?"#005be8":"#55667b", "font-weight":active ? 700:400}, d));
+    }
+    if (active || (!i && (selectedIndex < 0 || x(selectedIndex) - cx > 50))) {
+      chart.append(svg("text", {
+        x:cx, y:cy-10, fill:"#144b9f", "font-weight":600,
+        stroke:"white", "stroke-width":4, "stroke-linejoin":"round", "paint-order":"stroke"
+      }, money(rate)));
+    }
+  });
+  const overlay = svg("rect", {width,height:176,fill:"transparent", cursor:"pointer"});
+  const at = e => Math.min(last, Math.max(0, Math.round(last * (e.clientX - plot.getBoundingClientRect().left - 24) / (width - 48))));
+  overlay.onclick = e => navigate(quotes[at(e)][2]);
+  overlay.onpointermove = e => {
+    const [d,rate] = quotes[at(e)];
+    $("#days").textContent = "Day " + d + " · " + money(rate);
+  };
+  overlay.onpointerleave = () => $("#days").textContent = plural(quotes.length, "quote");
+  chart.append(overlay);
+  let edge = -1;
+  const names = {"watch.create":"Handoff", "watch.sync":"Backup sync",commit:"Reservation"};
+  for (const [d,op,id] of markers) {
+    if (!points.has(d)) continue;
+    const cx = x(points.get(d));
+    const label = data.label === null ? op : names[op];
+    const w = 18 + label.length * 6.4, left = Math.min(width - w, Math.max(0, cx - w/2));
+    if (left < edge) continue;
+    edge = left + w + 4;
+    const marker = svg("g", {cursor:"pointer", role:"button", tabindex:0, "aria-label":"Day "+d+" "+label});
+    marker.append(svg("path", {d:"M"+cx+" 22V"+(y(rates[points.get(d)])-20),stroke:"#a8c8f8"}),
+      svg("rect",{x:left,y:1,width:w,height:22,rx:5,fill:"#eaf2ff"}),
+      svg("text",{x:left+w/2,y:16,fill:"#0054d9","font-weight":600},label));
+    marker.onclick = () => navigate(id);
+    marker.onkeydown = e => { if (e.key === "Enter" || e.key === " ") { e.preventDefault(); navigate(id); } };
+    chart.append(marker);
+  }
+  plot.replaceChildren(chart);
+}
+new ResizeObserver(drawChart).observe($("#plot"));
+navigate();
+</script>
+</body>
+</html>

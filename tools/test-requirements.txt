@@ -1,0 +1,9 @@
+greenlet==3.2.4
+iniconfig==2.3.0
+packaging==25.0
+playwright==1.60.0
+pluggy==1.6.0
+pyee==13.0.1
+Pygments==2.19.2
+pytest==9.0.3
+typing_extensions==4.15.0
