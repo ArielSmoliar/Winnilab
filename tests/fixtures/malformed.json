@@ -1,0 +1,106 @@
+{
+  "version": 1,
+  "label": "Handoff sample",
+  "components": {
+    "engine": "1",
+    "booking": "1"
+  },
+  "scenario": {
+    "version": 1,
+    "id": "INC-042",
+    "request": {
+      "id": "trip-482",
+      "hotel": "Harbor House",
+      "limit_cents": 22000
+    },
+    "rates_cents": [
+      26800,
+      25900,
+      26400,
+      25200,
+      24400,
+      25100,
+      24900,
+      23500,
+      23900,
+      24600,
+      25600,
+      24200,
+      23600,
+      24400,
+      23800,
+      23100,
+      22700,
+      23400,
+      23000,
+      22400,
+      19800
+    ],
+    "policy": "local",
+    "fault": "after",
+    "seed": 42
+  },
+  "initial_state": {
+    "watch_key": null,
+    "backup_key": null,
+    "rooms": [],
+    "receipt": null,
+    "fault_fired": false,
+    "worker": null
+  },
+  "events": [
+    {
+      "id": 1,
+      "at_ms": 30600000,
+      "seq": 0,
+      "component": "Planner",
+      "operation": "request",
+      "attempt": 0,
+      "input": {
+        "id": "trip-482",
+        "hotel": "Harbor House",
+        "limit_cents": 22000
+      },
+      "output": {
+        "key": "trip-482"
+      },
+      "changes": {},
+      "provenance": "computed",
+      "intent_id": "trip-482",
+      "logical_id": "trip-482/request",
+      "parents": []
+    },
+    {
+      "id": 2,
+      "at_ms": 290700000,
+      "seq": 1,
+      "component": "Planner",
+      "operation": "watch.create",
+      "attempt": 0,
+      "input": {
+        "key": "trip-482"
+      },
+      "output": {
+        "key": null
+      },
+      "changes": {
+        "watch_key": null
+      },
+      "provenance": "computed",
+      "intent_id": "trip-482",
+      "logical_id": "trip-482/watch.create",
+      "parents": [
+        9
+      ]
+    }
+  ],
+  "checks": {
+    "status": "inconclusive",
+    "reason": "Contract sample only. Run stopped after handoff."
+  },
+  "checkpoint": null,
+  "recordings": [],
+  "lineage": null,
+  "behavior_digest": "fc8cacb7fb130a32db519c15d068ab81dd87b52f1f9c185e70448ca507d16277",
+  "integrity_digest": "055c04530cc2073e12e38ec54cc8e417cefafcbab7291925cd0561967d294a75"
+}
