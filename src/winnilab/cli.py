@@ -1,11 +1,13 @@
 """Command-line interface for offline runs, verification and inspection."""
 import argparse
+import json
 import os
 from pathlib import Path
 import sys
 import tempfile
 
-from . import booking, bundle
+from . import booking, bundle, recording
+from .comparison import compare
 
 
 def _publish(path, data):
@@ -50,7 +52,8 @@ def _behavior(event):
 
 def replay(path):
     saved = bundle.load_bundle(path, execute=True)
-    fresh = booking.run(saved["scenario"], label=saved["label"])
+    fresh = booking.run(saved["scenario"], label=saved["label"],
+                        recordings=saved["recordings"] if saved["version"] == 2 else None)
     changed = _difference(fresh["initial_state"], saved["initial_state"], "initial_state")
     if not changed:
         for i, (actual, expected) in enumerate(zip(fresh["events"], saved["events"]), 1):
@@ -75,6 +78,14 @@ def main(argv=None):
     run.add_argument("scenario", type=Path)
     run.add_argument("-o", "--output", required=True, type=Path)
     run.add_argument("--label", default="Booking run")
+    run.add_argument("--recordings", type=Path, help="use offline recordings and save a checkpoint")
+    fork = commands.add_parser("fork", help="restore before the day 4 handoff")
+    fork.add_argument("parent", type=Path)
+    fork.add_argument("--policy", required=True, choices=("local", "shared"))
+    fork.add_argument("-o", "--output", required=True, type=Path)
+    diff = commands.add_parser("compare", help="align two histories by logical operation")
+    diff.add_argument("parent", type=Path)
+    diff.add_argument("child", type=Path)
     verify = commands.add_parser("replay", help="recompute and verify a saved run")
     verify.add_argument("path", type=Path)
     view = commands.add_parser("view", help="inspect a saved run locally")
@@ -89,8 +100,17 @@ def main(argv=None):
             from .viewer import serve
             serve(bundle.load_bundle(args.path), neutral=args.neutral, port=args.port)
             return 0
-        if args.command == "run":
-            result = booking.run(bundle.load_scenario(args.scenario), label=args.label)
+        if args.command == "compare":
+            report = compare(bundle.load_bundle(args.parent), bundle.load_bundle(args.child))
+            print(json.dumps(report, indent=2))
+            return 0
+        if args.command == "fork":
+            result = booking.fork(bundle.load_bundle(args.parent, execute=True), args.policy)
+            _publish(args.output, bundle.canonical(result))
+        elif args.command == "run":
+            records = recording.load(args.recordings) if args.recordings else None
+            result = booking.run(bundle.load_scenario(args.scenario), label=args.label,
+                                 recordings=records)
             _publish(args.output, bundle.canonical(result))
         else:
             result = replay(args.path)

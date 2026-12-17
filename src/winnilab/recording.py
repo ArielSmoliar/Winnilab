@@ -37,8 +37,8 @@ def differences(a, b, path=""):
         yield path
 
 
-def play(records, position, call, event_id):
-    """Consume the caller's specified slot only after a complete match."""
+def validate_record(records, position, call, event_id):
+    """Check the slot without advancing the caller’s recording cursor."""
     error = f"Event {event_id} recording"
     if not isinstance(records, list) or not 0 <= position < len(records):
         raise bundle.ContractError(f"{error} missing at slot {position}. Supply a matching fixture.")
@@ -64,6 +64,10 @@ def play(records, position, call, event_id):
     if not valid:
         raise bundle.ContractError(f"{error} has an unsupported response")
     return deepcopy(response)
+
+
+def play(records, position, call, event_id):
+    return validate_record(records, position, call, event_id)
 
 
 def load(path):
