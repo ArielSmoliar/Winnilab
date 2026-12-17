@@ -1,5 +1,7 @@
 """Scripted booking workload. Times are offsets from midnight on day one."""
-from . import bundle
+from copy import deepcopy
+
+from . import bundle, checkpoint, recording
 from .engine import History, Scheduler
 
 DAY = 86_400_000
@@ -28,34 +30,81 @@ def _check(state, price, fault):
     return {"status": "pass", "reason": "One room at the quoted price with matching receipt"}
 
 
-def run(scenario, *, label="Booking run"):
+def run(scenario, *, label="Booking run", recordings=None):
     bundle.validate_scenario(scenario)
+    if recordings is not None and len(scenario["rates_cents"]) < 4:
+        raise bundle.ContractError("Recorded booking requires at least four daily rates for the handoff")
+    return _simulate(deepcopy(scenario), label, deepcopy(recordings))
+
+
+def fork(parent, policy):
+    bundle.validate_bundle(parent, execute=True)
+    if parent["version"] != 2 or parent["lineage"] is not None:
+        raise bundle.ContractError("Only an original v2 run with a before-handoff checkpoint can fork")
+    if policy not in ("local", "shared"):
+        raise bundle.ContractError("policy: expected local or shared")
+    saved = deepcopy(parent["checkpoint"])
+    prefix = parent["events"][:saved["event"] - 1]
+    lineage = {"parent_digest": parent["integrity_digest"], "checkpoint_id": saved["id"],
+               "policy": policy}
+    scenario = deepcopy(parent["scenario"])
+    scenario["policy"] = policy
+    return _simulate(scenario, parent["label"], deepcopy(parent["recordings"]),
+                     saved=saved, prefix=prefix, lineage=lineage)
+
+
+def _simulate(scenario, label, records, *, saved=None, prefix=(), lineage=None):
     request = scenario["request"]
-    rates, fault = scenario["rates_cents"], scenario["fault"]
-    clock = Scheduler()
-    history = History(scenario, label)
-    state = bundle.initial_state()
+    rates = scenario["rates_cents"]
+    history = History(scenario, label, recordings=records, checkpoint=saved,
+                      lineage=lineage, prefix=prefix)
+    if saved:
+        clock = Scheduler.restore(saved)
+        state = deepcopy(saved["state"])
+        fault = saved["fault"]
+        cursor = saved["recording_cursor"]
+        confirm = saved["confirm_key"]
+    else:
+        clock = Scheduler()
+        state = bundle.initial_state()
+        fault = scenario["fault"]
+        cursor = 0
+        confirm = False
     watch = sync = callback = price = None
 
     def send(at, component, action, parents, payload, attempt=0):
         return clock.schedule(at, (component, action, parents, payload, attempt))
 
-    send(510 * MINUTE, "Maya", "request", [], request)
+    if not saved:
+        send(510 * MINUTE, "Maya", "request", [], request)
     for seq, (actor, op, parents, data, attempt) in clock:
         now, event = clock.now, clock.executed
         changes = {}
         checks = day = None
+        provenance = "computed"
         if op == "request":
             output = {"rooms": 1, "key": data["id"], "hotel": data["hotel"],
                       "limit_cents": data["limit_cents"]}
+            if records is not None:
+                send(now + 1, "Planner", "model.plan", [event], recording.planner_call(request))
             send(540 * MINUTE, "Rate monitor", "quote", [event], {"day": 1})
-            if len(rates) >= 4:
+            if records is None and len(rates) >= 4:
                 send(3 * DAY + 525 * MINUTE, "Planner", "watch.create", [event], output)
+        elif op in ("model.plan", "model.confirm"):
+            output = recording.play(records, cursor, data, event)
+            cursor += 1
+            provenance = "recorded"
+            if output["action"] == "watch":
+                confirm = output["confirm_key"]
+                send(3 * DAY + 525 * MINUTE, "Planner", "watch.create",
+                     [*parents, event], history.events[0]["output"])
         elif op == "watch.create":
             watch = event
             key = data["key"] if scenario["policy"] == "shared" else None
             output = {**data, "key": key}
             changes = {"watch_key": key}
+            if confirm:
+                send(now + 1, "Planner", "model.confirm", [event], recording.confirmation_call(key))
             if len(rates) >= 12:
                 send(11 * DAY + 530 * MINUTE, BACKUP, "watch.sync", [event], {"key": key})
         elif op == "watch.sync":
@@ -114,8 +163,13 @@ def run(scenario, *, label="Booking run"):
             raise bundle.ContractError(f"Unknown operation at event {event}")
 
         history.record(clock, seq, actor, op, parents, data, output, changes,
-                       attempt=attempt, discriminator=day, checks=checks)
+                       attempt=attempt, discriminator=day, checks=checks, provenance=provenance)
         state.update(changes)
+        if records is not None and day == 3:
+            history.save_checkpoint(checkpoint.capture(
+                scenario, clock, history.events, state, cursor, confirm))
         if checks:
+            if records is not None and cursor != len(records):
+                raise bundle.ContractError(f"Unused recording at slot {cursor}")
             return history.finish(checks)
     raise bundle.ContractError(f"Queue ended without check, last valid event {clock.executed}")
