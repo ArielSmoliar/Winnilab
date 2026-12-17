@@ -1,5 +1,15 @@
 # Winnilab product demos
 
+## Milestone 6 · Simulate living worlds
+
+[Download the interactive month](https://github.com/ArielSmoliar/Winnilab/raw/refs/heads/milestone-6/docs/demos/m6.html) · [Run the local simulator](../tutorials/08-living-worlds.md) · [Matched results](m6-results.md) · [Lost alert](m6-lost.json) · [Verified checkout](m6-verified.json)
+
+Select **Mixed**, lose the revocation alert and click **Run month**. On September 15, Pip requests a $12 ferry ticket after Maya has withdrawn permission. Change the enterprise guard to **Verify** and run again. The decision stays the same, but the charge is blocked.
+
+Compare the 30 calendar days, expand the event timeline and reopen a saved month. The standalone preview holds all 72 supported settings. The local server runs the scripts from scratch. The [human study](../trust-study.md) is pending.
+
+![A simulated month of permissions, decisions and receipts](../images/m6-worlds.png)
+
 ## Milestone 5 · Compare architectures and find failures
 
 [Download Experiment Studio](https://github.com/ArielSmoliar/Winnilab/raw/refs/heads/milestone-5/docs/demos/m5.html) · [Run the live experiment](../tutorials/07-regression.md) · [Matched results](m5-results.md) · [Failing case](m5-regression.json) · [Passing control](m5-control.json)
@@ -95,6 +105,7 @@ Before closing a milestone, present a live or downloadable demo to the project o
 | 3 · Release v0.1 | Install on a clean machine and reopen a shared case offline | Verified package, checksums, independent reproduction and supported platforms |
 | 4 · Reuse across frameworks | Switch inventories and inspect a lost confirmation | [ADK lab](m4.html), [trace](m4-ferry.json) and [outcomes](m4-results.md) |
 | 5 · Compare architectures | Search for a failure and replay the reduced case | [Experiment Studio](m5.html), [results](m5-results.md) and [regression](m5-regression.json) |
+| 6 · Simulate living worlds | Change an alert and verify the downstream decision | [Living Worlds](m6.html), [results](m6-results.md) and [checkout comparison](m6-verified.json) |
 
 To regenerate the first demo after reviewing a change, run these commands from the repository root.
 
