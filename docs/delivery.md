@@ -2,7 +2,7 @@
 
 [Roadmap](../ROADMAP.md) · [Issue tracker](https://github.com/ArielSmoliar/Winnilab/issues) · [Engineering plan](engineering-plan.md) · [Acceptance tests](test-plan.md)
 
-This is a proposed way to organize the work. The first experiment tests whether two implementation agents can independently produce a compatible engine and viewer. A separate site can turn the same working example into a way for new contributors to discover the project.
+See the [product demos and experiment results](demos/README.md) for current progress. The first experiment tests whether two implementation agents can independently produce a compatible engine and viewer. A separate site can turn the same working example into a way for new contributors to discover the project.
 
 ## Parallel development
 

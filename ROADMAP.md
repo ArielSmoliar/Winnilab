@@ -2,19 +2,19 @@
 
 [Live milestones](https://github.com/ArielSmoliar/Winnilab/milestones) · [Engineering plan](docs/engineering-plan.md) · [Acceptance tests](docs/test-plan.md) · [Tutorials](docs/tutorials/README.md)
 
-**Next up · [Define the shared run format](https://github.com/ArielSmoliar/Winnilab/issues/1).** The design and two exercises are available. The engine and debugger are planned. The first experiment has a 48-hour time box from kickoff. We will publish its result even if work remains.
+**Milestone 1 preview** · [Try the replay](docs/tutorials/03-replay.md) · [Check the evidence and pilot status](docs/demos/README.md). The engine and debugger work together. The [independent diagnosis pilot](https://github.com/ArielSmoliar/Winnilab/issues/4) remains open.
 
 ## What each phase delivers
 
 | Phase | What someone can do at the end | Proof of completion |
 |---|---|---|
 | **0 · [Design](docs/engineering-plan.md)** · Complete | Investigate a synthetic incident and try two retry policies in Python | [Incident log](examples/booking/incident.txt), [visual concept](docs/images/incident-replay.png), reviewed plan and [two tutorials](docs/tutorials/README.md) |
-| **1 · [Replay](https://github.com/ArielSmoliar/Winnilab/milestone/1)** · Next | Generate the double booking locally and inspect the failure | 100 fresh runs produce one behavioral digest. The timeline shows two rooms and one saved receipt. |
+| **1 · [Replay](https://github.com/ArielSmoliar/Winnilab/milestone/1)** · Pilot pending | Generate the double booking locally and inspect the failure | 100 fresh runs produce one behavioral digest. The timeline shows two rooms and one saved receipt. |
 | **2 · [Fork and compare](https://github.com/ArielSmoliar/Winnilab/milestone/2)** · Planned | Rewind to day 4 and test a fix for the day 21 duplicate | The corrected fork matches a fresh run, holds one room and leaves the parent file intact. |
 | **3 · [Release v0.1](https://github.com/ArielSmoliar/Winnilab/milestone/3)** · Planned | Install the debugger, share a case and replay it offline | Tested artifacts, checksums, a portable example and published limitations |
 | **4–6 · [Research](#after-v01)** · Proposed | Bring an existing agent, compare architectures and model larger worlds | Decide whether to proceed using evidence from each experiment. |
 
-GitHub tracks current work. The criteria below define completion. Close a milestone when the evidence is linked from its issues. A time box ending or a prototype screenshot alone cannot demonstrate working software.
+GitHub tracks current work. The criteria below define completion. Before closing each milestone, link the acceptance evidence and [show a working product demo](docs/demos/README.md#demo-at-every-milestone). A time box ending or a prototype screenshot alone cannot demonstrate working software.
 
 ## 1 · Replay a failed booking
 
@@ -25,7 +25,7 @@ GitHub tracks current work. The criteria below define completion. Close a milest
 | [T1 · Run format, valid and invalid samples, validation and CI](https://github.com/ArielSmoliar/Winnilab/issues/1) | The same example works for the engine and viewer teams. |
 | [T2 · Event queue, booking model and replay command](https://github.com/ArielSmoliar/Winnilab/issues/2) | Generate the failure from scenario inputs. Supply the run and 100-process reproducibility report. |
 | [T3 · Read-only local debugger](https://github.com/ArielSmoliar/Winnilab/issues/3) | Inspect the generated run with keyboard navigation, timeline, state changes and causal links. |
-| [Tutorial 3 · Replay and diagnosis pilot](https://github.com/ArielSmoliar/Winnilab/issues/4) | Publish a verified walkthrough and observations from the log and viewer exercises. |
+| [Tutorial 3 · Replay and diagnosis pilot](https://github.com/ArielSmoliar/Winnilab/issues/4) | [Reproduce the failure](docs/tutorials/03-replay.md) and collect observations from the log and viewer exercises. |
 
 **Decision at 48 hours.** Demonstrate the generated run in a fresh process and the same history in the viewer. If repeated runs disagree, fix replay before branching. If the viewer needs hints, revise it and repeat the pilot. Record whether an uninvolved engineer can explain the handoff and retry in 60 seconds. Report missed targets as well as successes.
 

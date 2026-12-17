@@ -4,7 +4,13 @@
 
 Winnilab is an open-source project for a discrete-event simulation engine and visual debugger. It is for engineers who need to understand what an agent tried to do, what it remembered after a restart, and what an external system actually did.
 
-> **Project status · Design stage.** The first release is planned in three stages. You can investigate a synthetic incident below. The screenshot shows a design prototype. There is no installable engine or SDK yet.
+**Milestone 1 preview.** Generate a booking, reproduce a failure and inspect 21 days of simulated activity offline. This build uses scripted agents and a simulated hotel. Checkpoint forks, recorded model calls and a packaged release are still planned.
+
+[Download the interactive demo](https://github.com/ArielSmoliar/Winnilab/raw/refs/heads/main/docs/demos/m1.html) · [Run it from source](docs/tutorials/03-replay.md) · [Check the six outcomes](docs/demos/results.md)
+
+Open the downloaded HTML file in a browser. Step back from event 32, then select event 25 and follow its link to event 5.
+
+![Winnilab inspecting two hotel records and one saved receipt in a generated replay](docs/images/m1-replay.png)
 
 [Tutorials](docs/tutorials/README.md) · [Roadmap](ROADMAP.md) · [GitHub milestones](https://github.com/ArielSmoliar/Winnilab/milestones) · [v0.1 engineering plan](docs/engineering-plan.md) · [Acceptance tests](docs/test-plan.md)
 
@@ -16,6 +22,7 @@ Maya asks for one room if the price falls to $220 or less. Three weeks later she
 
 1. [Investigate a double booking](docs/tutorials/01-investigate.md) · Trace the handoff and worker crash in five minutes. No code required.
 2. [Test a retry policy](docs/tutorials/02-retry-policy.md) · Run six cases in standalone Python and see how a passing test can miss a duplicate room.
+3. [Replay the failure](docs/tutorials/03-replay.md) · Generate the trace, inspect the hotel ledger and try a fresh run with a shared key.
 
 <details>
 <summary>See the diagnosis and the experiment we want Winnilab to run</summary>
@@ -36,18 +43,18 @@ Counting receipts alone misses the failure. The test needs to inspect hotel reco
 
 </details>
 
-## First release
+## Scope through v0.1
 
 - **Simulate** a workload locally with a virtual clock, scripted agents and a stateful service.
 - **Replay** a recorded run offline. Stop when a required recording is missing or no longer matches.
 - **Inspect** the event sequence, saved state and external effects in the browser.
 - **Fork** from a checkpoint, change one policy and compare the resulting state with the original.
 
-The same event history will power automated tests and visual investigation. The project is independent of OMNeT++ and specific agent frameworks.
+The same event history powers automated tests and visual investigation. The project is independent of OMNeT++ and specific agent frameworks.
 
 ## Get involved
 
-Start with the [shared run format](https://github.com/ArielSmoliar/Winnilab/issues/1). Once the sample is ready, the engine and viewer can proceed in parallel. See [work assignments and handoffs](docs/delivery.md#parallel-development) or [plans for the public demo](docs/delivery.md#public-site).
+Read the [shared run format](docs/run-format.md), [try the demo](docs/demos/README.md) or help run the [diagnosis pilot](https://github.com/ArielSmoliar/Winnilab/issues/4). See [work assignments and handoffs](docs/delivery.md#parallel-development) or [plans for the public demo](docs/delivery.md#public-site).
 
 [Open an issue](https://github.com/ArielSmoliar/Winnilab/issues/new) with a minimal, synthetic failure case. Include the intended outcome, the ordering of events and which system can confirm what happened. Omit real customer data, credentials and production traces.
 

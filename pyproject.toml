@@ -16,3 +16,9 @@ where = ["src"]
 [tool.pytest.ini_options]
 pythonpath = ["src"]
 testpaths = ["tests"]
+
+[project.scripts]
+winnilab = "winnilab.cli:main"
+
+[tool.setuptools.package-data]
+"winnilab.viewer" = ["*.html", "*.css", "*.js"]

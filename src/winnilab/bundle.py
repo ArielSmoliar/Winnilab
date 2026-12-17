@@ -205,6 +205,29 @@ def compatible(bundle):
     return bundle["components"] == COMPONENTS
 
 
+def _validate_outcome(b):
+    # A digest alone does not establish that a history actually reached its check.
+    status = b["checks"]["status"]
+    last = b["events"][-1]
+    if status == "inconclusive" and last["operation"] != "check":
+        return  # A structural sample or interrupted trace.
+    _require(last["operation"] == "check" and last["output"].get("status") == status,
+             "Expected a terminal check with matching status")
+    state = b["initial_state"].copy()
+    for event in b["events"]:
+        state.update(event["changes"])
+    rooms = state["rooms"]
+    held = last["output"].get("rooms_held")
+    _require(type(held) is int and held == len(rooms), "Check disagrees with hotel ledger")
+    if status != "inconclusive":
+        _require(state["fault_fired"] == (b["scenario"]["fault"] != "none"),
+                 "Fault activation disagrees with scenario")
+    if status == "pass":
+        _require(len(rooms) == 1 and state["receipt"] == rooms[0]["id"]
+                 and rooms[0]["price_cents"] <= b["scenario"]["request"]["limit_cents"],
+                 "Pass requires one qualifying reservation and its saved receipt")
+
+
 def validate_bundle(b, *, execute=False):
     _version(b, "bundle")
     _fields(b, "bundle", "version label components scenario initial_state events checks "
@@ -227,6 +250,7 @@ def validate_bundle(b, *, execute=False):
         _require(b[field] == empty, f"{field}: unsupported in version 1")
     _require(b["integrity_digest"] == integrity_digest(b), "Bundle integrity_digest mismatch")
     _require(b["behavior_digest"] == behavior_digest(b), "Bundle behavior_digest mismatch")
+    _validate_outcome(b)
     if execute and not compatible(b):
         raise ContractError("Component version mismatch: inspect only")
     return b

@@ -2,7 +2,7 @@
 
 [Engineering plan](engineering-plan.md) · [Booking exercise](../examples/booking/incident.txt)
 
-These tests describe the proposed release. They have not run. Use separate, empty directories for baseline and child runs. Use only the supplied fictional data. Disable outbound service access and leave loopback available for the local viewer.
+These tests cover the full v0.1 target. See [milestone evidence](demos/README.md) for the subset verified so far. Use separate, empty directories for baseline and child runs. Use only the supplied fictional data. Disable outbound service access and leave loopback available for the local viewer.
 
 ## 1. Reproduce the incident
 

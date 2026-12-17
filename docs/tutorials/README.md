@@ -8,14 +8,14 @@ Maya received one hotel confirmation. The hotel held two rooms. Follow the same 
 |---|---|---|
 | [1 · Investigate a double booking](01-investigate.md) | Work backward from two hotel records to the earliest handoff you would change. | Five minutes and a browser |
 | [2 · Test a retry policy](02-retry-policy.md) | Run six cases and find the one that breaks a seemingly successful recovery. | Ten minutes and Python 3 |
+| [3 · Replay a failure](03-replay.md) | Generate a run and inspect the timeline, ledger and receipt | Five minutes, Python 3.12+ and a browser |
 
-Both exercises use fictional data. You can do the first without writing code. The second uses standalone Python and works offline. The Winnilab engine is still in development.
+All exercises use fictional data. The third includes a downloadable demo that runs offline without installing Python.
 
 ## Coming with each milestone
 
 | [Roadmap milestone](../../ROADMAP.md) | Planned tutorial | Evidence you’ll produce |
 |---|---|---|
-| [Replay](https://github.com/ArielSmoliar/Winnilab/issues/4) | Generate a run and inspect it on the timeline | A reproducible trace and an explanation of the missing receipt |
 | [Fork](https://github.com/ArielSmoliar/Winnilab/issues/8) | Change the handoff and compare two histories | An unchanged parent and a branch with one reservation |
 | [Release](https://github.com/ArielSmoliar/Winnilab/issues/10) | Install the wheel and share an offline case | A second person can reopen the case without your environment or credentials |
 

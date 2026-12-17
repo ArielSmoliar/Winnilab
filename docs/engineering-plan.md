@@ -201,6 +201,6 @@ After T1, implement T2 and the read-only portion of T3 in parallel. Keep kernel 
 
 The booking example records its only model response before branching. Recompute the simulated hotel. If a later recorded request changes, show the affected fields and block execution until an exact match is supplied. Never synthesize a response just to finish a comparison.
 
-**VERDICT** — Engineering plan cleared for staged implementation. All test groups have planned failure handling. None has run against an engine yet.
+**VERDICT** — Engineering plan cleared for staged implementation. All test groups have planned failure handling. See [implementation evidence](demos/README.md) for current results.
 
 NO UNRESOLVED DECISIONS
