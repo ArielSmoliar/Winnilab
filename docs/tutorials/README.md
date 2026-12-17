@@ -15,9 +15,9 @@ Both exercises use fictional data. You can do the first without writing code. Th
 
 | [Roadmap milestone](../../ROADMAP.md) | Planned tutorial | Evidence you’ll produce |
 |---|---|---|
-| Replay | Generate a run and inspect it on the timeline | A reproducible trace and an explanation of the missing receipt |
-| Fork | Change the handoff and compare two histories | An unchanged parent and a branch with one reservation |
-| Release | Install the wheel and share an offline case | A second person can reopen the case without your environment or credentials |
+| [Replay](https://github.com/ArielSmoliar/Winnilab/issues/4) | Generate a run and inspect it on the timeline | A reproducible trace and an explanation of the missing receipt |
+| [Fork](https://github.com/ArielSmoliar/Winnilab/issues/8) | Change the handoff and compare two histories | An unchanged parent and a branch with one reservation |
+| [Release](https://github.com/ArielSmoliar/Winnilab/issues/10) | Install the wheel and share an offline case | A second person can reopen the case without your environment or credentials |
 
 ## Adding a tutorial
 

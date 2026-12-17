@@ -1,64 +1,71 @@
 # Winnilab roadmap
 
-**Updated 17 December 2026** · [Engineering plan](docs/engineering-plan.md) · [Test plan](docs/test-plan.md)
+[Live milestones](https://github.com/ArielSmoliar/Winnilab/milestones) · [Engineering plan](docs/engineering-plan.md) · [Acceptance tests](docs/test-plan.md) · [Tutorials](docs/tutorials/README.md)
 
-Our first milestone is a question anyone can investigate. **Why did an agent receive one confirmation while the hotel booked two rooms?** By v0.1 an engineer should be able to answer it, change one handoff and verify the fix locally.
+**Next up · [Define the shared run format](https://github.com/ArielSmoliar/Winnilab/issues/1).** The design and two exercises are available. The engine and debugger are planned. The first experiment has a 48-hour time box from kickoff. We will publish its result even if work remains.
 
-The design, synthetic exercise and first two [tutorials](docs/tutorials/README.md) are available today. The milestones below are ordered by dependency. Dates depend on evidence from each stage.
+## What each phase delivers
 
-## Available today
+| Phase | What someone can do at the end | Proof of completion |
+|---|---|---|
+| **0 · [Design](docs/engineering-plan.md)** · Complete | Investigate a synthetic incident and try two retry policies in Python | [Incident log](examples/booking/incident.txt), [visual concept](docs/images/incident-replay.png), reviewed plan and [two tutorials](docs/tutorials/README.md) |
+| **1 · [Replay](https://github.com/ArielSmoliar/Winnilab/milestone/1)** · Next | Generate the double booking locally and inspect the failure | 100 fresh runs produce one behavioral digest. The timeline shows two rooms and one saved receipt. |
+| **2 · [Fork and compare](https://github.com/ArielSmoliar/Winnilab/milestone/2)** · Planned | Rewind to day 4 and test a fix for the day 21 duplicate | The corrected fork matches a fresh run, holds one room and leaves the parent file intact. |
+| **3 · [Release v0.1](https://github.com/ArielSmoliar/Winnilab/milestone/3)** · Planned | Install the debugger, share a case and replay it offline | Tested artifacts, checksums, a portable example and published limitations |
+| **4–6 · [Research](#after-v01)** · Proposed | Bring an existing agent, compare architectures and model larger worlds | Decide whether to proceed using evidence from each experiment. |
 
-- [x] Choose an independent discrete-event engine with a visual debugger.
-- [x] Publish the [incident exercise](examples/booking/incident.txt), [visual concept](docs/images/incident-replay.png) and Apache 2.0 license.
-- [x] Define v0.1 engineering decisions and acceptance criteria.
-- [x] Publish the [guided investigation](docs/tutorials/01-investigate.md) and [standalone Python experiment](docs/tutorials/02-retry-policy.md).
+GitHub tracks current work. The criteria below define completion. Close a milestone when the evidence is linked from its issues. A time box ending or a prototype screenshot alone cannot demonstrate working software.
 
 ## 1 · Replay a failed booking
 
-**First experiment · Planned · T1–T3**
+**Question** — Why did Maya receive one confirmation when the hotel held two rooms?
 
-- [ ] Define a versioned scenario and run format. Keep the expected answers outside the inputs.
-- [ ] Build a single-process scheduler, simulated hotel, primary and backup workers.
-- [ ] Show a read-only timeline with keyboard stepping, state changes and causal links.
-- [ ] Publish a verified [tutorial](docs/tutorials/README.md) showing how to generate a failed run and follow the missing receipt in the timeline.
+| Deliverable | Handoff |
+|---|---|
+| [T1 · Run format, valid and invalid samples, validation and CI](https://github.com/ArielSmoliar/Winnilab/issues/1) | The same example works for the engine and viewer teams. |
+| [T2 · Event queue, booking model and replay command](https://github.com/ArielSmoliar/Winnilab/issues/2) | Generate the failure from scenario inputs. Supply the run and 100-process reproducibility report. |
+| [T3 · Read-only local debugger](https://github.com/ArielSmoliar/Winnilab/issues/3) | Inspect the generated run with keyboard navigation, timeline, state changes and causal links. |
+| [Tutorial 3 · Replay and diagnosis pilot](https://github.com/ArielSmoliar/Winnilab/issues/4) | Publish a verified walkthrough and observations from the log and viewer exercises. |
 
-**Exit when** the same failing booking reproduces across 100 fresh runs and the viewer shows the two hotel records and one saved receipt. Time-box the first attempt to 48 hours. Record what remains if the time box expires.
+**Decision at 48 hours.** Demonstrate the generated run in a fresh process and the same history in the viewer. If repeated runs disagree, fix replay before branching. If the viewer needs hints, revise it and repeat the pilot. Record whether an uninvolved engineer can explain the handoff and retry in 60 seconds. Report missed targets as well as successes.
 
 ## 2 · Change one decision
 
-**Checkpoint and comparison · Planned · T4–T6**
+**Question** — Can we prevent the duplicate while still recovering after a crash?
 
-- [ ] Replay a recorded model response offline. If a fork changes a recorded input, stop and identify the fields that changed. Only scripted services recompute.
-- [ ] Expose the same validated checkpoint fork through a local button and the CLI.
-- [ ] Compare matched, added and removed operations. Export a child that opens independently.
-- [ ] Publish a verified [tutorial](docs/tutorials/README.md) showing how to fork at the handoff and compare the original and corrected runs.
-
-**Exit when** an unchanged fork reproduces the parent. Preserving the original key yields one room and the same behavior as a fresh run with that policy. The parent file stays unchanged. All six combinations of key policy and crash timing return the [expected outcomes](docs/test-plan.md).
-
-## 3 · Ship v0.1
-
-**Offline release · Planned · T7**
-
-- [ ] Exercise the 10,000-event and 16 MiB boundaries, including clear errors beyond each limit.
-- [ ] Include one reviewed, sanitized real-model recording generated with fictional input. Keep live calls out of automated tests.
-- [ ] Test a clean wheel installation on Linux x86-64 and macOS arm64. Verify local playback without credentials.
-- [ ] Publish the package, sample run, checksums, test results and limitations together in a [GitHub Release](https://github.com/ArielSmoliar/Winnilab/releases).
-- [ ] Publish a verified [tutorial](docs/tutorials/README.md) showing how to install the release and share an offline case with another engineer.
-
-**Before release** run two usability pilots. Can an uninvolved engineer identify the early handoff and explain the duplicate within 60 seconds? Can another engineer adapt the scenario to a different resource within two hours without changing the kernel? Publish the observations even if the targets are missed. Use repeated comparisons before claiming the viewer beats plain logs.
-
-## Beyond v0.1
-
-These are research directions. Prioritize them using failures and limitations uncovered by contributors.
-
-| Direction | Evidence to seek first |
+| Deliverable | Handoff |
 |---|---|
-| Reusable simulation components | Two independently authored components work together without kernel changes. |
-| Framework adapters | A team reproduces a real, sanitized issue through an adapter and can explain every simulated tool substitution. |
-| Architecture experiments | Comparing several policies under a fixed workload changes a real engineering decision. |
-| Automated failure discovery | A bounded search finds an unknown failure and reduces it to a case another developer can replay. |
-| Living worlds and mixed fidelity | Cheaper simulated actors preserve a measured conclusion when replaced by more realistic ones. |
+| [T4 · Strict offline model playback](https://github.com/ArielSmoliar/Winnilab/issues/5) | A changed request stops at the affected event and identifies changed fields. Only scripted services recompute. |
+| [T5 · Checkpoint restoration and comparison](https://github.com/ArielSmoliar/Winnilab/issues/6) | Use stable operation IDs. Show the first changed field and unmatched operations. |
+| [T6 · Fork button, CLI and portable export](https://github.com/ArielSmoliar/Winnilab/issues/7) | Both interfaces use the same engine. An exported child opens independently. |
+| [Tutorial 4 · Compare the fix and verify six cases](https://github.com/ArielSmoliar/Winnilab/issues/8) | Publish the original, unchanged control and corrected result with a reproducible procedure. |
 
-## Help shape the next milestone
+**Exit test.** Restore immediately before the day 4 handoff. An unchanged fork must reproduce the parent. Preserving the original key must yield the same result as a fresh corrected run. Check both policies across three crash conditions. Only the original policy after a hotel commit and before receipt storage should duplicate a room. An injected crash that never fired is inconclusive. [See the six expected results](docs/test-plan.md#2-cross-policy-with-crash-timing).
 
-Try the [incident exercise](examples/booking/incident.txt) before reading the explanation. [Report what was unclear](https://github.com/ArielSmoliar/Winnilab/issues/new) or contribute a fictional failure sequence with the outcome you would expect. Please leave private logs, customer information and credentials out of issues.
+## 3 · Ship v0.1 offline
+
+**Question** — Can a second engineer install Winnilab and reproduce the fix without credentials or the original environment?
+
+| Deliverable | Handoff |
+|---|---|
+| [T7a · Release candidate and clean-install tests](https://github.com/ArielSmoliar/Winnilab/issues/9) | Wheel, source archive, viewer assets, sanitized real-model recording and results for all 12 test groups |
+| [T7b · Tutorial 5 and independent reuse](https://github.com/ArielSmoliar/Winnilab/issues/10) | Verify offline sharing on another machine. Publish both pilot results and limitations. |
+| [T7c · Tagged GitHub Release](https://github.com/ArielSmoliar/Winnilab/issues/11) | Publish the exact tested files, checksums, sample and reports. Repeat the walkthrough using the public download. |
+
+**Release criteria.** Test Python 3.12 and 3.13 on Linux x86-64 and macOS arm64. Accept the limits of 10,000 events and 16 MiB per run, and stop explicitly when either is exceeded. Use a reviewed recording made with fictional data. Keep live services out of CI. Measure whether a second engineer can adapt the scenario to another resource within two hours without changing the engine. Publish the result even if the target is missed.
+
+## After v0.1
+
+These are proposed experiments in dependency order. They have no committed versions or dates.
+
+| Phase | Candidate deliverables | Evidence for the next investment |
+|---|---|---|
+| **4 · Reuse across frameworks** | Component authoring guide, two independent service models, one adapter selected with contributors and a porting tutorial | Reproduce a sanitized failure with a real agent. Swap a service model without editing the kernel and document which calls are simulated. |
+| **5 · Compare architectures and find failures** | Visual experiment builder, parameter sweeps, fault exploration, minimal failing case and regression tutorial | An engineer can explain why one policy wins under a fixed workload. A second person can replay a previously unknown failure found by the search. |
+| **6 · Simulate living worlds** | Synthetic people, personal and enterprise agents, changing permissions, mixed-fidelity workloads and a month-long tutorial | Show where cheaper models preserve or reverse a decision. Validate assumptions about human trust with user research before making adoption claims. |
+
+## How we’ll deliver and share it
+
+- **[Parallel development](docs/delivery.md#parallel-development)** starts with one shared contract. Split the kernel and viewer work after T1, then test their output together.
+- **[Public site](docs/delivery.md#public-site)** starts with an inspectable case after replay works. Add a comparison after M2 and verified downloads at release. The website is a separate outreach effort.
+- **[Contribute an incident](https://github.com/ArielSmoliar/Winnilab/issues/new)** with a fictional sequence, expected outcome and system that could verify it. Keep customer data, private logs and credentials out of issues.

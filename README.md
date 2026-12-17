@@ -6,7 +6,7 @@ Winnilab is an open-source project for a discrete-event simulation engine and vi
 
 > **Project status · Design stage.** The first release is planned in three stages. You can investigate a synthetic incident below. The screenshot shows a design prototype. There is no installable engine or SDK yet.
 
-[Tutorials](docs/tutorials/README.md) · [Roadmap](ROADMAP.md) · [v0.1 engineering plan](docs/engineering-plan.md) · [Acceptance tests](docs/test-plan.md)
+[Tutorials](docs/tutorials/README.md) · [Roadmap](ROADMAP.md) · [GitHub milestones](https://github.com/ArielSmoliar/Winnilab/milestones) · [v0.1 engineering plan](docs/engineering-plan.md) · [Acceptance tests](docs/test-plan.md)
 
 ## Investigate a double booking
 
@@ -46,6 +46,8 @@ Counting receipts alone misses the failure. The test needs to inspect hotel reco
 The same event history will power automated tests and visual investigation. The project is independent of OMNeT++ and specific agent frameworks.
 
 ## Get involved
+
+Start with the [shared run format](https://github.com/ArielSmoliar/Winnilab/issues/1). Once the sample is ready, the engine and viewer can proceed in parallel. See [work assignments and handoffs](docs/delivery.md#parallel-development) or [plans for the public demo](docs/delivery.md#public-site).
 
 [Open an issue](https://github.com/ArielSmoliar/Winnilab/issues/new) with a minimal, synthetic failure case. Include the intended outcome, the ordering of events and which system can confirm what happened. Omit real customer data, credentials and production traces.
 
