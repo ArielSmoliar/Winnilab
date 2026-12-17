@@ -1,0 +1,50 @@
+<!doctype html>
+<html lang="en"><head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; img-src data:; script-src 'unsafe-inline'; style-src 'unsafe-inline'">
+<title>Bring your own agent · Winnilab</title>
+<link rel="icon" type="image/png" href="/winni.png">
+<style>@@CSS@@</style></head>
+<body>
+<header><div class="bar">
+<img class="logo" src="/winni.png" width="38" height="38" alt="">
+<b>Winnilab</b><span class="crumb">/</span><span>Agent lab</span>
+<span class="space"></span><button id="connect">Connect your code</button>
+<button id="export" class="primary">Export scenario ↓</button></div></header>
+<main>
+<aside>
+<h2>Test target</h2>
+<div id="targets" role="group" aria-label="Test target"></div>
+<div class="part">
+<label for="service">Simulated service</label><select id="service"></select>
+<label for="fault">Scenario</label><select id="fault"></select>
+</div>
+<div class="part"><div class="section-head"><h2>Success criteria</h2><button class="text" id="all">All</button></div>
+<div id="criteria"></div><p id="selection" role="status"></p></div>
+</aside>
+<section class="results">
+<div id="context"></div>
+<h1 id="title"></h1>
+<p id="description"></p>
+<div id="outcomes" aria-live="polite"></div>
+<div class="tools">
+<h2>Event replay</h2><span class="space"></span>
+<button id="jump" class="text">First change</button>
+<button id="prev" aria-label="Previous step">←</button><output id="position"></output><button id="next" aria-label="Next step">→</button>
+</div>
+<input id="step" type="range" min="1" aria-label="Step through both runs">
+<div id="detail" aria-live="polite"></div>
+<p class="hint">Steps follow each run’s own clock. Select an event to inspect it.</p>
+<div id="traces"></div>
+<details><summary>Inspect ledger and checks</summary><div id="raw"></div></details>
+</section>
+</main>
+<dialog aria-labelledby="guide"><form method="dialog"><button aria-label="Close">×</button></form>
+<h2 id="guide">Connect your code</h2>
+<p id="explain"></p><p>Use a fresh Python 3.13 environment in a Winnilab checkout. Run trusted code locally. This page never uploads your data.</p>
+<pre id="command"></pre>
+<p>Export a scenario to rerun the built-in examples. To replace a policy or tool mapping, follow the Python guide.</p>
+<a id="docs" target="_blank" rel="noopener">Read the integration guide ↗</a>
+</dialog>
+<script id="data" type="application/json">@@ROWS@@</script>
+<script>@@JS@@</script></body></html>

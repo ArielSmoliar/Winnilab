@@ -2,6 +2,8 @@
 
 [Live milestones](https://github.com/ArielSmoliar/Winnilab/milestones) · [Engineering plan](docs/engineering-plan.md) · [Acceptance tests](docs/test-plan.md) · [Tutorials](docs/tutorials/README.md)
 
+**Milestone 9 · Bring your own agent** · [Open agent lab](https://arielsmoliar.github.io/Winnilab/demos/m9.html) · [Tutorial 11](https://arielsmoliar.github.io/Winnilab/bring.html) · [Integrations](labs/bring) · [70 runs](docs/demos/m9-results.md)
+
 **Milestone 8 · Evidence Lab** · [Open Evidence Lab](https://arielsmoliar.github.io/Winnilab/demos/m8.html) · [Tutorial 10](https://arielsmoliar.github.io/Winnilab/evidence.html) · [Bring two records](https://github.com/ArielSmoliar/Winnilab/tree/main/labs/evidence) · [Results](https://github.com/ArielSmoliar/Winnilab/blob/main/docs/demos/m8-results.md)
 
 **Milestone 7 · Incident to Regression** · [Open refund replay](https://arielsmoliar.github.io/Winnilab/demos/m7.html) · [Bring a handler](https://github.com/ArielSmoliar/Winnilab/tree/main/labs/regression) · [Tutorial 9](https://arielsmoliar.github.io/Winnilab/regression.html) · [42 outcomes](https://github.com/ArielSmoliar/Winnilab/blob/main/docs/demos/m7-results.md)
@@ -27,6 +29,7 @@
 | **6 · [Simulate living worlds](labs/worlds)** · Engineering complete | Compare 30 days of personal and enterprise decisions under changing permissions | [72 matched months](docs/demos/m6-results.md) and a [lost alert replay](docs/demos/m6-lost.json). [Offline and live histories match](labs/worlds/tests/test_browser.py) across all settings. Human trust research pending. |
 | **7 · [Incident to Regression](https://arielsmoliar.github.io/Winnilab/regression.html)** · Engineering complete | Reproduce disputed refund effects, compare fixes and check your own Python handler in CI | [14 matched inputs × 3 handlers](https://github.com/ArielSmoliar/Winnilab/blob/main/docs/demos/m7-results.md), [independent checks](https://github.com/ArielSmoliar/Winnilab/blob/main/labs/regression/tests/test_acceptance.py) and [a portable replay](https://github.com/ArielSmoliar/Winnilab/blob/main/docs/demos/m7.json). External incident validation remains open. |
 | **8 · [Evidence Lab](https://arielsmoliar.github.io/Winnilab/evidence.html)** · Engineering complete | Reconstruct a refund from two records, compare policies across uncertain timings and share a verifiable report | [241 compatible timings](https://github.com/ArielSmoliar/Winnilab/blob/main/docs/demos/m8-results.md), [independent checks](https://github.com/ArielSmoliar/Winnilab/blob/main/labs/evidence/tests/test_evidence_acceptance.py) and an [exact counterexample](https://github.com/ArielSmoliar/Winnilab/blob/main/docs/demos/m8-boundary.json). External trial pending. |
+| **9 · [Bring your own agent](docs/tutorials/11-bring.md)** · Engineering complete | Map ADK and OpenAI tools, test Anthropic Messages and substitute Poppy or Muse-style policies | [35 matched pairs](docs/demos/m9-results.md), [SDK and callback tests](labs/bring/tests), [offline demo](https://arielsmoliar.github.io/Winnilab/demos/m9.html). First independent contributor trial pending. |
 
 GitHub tracks current work. The criteria below define completion. Before closing each milestone, link the acceptance evidence and [show a working product demo](docs/demos/README.md#demo-at-every-milestone). A time box ending or a prototype screenshot alone cannot demonstrate working software.
 
@@ -70,7 +73,7 @@ GitHub tracks current work. The criteria below define completion. Before closing
 
 ## Optional labs
 
-Milestones 4–8 are [optional experiments](labs/README.md) in the same checkout as the debugger. Each lab has its own installation instructions. The core v0.1 candidate still needs independent human pilots and release approval.
+Milestones 4–9 are [optional experiments](labs/README.md) in the same checkout as the debugger. Each lab has its own installation instructions. The core v0.1 candidate still needs independent human pilots and release approval.
 
 | Phase | Candidate deliverables | Evidence for the next investment |
 |---|---|---|

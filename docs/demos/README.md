@@ -1,5 +1,11 @@
 # Winnilab product demos
 
+## Milestone 9 · Bring your own agent
+
+[Open agent lab](https://arielsmoliar.github.io/Winnilab/demos/m9.html) · [Tutorial 11](https://arielsmoliar.github.io/Winnilab/bring.html) · [Download HTML](https://github.com/ArielSmoliar/Winnilab/raw/refs/heads/main/docs/demos/m9.html) · [Scenario JSON](m9.json) · [Results](m9-results.md)
+
+Start with Poppy and compare the hotel’s two charges with the recovered receipt. Switch to a Muse-style month, then compare three SDKs on a late ferry request.
+
 ## Milestone 8 · Evidence Lab
 
 [Open Evidence Lab](https://arielsmoliar.github.io/Winnilab/demos/m8.html) · [Tutorial 10](https://arielsmoliar.github.io/Winnilab/evidence.html) · [Bring two records](https://github.com/ArielSmoliar/Winnilab/tree/main/labs/evidence) · [Results](https://github.com/ArielSmoliar/Winnilab/blob/main/docs/demos/m8-results.md)
@@ -126,6 +132,7 @@ Before closing a milestone, present a live or downloadable demo to the project o
 | 6 · Simulate living worlds | Change an alert and verify the downstream decision | [Living Worlds](m6.html), [results](m6-results.md) and [checkout comparison](m6-verified.json) |
 | 7 · Incident to Regression | Reproduce a late duplicate refund and check a candidate | [Offline demo](m7.html), [archive](m7.json), [results](m7-results.md) and [walkthrough](../tutorials/09-regression.md) |
 | 8 · Evidence Lab | Check a policy across an uncertain arrival window | [Offline demo](m8.html), [handoff](m8.json), [results](m8-results.md) and [walkthrough](../tutorials/10-evidence.md) |
+| 9 · Bring your own agent | Reproduce a fault with local tools or substitute a policy | [Offline demo](m9.html), [case](m9.json), [results](m9-results.md) and [walkthrough](../tutorials/11-bring.md) |
 
 To regenerate the first demo after reviewing a change, run these commands from the repository root.
 

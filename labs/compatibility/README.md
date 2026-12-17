@@ -13,6 +13,8 @@ The matrix checks 292 cases across three different kinds of evidence. A successf
 | Muse-style personal agent | Winnilab’s scripted Pip, Harbor and Loom | 216 | 72 settings × 3 strategies, 30 daily decisions per strategy |
 | Poppy 1.0 Operations v3 | Offline checks on fictional API exchanges | 28 | 2 personal profiles × 2 company profiles × 7 scenarios |
 
+For custom Poppy and Muse-style decisions, multi-tool ADK or OpenAI agents and Anthropic Messages, try the separate [Agent lab](../bring/README.md).
+
 ## Read a result
 
 1. Open the downloaded HTML. In **SDKs**, select **Findings only**. Each runtime has two expected failures. The new-key retry after a lost reply holds two ferry seats but returns only the second receipt. The one-place workshop holds the original reservation and returns no receipt. Switch to **All outcomes** and filter for **Reused** to see the controls. A no-fault control never retries.

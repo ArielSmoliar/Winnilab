@@ -1,6 +1,6 @@
 # Optional Winnilab labs
 
-[Try the ten browser tutorials](https://arielsmoliar.github.io/Winnilab/#tutorials) with fictional data, or run a lab locally to change the inputs. All eight milestones are in the default checkout. The [core package](../README.md#run-it-locally) installs without the labs or their SDKs.
+[Try the eleven browser tutorials](https://arielsmoliar.github.io/Winnilab/#tutorials) with fictional data, or run a lab locally to change the inputs. All nine milestones are in the default checkout. The [core package](../README.md#run-it-locally) installs without the labs or their SDKs.
 
 ## Pick an experiment
 
@@ -14,6 +14,7 @@ Use a fresh virtual environment from the repository root. Python 3.13 works for 
 | Which SDKs and protocol rules are tested? | [6 · Compatibility](compatibility/README.md#run-all-checks) | [Install the pinned test tools and run 292 cases](compatibility/README.md#run-all-checks) |
 | Can my Python handler prevent a second refund? | [7 · Incident to Regression](../docs/tutorials/09-regression.md) | `python -m pip install . ./labs/regression` |
 | Does the fix work for every plausible timestamp? | [8 · Evidence Lab](../docs/tutorials/10-evidence.md) | `python -m pip install . ./labs/regression ./labs/evidence` |
+| Can my agent recover without an extra charge? | [9 · Bring your own agent](../docs/tutorials/11-bring.md) | [Pick a target and SDK extras](bring/README.md) |
 
 ## Try Evidence Lab
 

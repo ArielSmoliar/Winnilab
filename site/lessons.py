@@ -80,4 +80,12 @@ LESSONS = [
       "Reset. Set Key lifetime to 181 ms. Export the evidence, then reopen it with Open records. You can also select the caller and ledger files together to start fresh."],
      "Which change covers the window with less waiting?",
      "Keeping the key for 181 ms lets the caller return by 410 ms. A 431 ms deadline can take until 441 ms. Both cover this window, but only the service owner may be able to change retention. Counts describe possible timings, with no estimate of how likely they are."),
+    ("bring", "Test your own agent", "8 min", "Open agent lab",
+     "m9.html", "11-bring",
+     "A personal agent retries after a hotel loses its reply. Find the extra $198 charge, then test a policy that checks for an existing receipt.",
+     ["In Poppy, keep Lost confirmation selected. At step 7 compare Book with Reuse. Check both receipt IDs in the ledger.",
+      "Choose Muse-style agent. On day 15, Maya switches off automatic booking. Compare the evening decisions and total spending.",
+      "Choose OpenAI Agents SDK and Late arrival. Clear Exactly one booking. Both runs now pass. Restore All and export the scenario for the Python guide."],
+     "Why does a matching receipt miss the bug?",
+     "At 115 ms the caller has receipt 2A. At 355 ms the delayed request arrives. With a new retry key, the ferry books seat 2B as well. Checking the final ledger catches the duplicate. Try Late arrival in Google ADK and Anthropic SDK too."),
 ]
