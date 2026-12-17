@@ -4,7 +4,9 @@
 
 Winnilab is an open-source project for a discrete-event simulation engine and visual debugger. It is for engineers who need to understand what an agent tried to do, what it remembered after a restart, and what an external system actually did.
 
-> **Project status · Design stage.** The first release is in planning. You can investigate a synthetic incident below. The screenshot shows a design prototype. There is no installable engine or SDK yet.
+> **Project status · Design stage.** The first release is planned in three stages. You can investigate a synthetic incident below. The screenshot shows a design prototype. There is no installable engine or SDK yet.
+
+[Roadmap](ROADMAP.md) · [v0.1 engineering plan](docs/engineering-plan.md) · [Acceptance tests](docs/test-plan.md)
 
 ## Investigate a double booking
 
