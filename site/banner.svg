@@ -1,0 +1,69 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1440" height="372" viewBox="0 0 1440 372" role="img" aria-labelledby="title desc">
+  <title id="title">Winnilab · Agent simulation and replay</title>
+  <desc id="desc">A booking trace forks at day four. On day twenty-one, the original run holds two rooms and the corrected run holds one.</desc>
+  <defs>
+    <linearGradient id="night" x1="0" y1="0" x2="1" y2=".6">
+      <stop stop-color="#071429"/><stop offset=".68" stop-color="#0c1f42"/><stop offset="1" stop-color="#07162f"/>
+    </linearGradient>
+    <radialGradient id="glow">
+      <stop stop-color="#1675ff" stop-opacity=".44"/><stop offset="1" stop-color="#1368fc" stop-opacity="0"/>
+    </radialGradient>
+    <linearGradient id="path">
+      <stop stop-color="#388eff" stop-opacity="0"/><stop offset=".45" stop-color="#449eff"/><stop offset="1" stop-color="#90e0ff"/>
+    </linearGradient>
+    <linearGradient id="branch">
+      <stop stop-color="#8fdfff"/><stop offset=".55" stop-color="#309cff"/><stop offset="1" stop-color="#47e4c0"/>
+    </linearGradient>
+    <linearGradient id="icon" x1=".1" y1="0" x2=".9" y2="1">
+      <stop stop-color="#459fff"/><stop offset=".6" stop-color="#1467ff"/><stop offset="1" stop-color="#244cfc"/>
+    </linearGradient>
+    <pattern id="grid" width="48" height="48" patternUnits="userSpaceOnUse" x="18" y="-6">
+      <path d="M48 0H0V48" stroke="#93bdff" stroke-opacity=".12" fill="none"/>
+      <circle r="1.6" fill="#a6ceff" opacity=".24"/>
+    </pattern>
+    <filter id="blur" x="-.5" y="-.5" width="2" height="2"><feGaussianBlur stdDeviation="7"/></filter>
+    <path id="upper" d="M882 186 C966 186 964 90 1050 90 H1194"/>
+    <path id="lower" d="M882 186 C966 186 964 282 1050 282 H1194"/>
+    <g id="point"><circle r="9" fill="#123c76"/><circle r="5" fill="#a1deff"/></g>
+  </defs>
+  <path fill="url(#night)" d="M0 0H1440V372H0Z"/>
+  <ellipse cx="921" cy="180" rx="525" ry="358" fill="url(#glow)"/>
+  <ellipse cx="120" cy="25" rx="420" ry="325" fill="url(#glow)" opacity=".44"/>
+  <path fill="url(#grid)" d="M0 0H1440V372H0Z"/>
+  <g fill="none" stroke="#62aaff">
+    <circle cx="882" cy="186" r="138" opacity=".15" stroke-dasharray="2 8" stroke-width="2"/>
+    <circle cx="882" cy="186" r="100" opacity=".22"/>
+    <circle cx="882" cy="186" r="70" opacity=".36" stroke-dasharray="2 6" stroke-width="2"/>
+    <path d="M882 0V372M1194 0V372" opacity=".42" stroke-dasharray="5 7"/>
+    <path d="M692 161H842C972 161 898 15 1076 15H1490M710 211H842C972 211 898 357 1076 357H1490" opacity=".23" stroke-width="2"/>
+    <path d="M730 186H1440" opacity=".35" stroke-width="2" stroke-dasharray="4 9"/>
+    <g stroke-width="12" opacity=".62" filter="url(#blur)"><use href="#upper"/><use href="#lower"/></g>
+    <g stroke-width="5">
+      <path d="M639 186H882" stroke="url(#path)"/>
+      <use href="#upper" stroke="#74baff"/><use href="#lower" stroke="url(#branch)"/>
+    </g>
+  </g>
+  <use href="#point" x="738" y="186"/><use href="#point" x="810" y="186"/>
+  <use href="#point" x="1050" y="90"/><use href="#point" x="1122" y="90"/>
+  <use href="#point" x="1050" y="282"/><use href="#point" x="1122" y="282"/>
+  <circle cx="882" cy="186" r="53" fill="#288aff" opacity=".28"/>
+  <circle cx="882" cy="186" r="39" fill="url(#icon)" stroke="#b0e1ff" stroke-width="2.5"/>
+  <path d="M898 169L876 186L898 203ZM876 169L854 186L876 203Z" transform="translate(5)" fill="white"/>
+  <circle cx="1194" cy="90" r="31" fill="#ff8b71" opacity=".12"/>
+  <circle cx="1194" cy="90" r="21" fill="#462839" stroke="#ff998d" stroke-width="3"/>
+  <path d="M1187 83L1201 97M1201 83L1187 97" stroke="#ffc1af" stroke-width="4" stroke-linecap="round"/>
+  <circle cx="1194" cy="282" r="31" fill="#46f4cb" opacity=".13"/>
+  <circle cx="1194" cy="282" r="21" fill="#0d3e49" stroke="#51ebc8" stroke-width="3"/>
+  <path d="M1185 282L1191 288L1204 275" fill="none" stroke="#8fffdf" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"/>
+  <g font-family="Inter, -apple-system, BlinkMacSystemFont, 'Segoe UI', Arial, sans-serif">
+    <g font-size="29" font-weight="600" fill="#f0f7ff">
+      <text x="1236" y="100">2 rooms</text><text x="1236" y="292">1 room</text>
+    </g>
+    <g font-family="ui-monospace, Menlo, monospace" font-size="19" letter-spacing="2.5" font-weight="600" fill="#9dcbff" text-anchor="middle">
+      <text x="882" y="44">DAY 4</text><text x="1194" y="44">DAY 21</text>
+    </g>
+    <image href="../docs/images/winni.png" x="40" y="59" width="254" height="254"/>
+    <text x="309" y="193" font-size="90" font-weight="740" letter-spacing="-4" fill="#fff">Winnilab</text>
+    <text x="313" y="251" font-size="30" letter-spacing="-.6" fill="#bcdcff">AI agent simulation &amp; replay</text>
+  </g>
+</svg>

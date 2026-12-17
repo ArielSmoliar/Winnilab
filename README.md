@@ -1,65 +1,107 @@
-# Winnilab
+<p align="center">
+  <img src="docs/images/winnilab.png" width="100%" alt="Winnilab · AI agent simulation. Replay a failure. Fork the timeline. Test a fix.">
+</p>
 
-**Reproduce agent failures, trace them across simulated time, and test a fix.**
+<p align="center">
+  <strong><a href="https://arielsmoliar.github.io/Winnilab/">Try Winnilab</a></strong> &nbsp;·&nbsp;
+  <a href="https://arielsmoliar.github.io/Winnilab/#tutorials">Tutorials</a> &nbsp;·&nbsp;
+  <a href="https://arielsmoliar.github.io/Winnilab/demos/m6-matrix.html">Test matrix</a> &nbsp;·&nbsp;
+  <a href="ROADMAP.md">Roadmap</a> &nbsp;·&nbsp;
+  <a href="CONTRIBUTING.md">Contribute</a>
+</p>
 
-Winnilab is an open-source project for a discrete-event simulation engine and visual debugger. It is for engineers who need to understand what an agent tried to do, what it remembered after a restart, and what an external system actually did.
+<p align="center">
+  <a href="https://github.com/ArielSmoliar/Winnilab/actions/workflows/ci.yml?query=branch%3Amain"><img src="https://github.com/ArielSmoliar/Winnilab/actions/workflows/ci.yml/badge.svg?branch=main" alt="Core CI on main"></a>
+  <a href="https://github.com/ArielSmoliar/Winnilab/actions/workflows/portability.yml?query=branch%3Amilestone-6"><img src="https://github.com/ArielSmoliar/Winnilab/actions/workflows/portability.yml/badge.svg?branch=milestone-6" alt="Lab CI on milestone-6"></a>
+  <a href="#run-it-locally"><img src="https://img.shields.io/badge/Python-3.12%20%7C%203.13-1666D8" alt="Core tested on Python 3.12 and 3.13"></a>
+  <a href="#what-we-test"><img src="https://img.shields.io/badge/test%20matrix-292%20cases-1666D8" alt="292 test cases"></a>
+  <a href="LICENSE"><img src="https://img.shields.io/badge/license-Apache%202.0-0B806D" alt="Apache 2.0 license"></a>
+</p>
 
-**Milestone 3 · Untagged 0.1.0 candidate.** Install the local debugger, replay a real recorded planning decision, repair a double booking and send the corrected history to another machine. Human pilots and release approval are pending.
+Winnilab is an open-source simulator and visual debugger for AI agents. Run weeks of activity on a virtual clock, trace a failure back to an earlier decision, then test a change against the same events.
 
-[Download the offline demo](https://github.com/ArielSmoliar/Winnilab/raw/refs/heads/main/docs/demos/m3.html) · [Install the wheel and verify a handoff](docs/tutorials/05-offline.md) · [Candidate notes](docs/release-notes.md)
+## One confirmation. Two hotel rooms.
 
-Open the saved HTML file. Choose **Rewind to day 4**, then **Compare saved fork**. Export the child and use **Verify file** to check its bytes. The preview embeds the results of both policies. The installed viewer executes new forks on your machine.
+On day 21, Maya gets one receipt. The hotel holds two $198 rooms. A worker crashed after the hotel accepted the booking, and its replacement retried with a different key. The clue is in a handoff **17 days earlier**.
 
-![The corrected child with its offline file verification](docs/images/m3-handoff.png)
+[Open the debugger](https://arielsmoliar.github.io/Winnilab/demos/m3.html) or [download it](https://github.com/ArielSmoliar/Winnilab/raw/refs/heads/main/docs/demos/m3.html) for offline use. Choose **Rewind to day 4**, then **Compare saved fork**. Keeping the original key brings the hotel back to one room, even though the agent still makes two calls.
 
-[Tutorials](docs/tutorials/README.md) · [Roadmap](ROADMAP.md) · [GitHub milestones](https://github.com/ArielSmoliar/Winnilab/milestones) · [v0.1 engineering plan](docs/engineering-plan.md) · [Acceptance tests](docs/test-plan.md)
+![The debugger compares a failed two-room booking with a one-room fork and highlights the changed key at event 6.](docs/images/replay.png)
 
-## Investigate a double booking
+The browser demos work offline with precomputed runs and fictional data. No API key is needed. [Run the Python engine](#run-it-locally) to generate a new fork.
 
-Maya asks for one room if the price falls to $220 or less. Three weeks later she has one confirmation. The hotel has two reservations for $198 each.
+## Find the failure that happens after success
 
-[Try the 32-event log on your own](examples/booking/incident.txt) or follow the tutorials before opening the diagnosis.
+The agent saves a ferry receipt at **140 ms**. At **370 ms**, the original request finally reaches the ferry service. By then the service has forgotten the retry key. It reserves a second seat.
 
-1. [Investigate a double booking](docs/tutorials/01-investigate.md) · Trace the handoff and worker crash in five minutes. No code required.
-2. [Test a retry policy](docs/tutorials/02-retry-policy.md) · Run six cases in standalone Python and see how a passing test can miss a duplicate room.
-3. [Replay the failure](docs/tutorials/03-replay.md) · Generate the trace, inspect the hotel ledger and try a fresh run with a shared key.
-4. [Fork and compare](docs/tutorials/04-compare.md) · Restore the checkpoint, verify a control and export a corrected child.
-5. [Share a run offline](docs/tutorials/05-offline.md) · Verify an exported file and replay it without the parent.
+In Experiment Studio, select **Reconcile** and **Find failure**. Change the key lifetime from 150 to 250 ms and check the ledger again. The experiment covers three retry strategies across 128 identical conditions each.
+
+[Download Experiment Studio](https://github.com/ArielSmoliar/Winnilab/raw/refs/heads/milestone-6/docs/demos/m5.html) · [Try the experiment](https://arielsmoliar.github.io/Winnilab/sweep.html)
+
+![Experiment Studio shows four failing timing combinations. The selected trace shows seat 2B reserved after the agent saved a receipt for 2A.](docs/images/studio.png)
+
+## What if the user changes their mind?
+
+Maya turns off auto-booking at noon. Her personal agent misses the alert and requests a $12 ferry ticket. Can the ferry service catch the mistake?
+
+In Living Worlds, select **Mixed**, set the revocation alert to **Lost** and run the month. Change only the enterprise guard to **Verify** and run it again. On September 15, the agent makes the same request. This time the service blocks the charge.
+
+[Download Living Worlds](https://github.com/ArielSmoliar/Winnilab/raw/refs/heads/milestone-6/docs/demos/m6.html) · [Explore all 72 months](https://arielsmoliar.github.io/Winnilab/worlds.html) · [Try the paired exercise](https://github.com/ArielSmoliar/Winnilab/raw/refs/heads/milestone-6/docs/demos/m6-study.html)
+
+![Living Worlds compares three observation strategies. The September 15 inspector shows a booking request blocked by a current permission check.](docs/images/worlds.png)
+
+## Run it locally
+
+Use Python 3.12 or 3.13 on macOS or Linux. From a fresh terminal, install the core debugger and open the hotel example.
+
+```sh
+git clone https://github.com/ArielSmoliar/Winnilab.git
+cd Winnilab
+python3 -m venv .venv
+. .venv/bin/activate
+python -m pip install .
+winnilab sample -o booking.local.json
+winnilab replay booking.local.json
+winnilab view booking.local.json
+```
+
+Open the private loopback URL printed by the viewer. **`match: fail`** means the replay reproduced the double booking. In the installed viewer, choose **Rewind to day 4**, **Shared**, then **Fork & compare**.
 
 <details>
-<summary>See the diagnosis and the experiment we want Winnilab to run</summary>
+<summary>Generate the corrected fork from the terminal</summary>
 
-On day 4 the planner transfers the price watch without the original booking key. On day 21 the hotel accepts a reservation. The primary worker crashes before saving the receipt. Its replacement retries with a different key, so the hotel treats the retry as a new request.
+Stop the viewer with Ctrl+C. Keep the original file and write the corrected history to a new path.
 
-Restore the state just before the handoff. Preserve the key, keep the prices and crash fixed, then compare both runs. In this example the hotel returns the first receipt when it sees the same key again.
+```sh
+winnilab fork booking.local.json --policy shared -o corrected.local.json
+winnilab compare booking.local.json corrected.local.json
+winnilab replay corrected.local.json
+```
 
-| Expected result | Original | Preserve the key |
-| --- | ---: | ---: |
-| Reservation attempts | 2 | 2 |
-| Rooms held | 2 | 1 |
-| Receipts saved by the agent | 1 | 1 |
-
-Counting receipts alone misses the failure. The test needs to inspect hotel records too.
-
-![Visual debugger concept showing the timeline and hotel records for the synthetic incident](docs/images/incident-replay.png)
+The first difference is `output.key` at event 6. The corrected run holds one room and returns receipt `HH-831`. [Verify a handoff on a second machine](docs/tutorials/05-offline.md).
 
 </details>
 
-## Scope through v0.1
+## What we test
 
-- **Simulate** a workload locally with a virtual clock, scripted agents and a stateful service.
-- **Replay** a recorded run offline. Stop when a required recording is missing or no longer matches.
-- **Inspect** the event sequence, saved state and external effects in the browser.
-- **Fork** from a checkpoint, change one policy and compare the resulting state with the original.
+[Explore the 292-case matrix](https://arielsmoliar.github.io/Winnilab/demos/m6-matrix.html) · [Run the checks](https://github.com/ArielSmoliar/Winnilab/tree/milestone-6/labs/compatibility) · [Try the ADK lab](https://github.com/ArielSmoliar/Winnilab/raw/refs/heads/milestone-6/docs/demos/m4.html)
 
-The same event history powers automated tests and visual investigation. The project is independent of OMNeT++ and specific agent frameworks.
+| Coverage | Cases | What runs |
+| --- | ---: | --- |
+| Google ADK, OpenAI Agents SDK, LangGraph and MCP Python | 48 | Each SDK runs 12 reservation cases with scripted decisions and local services. |
+| Muse-style personal agents | 216 | Two fictional users, 72 month configurations and three observation strategies. No Meta software runs. |
+| Poppy Operations v3 | 28 | Selected approval, retry and receipt checks on synthetic API exchanges. This is partial protocol coverage. |
 
-## Get involved
+A passing test can reproduce an unsafe outcome. Choose **Findings only** to inspect the deliberate failures, including duplicate bookings and missing receipts.
 
-Read the [shared run format](docs/run-format.md), [try the demo](docs/demos/README.md) or help run the [diagnosis pilot](https://github.com/ArielSmoliar/Winnilab/issues/4). See [work assignments and handoffs](docs/delivery.md#parallel-development) or [plans for the public demo](docs/delivery.md#public-site).
+## Help test Winnilab
 
-[Open an issue](https://github.com/ArielSmoliar/Winnilab/issues/new) with a minimal, synthetic failure case. Include the intended outcome, the ordering of events and which system can confirm what happened. Omit real customer data, credentials and production traces.
+Try [one of eight browser tutorials](https://arielsmoliar.github.io/Winnilab/#tutorials) and [tell us where you got stuck](https://github.com/ArielSmoliar/Winnilab/issues/new?template=field-test.yml). Product teams can propose a failure using fictional data. Developers can contribute a regression test, a service or a fix. See the [contribution guide](CONTRIBUTING.md) for the branch and test commands.
 
-## License
+## Project status
 
-[Apache License 2.0](LICENSE).
+The [core debugger](docs/release-notes.md) is an untagged v0.1 candidate. The [experimental labs](https://github.com/ArielSmoliar/Winnilab/tree/milestone-6/labs) are available separately on `milestone-6`. Independent human pilots and release approval remain open.
+
+[Full tutorials](docs/tutorials/README.md) · [Read the run format](docs/run-format.md) · [Follow the roadmap](ROADMAP.md) · [Apache 2.0](LICENSE)
+
+*Meet Winni, the Cavapoo behind our name and logo.*

@@ -2,6 +2,8 @@
 
 Maya received one hotel confirmation. The hotel held two rooms. Follow the same incident from a paper investigation through a controlled experiment.
 
+[Try the browser exercises](https://arielsmoliar.github.io/Winnilab/#tutorials) without installing Python, or use the full guides below.
+
 ## Available now
 
 | Tutorial | What you’ll do | What you need |

@@ -1,0 +1,202 @@
+"""Build a self-contained tutorial site from reviewable Winnilab examples."""
+import json
+import shutil
+import subprocess
+from html import escape
+from pathlib import Path
+
+from lessons import LESSONS
+
+HERE = Path(__file__).resolve().parent
+ROOT = HERE.parent
+OUT = ROOT / "dist/site"
+LABS = "00c39496439ad14edd0e6ceb4d564f654cd05a99"
+GIT = "https://github.com/ArielSmoliar/Winnilab"
+URL = "https://arielsmoliar.github.io/Winnilab/"
+ISSUE = GIT + "/issues/new?template=field-test.yml"
+SUMMARY = "Simulate weeks of AI agent activity, replay a failure and compare a fix. Try eight hands-on browser tutorials with fictional data."
+LOGO = '<img src="winni.png" width="48" height="48" alt="">'
+GROUPS = ("Investigation", "Experiment", "Debugger", "Debugger", "Debugger",
+          "Google ADK", "Experiment Studio", "Living Worlds")
+
+
+def write(name, content):
+    (OUT / name).write_text(content, encoding="utf-8")
+
+
+def assets():
+    demos = OUT / "demos"
+    demos.mkdir(parents=True, exist_ok=True)
+    write(".nojekyll", "")
+    for name in ("site.css", "site.js"):
+        shutil.copy(HERE / name, OUT)
+    for name in ("winni", "winnilab", "studio", "worlds", "replay"):
+        shutil.copy(ROOT / f"docs/images/{name}.png", OUT)
+    for name in ("release.json", "handoff.json", "m1.html", "m2.html", "m3.html"):
+        shutil.copy(ROOT / "docs/demos" / name, demos)
+    shutil.copy(ROOT / "examples/booking/incident.txt", demos)
+    for name in ("m4", "m5", "m6", "m6-matrix", "m6-study"):
+        content = subprocess.check_output(
+            ["git", "show", f"{LABS}:docs/demos/{name}.html"], cwd=ROOT)
+        (demos / f"{name}.html").write_bytes(content)
+
+
+def page(name, title, body, desc=SUMMARY, preview="winnilab"):
+    write(name + ".html", f"""<!doctype html>
+<html lang="en"><head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>{escape(title)} · Winnilab</title>
+<meta name="description" content="{escape(desc)}">
+<meta property="og:title" content="{escape(title)} · Winnilab">
+<meta property="og:image" content="{URL}{preview}.png">
+<meta property="og:description" content="{escape(desc)}">
+<meta property="og:url" content="{URL}{'' if name == 'index' else name + '.html'}">
+<link rel="icon" type="image/png" href="winni.png">
+<link rel="stylesheet" href="site.css"><script defer src="site.js"></script>
+</head><body><a href="#main" class="skip">Skip to content</a>
+<header><div class="wrap top">
+<a class="brand" href="index.html">{LOGO}Winnilab</a>
+<nav aria-label="Main"><a href="index.html#tutorials">Tutorials</a>
+<a href="demos/m6-matrix.html">Test matrix</a>
+<a href="index.html#contribute">Contribute</a></nav>
+<a class="git" href="{GIT}">GitHub ↗</a></div></header>
+<main id="main" class="wrap">{body}</main>
+<footer><div class="wrap"><span>Winnilab · <a href="{GIT}/blob/main/LICENSE">Apache 2.0</a></span>
+<a href="{GIT}/blob/main/ROADMAP.md">Roadmap</a>
+<a href="{GIT}/blob/main/CONTRIBUTING.md">Contribution guide ↗</a></div></footer>
+</body></html>""")
+
+
+def comparison():
+    rows = []
+    for index, (file, policy, key, rooms, receipt) in enumerate([
+        ("release", "Worker keys", None, 2, "HH-832"),
+        ("handoff", "Shared key", "trip-482", 1, "HH-831"),
+    ]):
+        events = json.loads((OUT / f"demos/{file}.json").read_text())["events"]
+        sends = [e["output"]["key"] for e in events if "price_cents" in e["output"]
+                 and "key" in e["output"] and "id" not in e["output"]]
+        if (events[5]["output"]["key"] != key or len(sends) != 2
+                or events[-1]["output"]["rooms_held"] != rooms
+                or events[-2]["output"]["id"] != receipt):
+            raise ValueError("Recheck the booking example against the updated records")
+        rows.append(f"""<section class="result" id="run{index}" {'' if not index else 'hidden'}>
+<h3>{policy}</h3><div><span>Hotel calls <b>{len(sends)}</b></span>
+<span>Receipt <b>{receipt}</b></span>
+<span>Rooms held <b class="count">{rooms}</b></span></div></section>""")
+    svg = (HERE / "banner.svg").read_text().split("    <image href=")[0]
+    svg = svg.replace('width="1440" height="372" viewBox="0 0 1440 372"',
+                      'viewBox="692 0 712 372"') + "</g></svg>"
+    return f"""<section class="compare" aria-label="Compare saved booking runs">
+<div class="toolbar"><span>Booking key</span><div role="group" aria-label="Booking key policy">
+<button aria-pressed="true" aria-controls="run0">Worker keys</button>
+<button aria-pressed="false" aria-controls="run1">Shared key</button></div></div>
+{svg}<div aria-live="polite">{''.join(rows)}</div></section>"""
+
+
+def home():
+    links = "".join(f"""<a class="row" href="{slug}.html"><span class="num">{n:02}</span>
+<strong>{title}</strong><span class="topic">{GROUPS[n-1]}</span><span>{time}</span>
+<span aria-hidden="true">→</span></a>""" for n, (slug, title, time, *_) in enumerate(LESSONS, 1))
+    page("index", "AI agent simulation and replay", f"""
+<section class="hero"><div>
+<div class="eyebrow">AI agent simulation &amp; replay</div>
+<h1>One receipt.<br><em>Two rooms.</em></h1>
+<p>Why did an AI agent book twice? Rewind 21 simulated days, find the missing booking key and test a fix in your browser.</p>
+<div class="actions"><a class="primary" href="investigate.html">Start the investigation →</a>
+<a href="#tutorials">All tutorials ↓</a></div>
+</div>{comparison()}</section>
+<details class="trace"><summary>What happened between day 4 and day 21?</summary>
+<ol><li><b>Day 4 · Handoff</b>The planner provides <code>trip-482</code>. The rate monitor drops the booking key.</li>
+<li><b>Day 21 · First attempt</b>The price hits $198. The hotel reserves HH-831. The worker stops before saving a receipt.</li>
+<li><b>Two seconds later · Retry</b>The backup uses its own key. The hotel reserves HH-832. Only that receipt reaches Maya.</li>
+<li><b>Replay · Shared key</b>Preserve <code>trip-482</code> at the handoff. Both workers now get HH-831, even with the same crash.</li></ol>
+<p><a href="fork.html">Compare the fork →</a> · Download the <a download href="demos/release.json">original</a> or <a download href="demos/handoff.json">corrected run</a>.</p></details>
+<section id="tutorials"><div class="eyebrow">Hands-on learning</div><h2>Choose a tutorial</h2>
+<p>Start anywhere. Each exercise uses saved runs or fictional records. No account or API key required.</p>
+<div class="directory">{links}</div></section>
+<section class="matrix"><div><div class="eyebrow">Compatibility</div><h2>What do 292 tests cover?</h2>
+<p>Inspect 48 local SDK cases, 216 Muse-style personal agent simulations and 28 selected Poppy Operations checks. The personal agents are fictional. Protocol coverage is partial.</p>
+<a href="demos/m6-matrix.html">Explore the test matrix →</a></div>
+<a href="worlds.html"><img loading="lazy" src="worlds.png" alt="Explore the September permission failure in Living Worlds"></a></section>
+<section class="install"><h2>Run your own fork</h2>
+<p>Use Python 3.12 or 3.13 on macOS or Linux. The core debugger is a v0.1 candidate.
+The <a href="{GIT}/tree/milestone-6/labs">experimental labs</a> live on a separate branch.</p>
+<pre tabindex="0"><code>git clone {GIT}.git
+cd Winnilab
+python3 -m venv .venv
+. .venv/bin/activate
+python -m pip install .
+winnilab sample -o booking.local.json
+winnilab view booking.local.json</code></pre>
+<p>Open the local URL. Select <strong>Rewind to day 4</strong>, <strong>Shared</strong>, then <strong>Fork &amp; compare</strong>.
+<a href="{GIT}#run-it-locally">See the terminal walkthrough ↗</a></p></section>
+<section id="contribute"><img src="winni.png" alt="Winni, the Cavapoo who gave Winnilab her name">
+<div><h2>Help test Winnilab</h2><p>Try one lesson and tell us where you got stuck. Or propose a case where the agent reported success but the service did something else. GitHub reports are public. Use fictional data only.</p>
+<div class="actions"><a class="primary" href="{ISSUE}">Share a test report ↗</a><a href="{GIT}/blob/main/CONTRIBUTING.md">Contribute code ↗</a></div></div></section>""")
+
+def lessons():
+    for i, (slug, title, duration, label, file, guide, intro, steps, q, answer) in enumerate(LESSONS):
+        branch = LABS if i >= 5 else "main"
+        source = f"{GIT}/blob/{branch}/docs/tutorials/{guide}.md"
+        extra = {
+            "handoff": '<a download href="demos/release.json">Download the parent JSON</a>',
+            "worlds": '<a href="demos/m6-study.html">Try the paired exercise →</a>',
+        }.get(slug, "")
+        preview = {"sweep": "studio", "worlds": "worlds", "handoff": "replay"}.get(slug)
+        screenshot = (f'<a class="screen" href="{preview}.png"><img src="{preview}.png" '
+                      f'alt="Enlarge the {GROUPS[i]} example" loading="lazy"></a>') if preview else ""
+        following = "index.html#contribute", "Help test Winnilab"
+        if i + 1 < len(LESSONS):
+            following = LESSONS[i+1][0] + ".html", LESSONS[i+1][1]
+        page(slug, title, f"""<article>
+<a href="index.html#tutorials">← All tutorials</a>
+<div class="eyebrow">Tutorial {i+1:02} / 08 · {duration} · {GROUPS[i]}</div>
+<h1>{title}</h1><p class="lead">{intro}</p>
+<div class="actions"><a class="primary" target="_blank" rel="noopener" href="demos/{file}">{label} ↗</a>
+{extra}</div><small>The exercise opens in a new tab and uses fictional data.</small>
+<h2>Try it</h2><ol class="steps">{''.join(f'<li>{step}</li>' for step in steps)}</ol>
+<div class="answer"><h3>{q}</h3><details><summary>Check your answer</summary><p>{answer}</p></details></div>
+{screenshot}
+<p><a href="{source}">Read the full guide ↗</a> · <a href="{ISSUE}">Report an issue with this lesson ↗</a></p>
+<a class="next" href="{following[0]}">Next · {following[1]} →</a></article>""",
+             intro, preview or "winnilab")
+
+
+def retry():
+    cases = {}
+    for line in (ROOT / "docs/demos/comparison.md").read_text().splitlines():
+        if line.startswith(("| before ", "| after ", "| none ")):
+            crash, policy, calls, rooms, receipt, result = map(str.strip, line.strip("|").split("|"))
+            cases[f"{crash}-{policy}"] = [calls, rooms, receipt, result]
+    if len(cases) != 6:
+        raise ValueError("Expected six recorded retry cases")
+    form = [
+        ("crash", "Crash timing", [("after", "After the hotel commit"), ("before", "Before the hotel call"), ("none", "No crash")]),
+        ("policy", "Booking key", [("local", "Separate worker keys"), ("shared", "Shared key")]),
+        ("check", "Success criteria", [("full", "One room and matching receipt"), ("receipt", "Receipt only")]),
+    ]
+    fields = ""
+    for name, label, options in form:
+        choices = "".join(f'<option value="{val}">{text}</option>' for val, text in options)
+        fields += f'<label>{label}<select name="{name}">{choices}</select></label>'
+    page("demos/retry", "Retry experiment", f"""<article><a href="retry.html">← Tutorial 02</a>
+<div class="eyebrow">Harbor House · Six recorded cases</div>
+<h1>Did the retry work?</h1><p>Change one setting at a time. The hotel ledger shows the actual rooms held.</p>
+<form id="retry" data-cases="{escape(json.dumps(cases))}">{fields}</form>
+<section class="answer" aria-live="polite"><h2 id="verdict">Test result</h2>
+<p id="summary"></p><strong>Hotel ledger</strong><p id="ledger"></p></section>
+<a href="{GIT}/blob/main/docs/demos/comparison.md">See all recorded outcomes ↗</a></article>""")
+    path = OUT / "demos/retry.html"
+    # Keep local navigation, assets and anchors relative when opened from a ZIP.
+    html = path.read_text()
+    for name in ("site.css", "site.js", "winni.png", "index.html", "retry.html", "demos/m6-matrix.html"):
+        html = html.replace(f'="{name}', f'="../{name}')
+    path.write_text(html)
+
+
+if __name__ == "__main__":
+    assets()
+    home()
+    lessons()
+    retry()

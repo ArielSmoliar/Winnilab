@@ -62,7 +62,7 @@ These are responsibilities, not a five-person staffing requirement. One maintain
 
 **First visitor goal** — Can someone understand why one confirmation hid two reservations, inspect the evidence and try a related exercise without installing anything?
 
-Use the existing tutorials to reach developers, infrastructure engineers and product teams. Build the public experience in stages. It should work from synthetic, versioned artifacts and remain separate from the local debugger. Hosting and deployment are future decisions.
+Use the existing tutorials to reach developers, infrastructure engineers and product teams. Build the public experience in stages. It should work from synthetic, versioned artifacts and remain separate from the local debugger. The [tutorial site](https://arielsmoliar.github.io/Winnilab/) runs on GitHub Pages. See the [site build guide](../site/README.md).
 
 | Trigger | Website deliverable | Primary visitor action | Verify before promotion |
 |---|---|---|---|

@@ -1,0 +1,64 @@
+"""Smoke-test the built site offline or pass the published root URL."""
+import os
+import sys
+from pathlib import Path
+from urllib.parse import urljoin
+
+from playwright.sync_api import sync_playwright
+
+from lessons import LESSONS
+
+ROOT = Path(__file__).resolve().parents[1] / "dist/site"
+url = sys.argv[1] if len(sys.argv) > 1 else ROOT.as_uri() + "/"
+errors = []
+with sync_playwright() as pw:
+    browser = pw.chromium.launch(executable_path=os.getenv("WINNILAB_CHROMIUM"))
+    page = browser.new_page(reduced_motion="reduce")
+    page.context.set_offline(url.startswith("file:"))
+    page.set_default_timeout(8000)
+    page.on("pageerror", lambda error: errors.append(str(error)))
+    page.on("response", lambda r: errors.append((r.status, r.url)) if r.status >= 400 else None)
+
+    def visit(path):
+        page.goto(urljoin(url, path))
+        assert page.title(), path
+        assert page.evaluate("Array.from(document.images).every(i => !i.complete || i.naturalWidth > 0)"), path
+
+    def fits():
+        assert page.evaluate("document.documentElement.scrollWidth <= innerWidth"), page.url
+
+    for width in (1360, 390, 320, 820, 1024):
+        page.set_viewport_size({"width": width, "height": 920})
+        visit("index.html")
+        fits()
+        assert page.locator(".row").count() == 8
+        if os.getenv("PREVIEW") and width in (1360, 390):
+            page.screenshot(path=f"{os.environ['PREVIEW']}-{width}.png")
+        page.locator('[aria-controls="run1"]').press("Enter")
+        assert page.locator(".count:visible").inner_text() == "1"
+        page.locator('[aria-controls="run0"]').click()
+        assert page.locator(".count:visible").inner_text() == "2"
+        page.locator(".trace summary").press("Space")
+        assert page.locator(".trace ol").is_visible()
+        if width in (1360, 320):
+            for slug, _, _, _, file, *_ in LESSONS:
+                visit(slug + ".html")
+                assert page.locator(".primary").get_attribute("href") == "demos/" + file
+                page.locator("summary").click()
+                assert page.locator("details p").is_visible()
+                fits()
+    visit("demos/retry.html")
+    for crash in ("after", "before", "none"):
+        for policy in ("local", "shared"):
+            for check in ("full", "receipt"):
+                for field, value in (("crash", crash), ("policy", policy), ("check", check)):
+                    page.select_option(f"select[name={field}]", value)
+                duplicate = (crash, policy) == ("after", "local")
+                failed = duplicate and check == "full"
+                assert ("failed" in page.inner_text("#verdict")) == failed
+                assert ("2 rooms" in page.inner_text("#summary")) == duplicate
+    for name in ("m1", "m2", "m3", "m4", "m5", "m6", "m6-matrix", "m6-study"):
+        visit(f"demos/{name}.html")
+    browser.close()
+assert not errors, errors
+print("Passed: 5 viewport sizes, 8 tutorials, 12 retry checks, 8 demo pages")
