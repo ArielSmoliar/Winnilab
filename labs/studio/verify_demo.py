@@ -3,7 +3,7 @@ import argparse
 from importlib.resources import files
 from pathlib import Path
 
-from winnilab import bundle
+from winnilab import bundle, viewer
 from winnilab_studio.experiment import POLICIES, compare, full_grid, search, sweep
 
 OUT = Path(__file__).resolve().parents[2] / "docs" / "demos"
@@ -11,7 +11,7 @@ OUT = Path(__file__).resolve().parents[2] / "docs" / "demos"
 
 def offline(report):
     assets = files("winnilab_studio")
-    html = assets.joinpath("index.html").read_text(encoding="utf-8")
+    html = viewer.embed_logo(assets.joinpath("index.html").read_text(encoding="utf-8"))
     css = assets.joinpath("studio.css").read_text(encoding="utf-8")
     js = assets.joinpath("studio.js").read_text(encoding="utf-8")
     data = bundle.canonical(report).decode().replace("<", r"\u003c")

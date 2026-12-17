@@ -29,6 +29,8 @@ class Lab(ThreadingHTTPServer):
     def __init__(self, execute, port=0):
         self.assets = {key: (files(self.package).joinpath(name).read_bytes(), mime)
                        for key, (name, mime) in self.resources.items()}
+        png = files("winnilab.viewer").joinpath("winni.png").read_bytes()
+        self.assets["/winni.png"] = (png, "image/png")
         self.execute = execute
         self.lock = Lock()
         super().__init__(("127.0.0.1", port), Handler)
@@ -43,7 +45,7 @@ class Handler(BaseHTTPRequestHandler):
 
     def reply(self, code, data=b"", mime="application/json"):
         self.send_response(code)
-        self.send_header("Content-Type", mime + "; charset=utf-8")
+        self.send_header("Content-Type", mime if mime == "image/png" else mime + "; charset=utf-8")
         self.send_header("Content-Length", str(len(data)))
         self.send_header("Cache-Control", "no-store")
         self.send_header("Referrer-Policy", "no-referrer")

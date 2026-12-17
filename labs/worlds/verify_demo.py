@@ -3,7 +3,7 @@ import argparse
 from importlib.resources import files
 from pathlib import Path
 
-from winnilab import bundle
+from winnilab import bundle, viewer
 from winnilab_worlds.experiment import DEFAULT, LIMIT, MODES, month, settings
 
 OUT = Path(__file__).resolve().parents[2] / "docs" / "demos"
@@ -48,7 +48,7 @@ def archive(reports):
 
 def offline(reports):
     assets = files("winnilab_worlds")
-    html = assets.joinpath("index.html").read_text(encoding="utf-8")
+    html = viewer.embed_logo(assets.joinpath("index.html").read_text(encoding="utf-8"))
     css = assets.joinpath("worlds.css").read_text(encoding="utf-8")
     js = assets.joinpath("worlds.js").read_text(encoding="utf-8")
     if not css.strip() or not js.strip():
@@ -147,7 +147,7 @@ def study(lost, verified):
         raise ValueError("Missing calendar transfer case")
     template = Path(__file__).with_name("study.html").read_text(encoding="utf-8")
     data = bundle.canonical(cases).decode().replace("<", r"\u003c")
-    return template.replace("@@CASES@@", data).encode()
+    return viewer.embed_logo(template).replace("@@CASES@@", data).encode()
 
 
 def artifacts():

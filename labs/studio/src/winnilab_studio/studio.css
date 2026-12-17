@@ -35,6 +35,7 @@ header {
   padding:12px 25px; min-height:55px; font-size:14px; background:#fcfdff;
   border-bottom:1px solid var(--line);
 }
+header .logo { flex:none }
 header strong { font-size:17px; letter-spacing:-.65px }
 header b { font-weight:550 }
 .sep { color:#97a9bf; padding:0 6px; font-size:17px }

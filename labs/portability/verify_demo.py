@@ -4,7 +4,7 @@ from importlib.resources import files
 from itertools import product
 from pathlib import Path
 
-from winnilab import bundle
+from winnilab import bundle, viewer
 from winnilab_lab.adapter import execute
 
 OUT = Path(__file__).resolve().parents[2] / "docs" / "demos"
@@ -28,7 +28,7 @@ def experiments():
 
 def render(runs):
     assets = files("winnilab_lab")
-    html = assets.joinpath("index.html").read_text(encoding="utf-8")
+    html = viewer.embed_logo(assets.joinpath("index.html").read_text(encoding="utf-8"))
     css = assets.joinpath("lab.css").read_text(encoding="utf-8")
     js = assets.joinpath("lab.js").read_text(encoding="utf-8")
     payload = bundle.canonical(runs).decode().replace("<", r"\u003c")

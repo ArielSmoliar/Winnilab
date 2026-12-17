@@ -48,7 +48,7 @@ def test_dispatch_and_assets(lab):
     status, headers, body = request(lab)
     assert status == 200 and json.loads(body) == {"status": "fail"}
     assert headers["Cache-Control"] == "no-store" and "Access-Control-Allow-Origin" not in headers
-    for asset in ("/", "/lab.js", "/lab.css"):
+    for asset in ("/", "/lab.js", "/lab.css", "/winni.png"):
         status, headers, body = request(lab, asset, None)
         assert status == 200 and body and lab.token.encode() not in body
         assert "frame-ancestors 'none'" in headers["Content-Security-Policy"]

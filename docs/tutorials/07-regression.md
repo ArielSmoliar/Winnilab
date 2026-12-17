@@ -2,7 +2,7 @@
 
 **The agent saved a receipt. Can an earlier message still create another booking?** Build a timing experiment, compare recovery architectures on identical inputs and send one failing case to a teammate.
 
-[Download Experiment Studio](https://github.com/ArielSmoliar/Winnilab/raw/refs/heads/milestone-5/docs/demos/m5.html) · [Failing case](https://github.com/ArielSmoliar/Winnilab/raw/refs/heads/milestone-5/docs/demos/m5-regression.json) · [Passing control](https://github.com/ArielSmoliar/Winnilab/raw/refs/heads/milestone-5/docs/demos/m5-control.json) · [Results](../demos/m5-results.md)
+[Download Experiment Studio](https://github.com/ArielSmoliar/Winnilab/raw/refs/heads/milestone-6/docs/demos/m5.html) · [Failing case](https://github.com/ArielSmoliar/Winnilab/raw/refs/heads/milestone-6/docs/demos/m5-regression.json) · [Passing control](https://github.com/ArielSmoliar/Winnilab/raw/refs/heads/milestone-6/docs/demos/m5-control.json) · [Results](../demos/m5-results.md)
 
 ## Start with the interactive experiment
 
@@ -33,7 +33,7 @@ For a human handoff, ask the recipient which event first makes the duplicate pos
 With Git and Python 3.13 in a POSIX shell, run the following from an empty working directory. The installation needs package downloads. No provider credentials are required.
 
 ```sh
-git clone --branch milestone-5 https://github.com/ArielSmoliar/Winnilab.git
+git clone --branch milestone-6 https://github.com/ArielSmoliar/Winnilab.git
 cd Winnilab
 python3.13 -m venv .venv
 . .venv/bin/activate

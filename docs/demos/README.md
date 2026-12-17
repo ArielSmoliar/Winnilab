@@ -16,7 +16,7 @@ Compare the 30 calendar days, expand the event timeline and reopen a saved month
 
 ## Milestone 5 · Compare architectures and find failures
 
-[Download Experiment Studio](https://github.com/ArielSmoliar/Winnilab/raw/refs/heads/milestone-5/docs/demos/m5.html) · [Run the live experiment](../tutorials/07-regression.md) · [Matched results](m5-results.md) · [Failing case](m5-regression.json) · [Passing control](m5-control.json)
+[Download Experiment Studio](https://github.com/ArielSmoliar/Winnilab/raw/refs/heads/milestone-6/docs/demos/m5.html) · [Run the live experiment](../tutorials/07-regression.md) · [Matched results](m5-results.md) · [Failing case](m5-regression.json) · [Passing control](m5-control.json)
 
 Select **Reconcile**, then **Find failure**. The ledger was empty at lookup time, the retry booked 2A and the original request booked 2B later. Inspect the reduced case. Keep the delay at zero and change the key lifetime from 150 to 250 ms. The original request now recovers 2A.
 
@@ -26,7 +26,7 @@ The standalone version contains 384 precomputed runs. The installed server execu
 
 ## Milestone 4 · Swap a service
 
-[Download the interactive preview](https://github.com/ArielSmoliar/Winnilab/raw/refs/heads/milestone-4/docs/demos/m4.html) · [Run the live lab](../tutorials/06-port-agent.md) · [12 outcomes](m4-results.md) · [Component guide](../component-guide.md)
+[Download the interactive preview](https://github.com/ArielSmoliar/Winnilab/raw/refs/heads/milestone-6/docs/demos/m4.html) · [Run the live lab](../tutorials/06-port-agent.md) · [12 outcomes](m4-results.md) · [Component guide](../component-guide.md)
 
 Start with the lost response, click **Compare keys**, then switch from **Ferry seat** to **Workshop place**. The same retry that holds two seats on the ferry leaves the workshop caller with no receipt. Select **Shared key** to recover the original reservation in both cases.
 

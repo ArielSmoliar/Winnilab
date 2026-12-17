@@ -2,7 +2,7 @@
 
 **If the tool times out, did the reservation actually happen?** Use the same agent and the same failure against two different services, then change just the retry key.
 
-[Download the interactive preview](https://github.com/ArielSmoliar/Winnilab/raw/refs/heads/milestone-4/docs/demos/m4.html) · [Example ferry trace](../demos/m4-ferry.json) · [All 12 outcomes](../demos/m4-results.md)
+[Download the interactive preview](https://github.com/ArielSmoliar/Winnilab/raw/refs/heads/milestone-6/docs/demos/m4.html) · [Example ferry trace](../demos/m4-ferry.json) · [All 12 outcomes](../demos/m4-results.md)
 
 ## Try it in a browser
 
@@ -22,7 +22,7 @@ Success requires exactly one holding and a saved receipt matching its ID. Both s
 Use Git, Python 3.13 and a POSIX shell. Installation downloads packages. All experiments run locally without API credentials. This optional lab uses the untagged Winnilab candidate built from this checkout.
 
 ```sh
-git clone --branch milestone-4 https://github.com/ArielSmoliar/Winnilab.git
+git clone --branch milestone-6 https://github.com/ArielSmoliar/Winnilab.git
 cd Winnilab
 python3.13 -m venv .venv
 . .venv/bin/activate

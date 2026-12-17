@@ -15,6 +15,7 @@ os.environ["LANGCHAIN_TRACING_V2"] = "false"
 
 import poppy
 from runtimes import RUNTIMES, exercise, expected
+from winnilab import viewer
 from winnilab_worlds.experiment import MODES, month, settings
 
 OUT = Path(__file__).resolve().parents[2] / "docs" / "demos"
@@ -107,7 +108,7 @@ if __name__ == "__main__":
     raw = (json.dumps(data, ensure_ascii=False, sort_keys=True, separators=(",", ":")) + "\n").encode()
     path = OUT / "m6-matrix.json"
     template = Path(__file__).with_name("matrix.html").read_text(encoding="utf-8")
-    page = template.replace("@@DATA@@", raw.decode().replace("<", r"\u003c")).encode()
+    page = viewer.embed_logo(template).replace("@@DATA@@", raw.decode().replace("<", r"\u003c")).encode()
     for file, content in ((path, raw), (path.with_suffix(".html"), page)):
         if options.write:
             file.write_bytes(content)

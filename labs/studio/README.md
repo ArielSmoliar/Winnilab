@@ -2,7 +2,7 @@
 
 Compare three ways to recover a timed-out request. Find the race that books a second seat **after** the caller has saved a valid receipt, minimize the failing timings and replay a one-case regression.
 
-[Interactive offline demo](https://github.com/ArielSmoliar/Winnilab/raw/refs/heads/milestone-5/docs/demos/m5.html) · [Install and run](../../docs/tutorials/07-regression.md) · [Sweep evidence](../../docs/demos/m5-results.md) · [Reduced case](../../docs/demos/m5-regression.json)
+[Interactive offline demo](https://github.com/ArielSmoliar/Winnilab/raw/refs/heads/milestone-6/docs/demos/m5.html) · [Install and run](../../docs/tutorials/07-regression.md) · [Sweep evidence](../../docs/demos/m5-results.md) · [Reduced case](../../docs/demos/m5-regression.json)
 
 ![Recovery map and trace](../../docs/images/m5-studio.png)
 

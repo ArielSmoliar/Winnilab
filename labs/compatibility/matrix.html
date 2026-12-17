@@ -1,14 +1,15 @@
 <!doctype html>
 <html lang="en"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
-<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'unsafe-inline'; style-src 'unsafe-inline'">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; img-src data:; script-src 'unsafe-inline'; style-src 'unsafe-inline'">
 <title>Winnilab · Test matrix</title>
+<link rel="icon" type="image/png" href="/winni.png">
 <style>
 *{box-sizing:border-box}
 body{margin:0;background:#fafbfc;color:#1c2636;font:14px/1.5 -apple-system,BlinkMacSystemFont,"Segoe UI",sans-serif;--line:#dfe4ec;--blue:#075cce}
 header{background:white;border-bottom:1px solid var(--line)}
 nav,main{max-width:1140px;margin:auto;padding:0 28px}
 nav,.toolbar,.tabs,.meta{display:flex;align-items:center;gap:12px;flex-wrap:wrap}
-nav{height:58px;font-size:14px}nav b{font-size:16px;letter-spacing:-.6px}nav i{background:#0866ff;color:white;padding:3px 6px;border-radius:6px;font-style:normal}
+nav{height:58px;font-size:14px}nav b{font-size:16px;letter-spacing:-.6px}nav .logo{flex:none}
 nav span{color:#596779}nav small{margin-left:auto}main{padding-block:28px}
 h1{font-size:30px;letter-spacing:-1px;margin:0 0 6px}p{margin:6px 0;color:#505e72;max-width:860px}
 .tabs{gap:24px;margin-top:22px;border-bottom:1px solid var(--line)}
@@ -29,7 +30,7 @@ td:first-child{font-weight:550}tr:hover td{background:#f7faff}td b{color:#116448
 small,footer{font-size:12px;color:#506078}footer{margin-top:14px;line-height:1.65}
 @media(max-width:630px){nav,main{padding-inline:14px}.tabs{gap:12px}.tabs button{font-size:13px}nav small{display:none}.meta span:last-child{margin:0}.toolbar input{width:100%}h1{font-size:25px}.scroll{max-height:56vh}}
 </style>
-<header><nav><i>W</i><b>Winnilab</b><span>/</span>Living Worlds<small>Milestone 6 &nbsp; · &nbsp; Offline evidence</small></nav></header>
+<header><nav><img class="logo" src="/winni.png" width="36" height="36" alt=""><b>Winnilab</b><span>/</span>Living Worlds<small>Milestone 6 &nbsp; · &nbsp; Offline evidence</small></nav></header>
 <main>
 <h1>Test matrix</h1>
 <p id="intro"></p>
