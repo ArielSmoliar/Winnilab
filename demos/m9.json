@@ -1,0 +1,13 @@
+{
+  "format": "winnilab.scenario/1",
+  "target": "poppy",
+  "service": "Hotel",
+  "fault": "Lost confirmation",
+  "require": [
+    "Respect withdrawal and decline",
+    "Approve current terms",
+    "Wait for uncertain outcomes",
+    "Correct booking count",
+    "Matching receipt"
+  ]
+}
