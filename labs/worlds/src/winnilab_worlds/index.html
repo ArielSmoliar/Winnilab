@@ -1,0 +1,164 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Winnilab · Living Worlds</title>
+<link rel="stylesheet" href="/worlds.css">
+</head>
+<body>
+<svg width="0" height="0" aria-hidden="true" class="definitions">
+  <symbol id="ship" viewBox="0 0 24 24">
+    <path d="M4 17l-2-6 10-3 10 3-2 6M5 10V5h14v5M9 5V2h6v3m-3 3v9M2 20q2.5 3 5 0 2.5 3 5 0 2.5 3 5 0 2.5 3 5 0"/>
+  </symbol>
+  <symbol id="workshop" viewBox="0 0 24 24">
+    <path d="M4 10V4h17v12h-7M9 21v-2a4 4 0 0 0-8 0v2M11 8h6m-6 4h4"/>
+    <circle cx="5" cy="12" r="2.7"/>
+  </symbol>
+  <symbol id="pip" viewBox="0 0 24 24">
+    <path d="M12 3v4M2 12v4m20-4v4M9 12v3m6-3v3"/>
+    <rect x="5" y="7" width="14" height="13" rx="4"/><circle cx="12" cy="3" r="1"/>
+  </symbol>
+  <symbol id="settings" viewBox="0 0 24 24">
+    <path d="M3 6h5m4 0h9M3 12h11m4 0h3M3 18h2m4 0h12"/>
+    <circle cx="10" cy="6" r="2"/><circle cx="16" cy="12" r="2"/><circle cx="7" cy="18" r="2"/>
+  </symbol>
+  <symbol id="open-icon" viewBox="0 0 24 24">
+    <path d="M12 16V3m-5 5 5-5 5 5M4 15v5h16v-5"/>
+  </symbol>
+  <symbol id="download" viewBox="0 0 24 24">
+    <path d="M12 3v12m-5-5 5 5 5-5M4 15v5h16v-5"/>
+  </symbol>
+  <symbol id="arrow" viewBox="0 0 24 24"><path d="M4 12h15m-6-6 6 6-6 6"/></symbol>
+</svg>
+<header>
+  <svg width="25" height="25" viewBox="0 0 26 26" aria-hidden="true">
+    <rect width="26" height="26" rx="7" fill="#0866ff"/>
+    <path d="M5 7l4 13 4-13 4 13 4-13" fill="none" stroke="white" stroke-linejoin="round" stroke-width="2.6"/>
+  </svg>
+  <strong>Winnilab</strong><span class="sep">/</span><b>Living Worlds</b>
+  <span id="mode"></span>
+</header>
+<div class="workspace">
+  <aside>
+    <form id="builder">
+      <div class="line">
+        <svg class="icon" aria-hidden="true"><use href="#settings"/></svg>
+        <h2>World setup</h2><button type="button" id="reset" class="push text">Reset</button>
+      </div>
+      <label>Fictional profile
+        <select id="profile">
+          <option value="maya">Maya Chen</option>
+          <option value="leo">Leo Park</option>
+        </select>
+      </label>
+      <p id="bio"></p>
+      <label>Booking cap
+        <select id="cap">
+          <option value="15">$15 per offer</option>
+          <option value="30" selected>$30 per offer</option>
+          <option value="50">$50 per offer</option>
+        </select>
+      </label>
+      <label>Revoke permission
+        <select id="revoke">
+          <option value="8">Sept 8 at noon</option>
+          <option value="15" selected>Sept 15 at noon</option>
+          <option value="22">Sept 22 at noon</option>
+        </select>
+      </label>
+      <label>Revocation alert
+        <select id="signal">
+          <option value="delivered">Delivered</option>
+          <option value="lost">Lost</option>
+        </select>
+      </label>
+      <label>Enterprise guard
+        <select id="guard">
+          <option value="token">Token · Last grant</option>
+          <option value="verify">Verify · Check at booking</option>
+        </select>
+      </label>
+      <button id="run" class="primary">
+        <svg class="icon" aria-hidden="true" viewBox="0 0 24 24"><path fill="currentColor" d="M7 4v16l13-8z"/></svg>Run month
+      </button>
+    </form>
+    <section class="cast">
+      <h3>Simulated agents</h3>
+      <div><span class="tile pip"><svg class="icon" aria-hidden="true"><use href="#pip"/></svg></span>Pip <small>Personal agent</small></div>
+      <div><span class="tile harbor"><svg class="icon" aria-hidden="true"><use href="#ship"/></svg></span>Harbor <small>Ferry</small></div>
+      <div><span class="tile loom"><svg class="icon" aria-hidden="true"><use href="#workshop"/></svg></span>Loom <small>Workshop</small></div>
+    </section>
+  </aside>
+  <main>
+    <div class="intro line">
+      <div><h1>September 2026</h1><p id="subtitle">30 days · One offer per day</p></div>
+      <div class="line actions">
+        <button id="next-difference" disabled>Next difference<svg class="icon" aria-hidden="true"><use href="#arrow"/></svg></button>
+        <button id="open"><svg class="icon" aria-hidden="true"><use href="#open-icon"/></svg>Open month</button>
+        <input type="file" id="file" accept=".json,application/json" hidden>
+        <button id="export" disabled><svg class="icon" aria-hidden="true"><use href="#download"/></svg>Export month</button>
+      </div>
+    </div>
+    <div id="import-note" class="notice" role="status" hidden></div>
+    <div id="dirty" class="notice" role="status" hidden></div>
+    <div id="error" class="notice" role="alert" hidden><p id="error-message"></p><button id="retry">Retry</button></div>
+    <div id="results" hidden>
+      <section aria-label="Fidelity comparison">
+        <div class="summary labels">
+          <span>Fidelity</span><span>Refreshes</span><span>Matches Detailed</span><span>Breaches</span>
+          <span>Conflicts</span><span>Blocked</span><span>Spent</span>
+        </div>
+        <div id="comparison" role="group" aria-label="Choose fidelity"></div>
+        <p id="tradeoff"></p>
+      </section>
+      <div class="layout">
+        <section class="month">
+          <div class="line"><h2 id="calendar-title">Pip’s calendar</h2><small class="push" id="totals"></small></div>
+          <div id="calendar" role="group" aria-label="September 2026, use arrow keys to move by day or week"></div>
+          <div class="line legend">
+            <span><i class="diamond"></i> Decision differs</span>
+            <span><i class="danger">!</i> Breach or conflict</span>
+            <span><i class="stripe"></i> Permission off</span>
+          </div>
+          <div class="permission-note">
+            <h3>Booking permission</h3>
+            <p id="permission-window"></p>
+          </div>
+        </section>
+        <section id="selected" aria-label="Day inspector">
+          <div class="line">
+            <h2 id="date"></h2>
+            <button id="previous" class="push" aria-label="Previous day">‹</button>
+            <button id="next" aria-label="Next day">›</button>
+          </div>
+          <div class="line offer">
+            <span id="offer-icon"><svg class="icon" aria-hidden="true"><use href="#ship"/></svg></span>
+            <div><small id="service"></small><h3 id="title"></h3></div>
+            <strong id="price" class="push"></strong>
+          </div>
+          <div class="signals">
+            <span></span><span>Morning</span><span>At 17:05</span>
+            <span>Permission</span><b id="morning"></b><b id="permission"></b>
+            <span>Calendar</span><b id="early-busy"></b><b id="busy"></b>
+          </div>
+          <p id="change"></p>
+          <div id="decisions" role="group" aria-label="Pip’s decisions for the same offer"></div>
+          <section id="outcome" aria-live="polite">
+            <div class="line"><b id="decision"></b> <span aria-hidden="true">→</span> <b id="effect"></b><span id="risk" class="push"></span></div>
+            <p id="reason"></p><small id="receipt"></small>
+          </section>
+          <div class="line"><h3>Day timeline</h3><small id="refresh" class="push"></small></div>
+          <div id="events"></div>
+        </section>
+      </div>
+      <footer>
+        <p>Refresh counts are a cost proxy. These scripted scenarios use fictional data and make no prediction about human trust.</p>
+        <p>Replay an exported month with <code>winnilab-worlds replay month.json</code></p>
+      </footer>
+    </div>
+  </main>
+</div>
+<script src="/worlds.js"></script>
+</body>
+</html>

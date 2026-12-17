@@ -1,4 +1,4 @@
-name: Portability Lab and Experiment Studio
+name: Winnilab Labs
 on: [push, pull_request, workflow_dispatch]
 permissions:
   contents: read
@@ -18,7 +18,7 @@ jobs:
           echo '4a89959c04440935285d45ef7cc2f081be2365c4cc09f59c24a0a0af3853a610  src/winnilab/engine.py' | sha256sum -c -
           python -m pip install -r tools/build-requirements.txt
           python tools/build_candidate.py --out dist
-          python -m pip install dist/*.whl ./labs/portability ./labs/studio pytest==9.0.3 playwright==1.60.0
+          python -m pip install dist/*.whl ./labs/portability ./labs/studio ./labs/worlds pytest==9.0.3 playwright==1.60.0
           python -m pip check
           python -m playwright install --with-deps chromium --only-shell
       - name: Check installed ADK dispatch, browser exports and repeatability
@@ -38,3 +38,15 @@ jobs:
           winnilab-studio check "$RUNNER_TEMP/reduced.json" || status=$?
           test "$status" -eq 1
           winnilab-studio check "$RUNNER_TEMP/reduced.json" --ttl 250
+
+      - name: Verify living worlds, replay the lost alert and compare checkout rules
+        run: |
+          python -m pytest -o pythonpath= -q labs/worlds/tests
+          python labs/worlds/verify_demo.py
+          winnilab-worlds run --signal lost -o "$RUNNER_TEMP/month.json"
+          cmp "$RUNNER_TEMP/month.json" docs/demos/m6-lost.json
+          winnilab-worlds replay "$RUNNER_TEMP/month.json" --day 15
+          status=0
+          winnilab-worlds check "$RUNNER_TEMP/month.json" --mode mixed || status=$?
+          test "$status" -eq 1
+          winnilab-worlds check "$RUNNER_TEMP/month.json" --mode mixed --guard verify
