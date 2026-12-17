@@ -15,20 +15,174 @@ const token = location.hash.slice(1);
 let data, cursor, target, controller, timer;
 const snapshot = window.SNAPSHOT;
 
-async function load(id) {
-  if (snapshot) {
-    const start = Math.floor(((id ?? snapshot.count) - 1) / snapshot.pageSize) * snapshot.pageSize;
-    const before = {...snapshot.before};
-    for (let i = 0; i < start; i++) Object.assign(before, snapshot.events[i].changes);
-    return {...snapshot, start, before, events: snapshot.events.slice(start, start + snapshot.pageSize)};
-  }
-  const path = "/api/runs/current" + (id ? "?event=" + id : "");
+let activeRun = "current", requestedRun = "current";
+let comparison, childId, forking = false;
+
+async function api(path, options = {}) {
   const response = await fetch(path, {
-    headers: {"X-Winnilab-Token": token}, signal: controller.signal,
+    ...options, redirect: "error",
+    headers: {"X-Winnilab-Token": token, ...options.headers}
   });
-  if (!response.ok) throw Error("Unavailable");
-  return response.json();
+  if (!response.ok) {
+    const body = await response.json().catch(() => null);
+    throw Error(body?.error || "Request denied (" + response.status + ")");
+  }
+  return response;
 }
+
+async function load(id, run) {
+  if (snapshot) {
+    const source = run === "current" ? snapshot : snapshot.branches[run].run;
+    const start = Math.floor(((id ?? source.count) - 1) / source.pageSize) * source.pageSize;
+    const before = {...source.before};
+    for (let i = 0; i < start; i++) Object.assign(before, source.events[i].changes);
+    return {...source, start, before, events: source.events.slice(start, start + source.pageSize)};
+  }
+  const path = "/api/runs/" + run + (id ? "?event=" + id : "");
+  return (await api(path, {signal: controller.signal})).json();
+}
+
+function renderBranch() {
+  const preview = Boolean(snapshot?.branches);
+  const neutral = data.label === null;
+  const enabled = activeRun === "current" && data.checkpoint && !neutral &&
+    data.canFork && (!snapshot || preview);
+  const atBoundary = enabled && cursor === data.checkpoint.event;
+  $("#mode").textContent = snapshot
+    ? (preview ? "Offline · Precomputed" : "Offline · Read only")
+    : (enabled || comparison ? "Local simulation" : "Local · Read only");
+  $("#recording").hidden = !data.synthetic;
+  $("#recording").textContent = data.lineage ? "Inherited synthetic recording" : "Synthetic recording";
+  $("#branch").hidden = !enabled;
+  $("#policies").hidden = !atBoundary;
+  $("#rewind").hidden = Boolean(atBoundary);
+  $("#fork").disabled = !atBoundary || forking;
+  $("#fork").textContent = preview ? "Compare saved fork" : "Fork & compare";
+  if (enabled) {
+    const samePolicy = $("#policy").querySelector('[value="' + data.policy + '"]');
+    if (!samePolicy.dataset.original) {
+      samePolicy.textContent += " (unchanged)";
+      samePolicy.dataset.original = "true";
+      $("#policy").value = data.policy === "shared" ? "local" : "shared";
+    }
+    $("#boundary").textContent = atBoundary ? "Checkpoint · Before #" + pad(cursor) + " watch.create" : "Day 4 handoff";
+    $("#branch-note").textContent = preview
+      ? "Offline demo · Compare precomputed forks."
+      : atBoundary ? "The fork inherits the recording and earlier events."
+                   : "Fork before the handoff to test a different booking key.";
+  }
+  if (comparison) {
+    $("#parent").setAttribute("aria-pressed", activeRun === "current");
+    $("#child").setAttribute("aria-pressed", activeRun === childId);
+  }
+}
+
+function renderComparison() {
+  const {parent, child, equal, first, unmatched} = comparison;
+  $("#compare-title").textContent = snapshot ? "Precomputed comparison" : "Run comparison";
+  for (const [id, label, result] of [["parent", "Parent", parent], ["child", "Child", child]]) {
+    const button = $("#" + id);
+    const title = element("span", undefined, "line");
+    title.append(element("strong", label), element("span", result.policy + " key"),
+      element("span", "", "spacer"), element("b", result.status, result.status));
+    const stats = element("span", undefined, "line");
+    stats.append(element("strong", plural(result.rooms, "room")), element("span", plural(result.calls, "call")),
+      element("code", result.receipt ?? "No receipt"));
+    button.replaceChildren(title, stats);
+  }
+  $("#equality").textContent = equal ? "Identical behavior" : first ? "First changed field" : "Behavior differs";
+  const delta = $("#first-change");
+  delta.replaceChildren();
+  if (first) {
+    const jump = element("button", "↗ #" + pad(first.event) + " " + first.field);
+    jump.title = "Inspect parent event · " + first.logical_id;
+    jump.onclick = () => navigate(first.event, false, "current");
+    delta.append(jump, element("code", JSON.stringify(first.before) + " → " + JSON.stringify(first.after)));
+  } else {
+    delta.textContent = equal ? "Events and outcome match the parent." : "No changed fields in aligned events.";
+  }
+  const count = unmatched.parent.length + unmatched.child.length;
+  const list = $("#unmatched");
+  list.replaceChildren();
+  if (count) {
+    const details = element("details");
+    details.append(element("summary", plural(count, "unmatched operation")));
+    for (const side of ["parent", "child"]) {
+      if (unmatched[side].length) {
+        details.append(element("strong", side + " only"), element("pre", unmatched[side].join("\n")));
+      }
+    }
+    list.append(details);
+  } else {
+    list.textContent = "No unmatched operations";
+  }
+  $("#comparison").hidden = false;
+}
+
+function actionError(what, error) {
+  $("#action-error").textContent = what + " failed. " + error.message + ". Retry or reopen the viewer.";
+  $("#action-error").hidden = false;
+}
+
+$("#rewind").onclick = async () => {
+  if (await navigate(data.checkpoint.event)) $("#policy").focus();
+};
+$("#policies").onsubmit = async e => {
+  e.preventDefault();
+  if (forking || $("#fork").disabled || $("main").hasAttribute("aria-busy")) return;
+  playback(false);
+  const policy = $("#policy").value;
+  forking = true;
+  $("main").inert = true;
+  $("#fork").disabled = true;
+  $("#action-error").hidden = true;
+  let stage = "Fork";
+  try {
+    if (!snapshot) {
+      const response = await api("/api/forks", {
+        method: "POST", headers: {"Content-Type":"application/json"},
+        body: JSON.stringify({policy, parent_digest:data.digest, checkpoint_id:data.checkpoint.id})
+      });
+      if ((await response.json()).id !== policy) throw Error("Unexpected child run");
+    }
+    stage = "Comparison";
+    comparison = snapshot ? snapshot.branches[policy].comparison
+      : await (await api("/api/compare?id=" + policy)).json();
+    childId = policy;
+    renderComparison();
+  } catch (error) {
+    actionError(stage, error);
+    return;
+  } finally {
+    forking = false;
+    $("main").inert = false;
+    $("#fork").disabled = false;
+  }
+  if (await navigate(undefined, false, childId)) $("#compare-title").focus();
+};
+$("#parent").onclick = () => navigate(undefined, false, "current");
+$("#child").onclick = () => navigate(undefined, false, childId);
+$("#export").onclick = async () => {
+  const id = childId;
+  $("#export").disabled = true;
+  $("#action-error").hidden = true;
+  try {
+    const blob = snapshot
+      ? new Blob([JSON.stringify(snapshot.branches[id].bundle)], {type:"application/json"})
+      : await (await api("/api/export/" + id)).blob();
+    // Wait for a complete, parseable bundle before offering the download.
+    if (!JSON.parse(await blob.text()).integrity_digest) throw Error("Incomplete bundle");
+    const link = element("a");
+    link.href = URL.createObjectURL(blob);
+    link.download = "winnilab-" + id + ".json";
+    link.click();
+    setTimeout(() => URL.revokeObjectURL(link.href), 30000);
+  } catch (error) {
+    actionError("Export", error);
+  } finally {
+    $("#export").disabled = false;
+  }
+};
 
 function playback(on) {
   clearTimeout(timer);
@@ -39,7 +193,8 @@ function playback(on) {
   if (on) timer = setTimeout(() => navigate(cursor + 1, true), 900);
 }
 
-async function navigate(id, playing = false) {
+async function navigate(id, playing = false, run = activeRun) {
+  requestedRun = run;
   playback(false);
   controller?.abort();
   controller = new AbortController();
@@ -47,9 +202,10 @@ async function navigate(id, playing = false) {
   target = id;
   $("main").setAttribute("aria-busy", "true");
   try {
-    const next = await load(id);
+    const next = await load(id, run);
     if (signal.aborted) return;
-    const changed = !data || next.start !== data.start;
+    const changed = !data || next.start !== data.start || run !== activeRun;
+    activeRun = run;
     data = next;
     cursor = target = id ?? next.count;
     $("main").hidden = false;
@@ -57,6 +213,7 @@ async function navigate(id, playing = false) {
     if (changed) renderPage();
     renderSelection();
     playback(playing && cursor < data.count);
+    return true;
   } catch (error) {
     if (signal.aborted) return;
     $("main").hidden = true;
@@ -71,7 +228,7 @@ async function navigate(id, playing = false) {
 function step(delta) {
   navigate(Math.min(data.count, Math.max(1, (target ?? cursor ?? data.start) + delta)));
 }
-$("#retry").onclick = () => navigate(target);
+$("#retry").onclick = () => navigate(target, false, requestedRun);
 $("#prev").onclick = () => step(-1);
 $("#next").onclick = () => step(1);
 $("#previous-page").onclick = () => navigate(data.start);
@@ -87,7 +244,7 @@ function clearSelection() {
 }
 $("#clear").onclick = clearSelection;
 document.addEventListener("keydown", e => {
-  if ($("main").hidden || e.altKey || e.metaKey || e.ctrlKey) return;
+  if (forking || e.target === $("#policy") || $("main").hidden || e.altKey || e.metaKey || e.ctrlKey) return;
   switch (e.key) {
     case "ArrowUp": case "ArrowLeft": step(-1); break;
     case "ArrowDown": case "ArrowRight": step(1); break;
@@ -116,7 +273,6 @@ function eventButton(id, label, kind) {
 }
 function renderPage() {
   const {count, start, status, request, events, quotes} = data;
-  if (snapshot) $("#mode").textContent = "Offline · Read only";
   $("#scenario").textContent = data.scenario;
   $("#label").textContent = data.label === null ? "Neutral replay" : data.label;
   $("#hotel").textContent = request.hotel;
@@ -165,6 +321,7 @@ function renderSelection() {
   }
   drawChart();
   inspect(event);
+  renderBranch();
 }
 
 function inspect(event) {
@@ -308,7 +465,7 @@ function drawChart() {
     const label = data.label === null ? op : names[op];
     const w = 18 + label.length * 6.4, left = Math.min(width - w, Math.max(0, cx - w/2));
     if (left < edge) continue;
-    edge = left + 4;
+    edge = left + w + 4;
     const marker = svg("g", {cursor:"pointer", role:"button", tabindex:0, "aria-label":"Day "+d+" "+label});
     marker.append(svg("path", {d:"M"+cx+" 22V"+(y(rates[points.get(d)])-20),stroke:"#a8c8f8"}),
       svg("rect",{x:left,y:1,width:w,height:22,rx:5,fill:"#eaf2ff"}),

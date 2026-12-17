@@ -26,7 +26,7 @@
 <main class="wrap" hidden>
   <section id="summary">
     <div>
-      <div class="crumb"><code id="scenario"></code><span id="label"></span></div>
+      <div class="crumb"><code id="scenario"></code><span id="label"></span><span id="recording" hidden></span></div>
       <div class="line"><h1 id="hotel"></h1><strong id="status"></strong></div>
       <p id="description"></p>
     </div>
@@ -36,6 +36,59 @@
       <div>Saved locally<b id="saved"></b></div>
     </div>
   </section>
+  <section id="branch" hidden aria-label="Fork at checkpoint">
+    <div class="line">
+      <svg class="branch-icon" width="22" height="22" viewBox="0 0 24 24" fill="none"
+        stroke="currentColor" stroke-width="1.8" aria-hidden="true">
+        <circle cx="6" cy="5" r="2.5"/><circle cx="6" cy="19" r="2.5"/>
+        <circle cx="18" cy="5" r="2.5"/><path d="M6 7.5v9m0 0C6 11 18 16 18 7.5"/>
+      </svg>
+      <div>
+        <h4 id="boundary">Day 4 handoff</h4>
+        <p id="branch-note"></p>
+      </div>
+    </div>
+    <button id="rewind" class="primary">
+      <svg width="16" height="16" viewBox="0 0 16 16" fill="none" stroke="currentColor"
+        stroke-width="1.4" stroke-linejoin="round" aria-hidden="true">
+        <path d="M1.5 8L8 3v10zm6.5 0 6.5-5v10z"/>
+      </svg>
+      Rewind to day 4
+    </button>
+    <form id="policies" hidden>
+      <label for="policy">Booking key</label>
+      <select id="policy" name="policy">
+        <option value="shared">Shared · Preserve intent key</option>
+        <option value="local">Local · Use worker keys</option>
+      </select>
+      <button id="fork" class="primary" disabled>Fork &amp; compare</button>
+    </form>
+  </section>
+  <section id="comparison" hidden aria-label="Run comparison">
+    <div class="line">
+      <h2 id="compare-title" tabindex="-1">Run comparison</h2>
+      <span class="spacer"></span>
+      <button id="export">
+        <svg width="15" height="15" viewBox="0 0 16 16" fill="none" stroke="currentColor"
+          stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+          <path d="M8 1v9m-3-3 3 3 3-3M2 10v4h12v-4"/>
+        </svg>
+        Export child
+      </button>
+    </div>
+    <div class="compare-grid">
+      <div class="runs" role="group" aria-label="Choose run to inspect">
+        <button id="parent" type="button"></button>
+        <button id="child" type="button"></button>
+      </div>
+      <div class="difference">
+        <h4 id="equality"></h4>
+        <div id="first-change"></div>
+        <div id="unmatched"></div>
+      </div>
+    </div>
+  </section>
+  <p role="alert" id="action-error" hidden></p>
   <div class="layout">
     <div class="history">
       <section id="rates">
