@@ -98,7 +98,7 @@ Store state changes per event and one explicit restorable checkpoint. Do not cop
 
 ## Test coverage and failure modes
 
-There is no implementation or test runner yet. All 12 groups are planned gaps. Use pytest for kernel and contract checks, and Playwright for browser flows against the real local server. Use a static sanitized response from one real model call on fictional data before release. A synthetic response can unblock development. This checks replay fidelity, with no model quality claim or live prompt evaluation.
+The [demo evidence](demos/README.md) tracks implemented groups. Release validation is still pending. Use pytest for kernel and contract checks, and Playwright for browser flows against the real local server. Use a static sanitized response from one real model call on fictional data before release. A synthetic response can unblock development. This checks replay fidelity, with no model quality claim or live prompt evaluation.
 
 ```text
   CLI / browser                                   Test groups

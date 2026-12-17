@@ -142,6 +142,81 @@ pre { white-space:pre-wrap; background:#f6f8fb; padding:10px; margin:0 0 8px; fo
   #summary { padding:14px 0 }
   .wrap { padding-inline:14px }
 }
+
+/* The checkpoint and comparison stay above both columns of the replay. */
+.crumb { flex-wrap:wrap; row-gap:4px }
+#recording { display:inline-flex; align-items:center; gap:5px }
+#recording::before { content:""; width:5px; height:5px; background:#7a8ca3; border-radius:50% }
+#branch,#comparison,#action-error { margin-bottom:18px; border:1px solid #d8e4f8; border-radius:9px }
+#branch,#policies,#first-change { display:flex; align-items:center; flex-wrap:wrap; gap:9px }
+#branch { justify-content:space-between; padding:12px 16px; background:#f4f8ff }
+#branch h4 { color:#19396f; font-size:14px; letter-spacing:-.15px }
+#branch p { margin-top:1px; font-size:12px; color:#455f84 }
+.branch-icon { color:var(--blue); flex-shrink:0; margin-right:2px }
+#branch button,#export { min-height:34px; padding:6px 13px; font-weight:550; gap:7px }
+#policies label { color:#465d7d; font-size:12px }
+#policy {
+  font:inherit; color:inherit; min-height:34px; border-radius:6px;
+  padding:5px 8px; border:1px solid #c2d1e6; background:white; cursor:pointer;
+}
+#comparison { padding:12px 16px 16px }
+#comparison > .line { margin-bottom:12px }
+#comparison h2:focus { outline:none }
+#export { font-size:12px; padding:4px 10px; min-height:30px }
+.compare-grid { display:grid; grid-template-columns:1.9fr minmax(270px,1fr); gap:20px }
+.runs { display:grid; gap:10px; grid-template-columns:repeat(2,minmax(0,1fr)) }
+.runs button {
+  display:flex; flex-direction:column; align-items:stretch; padding:12px 14px;
+  gap:8px; justify-content:space-between; text-align:left; font-size:12px; color:var(--sub);
+}
+.runs button[aria-pressed="true"] {
+  border-color:var(--blue); box-shadow:inset 0 0 0 .5px var(--blue); background:#f2f7ff;
+}
+.runs button[aria-pressed="true"] strong:first-child { color:#034ebd }
+.runs .line { flex-wrap:wrap; gap:7px; overflow-wrap:anywhere }
+.runs button strong { color:#182233; font-size:14px; letter-spacing:-.15px }
+.runs .line:first-child strong::before {
+  display:inline-block; content:""; width:9px; height:9px; margin-right:7px;
+  border:1px solid #a8b5c6; border-radius:50%; background:white;
+}
+.runs button[aria-pressed="true"] .line:first-child strong::before {
+  border-color:var(--blue); box-shadow:inset 0 0 0 2px white; background:var(--blue)
+}
+.runs b { padding:2px 7px; border-radius:5px; font-size:11px; text-transform:capitalize }
+.runs code { margin-left:auto }
+.difference { overflow-wrap:anywhere; align-self:center; min-width:0 }
+#first-change { margin:6px 0; font-size:12px; color:var(--sub) }
+#first-change button { font:12px/1.4 ui-monospace, monospace; padding:3px 6px; color:#004eba; background:#eef5ff; border-color:#d6e6fc }
+#first-change button:hover { border-color:#97befe }
+#first-change code { color:#182233 }
+#unmatched { font-size:12px; color:var(--sub) }
+#unmatched summary { padding:2px 0 }
+#unmatched details { max-height:160px; overflow:auto; border:none }
+#action-error { background:#fff5f4; border-color:#f4c8c4; color:#a01f13; padding:10px 15px }
+@media(max-width:1100px) {
+  #branch { padding:12px }
+  #policies { flex:1; justify-content:flex-end }
+  #policies label { position:absolute; width:1px; height:1px; overflow:hidden; clip-path:inset(50%) }
+}
+@media(max-width:960px) {
+  .compare-grid { grid-template-columns:1fr; gap:12px }
+  #policies { flex-basis:100% }
+  #policy { flex:1 }
+}
+@media(max-width:640px) {
+  #branch,#comparison { padding:12px; margin-bottom:12px }
+  #policies,#policy,#branch button { width:100%; min-width:0 }
+  #branch button,#policy { min-height:40px }
+  #comparison h2 { font-size:14px }
+  #export { padding:5px 8px; flex-shrink:0; min-height:36px }
+  .runs { gap:7px }
+  .runs button { padding:9px; gap:6px }
+  .runs .line { gap:5px }
+  .runs .line:first-child > span:nth-child(2) { order:1; width:100% }
+  .runs code { margin:0; width:100% }
+  .runs button strong { font-size:13px }
+  .runs .line:first-child strong::before { margin-right:4px }
+}
 </style>
 </head>
 <body>
@@ -164,7 +239,7 @@ pre { white-space:pre-wrap; background:#f6f8fb; padding:10px; margin:0 0 8px; fo
 <main class="wrap" hidden>
   <section id="summary">
     <div>
-      <div class="crumb"><code id="scenario"></code><span id="label"></span></div>
+      <div class="crumb"><code id="scenario"></code><span id="label"></span><span id="recording" hidden></span></div>
       <div class="line"><h1 id="hotel"></h1><strong id="status"></strong></div>
       <p id="description"></p>
     </div>
@@ -174,6 +249,59 @@ pre { white-space:pre-wrap; background:#f6f8fb; padding:10px; margin:0 0 8px; fo
       <div>Saved locally<b id="saved"></b></div>
     </div>
   </section>
+  <section id="branch" hidden aria-label="Fork at checkpoint">
+    <div class="line">
+      <svg class="branch-icon" width="22" height="22" viewBox="0 0 24 24" fill="none"
+        stroke="currentColor" stroke-width="1.8" aria-hidden="true">
+        <circle cx="6" cy="5" r="2.5"/><circle cx="6" cy="19" r="2.5"/>
+        <circle cx="18" cy="5" r="2.5"/><path d="M6 7.5v9m0 0C6 11 18 16 18 7.5"/>
+      </svg>
+      <div>
+        <h4 id="boundary">Day 4 handoff</h4>
+        <p id="branch-note"></p>
+      </div>
+    </div>
+    <button id="rewind" class="primary">
+      <svg width="16" height="16" viewBox="0 0 16 16" fill="none" stroke="currentColor"
+        stroke-width="1.4" stroke-linejoin="round" aria-hidden="true">
+        <path d="M1.5 8L8 3v10zm6.5 0 6.5-5v10z"/>
+      </svg>
+      Rewind to day 4
+    </button>
+    <form id="policies" hidden>
+      <label for="policy">Booking key</label>
+      <select id="policy" name="policy">
+        <option value="shared">Shared · Preserve intent key</option>
+        <option value="local">Local · Use worker keys</option>
+      </select>
+      <button id="fork" class="primary" disabled>Fork &amp; compare</button>
+    </form>
+  </section>
+  <section id="comparison" hidden aria-label="Run comparison">
+    <div class="line">
+      <h2 id="compare-title" tabindex="-1">Run comparison</h2>
+      <span class="spacer"></span>
+      <button id="export">
+        <svg width="15" height="15" viewBox="0 0 16 16" fill="none" stroke="currentColor"
+          stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+          <path d="M8 1v9m-3-3 3 3 3-3M2 10v4h12v-4"/>
+        </svg>
+        Export child
+      </button>
+    </div>
+    <div class="compare-grid">
+      <div class="runs" role="group" aria-label="Choose run to inspect">
+        <button id="parent" type="button"></button>
+        <button id="child" type="button"></button>
+      </div>
+      <div class="difference">
+        <h4 id="equality"></h4>
+        <div id="first-change"></div>
+        <div id="unmatched"></div>
+      </div>
+    </div>
+  </section>
+  <p role="alert" id="action-error" hidden></p>
   <div class="layout">
     <div class="history">
       <section id="rates">
@@ -238,20 +366,174 @@ const token = location.hash.slice(1);
 let data, cursor, target, controller, timer;
 const snapshot = window.SNAPSHOT;
 
-async function load(id) {
-  if (snapshot) {
-    const start = Math.floor(((id ?? snapshot.count) - 1) / snapshot.pageSize) * snapshot.pageSize;
-    const before = {...snapshot.before};
-    for (let i = 0; i < start; i++) Object.assign(before, snapshot.events[i].changes);
-    return {...snapshot, start, before, events: snapshot.events.slice(start, start + snapshot.pageSize)};
-  }
-  const path = "/api/runs/current" + (id ? "?event=" + id : "");
+let activeRun = "current", requestedRun = "current";
+let comparison, childId, forking = false;
+
+async function api(path, options = {}) {
   const response = await fetch(path, {
-    headers: {"X-Winnilab-Token": token}, signal: controller.signal,
+    ...options, redirect: "error",
+    headers: {"X-Winnilab-Token": token, ...options.headers}
   });
-  if (!response.ok) throw Error("Unavailable");
-  return response.json();
+  if (!response.ok) {
+    const body = await response.json().catch(() => null);
+    throw Error(body?.error || "Request denied (" + response.status + ")");
+  }
+  return response;
 }
+
+async function load(id, run) {
+  if (snapshot) {
+    const source = run === "current" ? snapshot : snapshot.branches[run].run;
+    const start = Math.floor(((id ?? source.count) - 1) / source.pageSize) * source.pageSize;
+    const before = {...source.before};
+    for (let i = 0; i < start; i++) Object.assign(before, source.events[i].changes);
+    return {...source, start, before, events: source.events.slice(start, start + source.pageSize)};
+  }
+  const path = "/api/runs/" + run + (id ? "?event=" + id : "");
+  return (await api(path, {signal: controller.signal})).json();
+}
+
+function renderBranch() {
+  const preview = Boolean(snapshot?.branches);
+  const neutral = data.label === null;
+  const enabled = activeRun === "current" && data.checkpoint && !neutral &&
+    data.canFork && (!snapshot || preview);
+  const atBoundary = enabled && cursor === data.checkpoint.event;
+  $("#mode").textContent = snapshot
+    ? (preview ? "Offline · Precomputed" : "Offline · Read only")
+    : (enabled || comparison ? "Local simulation" : "Local · Read only");
+  $("#recording").hidden = !data.synthetic;
+  $("#recording").textContent = data.lineage ? "Inherited synthetic recording" : "Synthetic recording";
+  $("#branch").hidden = !enabled;
+  $("#policies").hidden = !atBoundary;
+  $("#rewind").hidden = Boolean(atBoundary);
+  $("#fork").disabled = !atBoundary || forking;
+  $("#fork").textContent = preview ? "Compare saved fork" : "Fork & compare";
+  if (enabled) {
+    const samePolicy = $("#policy").querySelector('[value="' + data.policy + '"]');
+    if (!samePolicy.dataset.original) {
+      samePolicy.textContent += " (unchanged)";
+      samePolicy.dataset.original = "true";
+      $("#policy").value = data.policy === "shared" ? "local" : "shared";
+    }
+    $("#boundary").textContent = atBoundary ? "Checkpoint · Before #" + pad(cursor) + " watch.create" : "Day 4 handoff";
+    $("#branch-note").textContent = preview
+      ? "Offline demo · Compare precomputed forks."
+      : atBoundary ? "The fork inherits the recording and earlier events."
+                   : "Fork before the handoff to test a different booking key.";
+  }
+  if (comparison) {
+    $("#parent").setAttribute("aria-pressed", activeRun === "current");
+    $("#child").setAttribute("aria-pressed", activeRun === childId);
+  }
+}
+
+function renderComparison() {
+  const {parent, child, equal, first, unmatched} = comparison;
+  $("#compare-title").textContent = snapshot ? "Precomputed comparison" : "Run comparison";
+  for (const [id, label, result] of [["parent", "Parent", parent], ["child", "Child", child]]) {
+    const button = $("#" + id);
+    const title = element("span", undefined, "line");
+    title.append(element("strong", label), element("span", result.policy + " key"),
+      element("span", "", "spacer"), element("b", result.status, result.status));
+    const stats = element("span", undefined, "line");
+    stats.append(element("strong", plural(result.rooms, "room")), element("span", plural(result.calls, "call")),
+      element("code", result.receipt ?? "No receipt"));
+    button.replaceChildren(title, stats);
+  }
+  $("#equality").textContent = equal ? "Identical behavior" : first ? "First changed field" : "Behavior differs";
+  const delta = $("#first-change");
+  delta.replaceChildren();
+  if (first) {
+    const jump = element("button", "↗ #" + pad(first.event) + " " + first.field);
+    jump.title = "Inspect parent event · " + first.logical_id;
+    jump.onclick = () => navigate(first.event, false, "current");
+    delta.append(jump, element("code", JSON.stringify(first.before) + " → " + JSON.stringify(first.after)));
+  } else {
+    delta.textContent = equal ? "Events and outcome match the parent." : "No changed fields in aligned events.";
+  }
+  const count = unmatched.parent.length + unmatched.child.length;
+  const list = $("#unmatched");
+  list.replaceChildren();
+  if (count) {
+    const details = element("details");
+    details.append(element("summary", plural(count, "unmatched operation")));
+    for (const side of ["parent", "child"]) {
+      if (unmatched[side].length) {
+        details.append(element("strong", side + " only"), element("pre", unmatched[side].join("\n")));
+      }
+    }
+    list.append(details);
+  } else {
+    list.textContent = "No unmatched operations";
+  }
+  $("#comparison").hidden = false;
+}
+
+function actionError(what, error) {
+  $("#action-error").textContent = what + " failed. " + error.message + ". Retry or reopen the viewer.";
+  $("#action-error").hidden = false;
+}
+
+$("#rewind").onclick = async () => {
+  if (await navigate(data.checkpoint.event)) $("#policy").focus();
+};
+$("#policies").onsubmit = async e => {
+  e.preventDefault();
+  if (forking || $("#fork").disabled || $("main").hasAttribute("aria-busy")) return;
+  playback(false);
+  const policy = $("#policy").value;
+  forking = true;
+  $("main").inert = true;
+  $("#fork").disabled = true;
+  $("#action-error").hidden = true;
+  let stage = "Fork";
+  try {
+    if (!snapshot) {
+      const response = await api("/api/forks", {
+        method: "POST", headers: {"Content-Type":"application/json"},
+        body: JSON.stringify({policy, parent_digest:data.digest, checkpoint_id:data.checkpoint.id})
+      });
+      if ((await response.json()).id !== policy) throw Error("Unexpected child run");
+    }
+    stage = "Comparison";
+    comparison = snapshot ? snapshot.branches[policy].comparison
+      : await (await api("/api/compare?id=" + policy)).json();
+    childId = policy;
+    renderComparison();
+  } catch (error) {
+    actionError(stage, error);
+    return;
+  } finally {
+    forking = false;
+    $("main").inert = false;
+    $("#fork").disabled = false;
+  }
+  if (await navigate(undefined, false, childId)) $("#compare-title").focus();
+};
+$("#parent").onclick = () => navigate(undefined, false, "current");
+$("#child").onclick = () => navigate(undefined, false, childId);
+$("#export").onclick = async () => {
+  const id = childId;
+  $("#export").disabled = true;
+  $("#action-error").hidden = true;
+  try {
+    const blob = snapshot
+      ? new Blob([JSON.stringify(snapshot.branches[id].bundle)], {type:"application/json"})
+      : await (await api("/api/export/" + id)).blob();
+    // Wait for a complete, parseable bundle before offering the download.
+    if (!JSON.parse(await blob.text()).integrity_digest) throw Error("Incomplete bundle");
+    const link = element("a");
+    link.href = URL.createObjectURL(blob);
+    link.download = "winnilab-" + id + ".json";
+    link.click();
+    setTimeout(() => URL.revokeObjectURL(link.href), 30000);
+  } catch (error) {
+    actionError("Export", error);
+  } finally {
+    $("#export").disabled = false;
+  }
+};
 
 function playback(on) {
   clearTimeout(timer);
@@ -262,7 +544,8 @@ function playback(on) {
   if (on) timer = setTimeout(() => navigate(cursor + 1, true), 900);
 }
 
-async function navigate(id, playing = false) {
+async function navigate(id, playing = false, run = activeRun) {
+  requestedRun = run;
   playback(false);
   controller?.abort();
   controller = new AbortController();
@@ -270,9 +553,10 @@ async function navigate(id, playing = false) {
   target = id;
   $("main").setAttribute("aria-busy", "true");
   try {
-    const next = await load(id);
+    const next = await load(id, run);
     if (signal.aborted) return;
-    const changed = !data || next.start !== data.start;
+    const changed = !data || next.start !== data.start || run !== activeRun;
+    activeRun = run;
     data = next;
     cursor = target = id ?? next.count;
     $("main").hidden = false;
@@ -280,6 +564,7 @@ async function navigate(id, playing = false) {
     if (changed) renderPage();
     renderSelection();
     playback(playing && cursor < data.count);
+    return true;
   } catch (error) {
     if (signal.aborted) return;
     $("main").hidden = true;
@@ -294,7 +579,7 @@ async function navigate(id, playing = false) {
 function step(delta) {
   navigate(Math.min(data.count, Math.max(1, (target ?? cursor ?? data.start) + delta)));
 }
-$("#retry").onclick = () => navigate(target);
+$("#retry").onclick = () => navigate(target, false, requestedRun);
 $("#prev").onclick = () => step(-1);
 $("#next").onclick = () => step(1);
 $("#previous-page").onclick = () => navigate(data.start);
@@ -310,7 +595,7 @@ function clearSelection() {
 }
 $("#clear").onclick = clearSelection;
 document.addEventListener("keydown", e => {
-  if ($("main").hidden || e.altKey || e.metaKey || e.ctrlKey) return;
+  if (forking || e.target === $("#policy") || $("main").hidden || e.altKey || e.metaKey || e.ctrlKey) return;
   switch (e.key) {
     case "ArrowUp": case "ArrowLeft": step(-1); break;
     case "ArrowDown": case "ArrowRight": step(1); break;
@@ -339,7 +624,6 @@ function eventButton(id, label, kind) {
 }
 function renderPage() {
   const {count, start, status, request, events, quotes} = data;
-  if (snapshot) $("#mode").textContent = "Offline · Read only";
   $("#scenario").textContent = data.scenario;
   $("#label").textContent = data.label === null ? "Neutral replay" : data.label;
   $("#hotel").textContent = request.hotel;
@@ -388,6 +672,7 @@ function renderSelection() {
   }
   drawChart();
   inspect(event);
+  renderBranch();
 }
 
 function inspect(event) {
@@ -531,7 +816,7 @@ function drawChart() {
     const label = data.label === null ? op : names[op];
     const w = 18 + label.length * 6.4, left = Math.min(width - w, Math.max(0, cx - w/2));
     if (left < edge) continue;
-    edge = left + 4;
+    edge = left + w + 4;
     const marker = svg("g", {cursor:"pointer", role:"button", tabindex:0, "aria-label":"Day "+d+" "+label});
     marker.append(svg("path", {d:"M"+cx+" 22V"+(y(rates[points.get(d)])-20),stroke:"#a8c8f8"}),
       svg("rect",{x:left,y:1,width:w,height:22,rx:5,fill:"#eaf2ff"}),

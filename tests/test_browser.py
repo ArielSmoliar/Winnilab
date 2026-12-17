@@ -117,3 +117,66 @@ def test_offline_demo(page):
     selected(page, 31)
     page.locator("#play").click()
     selected(page, 32)
+
+
+def test_fork_control_export_reopen_and_reject(page, tmp_path):
+    parent = bundle.load_bundle(ROOT / "docs/demos/parent.json")
+    with serving(parent) as url:
+        page.goto(url)
+        selected(page, 33)
+        expect(page.locator("#fork")).not_to_be_visible()
+        page.locator('#events [data-event="2"]').click()
+        expect(page.locator("#inspector")).to_contain_text("recorded")
+        for policy, receipt in [("local", "HH-832"), ("shared", "HH-831")]:
+            page.locator("#rewind").click()
+            selected(page, 6)
+            page.locator("#policy").select_option(policy)
+            page.locator("#fork").click()
+            expect(page.locator("#child")).to_have_attribute("aria-pressed", "true")
+            selected(page, 33)
+            expect(page.locator("#child")).to_contain_text(receipt)
+            expect(page.locator("#rewind")).not_to_be_visible()
+            expect(page.locator("#inspector")).to_contain_text("computed")
+            page.locator('#events [data-event="2"]').click()
+            expect(page.locator("#inspector")).to_contain_text("inherited")
+            if policy == "local":
+                expect(page.locator("#comparison")).to_contain_text("Identical behavior")
+                page.locator("#parent").click()
+                selected(page, 33)
+        expect(page.locator("#first-change")).to_contain_text("output.key")
+        with page.expect_download() as download:
+            page.locator("#export").click()
+        child = tmp_path / "child.json"
+        download.value.save_as(child)
+        assert child.read_bytes() == (ROOT / "docs/demos/shared.json").read_bytes()
+        page.locator("#first-change button").click()
+        selected(page, 6)
+        expect(page.locator("#parent")).to_have_attribute("aria-pressed", "true")
+    with serving(bundle.load_bundle(child)) as other:
+        page.goto(other)
+        selected(page, 33)
+        expect(page.locator("#receipt")).to_contain_text("HH-831")
+        expect(page.locator("#fork")).not_to_be_visible()
+    from winnilab import recording
+    blocked = booking.run(scenario(), recordings=recording.load(ROOT / "tests/fixtures/confirm-key.json"))
+    with serving(blocked) as url:
+        page.goto(url)
+        page.locator("#rewind").click()
+        page.locator("#fork").click()
+        expect(page.locator("#action-error")).to_contain_text("request.key")
+        expect(page.locator("#comparison")).not_to_be_visible()
+
+
+def test_offline_comparison_mobile(page):
+    page.set_viewport_size({"width": 390, "height": 844})
+    page.context.set_offline(True)
+    page.goto((ROOT / "docs/demos/m2.html").as_uri())
+    page.locator("#rewind").click()
+    selected(page, 6)
+    page.locator("#fork").click()
+    expect(page.locator("#comparison")).to_contain_text("Precomputed")
+    expect(page.locator("#child")).to_contain_text("HH-831")
+    assert page.evaluate("document.documentElement.scrollWidth <= innerWidth")
+    with page.expect_download() as download:
+        page.locator("#export").click()
+    assert bundle.load_bundle(download.value.path()) == bundle.load_bundle(ROOT / "docs/demos/shared.json")

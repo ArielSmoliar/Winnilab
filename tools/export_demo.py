@@ -5,10 +5,13 @@ import sys
 from winnilab import bundle, viewer
 
 
-def render(run):
+def render(run, branches=None):
     assets = Path(viewer.__file__).parent
     page = (assets / "index.html").read_text(encoding="utf-8")
-    data = bundle.canonical(viewer.snapshot(run)).decode().replace("<", r"\u003c")
+    snapshot = viewer.snapshot(run)
+    if branches:
+        snapshot["branches"] = branches
+    data = bundle.canonical(snapshot).decode().replace("<", r"\u003c")
     css = (assets / "viewer.css").read_text(encoding="utf-8")
     js = (assets / "viewer.js").read_text(encoding="utf-8")
     for tag, replacement in [

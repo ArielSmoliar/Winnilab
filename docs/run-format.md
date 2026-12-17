@@ -1,4 +1,4 @@
-# Winnilab run format v1
+# Winnilab run formats v1 and v2
 
 [Executable schema](../src/winnilab/bundle.py) · [Input](../examples/booking/scenario.json) · [Two-event sample](../tests/fixtures/valid.json) · [Contract tests](../tests/)
 
@@ -32,4 +32,14 @@ Reject unknown format versions, fields outside the schema, [invalid references](
 
 ## Checkpoint boundary
 
-V1 requires `checkpoint: null`, `lineage: null` and `recordings: []`. A future format must validate the checkpoint version, event cursor, clock, insertion counter, pending queue with causal IDs, component state, random stream state, recording cursor and prefix digest together. Lineage must bind the parent digest, checkpoint and chosen policy. Never infer a resumable checkpoint from inspector state. V1 blocks nonempty values until a reader can validate and restore them.
+V1 requires `checkpoint: null`, `lineage: null` and `recordings: []`. V2 validates the checkpoint version, event cursor, clock, insertion counter, pending queue with causal IDs, component state, random stream state, recording cursor and prefix digest together. Lineage binds the parent digest, checkpoint and chosen policy. Never infer a resumable checkpoint from inspector state. V1 blocks nonempty values until a reader can validate and restore them.
+
+## Recorded booking runs (v2)
+
+The scenario stays v1. Passing `--recordings` to `run` creates a v2 bundle using engine 2, booking 2 and recording 1. At least four daily rates are required. A [synthetic recording](../examples/booking/recordings.json) supplies an ordered array of objects with source, call and response. Requests match component, operation, occurrence, request body and model settings recursively. Object key order and JSON whitespace have no significance. Arrays, text, types, missing fields and values must match exactly. A missing or changed slot stops execution with its event number and field paths. No external model API is available.
+
+The only supported checkpoint is `before-handoff` immediately before event 6. Checkpoint schema 1 stores the completed prefix digest, clock, two pending messages, next sequence, booking state, fault setting, random stream seed and position, recording cursor and whether the planner requested a key confirmation. The current scripts make no random draws. [Validation](../src/winnilab/checkpoint.py) independently reconstructs the allowed boundary. The unchanged suffix must reproduce the parent behavior before a different policy may run.
+
+A child stores `lineage` with `parent_digest` (integrity), `checkpoint_id` and `policy`. Events 1–5 become inherited. The selected policy first affects the handoff output. The booking service and workers run again. A child replays from its own inputs. Further forks from children are disabled. V1 remains readable and replayable without recordings.
+
+The comparison indexes both histories by logical operation ID, expands causal references to logical IDs and compares aligned payloads in parent order. Unmatched operations are listed separately. The behavioral digest still covers full event ordering, so equal aligned fields alone do not imply equal behavior. [Try the walkthrough](tutorials/04-compare.md).

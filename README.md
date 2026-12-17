@@ -4,13 +4,13 @@
 
 Winnilab is an open-source project for a discrete-event simulation engine and visual debugger. It is for engineers who need to understand what an agent tried to do, what it remembered after a restart, and what an external system actually did.
 
-**Milestone 1 preview.** Generate a booking, reproduce a failure and inspect 21 days of simulated activity offline. This build uses scripted agents and a simulated hotel. Checkpoint forks, recorded model calls and a packaged release are still planned.
+**Milestone 2 preview.** Rewind a failed booking to day 4 and change how workers share a booking key. The backup still retries on day 21, but the hotel now holds one room. This build uses a synthetic planner recording and scripted services.
 
-[Download the interactive demo](https://github.com/ArielSmoliar/Winnilab/raw/refs/heads/main/docs/demos/m1.html) · [Run it from source](docs/tutorials/03-replay.md) · [Check the six outcomes](docs/demos/results.md)
+[Download the comparison demo](https://github.com/ArielSmoliar/Winnilab/raw/refs/heads/main/docs/demos/m2.html) · [Run live forks](docs/tutorials/04-compare.md) · [Verify all six cases](docs/demos/comparison.md)
 
-Open the downloaded HTML file in a browser. Step back from event 32, then select event 25 and follow its link to event 5.
+Open the saved HTML file, choose **Rewind to day 4**, then **Compare saved fork**. Switch between the parent and child to inspect each run. The standalone page uses precomputed branches. The local viewer and CLI restore the checkpoint and execute the chosen policy.
 
-![Winnilab inspecting two hotel records and one saved receipt in a generated replay](docs/images/m1-replay.png)
+![Parent and child compared in the local debugger](docs/images/m2-comparison.png)
 
 [Tutorials](docs/tutorials/README.md) · [Roadmap](ROADMAP.md) · [GitHub milestones](https://github.com/ArielSmoliar/Winnilab/milestones) · [v0.1 engineering plan](docs/engineering-plan.md) · [Acceptance tests](docs/test-plan.md)
 
@@ -23,6 +23,7 @@ Maya asks for one room if the price falls to $220 or less. Three weeks later she
 1. [Investigate a double booking](docs/tutorials/01-investigate.md) · Trace the handoff and worker crash in five minutes. No code required.
 2. [Test a retry policy](docs/tutorials/02-retry-policy.md) · Run six cases in standalone Python and see how a passing test can miss a duplicate room.
 3. [Replay the failure](docs/tutorials/03-replay.md) · Generate the trace, inspect the hotel ledger and try a fresh run with a shared key.
+4. [Fork and compare](docs/tutorials/04-compare.md) · Restore the checkpoint, verify a control and export a corrected child.
 
 <details>
 <summary>See the diagnosis and the experiment we want Winnilab to run</summary>

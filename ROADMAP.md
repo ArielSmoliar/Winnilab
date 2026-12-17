@@ -2,7 +2,7 @@
 
 [Live milestones](https://github.com/ArielSmoliar/Winnilab/milestones) · [Engineering plan](docs/engineering-plan.md) · [Acceptance tests](docs/test-plan.md) · [Tutorials](docs/tutorials/README.md)
 
-**Milestone 1 preview** · [Try the replay](docs/tutorials/03-replay.md) · [Check the evidence and pilot status](docs/demos/README.md). The engine and debugger work together. The [independent diagnosis pilot](https://github.com/ArielSmoliar/Winnilab/issues/4) remains open.
+**Milestone 2 preview** · [Try the comparison](docs/tutorials/04-compare.md) · [Verify the outcomes](docs/demos/comparison.md) · [See demo and pilot status](docs/demos/README.md). Engineering work proceeded while the first independent human diagnosis pilot remains open. The release gates still apply in order.
 
 ## What each phase delivers
 
@@ -10,7 +10,7 @@
 |---|---|---|
 | **0 · [Design](docs/engineering-plan.md)** · Complete | Investigate a synthetic incident and try two retry policies in Python | [Incident log](examples/booking/incident.txt), [visual concept](docs/images/incident-replay.png), reviewed plan and [two tutorials](docs/tutorials/README.md) |
 | **1 · [Replay](https://github.com/ArielSmoliar/Winnilab/milestone/1)** · Pilot pending | Generate the double booking locally and inspect the failure | 100 fresh runs produce one behavioral digest. The timeline shows two rooms and one saved receipt. |
-| **2 · [Fork and compare](https://github.com/ArielSmoliar/Winnilab/milestone/2)** · Planned | Rewind to day 4 and test a fix for the day 21 duplicate | The corrected fork matches a fresh run, holds one room and leaves the parent file intact. |
+| **2 · [Fork and compare](https://github.com/ArielSmoliar/Winnilab/milestone/2)** · Independent handoff pending | Rewind to day 4 and test a fix for the day 21 duplicate | The corrected fork matches a fresh run, holds one room and leaves the parent file intact. |
 | **3 · [Release v0.1](https://github.com/ArielSmoliar/Winnilab/milestone/3)** · Planned | Install the debugger, share a case and replay it offline | Tested artifacts, checksums, a portable example and published limitations |
 | **4–6 · [Research](#after-v01)** · Proposed | Bring an existing agent, compare architectures and model larger worlds | Decide whether to proceed using evidence from each experiment. |
 
@@ -38,7 +38,7 @@ GitHub tracks current work. The criteria below define completion. Before closing
 | [T4 · Strict offline model playback](https://github.com/ArielSmoliar/Winnilab/issues/5) | A changed request stops at the affected event and identifies changed fields. Only scripted services recompute. |
 | [T5 · Checkpoint restoration and comparison](https://github.com/ArielSmoliar/Winnilab/issues/6) | Use stable operation IDs. Show the first changed field and unmatched operations. |
 | [T6 · Fork button, CLI and portable export](https://github.com/ArielSmoliar/Winnilab/issues/7) | Both interfaces use the same engine. An exported child opens independently. |
-| [Tutorial 4 · Compare the fix and verify six cases](https://github.com/ArielSmoliar/Winnilab/issues/8) | Publish the original, unchanged control and corrected result with a reproducible procedure. |
+| [Tutorial 4 · Compare the fix and verify six cases](https://github.com/ArielSmoliar/Winnilab/issues/8) | [Run the tutorial](docs/tutorials/04-compare.md) and [check all six results](docs/demos/comparison.md). |
 
 **Exit test.** Restore immediately before the day 4 handoff. An unchanged fork must reproduce the parent. Preserving the original key must yield the same result as a fresh corrected run. Check both policies across three crash conditions. Only the original policy after a hotel commit and before receipt storage should duplicate a room. An injected crash that never fired is inconclusive. [See the six expected results](docs/test-plan.md#2-cross-policy-with-crash-timing).
 

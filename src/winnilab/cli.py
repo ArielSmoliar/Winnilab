@@ -68,7 +68,7 @@ def replay(path):
                 changed = _difference(fresh["checks"], saved["checks"], "checks")
     if changed:
         raise bundle.ContractError(f"Replay mismatch at {changed}. Verify scenario and component versions.")
-    return fresh
+    return saved
 
 
 def main(argv=None):

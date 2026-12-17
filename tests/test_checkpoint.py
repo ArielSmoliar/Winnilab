@@ -62,8 +62,9 @@ def test_restore_consumes_only_suffix_and_recomputes_hotel(monkeypatch):
     assert keys == ["worker-A", "worker-B"]
     with pytest.raises(bundle.ContractError, match=r"Event 7 recording mismatch at request.key"):
         booking.fork(parent, "shared")
-    assert slots == [(1, 7), (1, 7)]
-    assert keys == ["worker-A", "worker-B"]
+    # Each request verifies the unchanged suffix before trying a new policy.
+    assert slots == [(1, 7)] * 3
+    assert keys == ["worker-A", "worker-B"] * 2
     assert bundle.canonical(parent) == original
 
 

@@ -43,6 +43,14 @@ def fork(parent, policy):
         raise bundle.ContractError("Only an original v2 run with a before-handoff checkpoint can fork")
     if policy not in ("local", "shared"):
         raise bundle.ContractError("policy: expected local or shared")
+    original_policy = parent["scenario"]["policy"]
+    control = _resume(parent, original_policy)
+    if control["behavior_digest"] != parent["behavior_digest"]:
+        raise bundle.ContractError("Checkpoint control differs from parent. Replay the original inputs.")
+    return control if policy == original_policy else _resume(parent, policy)
+
+
+def _resume(parent, policy):
     saved = deepcopy(parent["checkpoint"])
     prefix = parent["events"][:saved["event"] - 1]
     lineage = {"parent_digest": parent["integrity_digest"], "checkpoint_id": saved["id"],

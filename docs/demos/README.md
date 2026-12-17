@@ -1,5 +1,20 @@
 # Winnilab product demos
 
+## Milestone 2 · Restore and compare
+
+[Download the offline comparison](https://github.com/ArielSmoliar/Winnilab/raw/refs/heads/main/docs/demos/m2.html) · [Run the live demo](../tutorials/04-compare.md) · [Six-case report and JSON files](comparison.md)
+
+Rewind to day 4, fork once with local keys and once with the shared key. The local control repeats the duplicate. The shared fork holds one room despite two hotel calls. Follow the first changed field to its event, switch runs and export the corrected child.
+
+![Comparison of two policies after a crash](../images/m2-comparison.png)
+
+* **Recording evidence.** The synthetic planner response matches at event 2. A missing recording stops there. A key-dependent confirmation in a separate fixture blocks the corrected fork at event 7. [Offline tests](../../tests/test_recording.py) · [Restoration tests](../../tests/test_checkpoint.py)
+* **Integration evidence.** [Session and comparison tests](../../tests/test_m2.py) cover simultaneous submissions, rejected requests, unmatched operations and interrupted publication. [Browser tests](../../tests/test_browser.py) exercise both policies and exported files.
+* **Independent AI verification.** A separate reviewing agent copied only the package and shared child to an empty directory on macOS arm64 with Python 3.14.5. Replay matched all 33 events, five inherited and 28 recomputed. Both commits returned HH-831. No parent, account or external fixture was present.
+* **Still open.** A second human engineer has yet to repeat the handoff in [issue 8](https://github.com/ArielSmoliar/Winnilab/issues/8). The release also requires a sanitized recording from a real model. This demo uses synthetic responses throughout.
+
+Run `PYTHONPATH=src python3 tools/verify_m2.py` to verify every published comparison artifact. Add `--write` only when refreshing the example.
+
 ## Milestone 1 · Investigate a double booking
 
 [Download the offline demo](https://github.com/ArielSmoliar/Winnilab/raw/refs/heads/main/docs/demos/m1.html) · [Run the tutorial](../tutorials/03-replay.md) · [Inspect the run](booking.json) · [Reproduce the measurements](results.md)
@@ -48,7 +63,7 @@ Before closing a milestone, present a live or downloadable demo to the project o
 | Milestone | Demonstration | Evidence |
 | --- | --- | --- |
 | 1 · Replay | Inspect the crash, retrace the missing key and reproduce the duplicate | [Interactive demo](m1.html), [run and report](results.md), pilot status above |
-| 2 · Fork and compare | Rewind to day 4, run an unchanged control and preserve the booking key in a second branch | Side-by-side histories, one corrected room, unchanged parent and an explicit recording mismatch |
+| 2 · Fork and compare | Rewind to day 4, run an unchanged control and preserve the booking key in a second branch | [Interactive comparison](m2.html), [child histories and report](comparison.md), recording mismatch and independent review above |
 | 3 · Release v0.1 | Install on a clean machine and reopen a shared case offline | Verified package, checksums, independent reproduction and supported platforms |
 
 To regenerate the first demo after reviewing a change, run these commands from the repository root.
