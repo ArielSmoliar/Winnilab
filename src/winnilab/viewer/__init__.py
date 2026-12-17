@@ -1,4 +1,5 @@
 """Loopback viewer with session-local, immutable runs."""
+from base64 import b64encode
 from http.server import BaseHTTPRequestHandler, ThreadingHTTPServer
 from importlib.resources import files
 import json
@@ -14,9 +15,19 @@ from ..comparison import compare
 PAGE = 100
 ASSETS = {
     "/": ("index.html", "text/html"),
+    "/winni.png": ("winni.png", "image/png"),
     "/viewer.css": ("viewer.css", "text/css"),
     "/viewer.js": ("viewer.js", "text/javascript"),
 }
+
+
+def embed_logo(template):
+    """Inline the same local image in the header and favicon of a standalone demo."""
+    png = files(__package__).joinpath("winni.png").read_bytes()
+    uri = "data:image/png;base64," + b64encode(png).decode("ascii")
+    if template.count('"/winni.png"') != 2:
+        raise ValueError("Expected the Winni header and favicon in the template")
+    return template.replace('"/winni.png"', f'"{uri}"')
 
 
 def snapshot(bundle, neutral=False):
@@ -129,7 +140,7 @@ class Handler(BaseHTTPRequestHandler):
 
     def reply(self, status, body=b"", mime="text/plain"):
         self.send_response(status)
-        self.send_header("Content-Type", mime + "; charset=utf-8")
+        self.send_header("Content-Type", mime if mime == "image/png" else mime + "; charset=utf-8")
         self.send_header("Content-Length", str(len(body)))
         self.send_header("Cache-Control", "no-store")
         self.send_header("Referrer-Policy", "no-referrer")

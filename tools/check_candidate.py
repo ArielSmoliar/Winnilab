@@ -13,7 +13,8 @@ import zipfile
 NAME = "winnilab-0.1.0"
 WHEEL = NAME + "-py3-none-any.whl"
 SDIST = NAME + ".tar.gz"
-ASSETS = ("viewer/index.html", "viewer/viewer.css", "viewer/viewer.js", "data/scenario.json",
+ASSETS = ("viewer/index.html", "viewer/viewer.css", "viewer/viewer.js", "viewer/winni.png",
+          "data/scenario.json",
           "data/recordings.json", "data/recordings-real.json", "data/parent.json", "data/release.json")
 
 

@@ -36,7 +36,7 @@ def stage(root):
     # An allowlist prevents stale build outputs or local data entering the archives.
     paths = ["LICENSE", "README.md", "pyproject.toml", "MANIFEST.in",
              "tools/build_candidate.py", "tools/check_candidate.py", *SAMPLES]
-    for pattern in ("*.py", "viewer/*.py", "viewer/*.js", "viewer/*.css", "viewer/*.html"):
+    for pattern in ("*.py", "viewer/*.py", "viewer/*.js", "viewer/*.css", "viewer/*.html", "viewer/winni.png"):
         paths.extend(p.relative_to(ROOT) for p in (ROOT / "src/winnilab").glob(pattern))
     for path in paths:
         target = root / path
