@@ -271,6 +271,7 @@ function drawChart() {
     svg("path", {d:"M0 "+y(limit)+"H"+width, stroke:"#6d89ad","stroke-dasharray":"4 4"}),
     svg("polyline", {points:line, stroke:"#0866ff", "stroke-width":2, fill:"none"}));
   const stride = Math.max(1, Math.ceil(quotes.length * 24 / width));
+  const selectedIndex = quotes.findIndex(([d]) => d === selected);
   const points = new Map();
   quotes.forEach(([d,rate,id],i) => {
     points.set(d,i);
@@ -280,11 +281,14 @@ function drawChart() {
     if (active || quotes.length <= width / 10) {
       chart.append(svg("circle", {cx,cy,r:active ? 5 : 3,stroke:"#0866ff",fill:active ? "#0866ff":"white"}));
     }
-    if (active || i % stride === 0) {
+    if (active || (i % stride === 0 && (selectedIndex < 0 || Math.abs(cx - x(selectedIndex)) > 20))) {
       chart.append(svg("text", {x:cx, y:168, fill:active?"#005be8":"#55667b", "font-weight":active ? 700:400}, d));
     }
-    if (active || (!i && selected !== quotes[0][0])) {
-      chart.append(svg("text",{x:cx, y:cy-10, fill:"#144b9f","font-weight":600}, money(rate)));
+    if (active || (!i && (selectedIndex < 0 || x(selectedIndex) - cx > 50))) {
+      chart.append(svg("text", {
+        x:cx, y:cy-10, fill:"#144b9f", "font-weight":600,
+        stroke:"white", "stroke-width":4, "stroke-linejoin":"round", "paint-order":"stroke"
+      }, money(rate)));
     }
   });
   const overlay = svg("rect", {width,height:176,fill:"transparent", cursor:"pointer"});
