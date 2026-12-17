@@ -16,16 +16,21 @@
 <a href="demos/m6-matrix.html">Test matrix</a>
 <a href="index.html#contribute">Contribute</a></nav>
 <a class="git" href="https://github.com/ArielSmoliar/Winnilab">GitHub ↗</a></div></header>
-<main id="main" class="wrap"><article>
+<main id="main" class="wrap"><article class="lesson">
 <a href="index.html#tutorials">← All tutorials</a>
-<div class="eyebrow">Tutorial 03 / 10 · 5 min · Debugger</div>
+<div class="lesson-grid">
+<div class="lesson-intro">
+<div class="lesson-meta">Tutorial 03 of 10 · 5 min · Debugger</div>
 <h1>Trace the crash in the debugger</h1><p class="lead">Work backward through a failed run to find the first decision that made the duplicate possible.</p>
 <div class="actions"><a class="primary" target="_blank" rel="noopener" href="demos/m1.html">Open the 32-event replay ↗</a>
-</div><small>The exercise opens in a new tab and uses fictional data.</small>
+</div><small>Opens in a new tab with fictional data.</small>
+</div>
+<section>
 <h2>Try it</h2><ol class="steps"><li>At event 32, inspect the hotel records and the saved receipt. Press the left arrow twice to reach event 30.</li><li>Follow the two sends back to events 29 and 25. Check which worker handled each request.</li><li>At event 25, follow the cause to event 5. Compare the incoming trip key with the output of the handoff.</li></ol>
 <div class="answer"><h3>Why can the backup see no receipt after the hotel accepted the booking?</h3><details><summary>Check your answer</summary><p>The worker stopped between the hotel commit and local storage. The backup saw no saved receipt and tried again with a different key. This 32-event run has no recorded planner turn. The next tutorial includes one, shifting the handoff to event 6.</p></details></div>
+</section></div>
 
-<p><a href="https://github.com/ArielSmoliar/Winnilab/blob/main/docs/tutorials/03-replay.md">Read the full guide ↗</a> · <a href="https://github.com/ArielSmoliar/Winnilab/issues/new?template=field-test.yml">Report an issue with this lesson ↗</a></p>
+<div class="guide-links"><a href="https://github.com/ArielSmoliar/Winnilab/blob/main/docs/tutorials/03-replay.md">Read the full guide ↗</a><a href="https://github.com/ArielSmoliar/Winnilab/issues/new?template=field-test.yml">Report a lesson issue ↗</a></div>
 <a class="next" href="fork.html">Next · Rewind and compare a fix →</a></article></main>
 <footer><div class="wrap"><span>Winnilab · <a href="https://github.com/ArielSmoliar/Winnilab/blob/main/LICENSE">Apache 2.0</a></span>
 <a href="https://github.com/ArielSmoliar/Winnilab/blob/main/ROADMAP.md">Roadmap</a>

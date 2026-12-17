@@ -2,10 +2,10 @@
 <html lang="en"><head>
 <meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
 <title>Find a late duplicate · Winnilab</title>
-<meta name="description" content="Search 384 simulated runs for a case in which an agent checks the ledger, retries safely and still ends up with two seats.">
+<meta name="description" content="Search 384 simulated runs for a case in which an agent checks the ledger, reuses the key and still ends up with two seats.">
 <meta property="og:title" content="Find a late duplicate · Winnilab">
 <meta property="og:image" content="https://arielsmoliar.github.io/Winnilab/studio.png">
-<meta property="og:description" content="Search 384 simulated runs for a case in which an agent checks the ledger, retries safely and still ends up with two seats.">
+<meta property="og:description" content="Search 384 simulated runs for a case in which an agent checks the ledger, reuses the key and still ends up with two seats.">
 <meta property="og:url" content="https://arielsmoliar.github.io/Winnilab/sweep.html">
 <link rel="icon" type="image/png" href="winni.png">
 <link rel="stylesheet" href="site.css"><script defer src="site.js"></script>
@@ -16,16 +16,21 @@
 <a href="demos/m6-matrix.html">Test matrix</a>
 <a href="index.html#contribute">Contribute</a></nav>
 <a class="git" href="https://github.com/ArielSmoliar/Winnilab">GitHub ↗</a></div></header>
-<main id="main" class="wrap"><article>
+<main id="main" class="wrap"><article class="lesson">
 <a href="index.html#tutorials">← All tutorials</a>
-<div class="eyebrow">Tutorial 07 / 10 · 6 min · Experiment Studio</div>
-<h1>Find a late duplicate</h1><p class="lead">Search 384 simulated runs for a case in which an agent checks the ledger, retries safely and still ends up with two seats.</p>
+<div class="lesson-grid">
+<div class="lesson-intro">
+<div class="lesson-meta">Tutorial 07 of 10 · 6 min · Experiment Studio</div>
+<h1>Find a late duplicate</h1><p class="lead">Search 384 simulated runs for a case in which an agent checks the ledger, reuses the key and still ends up with two seats.</p>
 <div class="actions"><a class="primary" target="_blank" rel="noopener" href="demos/m5.html">Open Experiment Studio ↗</a>
-</div><small>The exercise opens in a new tab and uses fictional data.</small>
+</div><small>Opens in a new tab with fictional data.</small>
+</div>
+<section>
 <h2>Try it</h2><ol class="steps"><li>Run the sweep with all options selected. Select Reconcile and then Find failure.</li><li>Choose Minimum. Inspect the lookup, receipt and late arrival in the event trace. The first request was still in flight during the lookup.</li><li>In the recovery map, keep the delay at zero and change the key lifetime from 150 to 250 ms. Check the held seats again.</li></ol>
 <div class="answer"><h3>How can the service reserve a second seat after saving the receipt?</h3><details><summary>Check your answer</summary><p>The retry reserved 2A at 130 ms. The key expired at 280 ms. When the original arrived at 370 ms the service allocated 2B. With a 250 ms lifetime the key remains valid until 380 ms, so this particular late request reuses 2A.</p></details></div>
-<a class="screen" href="studio.png"><img src="studio.png" alt="Enlarge the Experiment Studio example" loading="lazy"></a>
-<p><a href="https://github.com/ArielSmoliar/Winnilab/blob/c80525fc01d861b69ec508fd04645750bef787b8/docs/tutorials/07-regression.md">Read the full guide ↗</a> · <a href="https://github.com/ArielSmoliar/Winnilab/issues/new?template=field-test.yml">Report an issue with this lesson ↗</a></p>
+</section></div>
+<a class="screen" href="studio.png"><img width="1974" height="1764" src="studio.png" alt="Enlarge the Experiment Studio example" loading="lazy"></a>
+<div class="guide-links"><a href="https://github.com/ArielSmoliar/Winnilab/blob/4c11b694b3cb203c3bfbb17941e151ba0a7ca9b2/docs/tutorials/07-regression.md">Read the full guide ↗</a><a href="https://github.com/ArielSmoliar/Winnilab/issues/new?template=field-test.yml">Report a lesson issue ↗</a></div>
 <a class="next" href="worlds.html">Next · Simulate a month of delegation →</a></article></main>
 <footer><div class="wrap"><span>Winnilab · <a href="https://github.com/ArielSmoliar/Winnilab/blob/main/LICENSE">Apache 2.0</a></span>
 <a href="https://github.com/ArielSmoliar/Winnilab/blob/main/ROADMAP.md">Roadmap</a>
