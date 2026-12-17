@@ -1,5 +1,11 @@
 # Winnilab product demos
 
+## Milestone 7 · Incident to Regression
+
+[Open refund replay](https://arielsmoliar.github.io/Winnilab/demos/m7.html) · [Download HTML](https://github.com/ArielSmoliar/Winnilab/raw/refs/heads/milestone-7/docs/demos/m7.html) · [Replay JSON](https://github.com/ArielSmoliar/Winnilab/blob/milestone-7/docs/demos/m7.json) · [Tutorial 9](https://arielsmoliar.github.io/Winnilab/regression.html) · [Results](https://github.com/ArielSmoliar/Winnilab/blob/milestone-7/docs/demos/m7-results.md)
+
+Inspect the second $48 refund after the caller has returned. Compare **Shared** and **Reconcile**, then try **Beyond the deadline**. The browser reopens saved examples. Use the [Python lab](https://github.com/ArielSmoliar/Winnilab/tree/milestone-7/labs/regression) to run your own handler.
+
 ## Milestone 6 · Simulate living worlds
 
 [Download the 292-case matrix](https://github.com/ArielSmoliar/Winnilab/raw/refs/heads/milestone-6/docs/demos/m6-matrix.html) · [Download the participant exercise](https://github.com/ArielSmoliar/Winnilab/raw/refs/heads/milestone-6/docs/demos/m6-study.html) · [Run the checks](../../labs/compatibility)
@@ -110,6 +116,7 @@ Before closing a milestone, present a live or downloadable demo to the project o
 | 4 · Reuse across frameworks | Switch inventories and inspect a lost confirmation | [ADK lab](m4.html), [trace](m4-ferry.json) and [outcomes](m4-results.md) |
 | 5 · Compare architectures | Search for a failure and replay the reduced case | [Experiment Studio](m5.html), [results](m5-results.md) and [regression](m5-regression.json) |
 | 6 · Simulate living worlds | Change an alert and verify the downstream decision | [Living Worlds](m6.html), [results](m6-results.md) and [checkout comparison](m6-verified.json) |
+| 7 · Incident to Regression | Reproduce a late duplicate refund and check a candidate | [Offline demo](m7.html), [archive](m7.json), [results](m7-results.md) and [walkthrough](../tutorials/09-regression.md) |
 
 To regenerate the first demo after reviewing a change, run these commands from the repository root.
 

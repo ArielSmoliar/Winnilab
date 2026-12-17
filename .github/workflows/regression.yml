@@ -1,0 +1,37 @@
+name: Refund regression
+on: [push, pull_request, workflow_dispatch]
+permissions:
+  contents: read
+
+jobs:
+  refund:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 10
+    strategy:
+      matrix:
+        python: ["3.12", "3.13"]
+    steps:
+      - uses: actions/checkout@de0fac2e4500dabe0009e67214ff5f5447ce83dd
+        with:
+          persist-credentials: false
+      - uses: actions/setup-python@a309ff8b426b58ec0e2a45f0f869d46889d02405
+        with:
+          python-version: ${{ matrix.python }}
+      - name: Install the debugger and regression lab
+        run: |
+          python -m pip install -r tools/test-requirements.txt . ./labs/regression
+          python -m playwright install --with-deps chromium --only-shell
+      - name: Check both sides of the release decision and independent evidence
+        run: |
+          python labs/regression/verify_demo.py
+          python labs/regression/example.py
+          winnilab-regression capture labs/regression/refund.json --observed labs/regression/observed.json -o "$RUNNER_TEMP/reproduced.json"
+          cmp "$RUNNER_TEMP/reproduced.json" docs/demos/m7.json
+          winnilab-regression replay docs/demos/m7.json --extract "$RUNNER_TEMP/case.json"
+          for policy in original shared; do
+            status=0
+            winnilab-regression check "$RUNNER_TEMP/case.json" --handler "$policy" || status=$?
+            test "$status" -eq 1
+          done
+          winnilab-regression check "$RUNNER_TEMP/case.json" --handler reconcile
+          python -m pytest -o pythonpath= -q labs/regression/tests

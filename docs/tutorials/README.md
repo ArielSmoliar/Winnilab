@@ -16,8 +16,9 @@ Maya received one hotel confirmation. The hotel held two rooms. Follow the same 
 | [6 · Port a Google ADK agent](06-port-agent.md) | Swap inventories, inject a lost confirmation and verify the retry against both services | A browser for the preview, Python 3.13 and Git for the live lab |
 | [7 · Capture a timing regression](07-regression.md) | Compare three architectures, find a delayed duplicate and test a change | A browser for the offline grid, Python 3.13 and Git for fresh runs |
 | [8 · Simulate a month of delegated bookings](08-living-worlds.md) | Lose a permission alert and compare how the personal and enterprise agents respond | A browser for the offline month, Python 3.13 and Git for fresh runs |
+| [9 · Turn a disputed refund into a regression test](09-regression.md) | Diagnose an extra refund and run your own retry handler | A browser for the saved cases and Python 3.12 or 3.13 for the local lab |
 
-All examples use fictional data. Tutorials 3–8 include downloadable browser demos.
+All examples use fictional data. Tutorials 3–9 include downloadable browser demos.
 
 ## Adding a tutorial
 

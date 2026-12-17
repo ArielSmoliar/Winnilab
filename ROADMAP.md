@@ -2,6 +2,8 @@
 
 [Live milestones](https://github.com/ArielSmoliar/Winnilab/milestones) · [Engineering plan](docs/engineering-plan.md) · [Acceptance tests](docs/test-plan.md) · [Tutorials](docs/tutorials/README.md)
 
+**Milestone 7 · Incident to Regression** · [Open refund replay](https://arielsmoliar.github.io/Winnilab/demos/m7.html) · [Bring a handler](https://github.com/ArielSmoliar/Winnilab/tree/milestone-7/labs/regression) · [Tutorial 9](https://arielsmoliar.github.io/Winnilab/regression.html) · [42 outcomes](https://github.com/ArielSmoliar/Winnilab/blob/milestone-7/docs/demos/m7-results.md)
+
 **Milestone 6 · Living Worlds** · [Interactive month](labs/worlds) · [Tutorial](docs/tutorials/08-living-worlds.md) · [Matched decisions](docs/demos/m6-results.md) · [292-case matrix](labs/compatibility) · [Paired exercise](docs/trust-study.md)
 
 **Milestone 5 · Experiment Studio** · [Interactive experiment](labs/studio) · [Regression tutorial](docs/tutorials/07-regression.md) · [Matched results and failure trace](docs/demos/m5-results.md)
@@ -21,6 +23,7 @@
 | **4 · [Reuse across frameworks](docs/tutorials/06-port-agent.md)** · Working lab | Map one ADK function to two service models and compare retries | [12 repeatable cases](docs/demos/m4-results.md) with a fixed agent profile and the unchanged scheduler |
 | **5 · [Compare architectures and find failures](labs/studio)** · Working studio | Sweep faults and timings, find a counterexample and test a fix | [384 matched runs](docs/demos/m5-results.md) and [replayable regression](docs/demos/m5-regression.json). Human handoff pending. |
 | **6 · [Simulate living worlds](labs/worlds)** · Engineering complete | Compare 30 days of personal and enterprise decisions under changing permissions | [72 matched months](docs/demos/m6-results.md) and a [lost alert replay](docs/demos/m6-lost.json). [Offline and live histories match](labs/worlds/tests/test_browser.py) across all settings. Human trust research pending. |
+| **7 · [Incident to Regression](https://arielsmoliar.github.io/Winnilab/regression.html)** · Engineering complete | Reproduce disputed refund effects, compare fixes and check your own Python handler in CI | [14 matched inputs × 3 handlers](https://github.com/ArielSmoliar/Winnilab/blob/milestone-7/docs/demos/m7-results.md), [independent checks](https://github.com/ArielSmoliar/Winnilab/blob/milestone-7/labs/regression/tests/test_acceptance.py) and [a portable replay](https://github.com/ArielSmoliar/Winnilab/blob/milestone-7/docs/demos/m7.json). External incident validation remains open. |
 
 GitHub tracks current work. The criteria below define completion. Before closing each milestone, link the acceptance evidence and [show a working product demo](docs/demos/README.md#demo-at-every-milestone). A time box ending or a prototype screenshot alone cannot demonstrate working software.
 
@@ -71,6 +74,18 @@ Milestone 4 is available as a separate [experiment branch](https://github.com/Ar
 | **4 · Reuse across frameworks** | [Component guide](docs/component-guide.md), simulated ferry and workshop, [ADK adapter](labs/portability) and [porting tutorial](docs/tutorials/06-port-agent.md) | Real ADK dispatch with scripted model turns reproduced a fictional lost confirmation. Changing only the retry key recovered one matching receipt in both services. [Inspect the traces](docs/demos/m4-results.md). |
 | **5 · Compare architectures and find failures** | [Visual experiment builder](labs/studio), parameter sweeps, fault exploration, [reduced failure](docs/demos/m5-regression.json) and [regression tutorial](docs/tutorials/07-regression.md) | Compare reliability and service calls on a fixed workload. A second person should replay the unexpected duplicate after a successful ledger check and retry. Independent automated replay passed. Human confirmation remains open. |
 | **6 · Simulate living worlds** | Two synthetic profiles, three simulated agents, permission changes, mixed-fidelity workloads and a [month-long tutorial](docs/tutorials/08-living-worlds.md) | [Compare decision reversals](docs/demos/m6-results.md) under alert loss and checkout verification. [Human research](docs/trust-study.md) is still required before making trust or adoption claims. |
+
+## 7 · Turn a disputed action into a regression test
+
+**Question** — Can a team show what happened after the caller received a valid refund receipt and keep a check for the fix in its own test suite?
+
+| Deliverable | Acceptance evidence |
+|---|---|
+| [Python handler interface](https://github.com/ArielSmoliar/Winnilab/blob/milestone-7/labs/regression/README.md) | Inject the virtual service into an application function. Match separate caller and service records for one synthetic incident. |
+| [Visual comparison](https://arielsmoliar.github.io/Winnilab/demos/m7.html) | Inspect the original, same-key retry and reconciliation under late, lost, dropped and normal delivery. Browser exports match local Python runs. |
+| [CI checks](https://github.com/ArielSmoliar/Winnilab/blob/milestone-7/.github/workflows/regression.yml) | Require a failing unchanged control, a passing candidate and benign controls. Keep exact replay separate from outcome checks. Demonstrate the candidate’s limit at 560 ms. |
+
+**Next evidence.** Have an outside engineer reproduce an authorized, de-identified incident, measure the time to verify a fix and repeat the test independently. The examples prove the behavior of this refund model only. Existing release and human pilot checks remain open.
 
 ## How we’ll deliver and share it
 

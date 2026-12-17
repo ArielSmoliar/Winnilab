@@ -30,6 +30,14 @@ On day 21, Maya gets one receipt. The hotel holds two $198 rooms. A worker crash
 
 The browser demos work offline with precomputed runs and fictional data. No API key is needed. [Run the Python engine](#run-it-locally) to generate a new fork.
 
+## Did the customer get refunded twice?
+
+A retry returns a $48 receipt at 110 ms. The first request reaches the service at 370 ms and posts another $48. Compare three handlers, change how long the service remembers a key, then export the failing case and use it in CI.
+
+[Try refund replay](https://arielsmoliar.github.io/Winnilab/demos/m7.html) · [Follow Tutorial 9](https://arielsmoliar.github.io/Winnilab/regression.html) · [Test your Python handler](https://github.com/ArielSmoliar/Winnilab/tree/milestone-7/labs/regression) · [Inspect 42 outcomes](https://github.com/ArielSmoliar/Winnilab/blob/milestone-7/docs/demos/m7-results.md)
+
+![Refund comparison showing two refunds under the original policy and a single refund after reconciliation.](docs/images/m7-regression.png)
+
 ## Find the failure that happens after success
 
 The agent saves a ferry receipt at **140 ms**. At **370 ms**, the original request finally reaches the ferry service. By then the service has forgotten the retry key. It reserves a second seat.
@@ -96,11 +104,11 @@ A passing test can reproduce an unsafe outcome. Choose **Findings only** to insp
 
 ## Help test Winnilab
 
-Try [one of eight browser tutorials](https://arielsmoliar.github.io/Winnilab/#tutorials) and [tell us where you got stuck](https://github.com/ArielSmoliar/Winnilab/issues/new?template=field-test.yml). Product teams can propose a failure using fictional data. Developers can contribute a regression test, a service or a fix. See the [contribution guide](CONTRIBUTING.md) for the branch and test commands.
+Try [one of nine browser tutorials](https://arielsmoliar.github.io/Winnilab/#tutorials) and [tell us where you got stuck](https://github.com/ArielSmoliar/Winnilab/issues/new?template=field-test.yml). Product teams can propose a failure using fictional data. Developers can contribute a regression test, a service or a fix. See the [contribution guide](CONTRIBUTING.md) for the branch and test commands.
 
 ## Project status
 
-The [core debugger](docs/release-notes.md) is an untagged v0.1 candidate. The [experimental labs](https://github.com/ArielSmoliar/Winnilab/tree/milestone-6/labs) are available separately on `milestone-6`. Independent human pilots and release approval remain open.
+The [core debugger](docs/release-notes.md) is an untagged v0.1 candidate. The [experimental labs](https://github.com/ArielSmoliar/Winnilab/tree/milestone-7/labs) are available separately on `milestone-7`. Independent human pilots and release approval remain open.
 
 [Full tutorials](docs/tutorials/README.md) · [Read the run format](docs/run-format.md) · [Follow the roadmap](ROADMAP.md) · [Apache 2.0](LICENSE)
 
