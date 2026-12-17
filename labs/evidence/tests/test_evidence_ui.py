@@ -136,3 +136,23 @@ def test_narrow_screen(page):
         assert page.evaluate("document.documentElement.scrollWidth <= innerWidth"), width
         assert page.is_visible("header img.logo")
         page.click("#reset")
+
+
+def test_pending_import_cannot_erase_an_edit(page):
+    page.evaluate("""() => {
+        const read = File.prototype.arrayBuffer;
+        File.prototype.arrayBuffer = function() {
+            return new Promise(resolve => { window.finishRead = () => resolve(read.call(this)); });
+        };
+    }""")
+    page.set_input_files("#file", DEMO.with_suffix(".json"))
+    page.wait_for_function("typeof window.finishRead === 'function'")
+    page.fill("#deadline", "431")
+    page.evaluate("window.finishRead()")
+    pw.expect(page.locator("#import-note")).to_contain_text("Selection changed")
+    assert page.input_value("#deadline") == "431"
+    assert "Edited policy" in page.inner_text("#source")
+    page.fill("#latest", "600")
+    assert "Edited arrival window" in page.inner_text("#source")
+    page.click("#reset")
+    assert "Edited" not in page.inner_text("#source")

@@ -27,7 +27,7 @@ input{accent-color:#075cce;width:18px;height:18px;vertical-align:middle;margin:0
 .tag{color:#085fce;font-size:12px;letter-spacing:.08em;font-weight:650;text-transform:uppercase}
 .result{padding:14px 17px;background:#eaf2ff;color:#183963;border-radius:8px;margin:14px 0}
 details{margin:14px 0}summary{cursor:pointer;color:#0956c1}li{margin:6px 0}
-@media(max-width:550px){main,nav{padding-inline:15px}nav{gap:6px;flex-wrap:wrap;min-height:58px;height:auto;padding-block:6px}nav button{padding:6px}.row{grid-template-columns:49px 1fr;gap:4px}.row span{grid-column:2}section{padding:16px}.cols{gap:8px}}
+@media(max-width:550px){main,nav{padding-inline:15px}nav{gap:6px;flex-wrap:wrap;min-height:58px;height:auto;padding-block:6px}nav button{padding:9px}.row{grid-template-columns:49px 1fr;gap:4px}.row span{grid-column:2}section{padding:16px}.cols{gap:8px}.cols>section{min-width:0}select{font-size:16px;padding-inline:6px}summary,label:has(input){padding-block:9px}.next{width:100%}}
 </style>
 <header><nav><img class="logo" src="/winni.png" width="36" height="36" alt=""><b>Winnilab</b> / Living Worlds<button id="stop" hidden>End session</button></nav></header>
 <main><div class="tag" id="step"></div><h1 id="title" tabindex="-1"></h1><form id="screen" autocomplete="off"></form></main>
@@ -46,11 +46,13 @@ function rows(day){
   return day.events.map(e=>'<div class="row"><time>'+e.time+'</time><b>'+e.actor+'</b><span>'+e.detail+'</span></div>').join("");
 }
 function show(step,title,body,button,next){
+  const initial=!el("title").textContent;
   el("step").textContent=step;
   el("title").textContent=title;
   screenForm.innerHTML=body+'<div class="controls"><button class="next" type="submit">'+button+'</button></div>';
   screenForm.onsubmit=e=>{e.preventDefault();next(Object.fromEntries(new FormData(screenForm)))};
-  el("title").focus({preventScroll:true});window.scrollTo(0,0);
+  if(!initial) el("title").focus({preventScroll:true});
+  window.scrollTo(0,0);
 }
 function start(){
   answers=null;order=null;el("stop").hidden=true;

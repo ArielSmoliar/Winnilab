@@ -81,7 +81,7 @@ main { width:100%; max-width:1350px; margin-inline:auto; padding:22px clamp(19px
 .architecture b { font-weight:600 }
 .architecture small { font-weight:400; margin-left:10px }
 .labels { padding-block:7px; font-size:12px; font-weight:550; color:var(--muted); border-top:1px solid var(--line); background:#f5f8fc }
-#comparison .architecture[aria-pressed=true] { background:#edf5ff; box-shadow:inset 3px 0 var(--blue); color:#154c96 }
+#comparison .architecture[aria-pressed=true] { background:#edf5ff; box-shadow:inset 0 0 0 1px var(--blue); color:#154c96 }
 #comparison .architecture:focus-visible { outline-offset:-2px }
 .rate { display:flex; align-items:center; justify-content:space-between; gap:11px }
 .rate b { min-width:48px; text-align:right }
@@ -151,7 +151,7 @@ progress::-moz-progress-bar { background:#2475f5; border-radius:5px }
 }
 #events code { font-size:11px; color:var(--muted) }
 #events strong { font-size:12px; font-weight:500 }
-#events [aria-current=true] { background:var(--wash); color:#004dbd; box-shadow:inset 2px 0 var(--blue) }
+#events [aria-current=true] { background:var(--wash); color:#004dbd; box-shadow:inset 0 0 0 1px var(--blue) }
 #events button:focus-visible { outline-offset:-2px }
 #inspector { border-radius:6px; background:#f6f8fc; padding:9px 10px }
 #inspector p { margin-top:4px; font-size:12px }
@@ -195,12 +195,14 @@ footer { font-size:12px; margin-top:18px; padding:12px 0 0; color:var(--muted); 
   .actions { gap:6px }
   .actions button { font-size:12px; padding:6px 8px; min-height:37px }
   .actions .icon { display:none }
-  .architecture { grid-template-columns:1fr .7fr .65fr .7fr .8fr; gap:4px; padding:8px 4px; font-size:11px }
+  .architecture { grid-template-columns:1.05fr .67fr .78fr .79fr .9fr; gap:4px; padding:8px 4px; font-size:clamp(11px,3.1vw,12px) }
   .architecture small,progress { display:none }
   .rate { justify-content:start }
   .rate b { min-width:0 }
-  #comparison [aria-pressed=true] { padding-left:7px }
+  #comparison button { min-height:39px }
   .filters { gap:5px }
+  .filters select,.numbers span { min-height:36px }
+  .numbers span { padding-block:8px }
   .filters select { font-size:12px; padding-inline:3px }
   .chart { gap:0; grid-template-columns:16px 1fr }
   #matrix { border-spacing:4px }
@@ -210,6 +212,12 @@ footer { font-size:12px; margin-top:18px; padding:12px 0 0; color:var(--muted); 
   #variants span { display:none }
   #variants button { white-space:normal; text-align:left }
   #peers { gap:5px }
+}
+@media(max-width:360px) {
+  main { padding-inline:11px }
+  .actions button { font-size:11px; padding-inline:6px }
+  .architecture { gap:2px; padding-inline:3px }
+  .architecture > span:nth-child(3) { word-spacing:-2px }
 }
 </style>
 </head>
@@ -484,6 +492,9 @@ function compare() {
     stats[policy] = {wins,calls,time};
     const button = el("button", null, "architecture");
     button.dataset.policy = policy;
+    button.setAttribute("aria-label", label + ", " + descriptions[policy] + ". " + wins +
+      " of " + runs.length + " passed, " + (wins / runs.length * 100).toFixed(1) + "%. " +
+      calls.toFixed(2) + " calls per run, mean time " + time.toFixed(1) + " ms.");
     const title = el("span");
     title.append(el("b", label), el("small", descriptions[policy]));
     const rate = el("span", null, "rate");
@@ -539,7 +550,10 @@ function select(run) {
     button.append(el("strong",name),el("b",verdict(peer),peer.status),
       el("small",plural(peer.calls,"call") + " · " + peer.elapsed + " ms"));
     button.setAttribute("aria-pressed",run.policy === policy);
-    button.onclick = () => change({policy});
+    button.onclick = () => {
+      change({policy});
+      $('#peers [aria-pressed="true"]').focus({preventScroll:true});
+    };
     return button;
   }));
   if (finding) {

@@ -145,6 +145,9 @@ function buildComparison() {
       cell(s.violations,"Breaches",s.violations ? "bad" : ""),
       cell(s.conflicts,"Conflicts",s.conflicts ? "bad" : ""),
       cell(s.blocked,"Blocked"),cell("$" + s.spent,"Spent","spend"));
+    row.setAttribute("aria-label", name + ", " + strategies[key] + ". " + s.checks +
+      " refreshes, " + matches + " of 30 match Detailed, " + s.violations + " breaches, " +
+      s.conflicts + " conflicts, " + s.blocked + " blocked, $" + s.spent + " spent.");
     container.append(row);
   }
 }
@@ -187,7 +190,8 @@ function show(mode) {
     offer.append(el("span",item.service),el("span","$" + item.price));
     const badge = el("span",status,"badge " + (issue ? "issue" : item.effect));
     cell.append(top,offer,badge);
-    const text = "September " + item.day + ", " + item.title + ", $" + item.price + ", " + status +
+    const text = "September " + item.day + ", " + item.service + ", " + item.title +
+      ", $" + item.price + ", " + status + ", permission " + (item.permission ? "on" : "off") +
       (different ? ", decision differs from Detailed" : "");
     cell.title = text;
     cell.setAttribute("aria-label", text);

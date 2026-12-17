@@ -1,6 +1,6 @@
 :root {
   --ink:#17253a; --sub:#52657e; --line:#dfe6ef; --blue:#005ce3; --paper:#f6f8fc;
-  color:var(--ink); background:white;
+  color:var(--ink); background:oklch(99.85% .001 255);
   font:13px/1.45 -apple-system,BlinkMacSystemFont,"Segoe UI",sans-serif;
   font-variant-numeric:tabular-nums;
 }
@@ -17,7 +17,7 @@ button:enabled:hover { background:#f2f7ff; border-color:#aac2e3 }
 button:disabled { opacity:.55; cursor:default }
 button.primary { background:var(--blue); color:white; border-color:var(--blue); font-weight:600 }
 button.primary:enabled:hover { background:#004abe }
-button.text { border:none; min-height:22px; background:none; box-shadow:none; padding:1px 3px; color:var(--blue); font-size:12px }
+button.text { border:none; min-height:30px; background:none; box-shadow:none; padding:1px 3px; color:var(--blue); font-size:12px }
 :focus-visible { outline:2px solid var(--blue); outline-offset:2px }
 .symbols { position:absolute; overflow:hidden }
 svg:not(.symbols) { width:16px; height:16px; stroke:currentColor; fill:none; stroke-linecap:round; stroke-linejoin:round; stroke-width:1.65 }
@@ -87,7 +87,7 @@ main { min-width:0; width:100%; max-width:1370px; margin-inline:auto; padding:22
 .row.labels { padding-block:7px; font-size:12px; background:var(--paper); border-top:1px solid var(--line); color:var(--sub); font-weight:550 }
 .strategy strong { font-size:14px; letter-spacing:-.2px }
 .strategy small { display:block; font-weight:400; margin-top:1px }
-#bands [aria-pressed=true] { box-shadow:inset 3px 0 var(--blue); background:#eff6ff }
+#bands [aria-pressed=true] { box-shadow:inset 0 0 0 1px oklch(72% .13 255); background:oklch(96.8% .019 255); border-radius:6px }
 #bands [aria-pressed=true] strong { color:#0054ce }
 .band:focus-visible { outline-offset:-2px }
 .track { height:29px; position:relative; display:flex; border-radius:5px; isolation:isolate; cursor:crosshair }
@@ -104,7 +104,7 @@ main { min-width:0; width:100%; max-width:1370px; margin-inline:auto; padding:22
 .band [class=passed] { color:#08624b }
 .axis { align-items:start; border:0; padding-top:14px; padding-bottom:7px }
 .axis label { font-size:12px; font-weight:550 }
-#arrival { width:100%; display:block; height:14px; margin:0; accent-color:var(--blue); cursor:pointer }
+#arrival { width:100%; display:block; height:24px; margin:-5px 0; accent-color:var(--blue); cursor:pointer }
 #ticks { display:flex; justify-content:space-between; color:var(--sub); margin-top:5px; font:11px ui-monospace,monospace }
 #ticks span:only-child { margin:auto }
 .steps { grid-column:3/-1; justify-content:end; margin-top:-6px; gap:7px }
@@ -183,13 +183,21 @@ footer code { overflow-wrap:anywhere; color:var(--ink) }
 @media(max-width:590px) {
   header b { font-size:12px }
   header strong { font-size:15px }
-  header button { min-height:35px; font-size:11px; padding:3px 6px }
+  header { display:grid; grid-template-columns:auto auto 1fr; gap:6px 8px }
+  header b { justify-self:end }
+  #mode { grid-row:2; grid-column:1/-1; font-size:12px }
+  header button { grid-row:3; min-height:40px; font-size:13px; padding:4px 6px }
+  #open { grid-column:1/3; width:100% }
+  #export { grid-column:3 }
+  .downloads { width:100%; display:grid; grid-template-columns:1fr 1fr }
+  .downloads button { min-height:37px; justify-content:center; white-space:normal }
+  .downloads svg { display:none }
   header button svg,.slash { display:none }
   .inputs { gap:10px }
   .inputs label { display:grid; gap:2px }
   .inputs span { width:100% }
-  input[type=number] { font-size:14px }
-  aside p { font-size:11px }
+  input[type=number] { font-size:16px }
+  aside p { font-size:12px }
   .intro { flex-wrap:wrap; margin-bottom:12px }
   .coverage { width:100%; display:flex; align-items:baseline; gap:5px; font-size:14px }
   .coverage small { margin-left:auto }
@@ -204,18 +212,20 @@ footer code { overflow-wrap:anywhere; color:var(--ink) }
   .chart-title small { font-size:11px }
   .legend { font-size:11px }
   .row { gap:4px; padding:8px 5px; font-size:11px }
-  .row.labels { font-size:10px }
+  .row.labels { font-size:11px }
+  .band .max { white-space:normal; overflow-wrap:anywhere }
+  .axis { grid-template-columns:1fr auto; row-gap:13px }
   .strategy strong { font-size:12px }
   .strategy small { font-size:10px }
   .track { height:25px }
   .axis label { grid-column:1 }
-  .axis > div:first-of-type { grid-column:2; min-width:0 }
-  #ticks { font-size:9px }
+  .axis > div:first-of-type { grid-column:1/-1; grid-row:2; min-width:0 }
+  #ticks { font-size:11px }
   #ticks span:not(:first-child):not(:last-child) { display:none }
-  .steps { grid-column:3/-1; justify-content:end; margin:0; gap:3px }
-  .steps #cursor { min-width:0; max-width:54px; font-size:11px; overflow-wrap:anywhere }
+  .steps { grid-column:2; justify-content:end; margin:0; gap:3px }
+  .steps #cursor { min-width:72px; font-size:12px; overflow-wrap:anywhere }
   .steps button { min-width:37px; min-height:34px }
-  #scope { font-size:11px }
+  #scope { font-size:12px }
   .boundary { gap:8px; grid-template-columns:repeat(2,minmax(0,1fr)) }
   .boundary h2 { font-size:13px }
   .boundary p { font-size:12px }

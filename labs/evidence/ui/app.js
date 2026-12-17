@@ -12,7 +12,8 @@ const ms = n => n + " ms";
 const interval = (a,b) => a === b ? ms(a) : a + "–" + ms(b);
 const money = n => "$" + (n / 100).toFixed(n % 100 ? 2 : 0);
 const sample = window.SAMPLE;
-let current, active, arrival, origin;
+let current, active, arrival, origin, initial;
+let revision = 0;
 const reject = reason => { throw Error(reason); };
 const object = value => value !== null && typeof value === "object" && !Array.isArray(value);
 
@@ -106,6 +107,7 @@ function build(caller, ledger, settings) {
 }
 
 function rebuild() {
+  revision++;
   $("#import-note").hidden = true;
   const read = id => /^\d+$/.test($(id).value) ? Number($(id).value) : NaN;
   const {caller,ledger} = current;
@@ -123,6 +125,8 @@ function rebuild() {
 }
 
 function setInputs(data, source) {
+  revision++;
+  initial = data;
   current = data;
   origin = source;
   active = "reconcile";
@@ -142,7 +146,9 @@ function render() {
   $(".evidence").hidden = $(".coverage").hidden = false;
   $("#export").disabled = false;
   $("#request-id").textContent = c.id;
-  $("#source").textContent = origin + " · One refund requested";
+  const edited = !equal(current.ledger,initial.ledger) ? " · Edited arrival window" :
+    !equal(current.settings,initial.settings) ? " · Edited policy" : "";
+  $("#source").textContent = origin + edited + " · One refund requested";
   $("#matched").textContent = r.matched;
   $("#tested").textContent = r.tested;
   $("#caller-facts").textContent = money(c.amount_cents) + " requested · " + c.receipt + " returned at " + ms(c.returned_ms);
@@ -176,6 +182,8 @@ function makeBand(name) {
   const result = strategies[name];
   const button = el("button",null,"row band");
   button.id = name;
+  button.setAttribute("aria-label", names[name] + ", " + descriptions[name] + ". " +
+    result.passed + " pass, " + result.failed + " fail. Latest return " + ms(result.max_return_ms));
   const label = el("span",null,"strategy");
   label.append(el("strong",names[name]),el("small",descriptions[name]));
   const track = el("span",null,"track");
@@ -210,11 +218,13 @@ function makeBand(name) {
 }
 
 function select(name,t) {
+  revision++;
   const {first_ms,last_ms,matched,strategies} = current.report;
   active = name;
   arrival = Math.max(first_ms,Math.min(t,last_ms));
   for (const band of document.querySelectorAll(".band")) band.setAttribute("aria-pressed",band.id === name);
   $("#arrival").value = arrival;
+  $("#arrival").setAttribute("aria-valuetext", ms(arrival));
   $("#cursor").textContent = ms(arrival);
   $("#prev").disabled = arrival === first_ms;
   $("#next").disabled = arrival === last_ms;
@@ -378,10 +388,15 @@ $("#file").onchange = async event => {
   event.target.value = "";
   if (!files.length) return;
   const note = $("#import-note");
+  const opening = revision;
   $("#open").disabled = true;
   try {
     if (files.length > 2) reject("Select exactly two records or one handoff.");
     const data = verify(await Promise.all(files.map(read)));
+    if (opening !== revision) {
+      note.textContent = "Selection changed while reading. Open the files again to replace this case.";
+      return;
+    }
     setInputs(data,files.length === 1 ? "Imported handoff" : "Imported records");
     note.textContent = files.length === 1 ? "Verified every field against the browser model." :
       "Loaded both records. Check the policy settings before exporting.";

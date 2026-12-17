@@ -157,6 +157,9 @@ function compare() {
     stats[policy] = {wins,calls,time};
     const button = el("button", null, "architecture");
     button.dataset.policy = policy;
+    button.setAttribute("aria-label", label + ", " + descriptions[policy] + ". " + wins +
+      " of " + runs.length + " passed, " + (wins / runs.length * 100).toFixed(1) + "%. " +
+      calls.toFixed(2) + " calls per run, mean time " + time.toFixed(1) + " ms.");
     const title = el("span");
     title.append(el("b", label), el("small", descriptions[policy]));
     const rate = el("span", null, "rate");
@@ -212,7 +215,10 @@ function select(run) {
     button.append(el("strong",name),el("b",verdict(peer),peer.status),
       el("small",plural(peer.calls,"call") + " · " + peer.elapsed + " ms"));
     button.setAttribute("aria-pressed",run.policy === policy);
-    button.onclick = () => change({policy});
+    button.onclick = () => {
+      change({policy});
+      $('#peers [aria-pressed="true"]').focus({preventScroll:true});
+    };
     return button;
   }));
   if (finding) {

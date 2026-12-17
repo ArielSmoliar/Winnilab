@@ -114,7 +114,7 @@ kbd { border:1px solid var(--line); padding:1px 4px; border-radius:4px }
 .row > :last-child { text-align:right }
 .labels { min-height:32px; font-weight:550; border-block:1px solid var(--line); background:#f4f7fb }
 .row strong { font-size:13px; font-weight:550; color:var(--ink) }
-#events button[aria-current=true] { background:#e9f2ff; box-shadow:inset 3px 0 var(--blue); color:#144b99 }
+#events button[aria-current=true] { background:#e9f2ff; box-shadow:inset 0 0 0 1px var(--blue); color:#144b99 }
 #events .row:focus-visible { outline-offset:-2px }
 #events .row > span:nth-child(3) { display:flex; align-items:center; gap:7px }
 #events .row > span:nth-child(3)::before { content:""; width:7px; height:7px; border-radius:50%; background:#91a4be }
@@ -188,7 +188,7 @@ dd { overflow-wrap:anywhere }
   .node p,.node code { width:100%; font-size:12px }
   .link { height:25px; border-top:none; border-left:1px solid #6997d7; margin-left:25px }
   .link::after { transform:rotate(135deg); top:auto; left:-4px; bottom:1px }
-  .link.fault { border-left-style:dashed }
+  .link.fault { border-top-style:none; border-left-style:dashed }
   .link span { top:2px; left:16px; transform:none }
   .fault::before { top:50%; left:0; width:14px; height:14px; font-size:11px }
   .cases button { flex-direction:column; align-items:start; gap:5px; padding:9px }
@@ -210,6 +210,6 @@ dd { overflow-wrap:anywhere }
   .row > :nth-child(3) { display:none !important }
   .row strong,.row code { font-size:11.5px }
   .keys { display:none }
-  #previous,#next { min-width:36px; min-height:34px }
+  #previous,#next,#close { min-width:38px; min-height:38px }
   .layout { margin-top:13px; gap:8px }
 }

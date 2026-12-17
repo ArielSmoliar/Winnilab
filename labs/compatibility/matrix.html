@@ -28,7 +28,26 @@ th{position:sticky;top:0;background:#f2f5f9;font-weight:550;color:#424f63;font-s
 td:first-child{font-weight:550}tr:hover td{background:#f7faff}td b{color:#116448;font-weight:550}td .risk{color:#a03323}
 #about{margin-top:17px;font-size:14px;min-height:45px}
 small,footer{font-size:12px;color:#506078}footer{margin-top:14px;line-height:1.65}
-@media(max-width:630px){nav,main{padding-inline:14px}.tabs{gap:12px}.tabs button{font-size:13px}nav small{display:none}.meta span:last-child{margin:0}.toolbar input{width:100%}h1{font-size:25px}.scroll{max-height:56vh}}
+@media(max-width:900px){
+  .scroll{max-height:60vh}
+  table,tbody{display:block;white-space:normal}
+  thead{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%)}
+  tbody tr{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:8px;padding:12px;border-bottom:1px solid var(--line)}
+  tbody tr:last-child{border:0}
+  tbody tr:hover,tbody tr:hover td{background:#f7faff}
+  td{display:block;border:0;padding:0;overflow-wrap:anywhere}
+  td:last-child{grid-column:1/-1}
+  td[data-label]::before{display:block;content:attr(data-label);font-size:12px;font-weight:400;color:#505e72}
+}
+@media(max-width:630px){
+  nav,main{padding-inline:14px}nav small{display:none}main{padding-block:18px}
+  h1{font-size:25px}.tabs{gap:8px;justify-content:space-between;margin-top:10px}.tabs button{font-size:13px}
+  #about{margin-top:12px}.meta{gap:4px 12px}.meta span:last-child{margin:0}
+  .toolbar{display:grid;grid-template-columns:minmax(0,1fr) auto;margin-top:12px}
+  .toolbar select,.toolbar input{min-width:0;width:100%;min-height:40px}
+  .toolbar input{font-size:16px}tbody tr{grid-template-columns:repeat(2,minmax(0,1fr))}
+}
+@media(max-width:360px){.tabs button{font-size:12px}.toolbar input{grid-column:1/-1}.toolbar button{grid-column:1/-1;justify-self:start}}
 </style>
 <header><nav><img class="logo" src="/winni.png" width="36" height="36" alt=""><b>Winnilab</b><span>/</span>Living Worlds<small>Milestone 6 &nbsp; · &nbsp; Offline evidence</small></nav></header>
 <main>
@@ -45,7 +64,7 @@ small,footer{font-size:12px;color:#506078}footer{margin-top:14px;line-height:1.6
 <button id="reset">Clear filters</button>
 </div>
 <div class="meta" role="status"><strong id="shown"></strong><span id="findings"></span><span>Every row matched its test expectation</span></div>
-<div class="scroll" tabindex="0" role="region" aria-label="Recorded test results"><table><thead></thead><tbody></tbody></table></div>
+<div class="scroll" tabindex="0" role="region" aria-label="Recorded test results"><table role="table"><thead role="rowgroup"></thead><tbody role="rowgroup"></tbody></table></div>
 <footer id="note"></footer>
 </main>
 <script>
@@ -92,8 +111,10 @@ function render(){
     if((risk && risk!==(flag?"risk":"clean")) || (group && group!==values[0]) ||
        !values.join(" ").toLowerCase().includes(q))continue;
     const row=table.insertRow();
+    row.setAttribute("role","row");
     values.forEach((value,i)=>{
       const td=row.insertCell();
+      td.setAttribute("role","cell");td.dataset.label=view.columns[i];
       const cell=i===values.length-1?td.appendChild(document.createElement("b")):td;
       cell.textContent=value;
       if(flag && cell!==td)cell.className="risk";
@@ -103,7 +124,7 @@ function render(){
   if(!count){const cell=table.insertRow().insertCell();cell.colSpan=view.columns.length;cell.textContent="No matching cases. Clear filters to see the suite."}
   el("shown").textContent=count+" of "+data[suite].length+" cases";
   el("findings").textContent=findings+" with findings";
-  document.querySelector(".scroll").scrollTop=0;
+  document.querySelector(".scroll").scrollTo(0,0);
 }
 function choose(key){
   suite=key;
@@ -116,9 +137,9 @@ function choose(key){
   for(const label of new Set(data[suite].map(r=>view.row(r)[0]))) el("group").add(new Option(label,label));
   const head=document.querySelector("thead");
   head.replaceChildren();
-  const tr=head.insertRow();
+  const tr=head.insertRow();tr.setAttribute("role","row");
   for(const label of view.columns){
-    const th=document.createElement("th");th.scope="col";th.textContent=label;tr.append(th);
+    const th=document.createElement("th");th.scope="col";th.setAttribute("role","columnheader");th.textContent=label;tr.append(th);
   }
   render();
 }

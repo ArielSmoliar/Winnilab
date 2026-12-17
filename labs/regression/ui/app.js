@@ -59,9 +59,6 @@ function load(row, compare, handler) {
     badge.className = run.status;
     $("#" + id + " .metric").textContent = total(run) + " posted · Returned at " + time(run.returned_ms);
   }
-  for (const id of ["shared","reconcile"]) {
-    $("#" + id).setAttribute("aria-pressed",id === candidate);
-  }
   $("#pair").textContent = "Original vs " + names[candidate];
   renderTimeline();
   ledger("original", $("#original-ledger"));
@@ -174,6 +171,10 @@ function inspect(handler,index,focus = false) {
   const run = entry.runs[handler];
   const event = run.events[index];
   $("#handler").value = handler;
+  for (const id of Object.keys(names)) {
+    $("#" + id).setAttribute("aria-pressed",id === handler);
+  }
+  $("#export").setAttribute("aria-label", "Export JSON for " + names[handler]);
   $("#inspector").dataset.handler = handler;
   $("#inspector").dataset.event = index + 1;
   $("#prev").disabled = index === 0;

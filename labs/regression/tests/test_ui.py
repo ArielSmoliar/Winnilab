@@ -110,3 +110,12 @@ def test_pending_file_read_cannot_overwrite_a_newer_choice(page):
     assert page.input_value("#arrival") == "560"
     assert page.input_value("#handler") == "reconcile"
     pw.expect(page.locator("#open")).to_be_enabled()
+
+
+def test_selected_run_matches_inspector_and_export(page):
+    for handler in ("original", "shared", "reconcile", "original"):
+        page.press("#" + handler, "Enter")
+        assert page.locator(".strategies [aria-pressed=true]").get_attribute("id") == handler
+        assert page.get_attribute("#inspector", "data-handler") == handler
+        assert page.input_value("#handler") == handler
+        assert handler.title() in page.get_attribute("#export", "aria-label")

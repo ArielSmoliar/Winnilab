@@ -118,6 +118,10 @@ function display(policy) {
   $("#events").replaceChildren(...run.events.map((event, index) => {
     const item = element("button", null, "row");
     item.dataset.event = event.id;
+    item.setAttribute("aria-label", [
+      "Event " + event.id, elapsed(event), sources[event.source], event.operation,
+      event.key && "Key " + event.key, event.attempt && "Attempt " + event.attempt
+    ].filter(Boolean).join(", "));
     item.classList.toggle("dropped", dropped(event));
     item.onclick = () => inspect(index);
     item.append(element("code", event.id), element("code", elapsed(event)),
