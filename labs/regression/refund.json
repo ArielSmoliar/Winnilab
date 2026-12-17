@@ -1,0 +1,10 @@
+{
+  "version": 1,
+  "id": "refund-482",
+  "amount_cents": 4800,
+  "fault": "late",
+  "arrival_ms": 370,
+  "timeout_ms": 100,
+  "ttl_ms": 150,
+  "deadline_ms": 400
+}

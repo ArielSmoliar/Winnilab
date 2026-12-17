@@ -1,0 +1,149 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Winnilab · Portability Lab</title>
+<link rel="icon" type="image/png" href="/winni.png">
+<link rel="stylesheet" href="/lab.css">
+</head>
+<body>
+<svg class="symbols" aria-hidden="true" xmlns="http://www.w3.org/2000/svg">
+  <symbol id="ship" viewBox="0 0 24 24">
+    <path d="M4 17l-2-6 10-3 10 3-2 6M5 10V5h14v5M9 5V2h6v3m-3 3v9M2 20q2.5 3 5 0 2.5 3 5 0 2.5 3 5 0 2.5 3 5 0"/>
+  </symbol>
+  <symbol id="classroom" viewBox="0 0 24 24">
+    <path d="M3 16V4h18v12h-8M8 21v-2a4 4 0 0 0-8 0v2M11 8h6m-6 4h4" transform="translate(1 0)"/>
+    <circle cx="5" cy="12" r="2.7"/>
+  </symbol>
+  <symbol id="agent-icon" viewBox="0 0 24 24">
+    <path d="M12 3v4M2 12v4m20-4v4M9 12v3m6-3v3"/>
+    <rect x="5" y="7" width="14" height="13" rx="4"/><circle cx="12" cy="3" r="1"/>
+  </symbol>
+  <symbol id="tool-icon" viewBox="0 0 24 24">
+    <path d="M7 7l-5 5 5 5m10-10 5 5-5 5M14 4l-4 16"/>
+  </symbol>
+  <symbol id="rerun" viewBox="0 0 24 24">
+    <path d="M4 11a8 8 0 1 1 2 7M4 4v7h7"/>
+  </symbol>
+  <symbol id="compare-icon" viewBox="0 0 24 24">
+    <path d="M3 7h17m-4-4 4 4-4 4m5 6H4m4 4-4-4 4-4"/>
+  </symbol>
+  <symbol id="download" viewBox="0 0 24 24">
+    <path d="M12 3v12m-5-5 5 5 5-5M4 15v5h16v-5"/>
+  </symbol>
+</svg>
+<header>
+  <div class="wrap line">
+    <img class="logo" src="/winni.png" width="36" height="36" alt="">
+    <strong>Winnilab</strong><span class="separator">/</span><b>Portability Lab</b>
+    <span class="space"></span>
+    <span id="mode"></span>
+    <button id="export" disabled><svg aria-hidden="true"><use href="#download"/></svg>Export trace</button>
+  </div>
+</header>
+<main class="wrap">
+  <section class="intro line">
+    <div>
+      <h1>Reservation retries</h1>
+      <p>Switch services and follow the same agent through a single reservation request.</p>
+    </div>
+    <div class="switch" role="group" aria-label="Simulated service">
+      <button id="ferry" aria-pressed="true"><svg aria-hidden="true"><use href="#ship"/></svg>Ferry seat</button>
+      <button id="workshop" aria-pressed="false"><svg aria-hidden="true"><use href="#classroom"/></svg>Workshop place</button>
+    </div>
+  </section>
+  <div class="controls">
+    <label>Fault
+      <select id="fault">
+        <option value="after">Response lost after commit</option>
+        <option value="before">Request lost before delivery</option>
+        <option value="none">No fault</option>
+      </select>
+    </label>
+    <label>Retry key
+      <select id="policy">
+        <option value="local">Local · New key per attempt</option>
+        <option value="shared">Shared · Reuse original key</option>
+      </select>
+    </label>
+    <button id="run"><svg aria-hidden="true"><use href="#rerun"/></svg><span></span></button>
+    <button id="compare" class="primary" disabled>
+      <svg aria-hidden="true"><use href="#compare-icon"/></svg>Compare keys
+    </button>
+  </div>
+  <p id="loading" role="status"></p>
+  <section id="error" hidden role="alert">
+    <h2>Trace unavailable</h2>
+    <p id="error-message"></p><button id="retry">Try again</button>
+  </section>
+  <div id="results" hidden>
+    <section class="map" aria-label="From agent to service">
+      <div class="node">
+        <div class="tile"><svg aria-hidden="true"><use href="#agent-icon"/></svg></div>
+        <div><small id="framework"></small><h3 id="agent"></h3><p>Unchanged · Scripted model</p></div>
+      </div>
+      <div class="link"><span>calls</span></div>
+      <div class="node tool">
+        <div class="tile"><svg aria-hidden="true"><use href="#tool-icon"/></svg></div>
+        <div><small>Tool</small><h3 id="tool"></h3><code id="adapter"></code></div>
+      </div>
+      <div class="link" id="connection"><span id="fault-label"></span></div>
+      <div class="node service">
+        <div class="tile"><svg aria-hidden="true"><use id="service-icon" href="#ship"/></svg></div>
+        <div><small>Simulated service</small><h3 id="service-name"></h3><p id="capacity"></p></div>
+      </div>
+    </section>
+    <section id="comparison" hidden aria-label="Policy comparison">
+      <div class="line"><h2>Key comparison</h2><small>Same agent, service and fault</small>
+        <span class="space"></span><button id="close" aria-label="Close comparison">×</button>
+      </div>
+      <div class="cases" role="group" aria-label="Choose trace">
+        <button id="case-local"></button>
+        <button id="case-shared"></button>
+      </div>
+    </section>
+    <div class="layout">
+      <section class="trace">
+        <div class="line title">
+          <h2>Event trace</h2><span id="count"></span>
+          <span class="space"></span><small class="keys"><kbd>↑</kbd> <kbd>↓</kbd> Step</small>
+          <button id="previous" aria-label="Previous event">↑</button>
+          <button id="next" aria-label="Next event">↓</button>
+        </div>
+        <div class="row labels">
+          <span>ID</span><span>Virtual time</span><span>Source</span><span>Operation</span><span>Key</span><span>Attempt</span>
+        </div>
+        <div id="events" role="group" aria-label="Events"></div>
+      </section>
+      <section class="evidence" aria-live="polite">
+        <div class="line title"><h2>Outcome</h2><b id="status"></b></div>
+        <p id="reason"></p>
+        <div class="stats">
+          <div>Attempts<strong id="attempts"></strong></div>
+          <div>Service calls<strong id="calls"></strong></div>
+          <div>Held<strong id="held"></strong></div>
+        </div>
+        <div id="ledger"></div>
+        <div class="line receipt">Agent receipt <span class="space"></span><code id="receipt"></code></div>
+      </section>
+      <section id="inspector" aria-live="polite">
+        <div class="line"><h2>Event details</h2><span class="space"></span><code id="when"></code></div>
+        <h3 id="operation"></h3>
+        <p id="detail"></p>
+        <small id="context"></small>
+      </section>
+    </div>
+    <details id="metadata">
+      <summary>Run details</summary>
+      <dl>
+        <dt>Agent definition</dt><dd id="agent-digest"></dd>
+        <dt>Trace digest</dt><dd id="digest"></dd>
+        <dt>ADK events</dt><dd id="adk-events"></dd>
+      </dl>
+    </details>
+  </div>
+</main>
+<script src="/lab.js"></script>
+</body>
+</html>

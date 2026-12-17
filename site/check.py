@@ -34,6 +34,9 @@ with sync_playwright() as pw:
         visit("index.html")
         fits()
         assert page.locator(".row").count() == len(LESSONS)
+        assert page.locator('.latest a[href="demos/m8.html"]').first.is_visible()
+        assert page.locator('.latest a[href="evidence.html"]').is_visible()
+        assert page.locator('.install a[href$="/tree/main/labs"]').is_visible()
         if os.getenv("PREVIEW") and width in (1360, 390):
             page.screenshot(path=f"{os.environ['PREVIEW']}-{width}.png")
         page.locator('[aria-controls="run1"]').press("Enter")
@@ -45,9 +48,12 @@ with sync_playwright() as pw:
         page.locator(".trace summary").press("Space")
         assert page.locator(".trace ol").is_visible()
         if width in (1360, 320):
-            for slug, _, _, _, file, *_ in LESSONS:
+            for slug, _, _, _, file, guide, *_ in LESSONS:
                 visit(slug + ".html")
                 assert page.locator(".primary").get_attribute("href") == "demos/" + file
+                assert page.locator(".guide-links a").first.get_attribute("href").endswith(
+                    f"/blob/main/docs/tutorials/{guide}.md")
+                assert (ROOT.parents[1] / "docs/tutorials" / f"{guide}.md").is_file()
                 page.locator("summary").click()
                 assert page.locator("details p").is_visible()
                 assert page.locator(".steps li").count() == 3

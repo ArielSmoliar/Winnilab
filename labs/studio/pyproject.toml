@@ -1,0 +1,23 @@
+[build-system]
+requires = ["setuptools==80.9.0", "wheel==0.45.1"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "winnilab-experiment-studio"
+version = "0.1.0.dev5"
+description = "Bounded, offline architecture experiments and regression replay for Winnilab"
+requires-python = ">=3.12"
+license = "Apache-2.0"
+dependencies = ["winnilab==0.1.0", "winnilab-portability-lab==0.1.0.dev5"]
+
+[project.scripts]
+winnilab-studio = "winnilab_studio.cli:main"
+
+[tool.setuptools.packages.find]
+where = ["src"]
+
+[tool.setuptools.package-data]
+winnilab_studio = ["*.html", "*.js", "*.css"]
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]

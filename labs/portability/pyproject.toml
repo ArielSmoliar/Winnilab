@@ -1,0 +1,23 @@
+[build-system]
+requires = ["setuptools==80.9.0", "wheel==0.45.1"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "winnilab-portability-lab"
+version = "0.1.0.dev5"
+description = "Local, optional framework portability experiment for Winnilab"
+requires-python = ">=3.12"
+license = "Apache-2.0"
+dependencies = ["winnilab==0.1.0", "google-adk==1.28.0"]
+
+[project.scripts]
+winnilab-lab = "winnilab_lab.cli:main"
+
+[tool.setuptools.packages.find]
+where = ["src"]
+
+[tool.setuptools.package-data]
+winnilab_lab = ["*.html", "*.js", "*.css"]
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]

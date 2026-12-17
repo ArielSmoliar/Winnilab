@@ -6,19 +6,22 @@
   <strong><a href="https://arielsmoliar.github.io/Winnilab/">Try Winnilab</a></strong> &nbsp;·&nbsp;
   <a href="https://arielsmoliar.github.io/Winnilab/#tutorials">Tutorials</a> &nbsp;·&nbsp;
   <a href="https://arielsmoliar.github.io/Winnilab/demos/m6-matrix.html">Test matrix</a> &nbsp;·&nbsp;
+  <a href="https://arielsmoliar.github.io/Winnilab/demos/m8.html">Evidence Lab</a> &nbsp;·&nbsp;
   <a href="ROADMAP.md">Roadmap</a> &nbsp;·&nbsp;
   <a href="CONTRIBUTING.md">Contribute</a>
 </p>
 
 <p align="center">
   <a href="https://github.com/ArielSmoliar/Winnilab/actions/workflows/ci.yml?query=branch%3Amain"><img src="https://github.com/ArielSmoliar/Winnilab/actions/workflows/ci.yml/badge.svg?branch=main" alt="Core CI on main"></a>
-  <a href="https://github.com/ArielSmoliar/Winnilab/actions/workflows/portability.yml?query=branch%3Amilestone-6"><img src="https://github.com/ArielSmoliar/Winnilab/actions/workflows/portability.yml/badge.svg?branch=milestone-6" alt="Lab CI on milestone-6"></a>
+  <a href="https://github.com/ArielSmoliar/Winnilab/actions/workflows/portability.yml?query=branch%3Amain"><img src="https://github.com/ArielSmoliar/Winnilab/actions/workflows/portability.yml/badge.svg?branch=main" alt="Lab CI on main"></a>
   <a href="#run-it-locally"><img src="https://img.shields.io/badge/Python-3.12%20%7C%203.13-1666D8" alt="Core tested on Python 3.12 and 3.13"></a>
   <a href="#what-we-test"><img src="https://img.shields.io/badge/test%20matrix-292%20cases-1666D8" alt="292 test cases"></a>
   <a href="LICENSE"><img src="https://img.shields.io/badge/license-Apache%202.0-0B806D" alt="Apache 2.0 license"></a>
 </p>
 
 Winnilab is an open-source simulator and visual debugger for AI agents. Run weeks of activity on a virtual clock, trace a failure back to an earlier decision, then test a change against the same events.
+
+All [eight milestones](docs/demos/README.md#demo-at-every-milestone) ship in one checkout. `pip install .` installs the core debugger. Choose an [optional lab](labs/README.md) to run your own experiments.
 
 ## One confirmation. Two hotel rooms.
 
@@ -34,7 +37,7 @@ The browser demos work offline with fictional data. No API key is needed. [Run t
 
 A refund appears twice. The service can only narrow the original arrival to 350–590 ms. Check all 241 possibilities, inspect the exact moment a retry key expires and compare two ways to prevent the duplicate. Export the evidence for a teammate to verify independently.
 
-[Open Evidence Lab](https://arielsmoliar.github.io/Winnilab/demos/m8.html) · [Tutorial 10](https://arielsmoliar.github.io/Winnilab/evidence.html) · [Bring two records](https://github.com/ArielSmoliar/Winnilab/tree/milestone-8/labs/evidence) · [Results](https://github.com/ArielSmoliar/Winnilab/blob/milestone-8/docs/demos/m8-results.md)
+[Open Evidence Lab](https://arielsmoliar.github.io/Winnilab/demos/m8.html) · [Tutorial 10](https://arielsmoliar.github.io/Winnilab/evidence.html) · [Bring two records](https://github.com/ArielSmoliar/Winnilab/tree/main/labs/evidence) · [Results](https://github.com/ArielSmoliar/Winnilab/blob/main/docs/demos/m8-results.md)
 
 ![At 560 ms the key expires and a second refund posts. Reconcile fails at 31 possible arrival times.](docs/images/m8-evidence.png)
 
@@ -42,7 +45,7 @@ A refund appears twice. The service can only narrow the original arrival to 350�
 
 A retry returns a $48 receipt at 110 ms. The first request reaches the service at 370 ms and posts another $48. Compare three handlers, change how long the service remembers a key, then export the failing case and use it in CI.
 
-[Try refund replay](https://arielsmoliar.github.io/Winnilab/demos/m7.html) · [Follow Tutorial 9](https://arielsmoliar.github.io/Winnilab/regression.html) · [Test your Python handler](https://github.com/ArielSmoliar/Winnilab/tree/milestone-7/labs/regression) · [Inspect 42 outcomes](https://github.com/ArielSmoliar/Winnilab/blob/milestone-7/docs/demos/m7-results.md)
+[Try refund replay](https://arielsmoliar.github.io/Winnilab/demos/m7.html) · [Follow Tutorial 9](https://arielsmoliar.github.io/Winnilab/regression.html) · [Test your Python handler](https://github.com/ArielSmoliar/Winnilab/tree/main/labs/regression) · [Inspect 42 outcomes](https://github.com/ArielSmoliar/Winnilab/blob/main/docs/demos/m7-results.md)
 
 ![Refund comparison showing two refunds under the original policy and a single refund after reconciliation.](docs/images/m7-regression.png)
 
@@ -52,7 +55,7 @@ The agent saves a ferry receipt at **140 ms**. At **370 ms**, the original reque
 
 In Experiment Studio, select **Reconcile** and **Find failure**. Change the key lifetime from 150 to 250 ms and check the ledger again. The experiment covers three retry strategies across 128 identical conditions each.
 
-[Download Experiment Studio](https://github.com/ArielSmoliar/Winnilab/raw/refs/heads/milestone-6/docs/demos/m5.html) · [Try the experiment](https://arielsmoliar.github.io/Winnilab/sweep.html)
+[Download Experiment Studio](https://github.com/ArielSmoliar/Winnilab/raw/refs/heads/main/docs/demos/m5.html) · [Try the experiment](https://arielsmoliar.github.io/Winnilab/sweep.html)
 
 ![Experiment Studio shows four failing timing combinations. The selected trace shows seat 2B reserved after the agent saved a receipt for 2A.](docs/images/studio.png)
 
@@ -62,7 +65,7 @@ Maya turns off auto-booking at noon. Her personal agent misses the alert and req
 
 In Living Worlds, select **Mixed**, set the revocation alert to **Lost** and run the month. Change only the enterprise guard to **Verify** and run it again. On September 15, the agent makes the same request. This time the service blocks the charge.
 
-[Download Living Worlds](https://github.com/ArielSmoliar/Winnilab/raw/refs/heads/milestone-6/docs/demos/m6.html) · [Explore all 72 months](https://arielsmoliar.github.io/Winnilab/worlds.html) · [Try the paired exercise](https://github.com/ArielSmoliar/Winnilab/raw/refs/heads/milestone-6/docs/demos/m6-study.html)
+[Download Living Worlds](https://github.com/ArielSmoliar/Winnilab/raw/refs/heads/main/docs/demos/m6.html) · [Explore all 72 months](https://arielsmoliar.github.io/Winnilab/worlds.html) · [Try the paired exercise](https://github.com/ArielSmoliar/Winnilab/raw/refs/heads/main/docs/demos/m6-study.html)
 
 ![Living Worlds compares three observation strategies. The September 15 inspector shows a booking request blocked by a current permission check.](docs/images/worlds.png)
 
@@ -100,7 +103,7 @@ The first difference is `output.key` at event 6. The corrected run holds one roo
 
 ## What we test
 
-[Explore the 292-case matrix](https://arielsmoliar.github.io/Winnilab/demos/m6-matrix.html) · [Run the checks](https://github.com/ArielSmoliar/Winnilab/tree/milestone-6/labs/compatibility) · [Try the ADK lab](https://github.com/ArielSmoliar/Winnilab/raw/refs/heads/milestone-6/docs/demos/m4.html)
+[Explore the 292-case matrix](https://arielsmoliar.github.io/Winnilab/demos/m6-matrix.html) · [Run the checks](https://github.com/ArielSmoliar/Winnilab/tree/main/labs/compatibility) · [Try the ADK lab](https://github.com/ArielSmoliar/Winnilab/raw/refs/heads/main/docs/demos/m4.html)
 
 | Coverage | Cases | What runs |
 | --- | ---: | --- |
@@ -112,11 +115,11 @@ A passing test can reproduce an unsafe outcome. Choose **Findings only** to insp
 
 ## Help test Winnilab
 
-Try [one of ten browser tutorials](https://arielsmoliar.github.io/Winnilab/#tutorials) and [tell us where you got stuck](https://github.com/ArielSmoliar/Winnilab/issues/new?template=field-test.yml). Product teams can propose a failure using fictional data. Developers can contribute a regression test, a service or a fix. See the [contribution guide](CONTRIBUTING.md) for the branch and test commands.
+Try [one of ten browser tutorials](https://arielsmoliar.github.io/Winnilab/#tutorials) and [tell us where you got stuck](https://github.com/ArielSmoliar/Winnilab/issues/new?template=field-test.yml). Product teams can propose a failure using fictional data. Developers can contribute a regression test, a service or a fix. See the [contribution guide](CONTRIBUTING.md) for setup and test commands.
 
 ## Project status
 
-The [core debugger](docs/release-notes.md) is an untagged v0.1 candidate. The [experimental labs](https://github.com/ArielSmoliar/Winnilab/tree/milestone-8/labs) are available separately on `milestone-8`. Independent human pilots and release approval remain open.
+The [core debugger](docs/release-notes.md) is an untagged v0.1 candidate. Independent human pilots and release approval remain open.
 
 [Full tutorials](docs/tutorials/README.md) · [Read the run format](docs/run-format.md) · [Follow the roadmap](ROADMAP.md) · [Apache 2.0](LICENSE)
 

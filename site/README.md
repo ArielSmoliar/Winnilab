@@ -2,14 +2,14 @@
 
 [Open the site](https://arielsmoliar.github.io/Winnilab/) · [Report a tutorial problem](https://github.com/ArielSmoliar/Winnilab/issues/new?template=field-test.yml)
 
-Use a full Git clone of `main` and Python 3.12 or 3.13. The builder reads the first five exercises from the checkout and retrieves the lab HTML and two fictional records from a pinned commit on `milestone-8` using local Git objects. In a shallow clone, fetch the lab history first. The build needs no API keys or remote services.
+Use Python 3.12 or 3.13 from the repository root. The builder reads all ten lessons, demos and fictional records from the current checkout. A shallow clone or extracted source archive works offline with the Python standard library. The labs are optional.
 
 ```sh
 python3 site/build.py
 python3 -m http.server --directory dist/site --bind 127.0.0.1 8080
 ```
 
-Visit [the preview](http://127.0.0.1:8080/), or open `dist/site/index.html` directly. Edit the exercises in `site/lessons.py`. When refreshing lab examples, update `LABS` in `site/build.py` and verify each lesson against its saved run. The hero reads room counts and receipts from the release and handoff fixtures. The retry exercise reads all six cases from the comparison report.
+Visit [the preview](http://127.0.0.1:8080/), or open `dist/site/index.html` directly. Edit the exercises in `site/lessons.py`. When refreshing lab examples, regenerate the corresponding demo in `docs/demos` and verify each lesson against its saved run. The hero reads room counts and receipts from the release and handoff fixtures. The retry exercise reads all six cases from the comparison report.
 
 ## Check the site
 
@@ -29,4 +29,4 @@ After the Pages deployment succeeds, run `python site/check.py https://arielsmol
 
 The GitHub banner uses `banner.svg` and the transparent illustration of Winni in `docs/images/winni.png`. Render it in a browser at 1440 × 372 CSS pixels with a scale factor of 1.75 to refresh `docs/images/winnilab.png`.
 
-The debugger and lab headers use a 96 px copy of the same illustration in `src/winnilab/viewer/winni.png`. The local servers serve this packaged file. The offline exporters embed it in both the header and browser icon. When changing the portrait, refresh both sizes, rebuild the packages, regenerate the demos and recapture the screenshots before updating the lab revision. The browser check compares every standalone demo with the packaged PNG.
+The debugger and lab headers use a 96 px copy of the same illustration in `src/winnilab/viewer/winni.png`. The local servers serve this packaged file. The offline exporters embed it in both the header and browser icon. When changing the portrait, refresh both sizes, rebuild the packages, regenerate the demos and recapture the screenshots before publishing. The browser check compares every standalone demo with the packaged PNG.

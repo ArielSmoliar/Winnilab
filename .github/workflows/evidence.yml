@@ -1,0 +1,42 @@
+name: Evidence Lab
+on: [push, pull_request, workflow_dispatch]
+permissions:
+  contents: read
+
+jobs:
+  evidence:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 10
+    strategy:
+      matrix:
+        python: ["3.12", "3.13"]
+    steps:
+      - uses: actions/checkout@de0fac2e4500dabe0009e67214ff5f5447ce83dd
+        with:
+          persist-credentials: false
+      - uses: actions/setup-python@a309ff8b426b58ec0e2a45f0f869d46889d02405
+        with:
+          python-version: ${{ matrix.python }}
+      - name: Install the debugger and both refund labs
+        run: |
+          python -m pip install -r tools/test-requirements.txt . ./labs/regression ./labs/evidence
+          python -m playwright install --with-deps chromium --only-shell
+      - name: Reproduce evidence and check the first safe deadline
+        run: |
+          python labs/evidence/verify_demo.py
+          python labs/evidence/example.py
+          file="$RUNNER_TEMP/evidence.json"
+          winnilab-evidence analyze labs/evidence/examples/caller.json labs/evidence/examples/ledger.json -o "$file"
+          cmp "$file" docs/demos/m8.json
+          winnilab-evidence verify "$file"
+          for deadline in 400 430; do
+            status=0
+            winnilab-evidence check "$file" --deadline-ms "$deadline" || status=$?
+            test "$status" -eq 1
+          done
+          winnilab-evidence check "$file" --deadline-ms 431
+          winnilab-evidence check "$file" --ttl-ms 181
+          winnilab-evidence extract "$file" -o "$RUNNER_TEMP/boundary.json"
+          cmp "$RUNNER_TEMP/boundary.json" docs/demos/m8-boundary.json
+          winnilab-regression replay "$RUNNER_TEMP/boundary.json"
+          python -m pytest -o pythonpath= -q labs/evidence/tests

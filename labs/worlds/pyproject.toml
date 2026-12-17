@@ -1,0 +1,23 @@
+[build-system]
+requires = ["setuptools==80.9.0", "wheel==0.45.1"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "winnilab-living-worlds"
+version = "0.1.0.dev6"
+description = "Matched month-long personal and enterprise agent experiments for Winnilab"
+requires-python = ">=3.12"
+license = "Apache-2.0"
+dependencies = ["winnilab==0.1.0", "winnilab-portability-lab==0.1.0.dev5"]
+
+[project.scripts]
+winnilab-worlds = "winnilab_worlds.cli:main"
+
+[tool.setuptools.packages.find]
+where = ["src"]
+
+[tool.setuptools.package-data]
+winnilab_worlds = ["*.html", "*.js", "*.css"]
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]

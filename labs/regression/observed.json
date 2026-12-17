@@ -1,0 +1,8 @@
+{
+  "returned_ms": 110,
+  "receipt": "R-1",
+  "ledger": [
+    {"id": "R-1", "at_ms": 110, "amount_cents": 4800},
+    {"id": "R-2", "at_ms": 370, "amount_cents": 4800}
+  ]
+}

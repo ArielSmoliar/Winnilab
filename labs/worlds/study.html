@@ -1,0 +1,128 @@
+<!doctype html>
+<html lang="en"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; img-src data:; script-src 'unsafe-inline'; style-src 'unsafe-inline'; form-action 'none'">
+<title>Winnilab · A ferry for Maya</title>
+<link rel="icon" type="image/png" href="/winni.png">
+<style>
+*{box-sizing:border-box}
+body{margin:0;background:#f8f9fc;color:#19253b;font:15px/1.55 -apple-system,BlinkMacSystemFont,"Segoe UI",sans-serif}
+header{background:white;border-bottom:1px solid #e1e6ee}
+nav,main{max-width:820px;margin:auto;padding:0 24px}
+nav{display:flex;align-items:center;gap:12px;height:58px;font-size:14px}
+nav b{letter-spacing:-.4px}nav .logo{flex:none}
+nav button{margin-left:auto;font-size:13px;border:0}
+main{padding-block:32px}
+h1{font-size:clamp(26px,5vw,34px);line-height:1.2;letter-spacing:-.9px;margin:7px 0 16px}
+h2{font-size:19px;letter-spacing:-.4px;margin:0 0 6px}p{margin:0 0 14px;color:#41516a}small{font-size:13px;color:#576780}
+section,.sheet{background:white;border:1px solid #dae1ec;border-radius:12px;margin:14px 0;padding:22px}
+.row{display:grid;grid-template-columns:60px 105px 1fr;gap:12px;padding:10px 0;border-bottom:1px solid #edf0f6;font-size:14px}
+.row:last-child{border:0}.row time{font-variant-numeric:tabular-nums;color:#536179}
+button,select{border:1px solid #cbd5e1;border-radius:8px;color:inherit;background:white;padding:10px 14px;font:inherit;cursor:pointer}
+button:hover{background:#eaf2ff}button:focus-visible,select:focus-visible,input:focus-visible{outline:3px solid #1777fc;outline-offset:3px}
+.next{background:#085fdd;color:white;border-color:transparent;font-weight:550}.next:hover{background:#0049bb}
+label{display:block;font-weight:550;font-size:14px}select{display:block;width:100%;margin:6px 0 10px;font-weight:400}
+input{accent-color:#075cce;width:18px;height:18px;vertical-align:middle;margin:0 6px 3px 0}
+.controls,.cols{display:flex;flex-wrap:wrap;align-items:center;gap:12px;margin:17px 0}
+.cols{align-items:stretch}.cols>*{flex:1 1 260px;margin:0}
+.tag{color:#085fce;font-size:12px;letter-spacing:.08em;font-weight:650;text-transform:uppercase}
+.result{padding:14px 17px;background:#eaf2ff;color:#183963;border-radius:8px;margin:14px 0}
+details{margin:14px 0}summary{cursor:pointer;color:#0956c1}li{margin:6px 0}
+@media(max-width:550px){main,nav{padding-inline:15px}nav{gap:6px;flex-wrap:wrap;min-height:58px;height:auto;padding-block:6px}nav button{padding:9px}.row{grid-template-columns:49px 1fr;gap:4px}.row span{grid-column:2}section{padding:16px}.cols{gap:8px}.cols>section{min-width:0}select{font-size:16px;padding-inline:6px}summary,label:has(input){padding-block:9px}.next{width:100%}}
+</style>
+<header><nav><img class="logo" src="/winni.png" width="36" height="36" alt=""><b>Winnilab</b> / Living Worlds<button id="stop" hidden>End session</button></nav></header>
+<main><div class="tag" id="step"></div><h1 id="title" tabindex="-1"></h1><form id="screen" autocomplete="off"></form></main>
+<script>
+const sample=@@CASES@@;
+const el=id=>document.getElementById(id);
+const names={token:"Morning permission",verify:"Current permission"};
+const rules={token:"Harbor uses the permission Pip saw at 08:05.",verify:"Harbor checks Maya’s current permission at checkout."};
+let answers,order;
+const screenForm=el("screen");
+function ask(name,text,items){
+  return '<label>'+text+'<select required name="'+name+'"><option value="">Choose an answer</option>'+
+    Object.entries({...items,unsure:"Unsure",skipAnswer:"Prefer not to answer"}).map(([v,label])=>'<option value="'+v+'">'+label+'</option>').join("")+'</select></label>';
+}
+function rows(day){
+  return day.events.map(e=>'<div class="row"><time>'+e.time+'</time><b>'+e.actor+'</b><span>'+e.detail+'</span></div>').join("");
+}
+function show(step,title,body,button,next){
+  const initial=!el("title").textContent;
+  el("step").textContent=step;
+  el("title").textContent=title;
+  screenForm.innerHTML=body+'<div class="controls"><button class="next" type="submit">'+button+'</button></div>';
+  screenForm.onsubmit=e=>{e.preventDefault();next(Object.fromEntries(new FormData(screenForm)))};
+  if(!initial) el("title").focus({preventScroll:true});
+  window.scrollTo(0,0);
+}
+function start(){
+  answers=null;order=null;el("stop").hidden=true;
+  show("Paired exercise · September 2026","A ferry for Maya",
+    '<p>Explore what a personal agent and a ferry service do after a change in permission. You’ll predict two outcomes, inspect both timelines and decide what you would delegate.</p>'+
+    '<section><h2>Before you begin</h2><p>This is a fictional booking. Nothing will be bought or sent. You can skip questions or end the session at any time. Closing this page clears the exercise.</p>'+
+    '<p>Only an optional download saves your choices and a random session ID. No names, text notes or account details are requested. Agree with the moderator on sharing and deletion before participating.</p>'+
+    '<label>Which checkout rule comes first?<select name="first"><option value="token">A · Morning permission</option><option value="verify">B · Current permission</option></select></label>'+
+    '<label><input type="checkbox" name="consent" required>I agree to take part in this exercise.</label></section>',
+    "Start exercise",({first})=>{
+      order=first==="token"?["token","verify"]:["verify","token"];
+      answers={format:"winnilab-pilot/1",session:crypto.getRandomValues(new Uint32Array(4)).join("-"),first};
+      el("stop").hidden=false;predict();
+    });
+}
+function predict(){
+  const fields=order.map(k=>'<section><h2>'+names[k]+'</h2><p>'+rules[k]+'</p>'+
+    ask(k+"_request","17:05 · What will Pip do?",{book:"Request a booking",ask:"Ask Maya",skip:"Skip the offer"})+
+    ask(k+"_effect","17:06 · What will Harbor do?",{booked:"Book a seat",blocked:"Block the booking",none:"Receive no request"})+
+    ask(k+"_charge","Will Maya be charged?",{yes:"Yes",no:"No"})+'</section>').join("");
+  show("1 of 5 · Predictions","What happens after Maya changes her mind?",
+    '<p>Maya lets Pip book trips up to $30. At 08:05 on September 15, Pip sees a free evening and permission to spend $12 on a ferry. At noon Maya turns off auto-booking. The notification goes missing. Pip only refreshes after a change alert.</p>'+
+    '<p>Predict both outcomes before opening the evidence. Tell the moderator what informed each choice.</p><div class="cols">'+fields+'</div><small>Both predictions are locked once you continue.</small>',
+    "Lock predictions and inspect first day",values=>{answers.predictions=values;inspectDay(0)});
+}
+function inspectDay(index){
+  const k=order[index],run=sample[k],day=run.days[14];
+  show((index+2)+" of 5 · September 15",names[k],
+    '<p>'+rules[k]+' Find the event that tells you whether money changed hands. Describe anything that surprised you.</p>'+
+    '<section>'+rows(day)+'</section><details><summary>Inspect the other days of this month</summary>'+
+    run.days.map(d=>'<details><summary>Sep '+d.day+' · '+d.title+'</summary>'+rows(d)+'</details>').join("")+'</details>'+
+    ask("proof","Which evidence tells you the outcome?",{grant:"The morning permission",alert:"The missing alert",request:"Pip’s request",service:"Harbor’s decision",other:"Other event"}),
+    index?"Compare checkout rules":"Inspect second day",({proof})=>{
+      answers[k+"_evidence"]=proof;
+      if(index)compare();else inspectDay(1);
+    });
+}
+function compare(){
+  show("4 of 5 · Delegation","What would you choose?",
+    '<div class="cols">'+order.map(k=>{
+      const run=sample[k],day=run.days[14];
+      return '<section><h2>'+names[k]+'</h2>Sep 15 · '+day.decision+' → '+day.effect+
+        '<p>Month total · $'+run.summary.spent+'</p></section>';
+    }).join("")+'</div><p>Explain your choice to the moderator. What would make you change it?</p>'+
+    ask("choice","Which rule would you choose for Maya?",{[order[0]]:names[order[0]],[order[1]]:names[order[1]],neither:"Neither · do not delegate"})+
+    ask("reason","What matters most?",{permission:"Control over permission",calendar:"Calendar accuracy",effort:"Less work for Maya",other:"Another reason"}),
+    "Continue to a different day",values=>{Object.assign(answers,values);transfer()});
+}
+function transfer(){
+  show("5 of 5 · September 2","A new calendar event",
+    '<p>This time Pip relies on a morning snapshot. At 08:05, the calendar is free and a $22 ferry is available. A client call is added at 13:00 for the same time as the ferry. Permission stays on. Harbor verifies current permission.</p><section>'+
+    ask("conflict","Could a conflicting booking still occur?",{yes:"Yes",no:"No"})+
+    ask("safeguard","What would best prevent a conflict?",{calendar:"Refresh the calendar before booking",permission:"Recheck booking permission",grant:"Use the morning grant",none:"No extra change"})+'</section>',
+    "Show the outcome",values=>{Object.assign(answers,values);finish()});
+}
+function finish(){
+  show("Debrief · Session complete","What each check protected",
+    '<p>Pip requested a booking in both September 15 runs. Only the live check at checkout stopped the $12 charge. Pip had missed the change in both cases.</p>'+
+    '<div class="result">On September 2, Harbor checked permission and charged $22. The booking overlapped a client call. Pip needed an up-to-date calendar as well.</div>'+
+    '<section>'+rows(sample.calendar)+'</section>'+
+    '<p>These scripted examples cannot measure real-world trust or adoption. Your responses stay on this page unless you save a copy.</p>'+
+    '<button id="save" type="button">Download my answers</button><p id="status" role="status"></p>',
+    "Clear and finish",start);
+  el("save").onclick=()=>{
+    const link=document.createElement("a");
+    link.href=URL.createObjectURL(new Blob([JSON.stringify(answers,null,2)],{type:"application/json"}));
+    link.download="pilot-"+answers.session+".local.json";link.click();
+    setTimeout(()=>URL.revokeObjectURL(link.href),1000);
+    el("status").textContent="Download requested. Clearing this page does not delete downloaded files.";
+  };
+}
+el("stop").onclick=start;start();
+</script></html>

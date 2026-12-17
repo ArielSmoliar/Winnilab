@@ -1,0 +1,124 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Winnilab · Experiment Studio</title>
+<link rel="icon" type="image/png" href="/winni.png">
+<link rel="stylesheet" href="/studio.css">
+</head>
+<body>
+<header>
+  <img class="logo" src="/winni.png" width="36" height="36" alt="">
+  <strong>Winnilab</strong><span class="sep">/</span><b>Experiment Studio</b>
+  <span id="mode"></span>
+</header>
+<div class="workspace">
+  <aside>
+    <form id="builder">
+      <div class="line">
+        <svg class="icon" viewBox="0 0 20 20" aria-hidden="true"><path d="M2 5h5m4 0h7M2 10h10m4 0h2M2 15h2m4 0h10"/>
+          <circle cx="9" cy="5" r="2"/><circle cx="14" cy="10" r="2"/><circle cx="6" cy="15" r="2"/></svg>
+        <h2>Sweep setup</h2>
+        <button type="button" class="text push" id="reset">Reset</button>
+      </div>
+      <fieldset id="services"><legend>Workloads</legend></fieldset>
+      <fieldset id="faults"><legend>Faults</legend></fieldset>
+      <fieldset id="delays" class="numbers"><legend>Retry delay <small>ms</small></legend></fieldset>
+      <fieldset id="ttls" class="numbers"><legend>Key lifetime <small>ms</small></legend></fieldset>
+      <div class="submit">
+        <p id="estimate"></p>
+        <button class="primary" id="run">
+          <svg class="icon" viewBox="0 0 20 20" aria-hidden="true"><path fill="currentColor" d="M5 3v14l11-7z"/></svg>Run sweep
+        </button>
+      </div>
+      <details>
+        <summary>Simulation rules</summary>
+        <p>Request one of two ferry seats or the last workshop place. A pass requires one holding and its matching receipt.</p>
+        <p>Each trip takes 10 ms each way. After a 100 ms timeout the agent waits the retry delay. A late first request arrives at 370 ms.</p>
+        <p>The service forgets a key once its age reaches its lifetime. The reservation stays in the ledger.</p>
+      </details>
+    </form>
+  </aside>
+  <main>
+    <div class="intro line">
+      <div><h1>Reservation recovery</h1><p id="subtitle"></p></div>
+      <div class="actions line">
+        <button id="find" disabled>
+          <svg class="icon" viewBox="0 0 20 20" aria-hidden="true"><circle cx="8.5" cy="8.5" r="5.7"/><path d="m13 13 5 5"/></svg>
+          Find failure
+        </button>
+        <button id="open" title="Compare a local regression file against the full grid">
+          <svg class="icon" viewBox="0 0 20 20" aria-hidden="true"><path d="M10 13V3m-4 4 4-4 4 4M3 13v4h14v-4"/></svg>Open case
+        </button>
+        <input type="file" id="file" accept=".json,application/json" hidden>
+        <button id="export" disabled>
+          <svg class="icon" viewBox="0 0 20 20" aria-hidden="true"><path d="M10 2v11m-4-4 4 4 4-4M3 13v4h14v-4"/></svg>
+          Export regression
+        </button>
+      </div>
+    </div>
+    <div id="import-note" class="notice" role="status" hidden></div>
+    <div id="dirty" class="notice" role="status" hidden></div>
+    <div id="error" class="notice" role="alert" hidden>
+      <p id="error-message"></p><button id="retry">Retry</button>
+    </div>
+    <div id="results" hidden>
+      <section aria-label="Architecture comparison">
+        <div class="architecture labels">
+          <span>Architecture</span><span>Pass rate</span><span>Passed</span><span>Calls / run</span><span>Mean time</span>
+        </div>
+        <div id="comparison"></div>
+        <p id="tradeoff"></p>
+      </section>
+      <section id="minimum" class="notice" hidden aria-live="polite">
+        <div class="line"><h2 id="finding"></h2>
+          <button id="close" aria-label="Close finding" class="push text">×</button>
+        </div>
+        <div class="line" id="variants">
+          <button id="original"></button><span aria-hidden="true">→</span><button id="reduced"></button>
+        </div>
+        <p id="scope"></p>
+      </section>
+      <div class="layout">
+        <section class="map">
+          <div class="line"><h2>Recovery map</h2><small class="push" id="slice-count"></small></div>
+          <div class="filters">
+            <label>Architecture<select id="policy"></select></label>
+            <label>Workload<select id="service"></select></label>
+            <label>Fault<select id="fault"></select></label>
+          </div>
+          <div class="chart">
+            <div class="axis-y">Key lifetime (ms)</div>
+            <table id="matrix" aria-label="Outcome by retry delay and key lifetime"></table>
+          </div>
+          <div class="axis-x">Retry delay (ms)</div>
+          <p id="map-note"></p>
+          <div class="counterpart">
+            <h3>Same conditions</h3>
+            <div id="peers"></div>
+          </div>
+        </section>
+        <section id="selected" aria-label="Selected run">
+          <div class="line"><h2>Selected run</h2><b id="status"></b>
+            <small class="push" id="cost"></small>
+          </div>
+          <p id="coordinates"></p>
+          <p id="reason"></p>
+          <div id="ledger"></div>
+          <div class="line receipt">Agent receipt<code id="receipt" class="push"></code></div>
+          <div class="line"><h3>Event trace</h3><small id="count"></small><small class="push keys">↑ ↓ Step</small></div>
+          <div id="events" role="group" aria-label="Ordered events"></div>
+          <div id="inspector" aria-live="polite">
+            <div class="line"><code id="operation"></code><small id="actor" class="push"></small></div>
+            <p id="detail"></p>
+          </div>
+        </section>
+      </div>
+      <footer>Replay the exported run with <code>winnilab-studio replay regression.json</code></footer>
+    </div>
+  </main>
+</div>
+<script src="/studio.js"></script>
+</body>
+</html>

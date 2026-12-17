@@ -1,0 +1,127 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Winnilab · Incident to Regression</title>
+<link rel="icon" type="image/png" href="/winni.png">
+<link rel="stylesheet" href="/style.css">
+</head>
+<body>
+<svg class="symbols" aria-hidden="true" width="0" height="0">
+  <symbol id="send" viewBox="0 0 20 20"><path d="M2 3l16 7-16 7 3-7zM5 10h8"/></symbol>
+  <symbol id="commit" viewBox="0 0 20 20"><path d="M4 2h12v16l-3-2-3 2-3-2-3 2zM7 7h6m-6 4h4"/></symbol>
+  <symbol id="timeout" viewBox="0 0 20 20"><circle cx="10" cy="10" r="7.5"/><path d="M10 5v5l3 2"/></symbol>
+  <symbol id="return" viewBox="0 0 20 20"><path d="M16 4v6H3m5-5-5 5 5 5"/></symbol>
+  <symbol id="wait" viewBox="0 0 20 20"><path d="M4 2h12M4 18h12M6 2v5l8 6v5M6 18v-5l8-6V2"/></symbol>
+  <symbol id="lookup" viewBox="0 0 20 20"><circle cx="8" cy="8" r="5.5"/><path d="m12 12 5 5"/></symbol>
+  <symbol id="reuse" viewBox="0 0 20 20"><path d="M3 10a7 7 0 1 1 2 5M3 4v6h6"/></symbol>
+  <symbol id="loss" viewBox="0 0 20 20"><circle cx="10" cy="10" r="7.5"/><path d="m7 7 6 6m0-6-6 6"/></symbol>
+  <symbol id="load" viewBox="0 0 20 20"><path d="M10 13V3m-4 4 4-4 4 4M3 13v4h14v-4"/></symbol>
+  <symbol id="save" viewBox="0 0 20 20"><path d="M10 2v11m-4-4 4 4 4-4M3 13v4h14v-4"/></symbol>
+  <symbol id="settings" viewBox="0 0 20 20"><path d="M2 5h5m4 0h7M2 10h10m4 0h2M2 15h2m4 0h10"/>
+    <circle cx="9" cy="5" r="2"/><circle cx="14" cy="10" r="2"/><circle cx="6" cy="15" r="2"/>
+  </symbol>
+</svg>
+<header>
+  <img class="logo" src="/winni.png" width="36" height="36" alt="">
+  <strong>Winnilab</strong><span class="slash">/</span><b>Incident to Regression</b>
+  <span id="mode">Offline · Saved Python runs · Synthetic data</span>
+  <button id="open"><svg aria-hidden="true"><use href="#load"/></svg>Open JSON</button>
+  <input type="file" id="file" accept=".json,application/json" hidden>
+</header>
+<div class="workspace">
+  <aside>
+    <div class="line"><svg aria-hidden="true"><use href="#settings"/></svg>
+      <h2>Incident setup</h2><button id="reset" class="push">Reset</button></div>
+    <div class="inputs">
+      <label>First request
+        <select id="fault">
+          <option value="late">Late delivery</option>
+          <option value="lost">Lost reply</option>
+          <option value="dropped">Dropped request</option>
+          <option value="none">No fault</option>
+        </select>
+      </label>
+      <label>Arrival time<select id="arrival"></select></label>
+      <label>Key lifetime
+        <select id="ttl"><option value="150">150 ms</option><option value="300">300 ms</option></select>
+      </label>
+    </div>
+    <p id="setup-note"></p>
+    <section class="examples">
+      <h3>Try a boundary</h3>
+      <button id="expiry" data-arrival="370" data-ttl="150">Same key expires<small>Shared · 370 ms arrival</small></button>
+      <button id="longer" data-arrival="370" data-ttl="300">Longer key lifetime<small>Shared · 300 ms lifetime</small></button>
+      <button id="beyond" data-arrival="560" data-ttl="150">Beyond the deadline<small>Reconcile · 560 ms arrival</small></button>
+    </section>
+    <section class="rule">
+      <h3>Pass condition</h3>
+      <p>Once all requests settle, the ledger must show one refund for the requested amount and the caller must return the receipt it received from the service.</p>
+    </section>
+  </aside>
+  <main>
+    <div class="intro line">
+      <div>
+        <div class="line"><h1>Refund replay</h1><code id="request-id"></code></div>
+        <p id="terms"></p>
+      </div>
+      <div class="actions line">
+        <label for="handler">Inspect and export</label>
+        <select id="handler" aria-label="Inspect and export a run">
+          <option value="original">Original</option>
+          <option value="shared">Shared</option>
+          <option value="reconcile">Reconcile</option>
+        </select>
+        <button class="primary" id="export"><svg aria-hidden="true"><use href="#save"/></svg>Export JSON</button>
+      </div>
+    </div>
+    <p id="import-note" hidden role="status"></p>
+    <section class="strategies" aria-label="Select a handler to inspect">
+      <button id="original">
+        <span class="line"><strong>Original</strong><b id="original-status"></b></span>
+        <span>Retry with a new key</span><span class="metric"></span>
+      </button>
+      <button id="shared">
+        <span class="line"><strong>Shared</strong><b id="shared-status"></b></span>
+        <span>Retry with the same key</span><span class="metric"></span>
+      </button>
+      <button id="reconcile">
+        <span class="line"><strong>Reconcile</strong><b id="reconcile-status"></b></span>
+        <span>Wait, check the ledger, then retry if absent</span><span class="metric"></span>
+      </button>
+    </section>
+    <section class="timeline">
+      <div class="line heading"><h2>Event timeline</h2><span id="pair"></span>
+        <small class="push">Virtual time · Gaps condensed</small>
+      </div>
+      <div id="events" role="group" aria-label="Event comparison"></div>
+      <div id="finding" aria-live="polite"></div>
+    </section>
+    <div class="bottom">
+      <section class="inspector">
+        <div class="line"><h2>Event inspector</h2><button id="prev" class="push" aria-label="Previous event">←</button>
+          <button id="next" aria-label="Next event">→</button>
+        </div>
+        <div id="inspector" aria-live="polite">
+          <small id="location"></small>
+          <h3 id="operation"></h3>
+          <p id="detail"></p>
+          <div class="line">Key<code id="key" class="push"></code></div>
+          <div class="line">Receipt<code id="receipt" class="push"></code></div>
+        </div>
+      </section>
+      <section class="ledger">
+        <div class="line"><h2>Final ledger</h2><small class="push">After all requests settle</small></div>
+        <div class="books"><div id="original-ledger"></div><div id="candidate-ledger"></div></div>
+      </section>
+    </div>
+    <footer>
+      <div>Replay the exported run <code>python -m regression replay regression.json</code></div>
+      <div>Check the candidate <code id="command"></code></div>
+    </footer>
+  </main>
+</div>
+<script src="/app.js"></script>
+</body>
+</html>

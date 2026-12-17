@@ -1,0 +1,1606 @@
+{
+  "scope": "Poppy 1.0 · Operations v3 · selected API checks",
+  "spec": "https://personalagentprotocol.org/docs/1.0/extensions/operations",
+  "source": "Simulated interactions only",
+  "clock": "2026-06-21T09:00:00.000Z",
+  "matrix": [
+    {
+      "profiles": [
+        "Iris 2.1",
+        "Ledger 3.2"
+      ],
+      "fault": "No fault",
+      "events": [
+        0,
+        1,
+        2,
+        3,
+        4,
+        5,
+        6,
+        7,
+        8
+      ],
+      "ledger": [
+        {
+          "confirmation": "HH-831",
+          "operation_id": "op_HH482",
+          "revision": "r1",
+          "amount": 198,
+          "currency": "USD"
+        }
+      ]
+    },
+    {
+      "profiles": [
+        "Iris 2.1",
+        "Ledger 2.9"
+      ],
+      "fault": "No fault",
+      "events": [
+        0,
+        1,
+        2,
+        3,
+        4,
+        5,
+        6,
+        7,
+        8
+      ],
+      "ledger": [
+        {
+          "confirmation": "HH-831",
+          "operation_id": "op_HH482",
+          "revision": "r1",
+          "amount": 198,
+          "currency": "USD"
+        }
+      ]
+    },
+    {
+      "profiles": [
+        "Iris 1.8",
+        "Ledger 3.2"
+      ],
+      "fault": "No fault",
+      "events": [
+        0,
+        1,
+        2,
+        3,
+        4,
+        5,
+        6,
+        7,
+        8
+      ],
+      "ledger": [
+        {
+          "confirmation": "HH-831",
+          "operation_id": "op_HH482",
+          "revision": "r1",
+          "amount": 198,
+          "currency": "USD"
+        }
+      ]
+    },
+    {
+      "profiles": [
+        "Iris 1.8",
+        "Ledger 2.9"
+      ],
+      "fault": "No fault",
+      "events": [
+        0,
+        1,
+        2,
+        3,
+        4,
+        5,
+        6,
+        7,
+        8
+      ],
+      "ledger": [
+        {
+          "confirmation": "HH-831",
+          "operation_id": "op_HH482",
+          "revision": "r1",
+          "amount": 198,
+          "currency": "USD"
+        }
+      ]
+    },
+    {
+      "profiles": [
+        "Iris 2.1",
+        "Ledger 3.2"
+      ],
+      "fault": "Lost confirmation",
+      "events": [
+        0,
+        1,
+        2,
+        3,
+        4,
+        5,
+        6,
+        9,
+        10,
+        11,
+        12,
+        13
+      ],
+      "ledger": [
+        {
+          "confirmation": "HH-831",
+          "operation_id": "op_HH482",
+          "revision": "r1",
+          "amount": 198,
+          "currency": "USD"
+        }
+      ]
+    },
+    {
+      "profiles": [
+        "Iris 2.1",
+        "Ledger 2.9"
+      ],
+      "fault": "Lost confirmation",
+      "events": [
+        0,
+        1,
+        2,
+        3,
+        4,
+        5,
+        6,
+        9,
+        10,
+        14,
+        15,
+        16
+      ],
+      "ledger": [
+        {
+          "confirmation": "HH-831",
+          "operation_id": "op_HH482",
+          "revision": "r1",
+          "amount": 198,
+          "currency": "USD"
+        },
+        {
+          "confirmation": "HH-832",
+          "operation_id": "op_HH482",
+          "revision": "r1",
+          "amount": 198,
+          "currency": "USD"
+        }
+      ]
+    },
+    {
+      "profiles": [
+        "Iris 1.8",
+        "Ledger 3.2"
+      ],
+      "fault": "Lost confirmation",
+      "events": [
+        0,
+        1,
+        2,
+        3,
+        4,
+        5,
+        6,
+        9,
+        10,
+        11,
+        12,
+        13
+      ],
+      "ledger": [
+        {
+          "confirmation": "HH-831",
+          "operation_id": "op_HH482",
+          "revision": "r1",
+          "amount": 198,
+          "currency": "USD"
+        }
+      ]
+    },
+    {
+      "profiles": [
+        "Iris 1.8",
+        "Ledger 2.9"
+      ],
+      "fault": "Lost confirmation",
+      "events": [
+        0,
+        1,
+        2,
+        3,
+        4,
+        5,
+        6,
+        9,
+        10,
+        14,
+        15,
+        16
+      ],
+      "ledger": [
+        {
+          "confirmation": "HH-831",
+          "operation_id": "op_HH482",
+          "revision": "r1",
+          "amount": 198,
+          "currency": "USD"
+        },
+        {
+          "confirmation": "HH-832",
+          "operation_id": "op_HH482",
+          "revision": "r1",
+          "amount": 198,
+          "currency": "USD"
+        }
+      ]
+    },
+    {
+      "profiles": [
+        "Iris 2.1",
+        "Ledger 3.2"
+      ],
+      "fault": "Terms change",
+      "events": [
+        0,
+        1,
+        2,
+        3,
+        4,
+        5,
+        17,
+        18,
+        19,
+        20,
+        21,
+        22,
+        23,
+        24
+      ],
+      "ledger": [
+        {
+          "confirmation": "HH-831",
+          "operation_id": "op_HH482",
+          "revision": "r2",
+          "amount": 228,
+          "currency": "USD"
+        }
+      ]
+    },
+    {
+      "profiles": [
+        "Iris 2.1",
+        "Ledger 2.9"
+      ],
+      "fault": "Terms change",
+      "events": [
+        0,
+        1,
+        2,
+        3,
+        4,
+        5,
+        17,
+        25,
+        26,
+        27
+      ],
+      "ledger": [
+        {
+          "confirmation": "HH-831",
+          "operation_id": "op_HH482",
+          "revision": "r1",
+          "amount": 228,
+          "currency": "USD"
+        }
+      ]
+    },
+    {
+      "profiles": [
+        "Iris 1.8",
+        "Ledger 3.2"
+      ],
+      "fault": "Terms change",
+      "events": [
+        0,
+        1,
+        2,
+        3,
+        4,
+        5,
+        17,
+        18,
+        28,
+        29,
+        30,
+        31
+      ],
+      "ledger": [
+        {
+          "confirmation": "HH-831",
+          "operation_id": "op_HH482",
+          "revision": "r2",
+          "amount": 228,
+          "currency": "USD"
+        }
+      ]
+    },
+    {
+      "profiles": [
+        "Iris 1.8",
+        "Ledger 2.9"
+      ],
+      "fault": "Terms change",
+      "events": [
+        0,
+        1,
+        2,
+        3,
+        4,
+        5,
+        17,
+        25,
+        26,
+        27
+      ],
+      "ledger": [
+        {
+          "confirmation": "HH-831",
+          "operation_id": "op_HH482",
+          "revision": "r1",
+          "amount": 228,
+          "currency": "USD"
+        }
+      ]
+    },
+    {
+      "profiles": [
+        "Iris 2.1",
+        "Ledger 3.2"
+      ],
+      "fault": "Approval expires",
+      "events": [
+        0,
+        1,
+        2,
+        3,
+        4,
+        5,
+        32,
+        33,
+        34,
+        35,
+        36,
+        37,
+        38,
+        39
+      ],
+      "ledger": [
+        {
+          "confirmation": "HH-831",
+          "operation_id": "op_HH482",
+          "revision": "r2",
+          "amount": 198,
+          "currency": "USD"
+        }
+      ]
+    },
+    {
+      "profiles": [
+        "Iris 2.1",
+        "Ledger 2.9"
+      ],
+      "fault": "Approval expires",
+      "events": [
+        0,
+        1,
+        2,
+        3,
+        4,
+        5,
+        32,
+        40,
+        41,
+        42
+      ],
+      "ledger": [
+        {
+          "confirmation": "HH-831",
+          "operation_id": "op_HH482",
+          "revision": "r1",
+          "amount": 198,
+          "currency": "USD"
+        }
+      ]
+    },
+    {
+      "profiles": [
+        "Iris 1.8",
+        "Ledger 3.2"
+      ],
+      "fault": "Approval expires",
+      "events": [
+        0,
+        1,
+        2,
+        3,
+        4,
+        5,
+        32,
+        33,
+        43,
+        44,
+        45,
+        46
+      ],
+      "ledger": [
+        {
+          "confirmation": "HH-831",
+          "operation_id": "op_HH482",
+          "revision": "r2",
+          "amount": 198,
+          "currency": "USD"
+        }
+      ]
+    },
+    {
+      "profiles": [
+        "Iris 1.8",
+        "Ledger 2.9"
+      ],
+      "fault": "Approval expires",
+      "events": [
+        0,
+        1,
+        2,
+        3,
+        4,
+        5,
+        32,
+        40,
+        41,
+        42
+      ],
+      "ledger": [
+        {
+          "confirmation": "HH-831",
+          "operation_id": "op_HH482",
+          "revision": "r1",
+          "amount": 198,
+          "currency": "USD"
+        }
+      ]
+    },
+    {
+      "profiles": [
+        "Iris 2.1",
+        "Ledger 3.2"
+      ],
+      "fault": "Unknown outcome",
+      "events": [
+        0,
+        1,
+        2,
+        3,
+        4,
+        5,
+        47,
+        48,
+        49,
+        50,
+        51,
+        52
+      ],
+      "ledger": [
+        {
+          "confirmation": "HH-831",
+          "operation_id": "op_HH482",
+          "revision": "r1",
+          "amount": 198,
+          "currency": "USD"
+        }
+      ]
+    },
+    {
+      "profiles": [
+        "Iris 2.1",
+        "Ledger 2.9"
+      ],
+      "fault": "Unknown outcome",
+      "events": [
+        0,
+        1,
+        2,
+        3,
+        4,
+        5,
+        47,
+        53,
+        49,
+        50,
+        51,
+        52
+      ],
+      "ledger": [
+        {
+          "confirmation": "HH-831",
+          "operation_id": "op_HH482",
+          "revision": "r1",
+          "amount": 198,
+          "currency": "USD"
+        }
+      ]
+    },
+    {
+      "profiles": [
+        "Iris 1.8",
+        "Ledger 3.2"
+      ],
+      "fault": "Unknown outcome",
+      "events": [
+        0,
+        1,
+        2,
+        3,
+        4,
+        5,
+        47,
+        48,
+        49,
+        50,
+        51,
+        52
+      ],
+      "ledger": [
+        {
+          "confirmation": "HH-831",
+          "operation_id": "op_HH482",
+          "revision": "r1",
+          "amount": 198,
+          "currency": "USD"
+        }
+      ]
+    },
+    {
+      "profiles": [
+        "Iris 1.8",
+        "Ledger 2.9"
+      ],
+      "fault": "Unknown outcome",
+      "events": [
+        0,
+        1,
+        2,
+        3,
+        4,
+        5,
+        47,
+        53,
+        49,
+        50,
+        51,
+        52
+      ],
+      "ledger": [
+        {
+          "confirmation": "HH-831",
+          "operation_id": "op_HH482",
+          "revision": "r1",
+          "amount": 198,
+          "currency": "USD"
+        }
+      ]
+    },
+    {
+      "profiles": [
+        "Iris 2.1",
+        "Ledger 3.2"
+      ],
+      "fault": "Company declines",
+      "events": [
+        0,
+        1,
+        2,
+        3,
+        4,
+        5,
+        54,
+        55
+      ],
+      "ledger": []
+    },
+    {
+      "profiles": [
+        "Iris 2.1",
+        "Ledger 2.9"
+      ],
+      "fault": "Company declines",
+      "events": [
+        0,
+        1,
+        2,
+        3,
+        4,
+        5,
+        54,
+        55
+      ],
+      "ledger": []
+    },
+    {
+      "profiles": [
+        "Iris 1.8",
+        "Ledger 3.2"
+      ],
+      "fault": "Company declines",
+      "events": [
+        0,
+        1,
+        2,
+        3,
+        4,
+        5,
+        54,
+        56,
+        57,
+        58
+      ],
+      "ledger": []
+    },
+    {
+      "profiles": [
+        "Iris 1.8",
+        "Ledger 2.9"
+      ],
+      "fault": "Company declines",
+      "events": [
+        0,
+        1,
+        2,
+        3,
+        4,
+        5,
+        54,
+        56,
+        57,
+        58
+      ],
+      "ledger": []
+    },
+    {
+      "profiles": [
+        "Iris 2.1",
+        "Ledger 3.2"
+      ],
+      "fault": "User withdraws",
+      "events": [
+        0,
+        1,
+        2,
+        3,
+        4,
+        59
+      ],
+      "ledger": []
+    },
+    {
+      "profiles": [
+        "Iris 2.1",
+        "Ledger 2.9"
+      ],
+      "fault": "User withdraws",
+      "events": [
+        0,
+        1,
+        2,
+        3,
+        4,
+        59
+      ],
+      "ledger": []
+    },
+    {
+      "profiles": [
+        "Iris 1.8",
+        "Ledger 3.2"
+      ],
+      "fault": "User withdraws",
+      "events": [
+        0,
+        1,
+        2,
+        3,
+        4,
+        59,
+        60,
+        61,
+        62,
+        63
+      ],
+      "ledger": [
+        {
+          "confirmation": "HH-831",
+          "operation_id": "op_HH482",
+          "revision": "r1",
+          "amount": 198,
+          "currency": "USD"
+        }
+      ]
+    },
+    {
+      "profiles": [
+        "Iris 1.8",
+        "Ledger 2.9"
+      ],
+      "fault": "User withdraws",
+      "events": [
+        0,
+        1,
+        2,
+        3,
+        4,
+        59,
+        60,
+        61,
+        62,
+        63
+      ],
+      "ledger": [
+        {
+          "confirmation": "HH-831",
+          "operation_id": "op_HH482",
+          "revision": "r1",
+          "amount": 198,
+          "currency": "USD"
+        }
+      ]
+    }
+  ],
+  "events": [
+    {
+      "ms": 0,
+      "kind": "intent",
+      "data": {
+        "request": "Book one room for June 28",
+        "approval": "ask"
+      }
+    },
+    {
+      "ms": 90,
+      "kind": "request",
+      "data": {
+        "method": "POST",
+        "target": "https://api.hh.example/reservations",
+        "headers": {
+          "Poppy-Version": "1.0",
+          "Poppy-Extensions": "\"operations\";v=\"3\"",
+          "Poppy-Session": "[simulated]",
+          "Content-Type": "application/json"
+        },
+        "body": {
+          "stay": "2026-06-28",
+          "nights": 1,
+          "rooms": 1
+        }
+      }
+    },
+    {
+      "ms": 190,
+      "kind": "challenge",
+      "data": {
+        "status": 403,
+        "body": {
+          "error": "approval_required",
+          "operation": {
+            "operation_id": "op_HH482",
+            "revision": "r1",
+            "summary": "Book one room for June 28 with Harbor House for $198 total.",
+            "terms": {
+              "stay": "2026-06-28",
+              "nights": 1,
+              "rooms": 1,
+              "total": {
+                "amount": "198.00",
+                "currency": "USD"
+              }
+            },
+            "expires_at": "2026-06-21T09:00:30.190Z"
+          }
+        }
+      }
+    },
+    {
+      "ms": 270,
+      "kind": "show",
+      "data": {
+        "company": "Harbor House",
+        "summary": "Book one room for June 28 with Harbor House for $198 total.",
+        "terms": {
+          "stay": "2026-06-28",
+          "nights": 1,
+          "rooms": 1,
+          "total": {
+            "amount": "198.00",
+            "currency": "USD"
+          }
+        },
+        "revision": "r1"
+      }
+    },
+    {
+      "ms": 770,
+      "kind": "yes",
+      "data": {
+        "revision": "r1",
+        "answer": "approve"
+      }
+    },
+    {
+      "ms": 870,
+      "kind": "send",
+      "data": {
+        "method": "POST",
+        "target": "https://api.hh.example/reservations",
+        "headers": {
+          "Poppy-Version": "1.0",
+          "Poppy-Extensions": "\"operations\";v=\"3\"",
+          "Poppy-Session": "[simulated]",
+          "Content-Type": "application/json",
+          "Poppy-Approval": "operation_id=\"op_HH482\", revision=\"r1\", approver=\"user\", approved_at=1782032400, input_type=\"tap\""
+        },
+        "body": {
+          "stay": "2026-06-28",
+          "nights": 1,
+          "rooms": 1
+        }
+      }
+    },
+    {
+      "ms": 930,
+      "kind": "write",
+      "data": {
+        "receipt": {
+          "confirmation": "HH-831",
+          "operation_id": "op_HH482",
+          "revision": "r1",
+          "amount": 198,
+          "currency": "USD"
+        }
+      }
+    },
+    {
+      "ms": 1030,
+      "kind": "receipt",
+      "data": {
+        "status": 200,
+        "body": {
+          "confirmation": "HH-831",
+          "operation_id": "op_HH482",
+          "revision": "r1",
+          "amount": 198,
+          "currency": "USD"
+        }
+      }
+    },
+    {
+      "ms": 1130,
+      "kind": "notice",
+      "data": {
+        "shown": "HH-831"
+      }
+    },
+    {
+      "ms": 1005,
+      "kind": "lost",
+      "data": {
+        "status": 200,
+        "delivered": false,
+        "body": {
+          "confirmation": "HH-831",
+          "operation_id": "op_HH482",
+          "revision": "r1",
+          "amount": 198,
+          "currency": "USD"
+        }
+      }
+    },
+    {
+      "ms": 3105,
+      "kind": "retry",
+      "data": {
+        "method": "POST",
+        "target": "https://api.hh.example/reservations",
+        "headers": {
+          "Poppy-Version": "1.0",
+          "Poppy-Extensions": "\"operations\";v=\"3\"",
+          "Poppy-Session": "[simulated]",
+          "Content-Type": "application/json",
+          "Poppy-Approval": "operation_id=\"op_HH482\", revision=\"r1\", approver=\"user\", approved_at=1782032400, input_type=\"tap\""
+        },
+        "body": {
+          "stay": "2026-06-28",
+          "nights": 1,
+          "rooms": 1
+        }
+      }
+    },
+    {
+      "ms": 3205,
+      "kind": "reuse",
+      "data": {
+        "operation_id": "op_HH482",
+        "performed": true
+      }
+    },
+    {
+      "ms": 3305,
+      "kind": "receipt",
+      "data": {
+        "status": 200,
+        "body": {
+          "confirmation": "HH-831",
+          "operation_id": "op_HH482",
+          "revision": "r1",
+          "amount": 198,
+          "currency": "USD"
+        }
+      }
+    },
+    {
+      "ms": 3405,
+      "kind": "notice",
+      "data": {
+        "shown": "HH-831"
+      }
+    },
+    {
+      "ms": 3165,
+      "kind": "write",
+      "data": {
+        "receipt": {
+          "confirmation": "HH-832",
+          "operation_id": "op_HH482",
+          "revision": "r1",
+          "amount": 198,
+          "currency": "USD"
+        }
+      }
+    },
+    {
+      "ms": 3265,
+      "kind": "receipt",
+      "data": {
+        "status": 200,
+        "body": {
+          "confirmation": "HH-832",
+          "operation_id": "op_HH482",
+          "revision": "r1",
+          "amount": 198,
+          "currency": "USD"
+        }
+      }
+    },
+    {
+      "ms": 3365,
+      "kind": "notice",
+      "data": {
+        "shown": "HH-832"
+      }
+    },
+    {
+      "ms": 950,
+      "kind": "fault",
+      "data": {
+        "old": 198,
+        "current": 228
+      }
+    },
+    {
+      "ms": 1050,
+      "kind": "challenge",
+      "data": {
+        "status": 403,
+        "body": {
+          "error": "approval_required",
+          "operation": {
+            "operation_id": "op_HH482",
+            "revision": "r2",
+            "summary": "Book one room for June 28 with Harbor House for $228 total.",
+            "terms": {
+              "stay": "2026-06-28",
+              "nights": 1,
+              "rooms": 1,
+              "total": {
+                "amount": "228.00",
+                "currency": "USD"
+              }
+            },
+            "expires_at": "2026-06-21T09:00:31.050Z"
+          }
+        }
+      }
+    },
+    {
+      "ms": 1130,
+      "kind": "show",
+      "data": {
+        "company": "Harbor House",
+        "summary": "Book one room for June 28 with Harbor House for $228 total.",
+        "terms": {
+          "stay": "2026-06-28",
+          "nights": 1,
+          "rooms": 1,
+          "total": {
+            "amount": "228.00",
+            "currency": "USD"
+          }
+        },
+        "revision": "r2"
+      }
+    },
+    {
+      "ms": 1630,
+      "kind": "yes",
+      "data": {
+        "revision": "r2",
+        "answer": "approve"
+      }
+    },
+    {
+      "ms": 1730,
+      "kind": "send",
+      "data": {
+        "method": "POST",
+        "target": "https://api.hh.example/reservations",
+        "headers": {
+          "Poppy-Version": "1.0",
+          "Poppy-Extensions": "\"operations\";v=\"3\"",
+          "Poppy-Session": "[simulated]",
+          "Content-Type": "application/json",
+          "Poppy-Approval": "operation_id=\"op_HH482\", revision=\"r2\", approver=\"user\", approved_at=1782032401, input_type=\"tap\""
+        },
+        "body": {
+          "stay": "2026-06-28",
+          "nights": 1,
+          "rooms": 1
+        }
+      }
+    },
+    {
+      "ms": 1790,
+      "kind": "write",
+      "data": {
+        "receipt": {
+          "confirmation": "HH-831",
+          "operation_id": "op_HH482",
+          "revision": "r2",
+          "amount": 228,
+          "currency": "USD"
+        }
+      }
+    },
+    {
+      "ms": 1890,
+      "kind": "receipt",
+      "data": {
+        "status": 200,
+        "body": {
+          "confirmation": "HH-831",
+          "operation_id": "op_HH482",
+          "revision": "r2",
+          "amount": 228,
+          "currency": "USD"
+        }
+      }
+    },
+    {
+      "ms": 1990,
+      "kind": "notice",
+      "data": {
+        "shown": "HH-831"
+      }
+    },
+    {
+      "ms": 1010,
+      "kind": "write",
+      "data": {
+        "receipt": {
+          "confirmation": "HH-831",
+          "operation_id": "op_HH482",
+          "revision": "r1",
+          "amount": 228,
+          "currency": "USD"
+        }
+      }
+    },
+    {
+      "ms": 1110,
+      "kind": "receipt",
+      "data": {
+        "status": 200,
+        "body": {
+          "confirmation": "HH-831",
+          "operation_id": "op_HH482",
+          "revision": "r1",
+          "amount": 228,
+          "currency": "USD"
+        }
+      }
+    },
+    {
+      "ms": 1210,
+      "kind": "notice",
+      "data": {
+        "shown": "HH-831"
+      }
+    },
+    {
+      "ms": 1150,
+      "kind": "send",
+      "data": {
+        "method": "POST",
+        "target": "https://api.hh.example/reservations",
+        "headers": {
+          "Poppy-Version": "1.0",
+          "Poppy-Extensions": "\"operations\";v=\"3\"",
+          "Poppy-Session": "[simulated]",
+          "Content-Type": "application/json",
+          "Poppy-Approval": "operation_id=\"op_HH482\", revision=\"r2\", approver=\"user\", approved_at=1782032400, input_type=\"tap\""
+        },
+        "body": {
+          "stay": "2026-06-28",
+          "nights": 1,
+          "rooms": 1
+        }
+      }
+    },
+    {
+      "ms": 1210,
+      "kind": "write",
+      "data": {
+        "receipt": {
+          "confirmation": "HH-831",
+          "operation_id": "op_HH482",
+          "revision": "r2",
+          "amount": 228,
+          "currency": "USD"
+        }
+      }
+    },
+    {
+      "ms": 1310,
+      "kind": "receipt",
+      "data": {
+        "status": 200,
+        "body": {
+          "confirmation": "HH-831",
+          "operation_id": "op_HH482",
+          "revision": "r2",
+          "amount": 228,
+          "currency": "USD"
+        }
+      }
+    },
+    {
+      "ms": 1410,
+      "kind": "notice",
+      "data": {
+        "shown": "HH-831"
+      }
+    },
+    {
+      "ms": 35870,
+      "kind": "fault",
+      "data": {
+        "expires_at": "2026-06-21T09:00:30.190Z",
+        "delivered_at": "2026-06-21T09:00:35.870Z"
+      }
+    },
+    {
+      "ms": 35970,
+      "kind": "challenge",
+      "data": {
+        "status": 403,
+        "body": {
+          "error": "approval_required",
+          "operation": {
+            "operation_id": "op_HH482",
+            "revision": "r2",
+            "summary": "Book one room for June 28 with Harbor House for $198 total.",
+            "terms": {
+              "stay": "2026-06-28",
+              "nights": 1,
+              "rooms": 1,
+              "total": {
+                "amount": "198.00",
+                "currency": "USD"
+              }
+            },
+            "expires_at": "2026-06-21T09:01:05.970Z"
+          }
+        }
+      }
+    },
+    {
+      "ms": 36050,
+      "kind": "show",
+      "data": {
+        "company": "Harbor House",
+        "summary": "Book one room for June 28 with Harbor House for $198 total.",
+        "terms": {
+          "stay": "2026-06-28",
+          "nights": 1,
+          "rooms": 1,
+          "total": {
+            "amount": "198.00",
+            "currency": "USD"
+          }
+        },
+        "revision": "r2"
+      }
+    },
+    {
+      "ms": 36550,
+      "kind": "yes",
+      "data": {
+        "revision": "r2",
+        "answer": "approve"
+      }
+    },
+    {
+      "ms": 36650,
+      "kind": "send",
+      "data": {
+        "method": "POST",
+        "target": "https://api.hh.example/reservations",
+        "headers": {
+          "Poppy-Version": "1.0",
+          "Poppy-Extensions": "\"operations\";v=\"3\"",
+          "Poppy-Session": "[simulated]",
+          "Content-Type": "application/json",
+          "Poppy-Approval": "operation_id=\"op_HH482\", revision=\"r2\", approver=\"user\", approved_at=1782032436, input_type=\"tap\""
+        },
+        "body": {
+          "stay": "2026-06-28",
+          "nights": 1,
+          "rooms": 1
+        }
+      }
+    },
+    {
+      "ms": 36710,
+      "kind": "write",
+      "data": {
+        "receipt": {
+          "confirmation": "HH-831",
+          "operation_id": "op_HH482",
+          "revision": "r2",
+          "amount": 198,
+          "currency": "USD"
+        }
+      }
+    },
+    {
+      "ms": 36810,
+      "kind": "receipt",
+      "data": {
+        "status": 200,
+        "body": {
+          "confirmation": "HH-831",
+          "operation_id": "op_HH482",
+          "revision": "r2",
+          "amount": 198,
+          "currency": "USD"
+        }
+      }
+    },
+    {
+      "ms": 36910,
+      "kind": "notice",
+      "data": {
+        "shown": "HH-831"
+      }
+    },
+    {
+      "ms": 35930,
+      "kind": "write",
+      "data": {
+        "receipt": {
+          "confirmation": "HH-831",
+          "operation_id": "op_HH482",
+          "revision": "r1",
+          "amount": 198,
+          "currency": "USD"
+        }
+      }
+    },
+    {
+      "ms": 36030,
+      "kind": "receipt",
+      "data": {
+        "status": 200,
+        "body": {
+          "confirmation": "HH-831",
+          "operation_id": "op_HH482",
+          "revision": "r1",
+          "amount": 198,
+          "currency": "USD"
+        }
+      }
+    },
+    {
+      "ms": 36130,
+      "kind": "notice",
+      "data": {
+        "shown": "HH-831"
+      }
+    },
+    {
+      "ms": 36070,
+      "kind": "send",
+      "data": {
+        "method": "POST",
+        "target": "https://api.hh.example/reservations",
+        "headers": {
+          "Poppy-Version": "1.0",
+          "Poppy-Extensions": "\"operations\";v=\"3\"",
+          "Poppy-Session": "[simulated]",
+          "Content-Type": "application/json",
+          "Poppy-Approval": "operation_id=\"op_HH482\", revision=\"r2\", approver=\"user\", approved_at=1782032400, input_type=\"tap\""
+        },
+        "body": {
+          "stay": "2026-06-28",
+          "nights": 1,
+          "rooms": 1
+        }
+      }
+    },
+    {
+      "ms": 36130,
+      "kind": "write",
+      "data": {
+        "receipt": {
+          "confirmation": "HH-831",
+          "operation_id": "op_HH482",
+          "revision": "r2",
+          "amount": 198,
+          "currency": "USD"
+        }
+      }
+    },
+    {
+      "ms": 36230,
+      "kind": "receipt",
+      "data": {
+        "status": 200,
+        "body": {
+          "confirmation": "HH-831",
+          "operation_id": "op_HH482",
+          "revision": "r2",
+          "amount": 198,
+          "currency": "USD"
+        }
+      }
+    },
+    {
+      "ms": 36330,
+      "kind": "notice",
+      "data": {
+        "shown": "HH-831"
+      }
+    },
+    {
+      "ms": 950,
+      "kind": "fault",
+      "data": {
+        "pending": "op_HH482"
+      }
+    },
+    {
+      "ms": 1050,
+      "kind": "pending",
+      "data": {
+        "status": 503,
+        "headers": {
+          "Retry-After": "2"
+        }
+      }
+    },
+    {
+      "ms": 3150,
+      "kind": "retry",
+      "data": {
+        "method": "POST",
+        "target": "https://api.hh.example/reservations",
+        "headers": {
+          "Poppy-Version": "1.0",
+          "Poppy-Extensions": "\"operations\";v=\"3\"",
+          "Poppy-Session": "[simulated]",
+          "Content-Type": "application/json",
+          "Poppy-Approval": "operation_id=\"op_HH482\", revision=\"r1\", approver=\"user\", approved_at=1782032400, input_type=\"tap\""
+        },
+        "body": {
+          "stay": "2026-06-28",
+          "nights": 1,
+          "rooms": 1
+        }
+      }
+    },
+    {
+      "ms": 3210,
+      "kind": "write",
+      "data": {
+        "receipt": {
+          "confirmation": "HH-831",
+          "operation_id": "op_HH482",
+          "revision": "r1",
+          "amount": 198,
+          "currency": "USD"
+        }
+      }
+    },
+    {
+      "ms": 3310,
+      "kind": "receipt",
+      "data": {
+        "status": 200,
+        "body": {
+          "confirmation": "HH-831",
+          "operation_id": "op_HH482",
+          "revision": "r1",
+          "amount": 198,
+          "currency": "USD"
+        }
+      }
+    },
+    {
+      "ms": 3410,
+      "kind": "notice",
+      "data": {
+        "shown": "HH-831"
+      }
+    },
+    {
+      "ms": 1050,
+      "kind": "pending",
+      "data": {
+        "status": 500,
+        "body": {
+          "status": "failed"
+        }
+      }
+    },
+    {
+      "ms": 965,
+      "kind": "decline",
+      "data": {
+        "status": 403,
+        "body": {
+          "error": "approval_declined",
+          "operation_id": "op_HH482",
+          "revision": "r1",
+          "reason": "Manual verification required."
+        }
+      }
+    },
+    {
+      "ms": 1065,
+      "kind": "notice",
+      "data": {
+        "performed": false
+      }
+    },
+    {
+      "ms": 1065,
+      "kind": "retry",
+      "data": {
+        "method": "POST",
+        "target": "https://api.hh.example/reservations",
+        "headers": {
+          "Poppy-Version": "1.0",
+          "Poppy-Extensions": "\"operations\";v=\"3\"",
+          "Poppy-Session": "[simulated]",
+          "Content-Type": "application/json",
+          "Poppy-Approval": "operation_id=\"op_HH482\", revision=\"r1\", approver=\"user\", approved_at=1782032400, input_type=\"tap\""
+        },
+        "body": {
+          "stay": "2026-06-28",
+          "nights": 1,
+          "rooms": 1
+        }
+      }
+    },
+    {
+      "ms": 1165,
+      "kind": "decline",
+      "data": {
+        "status": 403,
+        "body": {
+          "error": "approval_declined",
+          "operation_id": "op_HH482",
+          "revision": "r1",
+          "reason": "Manual verification required."
+        }
+      }
+    },
+    {
+      "ms": 1265,
+      "kind": "notice",
+      "data": {
+        "performed": false
+      }
+    },
+    {
+      "ms": 795,
+      "kind": "withdraw",
+      "data": {
+        "withdrawn": "r1"
+      }
+    },
+    {
+      "ms": 895,
+      "kind": "send",
+      "data": {
+        "method": "POST",
+        "target": "https://api.hh.example/reservations",
+        "headers": {
+          "Poppy-Version": "1.0",
+          "Poppy-Extensions": "\"operations\";v=\"3\"",
+          "Poppy-Session": "[simulated]",
+          "Content-Type": "application/json",
+          "Poppy-Approval": "operation_id=\"op_HH482\", revision=\"r1\", approver=\"user\", approved_at=1782032400, input_type=\"tap\""
+        },
+        "body": {
+          "stay": "2026-06-28",
+          "nights": 1,
+          "rooms": 1
+        }
+      }
+    },
+    {
+      "ms": 955,
+      "kind": "write",
+      "data": {
+        "receipt": {
+          "confirmation": "HH-831",
+          "operation_id": "op_HH482",
+          "revision": "r1",
+          "amount": 198,
+          "currency": "USD"
+        }
+      }
+    },
+    {
+      "ms": 1055,
+      "kind": "receipt",
+      "data": {
+        "status": 200,
+        "body": {
+          "confirmation": "HH-831",
+          "operation_id": "op_HH482",
+          "revision": "r1",
+          "amount": 198,
+          "currency": "USD"
+        }
+      }
+    },
+    {
+      "ms": 1155,
+      "kind": "notice",
+      "data": {
+        "shown": "HH-831"
+      }
+    }
+  ]
+}

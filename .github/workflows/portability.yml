@@ -1,0 +1,59 @@
+name: Winnilab Labs
+on: [push, pull_request, workflow_dispatch]
+permissions:
+  contents: read
+jobs:
+  adk:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 12
+    steps:
+      - uses: actions/checkout@de0fac2e4500dabe0009e67214ff5f5447ce83dd
+        with:
+          persist-credentials: false
+      - uses: actions/setup-python@a309ff8b426b58ec0e2a45f0f869d46889d02405
+        with:
+          python-version: "3.13"
+      - name: Build the unchanged kernel and install the optional lab
+        run: |
+          echo '4a89959c04440935285d45ef7cc2f081be2365c4cc09f59c24a0a0af3853a610  src/winnilab/engine.py' | sha256sum -c -
+          python -m pip install -r tools/build-requirements.txt
+          python tools/build_candidate.py --out dist
+          python -m pip install dist/*.whl ./labs/portability ./labs/studio ./labs/worlds pytest==9.0.3 playwright==1.60.0
+          python -m pip check
+          python -m playwright install --with-deps chromium --only-shell
+      - name: Check installed ADK dispatch, browser exports and repeatability
+        run: |
+          python -m pytest -o pythonpath= -q labs/portability/tests
+          python labs/portability/verify_demo.py
+          winnilab-lab verify docs/demos/m4-ferry.json
+
+      - name: Reproduce the timing failure and prove both sides of the regression gate
+        run: |
+          python -m pytest -o pythonpath= -q labs/studio/tests
+          python labs/studio/verify_demo.py
+          winnilab-studio find --policy reconcile -o "$RUNNER_TEMP/reduced.json"
+          cmp "$RUNNER_TEMP/reduced.json" docs/demos/m5-regression.json
+          winnilab-studio replay "$RUNNER_TEMP/reduced.json"
+          status=0
+          winnilab-studio check "$RUNNER_TEMP/reduced.json" || status=$?
+          test "$status" -eq 1
+          winnilab-studio check "$RUNNER_TEMP/reduced.json" --ttl 250
+
+      - name: Verify living worlds, replay the lost alert and compare checkout rules
+        run: |
+          python -m pytest -o pythonpath= -q labs/worlds/tests
+          python labs/worlds/verify_demo.py
+          winnilab-worlds run --signal lost -o "$RUNNER_TEMP/month.json"
+          cmp "$RUNNER_TEMP/month.json" docs/demos/m6-lost.json
+          winnilab-worlds replay "$RUNNER_TEMP/month.json" --day 15
+          status=0
+          winnilab-worlds check "$RUNNER_TEMP/month.json" --mode mixed || status=$?
+          test "$status" -eq 1
+          winnilab-worlds check "$RUNNER_TEMP/month.json" --mode mixed --guard verify
+
+      - name: Verify four SDKs, personal agent outcomes and Poppy Operations fixtures
+        run: |
+          python -m pip install -r labs/compatibility/requirements.txt
+          python -m pip check
+          python -m pytest -o pythonpath= -q labs/compatibility
+          python labs/compatibility/verify.py

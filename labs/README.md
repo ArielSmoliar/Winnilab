@@ -1,0 +1,35 @@
+# Optional Winnilab labs
+
+[Try the ten browser tutorials](https://arielsmoliar.github.io/Winnilab/#tutorials) with fictional data, or run a lab locally to change the inputs. All eight milestones are in the default checkout. The [core package](../README.md#run-it-locally) installs without the labs or their SDKs.
+
+## Pick an experiment
+
+Use a fresh virtual environment from the repository root. Python 3.13 works for every row. The two refund labs also run on Python 3.12. Each install command includes the local packages it needs.
+
+| Question | Walkthrough | Install |
+| --- | --- | --- |
+| Does a Google ADK agent recover when a confirmation gets lost? | [4 · Portability](../docs/tutorials/06-port-agent.md) | `python -m pip install . ./labs/portability` |
+| When does a retry create a duplicate reservation? | [5 · Experiment Studio](../docs/tutorials/07-regression.md) | `python -m pip install . ./labs/portability ./labs/studio` |
+| What happens when a personal agent misses a permission change? | [6 · Living Worlds](../docs/tutorials/08-living-worlds.md) | `python -m pip install . ./labs/portability ./labs/worlds` |
+| Which SDKs and protocol rules are tested? | [6 · Compatibility](compatibility/README.md#run-all-checks) | [Install the pinned test tools and run 292 cases](compatibility/README.md#run-all-checks) |
+| Can my Python handler prevent a second refund? | [7 · Incident to Regression](../docs/tutorials/09-regression.md) | `python -m pip install . ./labs/regression` |
+| Does the fix work for every plausible timestamp? | [8 · Evidence Lab](../docs/tutorials/10-evidence.md) | `python -m pip install . ./labs/regression ./labs/evidence` |
+
+## Try Evidence Lab
+
+A customer requested $48. The agent reports success, but the ledger shows $96. From the repository root, use the two fictional records to check 241 possible arrival times.
+
+```sh
+python3 -m venv .venv
+. .venv/bin/activate
+python -m pip install . ./labs/regression ./labs/evidence
+winnilab-evidence analyze labs/evidence/examples/caller.json labs/evidence/examples/ledger.json -o evidence.local.json
+winnilab-evidence verify evidence.local.json
+winnilab-evidence check evidence.local.json --deadline-ms 431
+```
+
+The final check should pass. Try `--deadline-ms 430` to see the last failing deadline. [Inspect the first duplicate in your browser](https://arielsmoliar.github.io/Winnilab/demos/m8.html) or [verify the evidence format](evidence/README.md).
+
+## Contribute a check
+
+Use fictional inputs. Include a case that reproduces the failure and one that prevents it. See the [contributor guide](../CONTRIBUTING.md) for the test commands and the [roadmap](../ROADMAP.md) for open trials.

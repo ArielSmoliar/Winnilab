@@ -14,13 +14,16 @@ Replace customer details, tokens, production traces and private URLs with synthe
 
 ## Choose a starting point
 
-| Area | Branch | Guide |
+Start from `main` and target `main` in your pull request. All eight milestones are in the same checkout. The [lab setup guide](labs/README.md) lists the optional installations and checks.
+
+| Area | Guide | Check |
 | --- | --- | --- |
-| Scheduler, replay, checkpoints and browser debugger | `main` | [Run format](docs/run-format.md) · [Acceptance tests](docs/test-plan.md) |
-| ADK, Experiment Studio and Living Worlds | `milestone-6` | [Tutorials 6–8](https://github.com/ArielSmoliar/Winnilab/blob/milestone-6/docs/tutorials/README.md) |
-| Two records and uncertain timings | `milestone-8` | [Evidence format and checks](https://github.com/ArielSmoliar/Winnilab/tree/milestone-8/labs/evidence) · [Browser exercise](https://arielsmoliar.github.io/Winnilab/evidence.html) |
-| Disputed refunds and regression tests | `milestone-7` | [Python handler example](https://github.com/ArielSmoliar/Winnilab/tree/milestone-7/labs/regression) · [Browser exercise](https://arielsmoliar.github.io/Winnilab/regression.html) |
-| SDK and protocol checks | `milestone-6` | [Compatibility matrix](https://github.com/ArielSmoliar/Winnilab/tree/milestone-6/labs/compatibility) |
+| Scheduler, replay, checkpoints and debugger | [Run format](docs/run-format.md) | [Acceptance tests](docs/test-plan.md) |
+| Google ADK, Experiment Studio and Living Worlds | [Tutorials 6–8](docs/tutorials/README.md) | [Lab checks](.github/workflows/portability.yml) |
+| SDK and protocol checks | [Compatibility matrix](labs/compatibility) | [Reproduce 292 cases](labs/compatibility/README.md#run-all-checks) |
+| Disputed refunds | [Test a Python handler](labs/regression) | [Refund regression](.github/workflows/regression.yml) |
+| Two records and uncertain timings | [Evidence Lab](labs/evidence) | [Evidence checks](.github/workflows/evidence.yml) |
+| Tutorial site | [Build the site](site/README.md) | [Browser checks](site/README.md#check-the-site) |
 
 ## Run the core tests
 
@@ -36,4 +39,4 @@ python -m pytest -o pythonpath= -q tests
 
 When changing simulation behavior, include a case that should fail and a control that should pass. Check the state of the external service as well as the agent’s answer. For browser changes, include a screenshot and check keyboard navigation.
 
-In a pull request, describe what changed, how to reproduce it and which checks you ran. Use the branch that contains the code you changed. See the [delivery guide](docs/delivery.md) for the open human pilots and release process.
+In a pull request, describe what changed, how to reproduce it and which checks you ran. See the [delivery guide](docs/delivery.md) for the open human pilots and release process.

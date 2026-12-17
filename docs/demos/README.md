@@ -2,29 +2,51 @@
 
 ## Milestone 8 · Evidence Lab
 
-[Open Evidence Lab](https://arielsmoliar.github.io/Winnilab/demos/m8.html) · [Tutorial 10](https://arielsmoliar.github.io/Winnilab/evidence.html) · [Bring two records](https://github.com/ArielSmoliar/Winnilab/tree/milestone-8/labs/evidence) · [Results](https://github.com/ArielSmoliar/Winnilab/blob/milestone-8/docs/demos/m8-results.md)
+[Open Evidence Lab](https://arielsmoliar.github.io/Winnilab/demos/m8.html) · [Tutorial 10](https://arielsmoliar.github.io/Winnilab/evidence.html) · [Bring two records](https://github.com/ArielSmoliar/Winnilab/tree/main/labs/evidence) · [Results](https://github.com/ArielSmoliar/Winnilab/blob/main/docs/demos/m8-results.md)
 
-[Download HTML](https://github.com/ArielSmoliar/Winnilab/raw/refs/heads/milestone-8/docs/demos/m8.html) · [Handoff](https://github.com/ArielSmoliar/Winnilab/blob/milestone-8/docs/demos/m8.json) · [560 ms replay](https://github.com/ArielSmoliar/Winnilab/blob/milestone-8/docs/demos/m8-boundary.json)
+[Download HTML](https://github.com/ArielSmoliar/Winnilab/raw/refs/heads/main/docs/demos/m8.html) · [Handoff](https://github.com/ArielSmoliar/Winnilab/blob/main/docs/demos/m8.json) · [560 ms replay](https://github.com/ArielSmoliar/Winnilab/blob/main/docs/demos/m8-boundary.json)
 
 Select **First failure** under Reconcile and step back one millisecond. Compare a deadline of 430 ms with 431 ms, then export the full window and verify it with Python.
 
 ## Milestone 7 · Incident to Regression
 
-[Open refund replay](https://arielsmoliar.github.io/Winnilab/demos/m7.html) · [Download HTML](https://github.com/ArielSmoliar/Winnilab/raw/refs/heads/milestone-7/docs/demos/m7.html) · [Replay JSON](https://github.com/ArielSmoliar/Winnilab/blob/milestone-7/docs/demos/m7.json) · [Tutorial 9](https://arielsmoliar.github.io/Winnilab/regression.html) · [Results](https://github.com/ArielSmoliar/Winnilab/blob/milestone-7/docs/demos/m7-results.md)
+[Open refund replay](https://arielsmoliar.github.io/Winnilab/demos/m7.html) · [Download HTML](https://github.com/ArielSmoliar/Winnilab/raw/refs/heads/main/docs/demos/m7.html) · [Replay JSON](https://github.com/ArielSmoliar/Winnilab/blob/main/docs/demos/m7.json) · [Tutorial 9](https://arielsmoliar.github.io/Winnilab/regression.html) · [Results](https://github.com/ArielSmoliar/Winnilab/blob/main/docs/demos/m7-results.md)
 
-Inspect the second $48 refund after the caller has returned. Compare **Shared** and **Reconcile**, then try **Beyond the deadline**. The browser reopens saved examples. Use the [Python lab](https://github.com/ArielSmoliar/Winnilab/tree/milestone-7/labs/regression) to run your own handler.
+Inspect the second $48 refund after the caller has returned. Compare **Shared** and **Reconcile**, then try **Beyond the deadline**. The browser reopens saved examples. Use the [Python lab](https://github.com/ArielSmoliar/Winnilab/tree/main/labs/regression) to run your own handler.
 
-## Experiments on the milestone-6 branch
+## Milestone 6 · Simulate living worlds
 
-Download an HTML file and open it locally. The previews contain precomputed runs. [Tutorials 6–8](../tutorials/README.md#experimental-labs) cover fresh runs.
+[Download the 292-case matrix](https://github.com/ArielSmoliar/Winnilab/raw/refs/heads/main/docs/demos/m6-matrix.html) · [Download the participant exercise](https://github.com/ArielSmoliar/Winnilab/raw/refs/heads/main/docs/demos/m6-study.html) · [Run the checks](../../labs/compatibility)
 
-| Demo | What to try |
-| --- | --- |
-| [Living Worlds](https://github.com/ArielSmoliar/Winnilab/raw/refs/heads/milestone-6/docs/demos/m6.html) | Lose a permission alert, then verify the current grant at checkout. |
-| [Test matrix](https://github.com/ArielSmoliar/Winnilab/raw/refs/heads/milestone-6/docs/demos/m6-matrix.html) | Filter 292 recorded cases by SDK, scenario or finding. |
-| [Paired exercise](https://github.com/ArielSmoliar/Winnilab/raw/refs/heads/milestone-6/docs/demos/m6-study.html) | Predict both outcomes before opening either trace. |
-| [Experiment Studio](https://github.com/ArielSmoliar/Winnilab/raw/refs/heads/milestone-6/docs/demos/m5.html) | Find a delayed duplicate despite a successful lookup and retry. |
-| [Portability Lab](https://github.com/ArielSmoliar/Winnilab/raw/refs/heads/milestone-6/docs/demos/m4.html) | Compare lost confirmations with one or two places available. |
+For engineering review, filter **SDKs** to **Findings only**. For the human exercise, show participants the paired walkthrough first and withhold the matrix and tutorial until the debrief.
+
+[Download the interactive month](https://github.com/ArielSmoliar/Winnilab/raw/refs/heads/main/docs/demos/m6.html) · [Run the local simulator](../tutorials/08-living-worlds.md) · [Matched results](m6-results.md) · [Lost alert](m6-lost.json) · [Verified checkout](m6-verified.json)
+
+Select **Mixed**, lose the revocation alert and click **Run month**. On September 15, Pip requests a $12 ferry ticket after Maya has withdrawn permission. Change the enterprise guard to **Verify** and run again. The decision stays the same, but the charge is blocked.
+
+Compare the 30 calendar days, expand the event timeline and reopen a saved month. The standalone preview holds all 72 supported settings. The local server runs the scripts from scratch. The [human study](../trust-study.md) is pending.
+
+![A simulated month of permissions, decisions and receipts](../images/m6-worlds.png)
+
+## Milestone 5 · Compare architectures and find failures
+
+[Download Experiment Studio](https://github.com/ArielSmoliar/Winnilab/raw/refs/heads/main/docs/demos/m5.html) · [Run the live experiment](../tutorials/07-regression.md) · [Matched results](m5-results.md) · [Failing case](m5-regression.json) · [Passing control](m5-control.json)
+
+Select **Reconcile**, then **Find failure**. The ledger was empty at lookup time, the retry booked 2A and the original request booked 2B later. Inspect the reduced case. Keep the delay at zero and change the key lifetime from 150 to 250 ms. The original request now recovers 2A.
+
+The standalone version contains 384 precomputed runs. The installed server executes the chosen experiments locally. **Open case** checks an unmodified export against the full grid. During automated handoff testing, a second agent independently reproduced the failure and the passing control. A second human has yet to repeat the exercise.
+
+![Experiment Studio opens a reduced timing failure](../images/m5-studio.png)
+
+## Milestone 4 · Swap a service
+
+[Download the interactive preview](https://github.com/ArielSmoliar/Winnilab/raw/refs/heads/main/docs/demos/m4.html) · [Run the live lab](../tutorials/06-port-agent.md) · [12 outcomes](m4-results.md) · [Component guide](../component-guide.md)
+
+Start with the lost response, click **Compare keys**, then switch from **Ferry seat** to **Workshop place**. The same retry that holds two seats on the ferry leaves the workshop caller with no receipt. Select **Shared key** to recover the original reservation in both cases.
+
+The preview uses precomputed traces. The installed lab runs Google ADK locally, scripts the model turns and substitutes simulated inventory for the tool body. Verify an exported trace with `winnilab-lab verify`. The Milestone 3 candidate and human checks stay separate.
+
+![A real ADK session with two ferry reservations and one receipt](../images/m4-lab.png)
 
 ## Milestone 3 · Verify an offline handoff
 
@@ -99,6 +121,11 @@ Before closing a milestone, present a live or downloadable demo to the project o
 | 1 · Replay | Inspect the crash, retrace the missing key and reproduce the duplicate | [Interactive demo](m1.html), [run and report](results.md), pilot status above |
 | 2 · Fork and compare | Rewind to day 4, run an unchanged control and preserve the booking key in a second branch | [Interactive comparison](m2.html), [child histories and report](comparison.md), recording mismatch and independent review above |
 | 3 · Release v0.1 | Install on a clean machine and reopen a shared case offline | Verified package, checksums, independent reproduction and supported platforms |
+| 4 · Reuse across frameworks | Switch inventories and inspect a lost confirmation | [ADK lab](m4.html), [trace](m4-ferry.json) and [outcomes](m4-results.md) |
+| 5 · Compare architectures | Search for a failure and replay the reduced case | [Experiment Studio](m5.html), [results](m5-results.md) and [regression](m5-regression.json) |
+| 6 · Simulate living worlds | Change an alert and verify the downstream decision | [Living Worlds](m6.html), [results](m6-results.md) and [checkout comparison](m6-verified.json) |
+| 7 · Incident to Regression | Reproduce a late duplicate refund and check a candidate | [Offline demo](m7.html), [archive](m7.json), [results](m7-results.md) and [walkthrough](../tutorials/09-regression.md) |
+| 8 · Evidence Lab | Check a policy across an uncertain arrival window | [Offline demo](m8.html), [handoff](m8.json), [results](m8-results.md) and [walkthrough](../tutorials/10-evidence.md) |
 
 To regenerate the first demo after reviewing a change, run these commands from the repository root.
 

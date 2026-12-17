@@ -65,6 +65,8 @@ h2 {font-size:clamp(2rem,3.6vw,3rem);margin:.65rem 0 1rem}
 .row:hover strong,.row span:last-child {color:var(--blue)}
 .row span:last-child {font-size:1.22rem}
 .matrix {padding-top:1rem}
+.matrix.latest {padding-top:clamp(2.8rem,5vw,4.2rem);border-bottom:1px solid var(--line)}
+.latest .actions {row-gap:.6rem}
 .matrix p {margin-bottom:1rem}
 .matrix img,.screen img {border-radius:12px}
 .install {border-top:1px solid var(--line)}
@@ -169,5 +171,3 @@ select {display:block;max-width:100%;width:100%;margin-top:.35rem;border-radius:
   .row {grid-template-columns:1.55rem 1fr 50px}
   .row span:last-child {display:none}
 }
-
-.latest {margin-top:.8rem}
