@@ -76,3 +76,8 @@ jobs:
           winnilab-fork verify "$RUNNER_TEMP/stopped.json"
           winnilab-fork init --from-runner "$RUNNER_TEMP/case.json" -o "$RUNNER_TEMP/local.json"
           python labs/bring/fork_demo/build.py --case "$RUNNER_TEMP/local.json" -o "$RUNNER_TEMP/local.html"
+      - name: Rebuild Reliability Studio and check an exported ADK regression
+        run: |
+          python labs/bring/verify_reliability.py
+          cd labs/bring
+          winnilab-reliability check connect.json candidate.json --against ../../docs/demos/m21.json

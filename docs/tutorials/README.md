@@ -32,6 +32,7 @@ Maya received one hotel confirmation. The hotel held two rooms. Follow the same 
 | [22 · Did the traveler approve $62?](22-interop.md) | Compare changed terms, withdrawal, approval and retry evidence | Browser or Python 3.12 or 3.13 |
 | [23 · Can Checkout still spend $48?](23-governance.md) | Recheck the full chain of authority at settlement | Browser or Python 3.12 or 3.13 |
 | [24 · What did a budget freeze cost?](24-enterprise.md) | Simulate a month of procurement, finance and inventory | Browser or Python 3.12 or 3.13 |
+| [25 · Can a retry book a second seat?](25-reliability.md) | Compare two reservation agents and keep the fix in CI | Browser or Python 3.13 |
 
 All examples use fictional data. Tutorials 3–24 include downloadable browser demos.
 

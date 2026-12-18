@@ -1,0 +1,118 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; style-src 'unsafe-inline'; script-src 'unsafe-inline'; img-src data:; connect-src 'self'; base-uri 'none'; form-action 'none'">
+<title>Reliability Studio · Winnilab</title>
+<link rel="icon" href="{{LOGO}}">
+<style>{{CSS}}</style>
+</head>
+<body>
+<header>
+  <div class="brand"><img class="logo" src="{{LOGO}}" alt="" width="38" height="38">Winnilab<span>/</span><b>Reliability Studio</b></div>
+  <div class="actions">
+    <button id="connect"><i data-icon="code"></i>Use my agent</button>
+    <button id="export" disabled><i data-icon="save"></i>Export regression</button>
+  </div>
+</header>
+<div class="shell">
+  <aside>
+    <div class="mode" id="mode"></div>
+    <section>
+      <h2><i data-icon="plug"></i>Connection</h2>
+      <label for="agent">Agent</label>
+      <select id="agent"></select>
+      <code id="entry"></code>
+      <label for="fault">Injected fault</label>
+      <select id="fault"></select>
+      <p id="fault-info"></p>
+      <button id="run" hidden><i data-icon="play"></i>Run baseline</button>
+    </section>
+    <section>
+      <h2><i data-icon="fork"></i>Fork simulation</h2>
+      <label for="checkpoint">Restore after</label>
+      <select id="checkpoint"></select>
+      <p id="snapshot"></p>
+      <button id="fork" class="primary"><i data-icon="fork"></i>Fork &amp; compare</button>
+    </section>
+    <p id="scope"></p>
+  </aside>
+  <main>
+    <div id="message" role="status" aria-live="polite" hidden></div>
+    <section id="ready" hidden>
+      <div class="mode">Local reservation service</div>
+      <h1 id="question"></h1>
+      <p>Choose a fault and checkpoint, then select <strong>Run baseline</strong>. Both agents run locally against the same simulated conditions.</p>
+      <div class="panel">
+        <section>
+          <h2><i data-icon="trace"></i>Inspect the decision</h2>
+          <p>Follow the calls, then compare the receipt the agent returned with the bookings the service committed.</p>
+        </section>
+        <section>
+          <h2><i data-icon="fork"></i>Test the candidate</h2>
+          <p>Restore the service after a completed call. The candidate must repeat each earlier request and receive the saved reply.</p>
+        </section>
+        <section>
+          <h2><i data-icon="save"></i>Keep the regression</h2>
+          <p>Export both runs with their checkpoint and check them against your next change in CI.</p>
+        </section>
+      </div>
+    </section>
+    <div id="results" hidden>
+      <div id="summary" aria-live="polite">
+        <div class="eyebrow"><span id="status"></span><span id="order"></span></div>
+        <h1 id="title"></h1>
+        <p id="story"></p>
+      </div>
+      <section id="comparison" hidden aria-label="Outcome comparison">
+        <table>
+          <thead><tr><th>Run</th><th>Calls</th><th>Bookings</th><th>Receipt</th><th>Verdict</th></tr></thead>
+          <tbody id="rows"></tbody>
+        </table>
+        <p id="evidence"></p>
+      </section>
+      <div class="panels">
+        <section class="panel">
+          <div class="bar">
+            <h2><i data-icon="trace"></i>Timeline <span id="count"></span></h2>
+            <div id="tabs" role="group" aria-label="Inspect run" hidden>
+              <button id="baseline">Baseline</button><button id="candidate">Candidate</button>
+            </div>
+          </div>
+          <div id="timeline"></div>
+        </section>
+        <div class="detail">
+          <section class="panel">
+            <div class="bar"><h2><i data-icon="inspect"></i>Event inspector</h2></div>
+            <div id="inspector" aria-live="polite"></div>
+          </section>
+          <section class="panel">
+            <div class="bar"><h2><i data-icon="ledger"></i>Final ledger</h2></div>
+            <div id="ledger"></div>
+            <div id="checks"></div>
+          </section>
+        </div>
+      </div>
+      <button id="verify" class="link" hidden>Verify this regression in CI →</button>
+    </div>
+  </main>
+</div>
+<dialog id="guide" aria-labelledby="guide-title">
+  <form method="dialog"><button aria-label="Close" autofocus>✕</button></form>
+  <h2 id="guide-title"></h2>
+  <div id="setup">
+    <p>Install the optional Winnilab bring lab and your SDK. Prepare two Agent Connect configurations for the same reservation and fault. Point them at trusted offline Python callables using scripted models.</p>
+    <p>From your project folder, serve your agents locally to try different faults.</p>
+    <pre>winnilab-reliability serve baseline.json candidate.json</pre>
+    <p>Or save a comparison you can open offline.</p>
+    <pre>winnilab-reliability run baseline.json candidate.json -o regression.json --html studio.html</pre>
+  </div>
+  <p>Keep both trusted configurations. To check the exported comparison, rerun the agents in your project or CI.</p>
+  <pre>winnilab-reliability check baseline.json candidate.json --against regression.json</pre>
+  <p>Review the evidence before sharing. It includes order details, agent names and tool results. Use fictional data.</p>
+</dialog>
+<script id="data" type="application/json">{{DATA}}</script>
+<script>{{JS}}</script>
+</body>
+</html>

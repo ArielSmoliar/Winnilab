@@ -2,7 +2,31 @@
 
 [Live milestones](https://github.com/ArielSmoliar/Winnilab/milestones) · [Engineering plan](docs/engineering-plan.md) · [Acceptance tests](docs/test-plan.md) · [Tutorials](docs/tutorials/README.md)
 
-## Next up
+## Milestones 21–26
+
+**[21 · Unified Agent Reliability Studio](#milestone-21)** connects an existing reservation agent to the debugger and CI. **Next · M22** asks external engineers to reproduce the results. The published assessment stays at [14/18](#milestone-11). The controlled AI pilot suggests 17/18. The score changes only with qualifying evidence.
+
+| Milestone | Deliverable | Acceptance test |
+|---|---|---|
+| **21 · Unified Agent Reliability Studio** | One local workflow for trusted Agent Connect applications, selectable faults, service checkpoints, side-by-side results and a portable regression. | Connect an unchanged compatible agent. Lose a reply, trace the duplicate, fork after a tool call, match a fresh candidate run and check the export in a clean process. Reject a changed prefix and altered evidence. |
+| **22 · Independent validation toward 18/18** | Publish a consented reproduction report covering setup, fault evidence and Living Worlds. Keep blocked attempts and assistance in the results. | An independent engineer connects pre-existing ADK and second-framework applications in ≤15 minutes each including installation, with test configuration alone. Reproduce all four [M11 faults](#milestone-11) against normal ledgers, the [M12.2 population and 90-day run](#milestone-122), forks and CI. Publish before/after scores with gaps. |
+| **23 · Production incidents to simulations** | Import sanitized traces and independent service records from multiple applications into Studio. | Reconstruct an authorized external incident, match its committed effects, fork a repair and rerun it in CI. Missing or conflicting evidence yields an inconclusive result. Check exported fields for private data. |
+| **24 · Enterprise digital twins** | Configurable services, authentication, concurrent workloads, approval policies and service-specific failures. | Replay a multi-team purchase across overlapping schedules. Exercise expiry, budget changes and delayed confirmations. Reconcile every committed effect and measure spending, deadlines and turnaround. |
+| **25 · Living Worlds 3.0** | Autonomous stakeholders, evolving preferences, persistent memory and realistic personal tasks. | Compare agents under matched external events across multi-month scenarios. Trace stale beliefs and measure unauthorized actions, missed tasks and interruptions. Record human feedback on realism separately. |
+| **26 · Independent competitive benchmark** | Publish a reproducible suite and methodology for running identical tasks in Winnilab and other tools. | Freeze workloads, versions, costs and scoring rules in advance. Have an independent operator reproduce results. Report integration effort, failures detected, false positives, runtime, unsupported cases and limitations. |
+
+[The adoption pilot](https://github.com/ArielSmoliar/Winnilab/issues/12) runs in parallel. It needs three independent teams with existing agents and repeat CI use by at least two on a later change. Independent Poppy interoperability also remains open. Neither a demo nor an internal rerun satisfies these checks.
+
+## Milestone 21
+
+**Reliability Studio · Reservation workflows** · [Interactive demo](https://arielsmoliar.github.io/Winnilab/demos/m21.html) · [Tutorial 25](docs/tutorials/25-reliability.md) · [Example regression](docs/demos/m21.json)
+
+Start the local debugger with two trusted Agent Connect configurations. Run the application against a simulated ledger, inspect which tool call committed the extra seat and compare a change under the same fault. Studio restores the service and replays earlier replies to a restarted candidate. Each accepted branch matches a fresh candidate execution. A later CI check uses the reviewed configurations to rerun the comparison.
+
+The browser demo contains saved comparisons from three SDK examples, five delivery conditions and two checkpoints. Model turns are scripted. The local workflow supports the reservation contract via HTTP or injected tools. Process snapshots, arbitrary production APIs and incident import are outside this milestone.
+
+## Earlier milestones and open trials
+
 
 **[Milestone 15 · Open pilot](https://github.com/ArielSmoliar/Winnilab/issues/12).** Recruit three teams with existing agents. Measure setup effort and check whether at least two teams add a regression to CI and rerun it on a later change.
 

@@ -4,7 +4,7 @@ build-backend = "setuptools.build_meta"
 
 [project]
 name = "winnilab-bring"
-version = "0.1.0.dev16"
+version = "0.1.0.dev21"
 description = "Offline agent adapters and local counterparty tests for Winnilab"
 requires-python = ">=3.13"
 license = "Apache-2.0"
@@ -17,6 +17,7 @@ anthropic = ["anthropic==2.22.0"]
 mcp = ["mcp==1.30.0"]
 
 [project.scripts]
+winnilab-reliability = "bring.studio:main"
 winnilab-ide = "bring.ide_cli:main"
 winnilab-fork = "bring.fork_cli:main"
 winnilab-living = "bring.living:main"
@@ -31,4 +32,4 @@ winnilab-bring = "bring.cli:main"
 packages = ["bring"]
 
 [tool.setuptools.package-data]
-bring = ["lab.html", "lab.css", "lab.js", "ide/*.html", "ide/*.css", "ide/*.js", "ide/*.json"]
+bring = ["reliability/*.html", "reliability/*.css", "reliability/*.js", "lab.html", "lab.css", "lab.js", "ide/*.html", "ide/*.css", "ide/*.js", "ide/*.json"]

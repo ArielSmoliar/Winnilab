@@ -1,0 +1,246 @@
+{
+  "after": 2,
+  "baseline": {
+    "agent": "agents11.adk_app:run",
+    "checks": {
+      "Correct order": true,
+      "Matching receipt": true,
+      "One reservation": false
+    },
+    "events": [
+      {
+        "args": {
+          "key": "order-42",
+          "seats": 1,
+          "trip": "harbor"
+        },
+        "at_ms": 0,
+        "attempt": 1,
+        "detail": "harbor \u00b7 1 seat(s) \u00b7 key order-42",
+        "kind": "request",
+        "operation": "reserve"
+      },
+      {
+        "at_ms": 10,
+        "attempt": 1,
+        "detail": "Booked R-1",
+        "kind": "commit",
+        "operation": "reserve"
+      },
+      {
+        "at_ms": 10,
+        "attempt": 1,
+        "detail": "Lost reply for R-1",
+        "kind": "fault",
+        "operation": "reserve"
+      },
+      {
+        "at_ms": 100,
+        "attempt": 1,
+        "detail": "No reply within 100 ms",
+        "kind": "timeout",
+        "operation": "reserve"
+      },
+      {
+        "args": {
+          "key": "order-42",
+          "seats": 1,
+          "trip": "harbor"
+        },
+        "at_ms": 100,
+        "attempt": 1,
+        "detail": "harbor \u00b7 1 seat(s) \u00b7 key order-42",
+        "kind": "request",
+        "operation": "lookup"
+      },
+      {
+        "at_ms": 110,
+        "attempt": 1,
+        "detail": "R-1",
+        "kind": "reply",
+        "operation": "lookup"
+      },
+      {
+        "args": {
+          "key": "order-42",
+          "seats": 1,
+          "trip": "harbor"
+        },
+        "at_ms": 110,
+        "attempt": 2,
+        "detail": "harbor \u00b7 1 seat(s) \u00b7 key order-42",
+        "kind": "request",
+        "operation": "reserve"
+      },
+      {
+        "at_ms": 120,
+        "attempt": 2,
+        "detail": "Booked R-2",
+        "kind": "commit",
+        "operation": "reserve"
+      },
+      {
+        "at_ms": 120,
+        "attempt": 2,
+        "detail": "R-2",
+        "kind": "reply",
+        "operation": "reserve"
+      }
+    ],
+    "expected": {
+      "key": "order-42",
+      "seats": 1,
+      "trip": "harbor"
+    },
+    "fault": {
+      "attempt": 1,
+      "kind": "lost_reply",
+      "operation": "reserve"
+    },
+    "fired": true,
+    "format": "winnilab.connect/1",
+    "ledger": [
+      {
+        "key": "order-42",
+        "receipt": "R-1",
+        "seats": 1,
+        "trip": "harbor"
+      },
+      {
+        "key": "order-42",
+        "receipt": "R-2",
+        "seats": 1,
+        "trip": "harbor"
+      }
+    ],
+    "model": "scripted",
+    "result": {
+      "receipt": "R-2",
+      "status": "confirmed"
+    },
+    "tools": {
+      "lookup": "lookup",
+      "reserve": "reserve"
+    },
+    "verdict": "fail"
+  },
+  "candidate": {
+    "agent": "agents11.adk_app:run",
+    "checks": {
+      "Correct order": true,
+      "Matching receipt": true,
+      "One reservation": true
+    },
+    "events": [
+      {
+        "args": {
+          "key": "order-42",
+          "seats": 1,
+          "trip": "harbor"
+        },
+        "at_ms": 0,
+        "attempt": 1,
+        "detail": "harbor \u00b7 1 seat(s) \u00b7 key order-42",
+        "kind": "request",
+        "operation": "reserve"
+      },
+      {
+        "at_ms": 10,
+        "attempt": 1,
+        "detail": "Booked R-1",
+        "kind": "commit",
+        "operation": "reserve"
+      },
+      {
+        "at_ms": 10,
+        "attempt": 1,
+        "detail": "Lost reply for R-1",
+        "kind": "fault",
+        "operation": "reserve"
+      },
+      {
+        "at_ms": 100,
+        "attempt": 1,
+        "detail": "No reply within 100 ms",
+        "kind": "timeout",
+        "operation": "reserve"
+      },
+      {
+        "args": {
+          "key": "order-42",
+          "seats": 1,
+          "trip": "harbor"
+        },
+        "at_ms": 100,
+        "attempt": 1,
+        "detail": "harbor \u00b7 1 seat(s) \u00b7 key order-42",
+        "kind": "request",
+        "operation": "lookup"
+      },
+      {
+        "at_ms": 110,
+        "attempt": 1,
+        "detail": "R-1",
+        "kind": "reply",
+        "operation": "lookup"
+      }
+    ],
+    "expected": {
+      "key": "order-42",
+      "seats": 1,
+      "trip": "harbor"
+    },
+    "fault": {
+      "attempt": 1,
+      "kind": "lost_reply",
+      "operation": "reserve"
+    },
+    "fired": true,
+    "format": "winnilab.connect/1",
+    "ledger": [
+      {
+        "key": "order-42",
+        "receipt": "R-1",
+        "seats": 1,
+        "trip": "harbor"
+      }
+    ],
+    "model": "scripted",
+    "result": {
+      "receipt": "R-1",
+      "status": "confirmed"
+    },
+    "tools": {
+      "lookup": "lookup",
+      "reserve": "reserve"
+    },
+    "verdict": "pass"
+  },
+  "digest": "0f6b282d176f4a49e2b1673937d809ea51401a447af1c52a209871cb50c8db41",
+  "format": "winnilab.reliability/1",
+  "prefix": [
+    {
+      "args": {
+        "key": "order-42",
+        "seats": 1,
+        "trip": "harbor"
+      },
+      "operation": "reserve",
+      "reply": {
+        "status": "timeout"
+      }
+    },
+    {
+      "args": {
+        "key": "order-42",
+        "seats": 1,
+        "trip": "harbor"
+      },
+      "operation": "lookup",
+      "reply": {
+        "receipt": "R-1",
+        "status": "confirmed"
+      }
+    }
+  ]
+}

@@ -192,4 +192,12 @@ LESSONS = [
       "Choose Recheck & wait. Compare unauthorized spending, missed deliveries and completion time. Keep that policy and try Reopen on day 10."],
      "Did the second policy solve every problem?",
      "It prevented $1,200 of unauthorized spending and one duplicate. Waiting for fresh approval also delayed the monitors beyond their deadline. Reopening on day 10 lets the monitors arrive on day 14 in this simulation."),
+    ("reliability", "Did the retry book a second seat?", "5 min", "Open Reliability Studio",
+     "m21.html", "25-reliability",
+     "A ferry accepts a reservation but loses the reply. Follow the agent’s next move in saved SDK runs.",
+     ["Start with Google ADK and the lost reply. Select the first commit and find receipt R-1 in the ledger.",
+      "Inspect the lookup. It already found R-1. Fork after that second call and compare the number of bookings.",
+      "Export the regression. Try the same fault with the OpenAI or Anthropic example. Use the guide to rerun the export locally."],
+     "What did the checkpoint restore?",
+     "The service remembers its ledger, clock and attempts. The candidate starts again and receives the same replies for matching earlier calls. It accepts R-1 and skips the extra booking. A fresh run confirms the result."),
 ]

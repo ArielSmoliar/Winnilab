@@ -1,5 +1,9 @@
 # Winnilab product demos
 
+## Milestone 21 · Reliability Studio
+
+[Open Reliability Studio](https://arielsmoliar.github.io/Winnilab/demos/m21.html) · [Tutorial 25](../tutorials/25-reliability.md) · [Offline demo](m21.html) · [Example regression](m21.json)
+
 ## Milestone 20 · Enterprise Lab
 
 [Open Enterprise Lab](https://arielsmoliar.github.io/Winnilab/demos/m20.html) · [Tutorial 24](https://arielsmoliar.github.io/Winnilab/enterprise.html) · [Model and checks](../../labs/enterprise/README.md)
@@ -211,6 +215,7 @@ Before closing a milestone, present a live or downloadable demo to the project o
 | 18 · Poppy Lab | Compare changed terms, withdrawal, approval and retry evidence | [Offline demo](m18.html), [evidence](m18.json) and [guide](../tutorials/22-interop.md) |
 | 19 · Delegation Lab | Recheck the full chain of authority at settlement | [Offline demo](m19.html), [evidence](m19.json) and [guide](../tutorials/23-governance.md) |
 | 20 · Enterprise Lab | Simulate a month of procurement, finance and inventory | [Offline demo](m20.html), [evidence](m20.json) and [guide](../tutorials/24-enterprise.md) |
+| 21 · Reliability Studio | Trace a duplicate seat, fork the agent and check the regression | [Offline demo](m21.html), [evidence](m21.json) and [guide](../tutorials/25-reliability.md) |
 
 To regenerate the first demo after reviewing a change, run these commands from the repository root.
 

@@ -233,7 +233,12 @@ def evaluate(config, result, observation):
 def run(config):
     """Run in a dedicated process. A local Python agent executes with the caller's permissions."""
     validate(config)
-    with Service(config["fault"], routes=config["tools"]) as service:
+    return _run_service(config, Service(config["fault"], routes=config["tools"]))
+
+
+def _run_service(config, service):
+    """Execute a validated configuration against a dedicated service instance."""
+    with service:
         with _offline(service.url if "url_param" in config else None):
             fn, args = _load(config, service)
             result = fn(**args)

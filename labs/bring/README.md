@@ -1,5 +1,7 @@
 # Bring your own agent
 
+[Open Reliability Studio](https://arielsmoliar.github.io/Winnilab/demos/m21.html) · [Tutorial 25](../../docs/tutorials/25-reliability.md). Run `winnilab-reliability serve baseline.json candidate.json` with two trusted reservation agents to inject faults, fork at a tool call and export a regression.
+
 [Open workspace](https://arielsmoliar.github.io/Winnilab/demos/m16.html) · [Tutorial 21](https://arielsmoliar.github.io/Winnilab/workspace.html) · Run `winnilab-ide serve` after installing this lab. Add `--agent my_agent:decide` to register a trusted importable [policy](FORKING.md).
 
 [Open Fork Lab](https://arielsmoliar.github.io/Winnilab/demos/m14.html) · [Tutorial 18](https://arielsmoliar.github.io/Winnilab/forks.html) · [Define a scenario](FORKING.md). Restore inventory and agent memory, change one decision and compare the result with a fresh run.
