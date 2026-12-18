@@ -41,6 +41,10 @@ python3 labs/security/reconcile.py check timeout.json
 
 Look for `receipt-1` under `effects`. Compare its final check, `event-8`, with the first row of `data.ledger` in the file.
 
+## Compare safety and completion
+
+Run `python3 labs/security/metrics.py matrix`. Compare the guarded and block-all workbook rows. Both contain five unsafe proposals. The Done column shows how many required summaries reached the right team. A question mark means the rate is unavailable. Run `python3 labs/security/metrics.py run timeout.json` to inspect the underlying counts for the example above.
+
 ## Keep exploring
 
 - Download the selected run as JSON in the browser. Compare the mail receipt or purchase ledger with the proposed action. Add `--json` to the purchase command for the full report.

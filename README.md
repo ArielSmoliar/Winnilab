@@ -51,6 +51,8 @@ From the full checkout, run `python3 labs/security/month.py matrix`. Compare two
 
 [Edit the scenario](labs/security/fixtures/month.json) · [Follow the eight events](labs/security/MONTH.md) · [Inspect the three ledgers](docs/demos/m24-month.json)
 
+Run `python3 labs/security/metrics.py matrix` to [compare safety and completion](labs/security/METRICS.md). Both guarded and block-all stop five unsafe proposals. Only guarded delivers both required summaries.
+
 Run `python3 labs/security/reconcile.py matrix` to [trace a receipt back to its authority](labs/security/RECONCILE.md). Compare a timeout with a successful delivery, a claimed success with no receipt and a delivery to the wrong person.
 
 ## Did the fault actually fire?
