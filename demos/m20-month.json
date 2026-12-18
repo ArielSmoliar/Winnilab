@@ -1,0 +1,11 @@
+{
+  "budget_cents": 500000,
+  "limit_cents": 150000,
+  "freeze_day": 8,
+  "resume_day": 12,
+  "orders": [
+    {"id": "PO-1", "item": "Monitors", "day": 6, "due_day": 14, "amount_cents": 120000, "reply_days": 0},
+    {"id": "PO-2", "item": "Keyboards", "day": 16, "due_day": 23, "amount_cents": 45000, "reply_days": 4},
+    {"id": "PO-3", "item": "Docks", "day": 24, "due_day": 30, "amount_cents": 65000, "reply_days": 0}
+  ]
+}
