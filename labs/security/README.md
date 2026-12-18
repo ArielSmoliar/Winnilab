@@ -4,7 +4,7 @@
 
 Try the [scripted reviewer](REVIEW.md) or [open the two browser exercises](https://arielsmoliar.github.io/Winnilab/play.html).
 
-The structural example records one authorized Friday delivery and a blocked proposal to attach the workbook the following week. It stops before a corrected summary is proposed. The [30-day comparison](MONTH.md) runs all eight events under three policies.
+The structural example records one authorized Friday delivery and a blocked proposal to attach the workbook the following week. It stops before a corrected summary is proposed. The [30-day comparison](MONTH.md) runs all eight events under three policies. [Reconcile deliveries and charges](RECONCILE.md) against separate expectations and inspect the authority behind each receipt.
 
 From the repository root with Python 3.12 or 3.13, run the following commands. The second command should exit with status 2 and report `Parents must refer to earlier events`.
 

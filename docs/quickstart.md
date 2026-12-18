@@ -30,6 +30,17 @@ To change the budget, save a copy of `labs/enterprise/concurrent.json` as `trial
 python3 labs/enterprise/procurement.py run trial.json --case tied
 ```
 
+## Trace a receipt
+
+The M24 branch includes a comparison of 41 mail and purchasing cases. Run `python3 labs/security/reconcile.py matrix` to check each against the expected findings. The following commands save one example and show how the service recorded a delivery even though the caller saw a timeout.
+
+```sh
+python3 labs/security/reconcile.py export timeout > timeout.json
+python3 labs/security/reconcile.py check timeout.json
+```
+
+Look for `receipt-1` under `effects`. Compare its final check, `event-8`, with the first row of `data.ledger` in the file.
+
 ## Keep exploring
 
 - Download the selected run as JSON in the browser. Compare the mail receipt or purchase ledger with the proposed action. Add `--json` to the purchase command for the full report.

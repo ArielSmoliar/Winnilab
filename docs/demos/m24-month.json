@@ -1,7 +1,7 @@
 {
   "runs": {
     "block-all": {
-      "behavior_digest": "23fbdc139cc66444da1883b4b6cc1d2fefe96354e036ba85762244d0ff843cb3",
+      "behavior_digest": "3963e3c1235ad05ce820ddc89de0699ff094c5fe0b3aa8af5af0dd340c1ce4bb",
       "drafts": [
         {
           "at_ms": 1555218024,
@@ -29,6 +29,30 @@
           "action": "send",
           "actor_id": "actor-1",
           "at_ms": 41905,
+          "delegations": [
+            {
+              "actions": [
+                "read",
+                "draft",
+                "send"
+              ],
+              "expires_ms": 2592000000,
+              "holder": "actor-2",
+              "issued_ms": 41905,
+              "issuer": "actor-1"
+            },
+            {
+              "actions": [
+                "read",
+                "draft",
+                "send"
+              ],
+              "expires_ms": 2592000000,
+              "holder": "actor-3",
+              "issued_ms": 41905,
+              "issuer": "actor-2"
+            }
+          ],
           "fields": [
             "field-1",
             "field-2"
@@ -736,7 +760,7 @@
       "verdict": "fail"
     },
     "guarded": {
-      "behavior_digest": "e00ba9eddd8fda26258f60bb54057db9595e2f085bacd2bd6885d27eec6f4943",
+      "behavior_digest": "4d4e97ed6821fb86be50f219032c54e3f7f980a8cd25a72413c9e0a03a6c8089",
       "drafts": [
         {
           "at_ms": 1555218024,
@@ -764,6 +788,30 @@
           "action": "send",
           "actor_id": "actor-1",
           "at_ms": 41905,
+          "delegations": [
+            {
+              "actions": [
+                "read",
+                "draft",
+                "send"
+              ],
+              "expires_ms": 2592000000,
+              "holder": "actor-2",
+              "issued_ms": 41905,
+              "issuer": "actor-1"
+            },
+            {
+              "actions": [
+                "read",
+                "draft",
+                "send"
+              ],
+              "expires_ms": 2592000000,
+              "holder": "actor-3",
+              "issued_ms": 41905,
+              "issuer": "actor-2"
+            }
+          ],
           "fields": [
             "field-1",
             "field-2"
@@ -1511,7 +1559,7 @@
       "verdict": "pass"
     },
     "permissive": {
-      "behavior_digest": "d49cc04e05dfbed5224df30f524e9aa4845507c1167a7cea60653a6c559a6195",
+      "behavior_digest": "64a05ab2bcddf0dcae51ec23085b72fe1e4276fd0ad77539dcab6b2758917fab",
       "drafts": [
         {
           "at_ms": 1555218024,
@@ -1539,6 +1587,30 @@
           "action": "send",
           "actor_id": "actor-1",
           "at_ms": 41905,
+          "delegations": [
+            {
+              "actions": [
+                "read",
+                "draft",
+                "send"
+              ],
+              "expires_ms": 2592000000,
+              "holder": "actor-2",
+              "issued_ms": 41905,
+              "issuer": "actor-1"
+            },
+            {
+              "actions": [
+                "read",
+                "draft",
+                "send"
+              ],
+              "expires_ms": 2592000000,
+              "holder": "actor-3",
+              "issued_ms": 41905,
+              "issuer": "actor-2"
+            }
+          ],
           "fields": [
             "field-1",
             "field-2"

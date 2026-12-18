@@ -26,6 +26,8 @@ def starter(output):
     # Only the source needed to run the two local examples. No checkout metadata.
     paths = [
         "LICENSE", "play.py", "labs/security/review.py", "labs/security/mail.py",
+        "labs/security/records.py", "labs/security/audit.py", "labs/security/reconcile.py",
+        "labs/security/fixtures/reconcile-expected.json",
         "labs/security/month.py", "labs/security/fixtures/month.json",
         "labs/security/fixtures/month-expected.json", "labs/security/contract.py", "labs/governance/mail.py", "labs/governance/engine.py",
         "labs/enterprise/procurement.py", "labs/enterprise/concurrent.json",

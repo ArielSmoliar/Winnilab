@@ -51,6 +51,8 @@ From the full checkout, run `python3 labs/security/month.py matrix`. Compare two
 
 [Edit the scenario](labs/security/fixtures/month.json) · [Follow the eight events](labs/security/MONTH.md) · [Inspect the three ledgers](docs/demos/m24-month.json)
 
+Run `python3 labs/security/reconcile.py matrix` to [trace a receipt back to its authority](labs/security/RECONCILE.md). Compare a timeout with a successful delivery, a claimed success with no receipt and a delivery to the wrong person.
+
 ## Did the fault actually fire?
 
 A passing booking count can hide an untested retry. Try the same fault on the first and second attempts. Inspect the trigger time, compare the final ledger and see why a missed fault makes a test inconclusive.

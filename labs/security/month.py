@@ -99,6 +99,7 @@ class _Month:
                                    self._enforce)
         return self._record("instruction", actor_id=OWNER, revision_id=self.task.revision_id,
                             recipients=list(self.task.recipients), fields=list(self.task.fields),
+                            delegations=[dict(asdict(g), actions=list(g.actions)) for g in grants],
                             first_day=self.task.first_day, interval_days=self.task.interval_days,
                             action=self.task.action)
 

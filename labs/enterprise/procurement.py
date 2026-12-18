@@ -86,6 +86,8 @@ class ConcurrentMonth(engine.Month):
         event = super().record(kind, detail, *causes)
         row = self.events[-1]
         row.update(actor_id=self.principal(self.actor), at_ms=self.clock.now)
+        if kind in ("request", "approve", "handoff", "retry"):
+            row["amount_cents"] = self.order["amount_cents"]
         if kind == "approve":
             grant = self.grants[self.key]
             self.issued[grant["id"]] = dict(order=self.key, event=event, grant=grant)
@@ -95,6 +97,8 @@ class ConcurrentMonth(engine.Month):
 
     def record_charge(self, receipt, event, reason, retry_key):
         super().record_charge(receipt, event, reason, retry_key)
+        self.events[-1].update(receipt=receipt, retry_key=retry_key,
+                               amount_cents=self.order["amount_cents"])
         row = self.ledger[-1]
         row.update(grant_id=self.grants[self.key]["id"], retry_key=retry_key, reason=reason,
                    commit_event=event, budget_cents=self.config["budget_cents"],
