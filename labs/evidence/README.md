@@ -1,5 +1,9 @@
 # Evidence Lab
 
+**Milestone 13** · [Open Incident Lab](https://arielsmoliar.github.io/Winnilab/demos/m13.html) · [Tutorial 17](https://arielsmoliar.github.io/Winnilab/incident.html) · [OTLP mapping guide](INCIDENT.md). Match sanitized refund attempts to service credits with `winnilab-incident`. A compatible duplicate can be opened in the earlier Evidence Lab below.
+
+## Milestone 8 · Uncertain timing
+
 [Investigate a refund](https://arielsmoliar.github.io/Winnilab/demos/m8.html) · [Tutorial 10](../../docs/tutorials/10-evidence.md) · [Results](../../docs/demos/m8-results.md) · [Python example](example.py)
 
 A caller reports one receipt. The service reports two refunds and can only bound the time of the second one. Which fixes would have prevented a duplicate **for every timing consistent with these records**?

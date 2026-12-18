@@ -1,0 +1,94 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'unsafe-inline'; style-src 'unsafe-inline'; img-src data:; base-uri 'none'; form-action 'none'">
+<title>Incident Lab · Winnilab</title>
+<link rel="icon" href="@ICON@">
+<style>@STYLE@</style>
+</head>
+<body>
+<header>
+  <div class="brand"><img class="logo" alt="" src="@ICON@" width="38" height="38">Winnilab<span>/</span><b>Incident Lab</b></div>
+  <a href="https://arielsmoliar.github.io/Winnilab/incident.html" target="_blank" rel="noopener noreferrer">Tutorial 17 ↗</a>
+  <div class="tools">
+    <button id="open"><i data-icon="open"></i>Open report</button>
+    <input type="file" id="file" accept=".json,application/json" hidden>
+    <button class="primary" id="download"><i data-icon="save"></i>Export JSON</button>
+  </div>
+</header>
+<div id="error" role="alert" hidden></div>
+<div class="layout">
+<aside>
+  <h2>Evidence sets</h2>
+  <div id="cases" role="group" aria-label="Fictional evidence sets">
+    <button data-case="duplicate"><i data-icon="both"></i>Two credits</button>
+    <button data-case="single"><i data-icon="one"></i>One credit</button>
+    <button data-case="partial"><i data-icon="partial"></i>Partial ledger</button>
+    <button data-case="missing"><i data-icon="missing"></i>No ledger</button>
+    <button data-case="conflicting"><i data-icon="conflict"></i>Conflicting amount</button>
+  </div>
+  <div class="local">
+    <b><i data-icon="terminal"></i>Use your own trace</b>
+    <p>Pair an authorized, sanitized OpenTelemetry trace with service records on your machine.</p>
+    <button id="guide">View CLI commands</button>
+  </div>
+</aside>
+<main>
+  <section class="intro" aria-live="polite">
+    <div class="meta"><span id="verdict"></span><span id="source"></span></div>
+    <h1 id="headline"></h1>
+    <p id="story"></p>
+    <ul id="issues" hidden></ul>
+  </section>
+  <section class="panel" aria-labelledby="timing">
+    <div class="bar">
+      <h2 id="timing">Incident timeline</h2>
+      <div class="legend"><span>Client span</span><span>Credit</span><span>Selected link</span></div>
+    </div>
+    <div class="chart">
+      <div class="labels">
+        <span>Elapsed</span><span>Original</span><span>Retry</span><span>Ledger</span>
+      </div>
+      <div id="plot">
+        <div id="grid"></div>
+        <svg id="lines" viewBox="0 0 1000 228" preserveAspectRatio="none" aria-hidden="true"></svg>
+        <div id="marks"></div>
+      </div>
+    </div>
+    <div class="under"><span id="caption"></span><button id="fix">Test a fix →</button></div>
+  </section>
+  <div class="details">
+    <section class="panel" aria-labelledby="records">
+      <div class="bar"><h2 id="records">Service ledger</h2><span id="completeness"></span></div>
+      <div id="ledger"></div>
+    </section>
+    <section class="panel" aria-labelledby="focus">
+      <div class="bar"><h2 id="focus">Attempt inspector</h2><span id="identity"></span></div>
+      <div id="inspect" aria-live="polite"></div>
+    </section>
+  </div>
+  <footer><i data-icon="shield"></i><span>Local viewer · Receipt aliases and relative times only. Review amounts and timing before sharing.</span></footer>
+</main>
+</div>
+<dialog id="handoff" aria-labelledby="handoff-title">
+  <div class="bar"><h2 id="handoff-title">Test a fix in Evidence Lab</h2><button id="dismiss">Close</button></div>
+  <p>Simulate a lookup before retrying. Choose the deadline and see if the retry still protects against the original posting at 560 ms.</p>
+  <div class="tools" role="group" aria-label="Simulated lookup deadline" id="deadlines"></div>
+  <div id="fix-result" aria-live="polite"></div>
+  <p>Download this fictional refund case, then choose <b>Open records</b> in Evidence Lab and select the downloaded file. Compare policies at the measured arrival time.</p>
+
+  <div class="tools"><button class="primary" id="sample">Download M8 handoff</button><a href="https://arielsmoliar.github.io/Winnilab/demos/m8.html" target="_blank" rel="noreferrer">Open Evidence Lab ↗</a></div>
+</dialog>
+<dialog id="help" aria-labelledby="help-title">
+  <div class="bar"><h2 id="help-title">Reconstruct an incident locally</h2><button id="close">Close</button></div>
+  <p>Use Python 3.13 in your Winnilab checkout. Prepare an authorized, sanitized trace and matching ledger using the <a target="_blank" rel="noreferrer" href="https://github.com/ArielSmoliar/Winnilab/blob/main/labs/evidence/INCIDENT.md">incident format ↗</a>.</p>
+  <pre>python -m pip install . ./labs/regression ./labs/evidence
+winnilab-incident analyze trace.json ledger.json -o incident.json</pre>
+  <p>Choose <b>Open report</b> and select the generated incident.json. The viewer checks the report structure. Only the local CLI can compare it against the original records.</p>
+</dialog>
+<script id="payload" type="application/json">@DATA@</script>
+<script>@JS@</script>
+</body>
+</html>

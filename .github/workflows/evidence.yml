@@ -40,3 +40,30 @@ jobs:
           cmp "$RUNNER_TEMP/boundary.json" docs/demos/m8-boundary.json
           winnilab-regression replay "$RUNNER_TEMP/boundary.json"
           python -m pytest -o pythonpath= -q labs/evidence/tests
+      - name: Reconstruct an OTLP incident, remove evidence and test a repair
+        run: |
+          python labs/evidence/verify_incident.py
+          python labs/evidence/verify_incident_ui.py --browser
+          trace=labs/evidence/examples/incident/trace.json
+          ledger=labs/evidence/examples/incident/ledger.json
+          report="$RUNNER_TEMP/incident.json"
+          handoff="$RUNNER_TEMP/incident-handoff.json"
+          winnilab-incident analyze "$trace" "$ledger" -o "$report"
+          cmp "$report" docs/demos/m13-incident.json
+          winnilab-incident verify "$report" "$trace" "$ledger"
+          status=0
+          winnilab-incident check "$trace" "$ledger" || status=$?
+          test "$status" -eq 1
+          status=0
+          winnilab-incident check "$trace" || status=$?
+          test "$status" -eq 3
+          winnilab-incident handoff "$trace" "$ledger" -o "$handoff"
+          cmp "$handoff" docs/demos/m13-handoff.json
+          status=0
+          winnilab-evidence check "$handoff" --deadline-ms 400 || status=$?
+          test "$status" -eq 1
+          winnilab-evidence check "$handoff" --deadline-ms 401
+      - name: Match real in-memory OpenTelemetry SDK spans against the synthetic report
+        run: |
+          python -m pip install opentelemetry-sdk==1.38.0 opentelemetry-exporter-otlp-proto-common==1.38.0
+          python labs/evidence/otel_example.py
