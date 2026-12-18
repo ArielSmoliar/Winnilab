@@ -36,8 +36,8 @@ with sync_playwright() as pw:
         visit("index.html")
         fits()
         assert page.locator(".row").count() == len(LESSONS)
-        assert page.locator('.latest a[href="demos/m122.html"]').first.is_visible()
-        assert page.locator('.latest a[href="living.html"]').is_visible()
+        assert page.locator('.latest a[href="demos/m13.html"]').first.is_visible()
+        assert page.locator('.latest a[href="incident.html"]').is_visible()
         assert page.locator('.install a[href$="/tree/main/labs"]').is_visible()
         if os.getenv("PREVIEW") and width in (1360, 390):
             page.screenshot(path=f"{os.environ['PREVIEW']}-{width}.png")
@@ -72,7 +72,7 @@ with sync_playwright() as pw:
                 assert ("2 rooms" in page.inner_text("#summary")) == duplicate
     png = ROOT.parents[1] / "src/winnilab/viewer/winni.png"
     expected = "data:image/png;base64," + b64encode(png.read_bytes()).decode("ascii")
-    for name in ("m1", "m2", "m3", "m4", "m5", "m6", "m6-matrix", "m6-study", "m7", "m8", "m9", "m10", "m11", "m12", "m121", "m122"):
+    for name in ("m1", "m2", "m3", "m4", "m5", "m6", "m6-matrix", "m6-study", "m7", "m8", "m9", "m10", "m11", "m12", "m121", "m122", "m13"):
         visit(f"demos/{name}.html")
         logo = page.locator("header img.logo")
         assert logo.get_attribute("src") == expected, name
@@ -81,6 +81,27 @@ with sync_playwright() as pw:
             page.set_viewport_size({"width": width, "height": 900})
             fits()
             assert logo.is_visible() and logo.evaluate("img => img.naturalWidth > 0"), name
+        if name == "m13":
+            assert "460 ms" in page.inner_text("#inspect")
+            page.click("[data-case=missing]")
+            assert page.inner_text("#verdict") == "Inconclusive"
+            page.click("[data-case=duplicate]")
+            page.click("#fix")
+            assert "$96" in page.inner_text("#fix-result")
+            page.click("[data-deadline='401']")
+            assert "$48" in page.inner_text("#fix-result")
+            with page.expect_download() as saved:
+                page.click("#sample")
+            case = saved.value.path().read_bytes()
+            assert json.loads(case) == json.loads((ROOT / "demos/m13-handoff.json").read_bytes())
+            visit("demos/m8.html")
+            page.set_input_files("#file", {"name": "m13-handoff.json", "mimeType": "application/json",
+                                           "buffer": case})
+            page.get_by_text("Verified every field", exact=False).wait_for()
+            assert page.inner_text("#reconcile-failed") == "1"
+            page.fill("#deadline", "401")
+            page.locator("#deadline").press("Tab")
+            page.wait_for_function("document.getElementById('reconcile-failed').textContent === '0'")
         if name == "m121":
             saved = json.loads((ROOT / "demos/m121.json").read_text())
             for key, result in saved.items():
@@ -291,4 +312,4 @@ with sync_playwright() as pw:
             page.get_by_text("Could not open this report", exact=False).wait_for()
     browser.close()
 assert not errors, errors
-print("Passed: 5 viewport sizes, 16 tutorials, 12 retry checks, 16 standalone demo pages")
+print("Passed: 5 viewport sizes, 17 tutorials, 12 retry checks, 17 standalone demo pages")

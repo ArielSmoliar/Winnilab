@@ -128,4 +128,12 @@ LESSONS = [
       "Switch to Start on day 1. Compare the calendar conflicts. Then open Build world to change a budget and download a configuration for the local lab."],
      "Why does a day-eight fork still show a violation?",
      "The calendar conflict happened on day 5. A fork preserves earlier decisions. Starting on day 1 lets both safer policies avoid the conflict. Verify misses the trip. Ask first gives Maya a chance to approve just that ticket."),
+    ("incident", "Did the timeout hide a second refund?", "5 min", "Open Incident Lab",
+     "m13.html", "17-incident",
+     "The assistant returned one receipt for $48. Link the two requests to the service ledger and find out how the customer received $96.",
+     ["Select R-1 and R-2 under Service ledger. The retry posted first. How long after the timeout did the original request post?",
+      "Select No ledger, then compare Partial ledger with One credit. Both of the latter show one posting. Which one can establish the final count?",
+      "Return to Two credits and select Test a fix. Change the simulated deadline from 400 to 401 ms. Export the report or open the full guide to reconstruct it locally."],
+     "Why does a single millisecond change the result?",
+     "With a 400 ms deadline, the retry posts at 410 ms. Its 150 ms key expires at 560 ms, just as the original arrives. Waiting one millisecond longer keeps the key active for this arrival. A later original could still defeat this setting."),
 ]

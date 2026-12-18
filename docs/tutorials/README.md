@@ -24,8 +24,9 @@ Maya received one hotel confirmation. The hotel held two rooms. Follow the same 
 | [14 · Build a simulated inventory](14-services.md) | Compare HTTP and MCP, configure tools and verify the final stock | Browser for the demo, Python 3.13 for local runs |
 | [15 · Give a coding agent a reproducible test](15-runner.md) | Save a lost-reply regression and compare CLI and MCP verdicts | Browser or Python 3.13 |
 | [16 · Trace a $420 charge back sixteen days](16-living.md) | Compare a checkpoint fork to a fresh policy and test a population | Browser or Python 3.13 |
+| [17 · Did the timeout hide a second refund?](17-incident.md) | Reconstruct a duplicate, remove evidence and simulate a repair | Browser or Python 3.12 or 3.13 |
 
-All examples use fictional data. Tutorials 3–16 include downloadable browser demos.
+All examples use fictional data. Tutorials 3–17 include downloadable browser demos.
 
 ## Adding a tutorial
 

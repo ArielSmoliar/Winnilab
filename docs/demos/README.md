@@ -1,5 +1,11 @@
 # Winnilab product demos
 
+## Milestone 13 · Incident Lab
+
+[Open Incident Lab](https://arielsmoliar.github.io/Winnilab/demos/m13.html) · [Tutorial 17](https://arielsmoliar.github.io/Winnilab/incident.html) · [Download HTML](m13.html) · [Example report](m13-incident.json) · [Results](m13-results.md)
+
+Compare Two credits with No ledger. Return to Two credits and choose Test a fix to compare the 400 and 401 ms deadlines.
+
 ## Milestone 12.2 · Living Worlds
 
 [Explore Living Worlds](https://arielsmoliar.github.io/Winnilab/demos/m122.html) · [Tutorial 16](https://arielsmoliar.github.io/Winnilab/living.html) · [Download HTML](m122.html) · [Results](m122-results.md)
@@ -164,6 +170,7 @@ Before closing a milestone, present a live or downloadable demo to the project o
 | 12 · Service Lab | Compare custom inventory services over HTTP and MCP | [Offline demo](m12.html), [report](m12.json), [results](m12-results.md) and [guide](../tutorials/14-services.md) |
 | 12.1 · Test Runner | Validate, run and recheck the same case via CLI and MCP | [Offline demo](m121.html), [evidence](m121.json), [results](m121-results.md) and [guide](../tutorials/15-runner.md) |
 | 12.2 · Living Worlds | Trace an unauthorized charge and compare fixes | [Offline demo](m122.html), [population](m122.json), [results](m122-results.md) and [guide](../tutorials/16-living.md) |
+| 13 · Incident Lab | Link client spans to credits and check a simulated repair | [Offline demo](m13.html), [evidence](m13.json), [results](m13-results.md) and [guide](../tutorials/17-incident.md) |
 
 To regenerate the first demo after reviewing a change, run these commands from the repository root.
 
