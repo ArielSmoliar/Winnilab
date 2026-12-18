@@ -35,3 +35,19 @@ jobs:
           done
           winnilab-regression check "$RUNNER_TEMP/case.json" --handler reconcile
           python -m pytest -o pythonpath= -q labs/regression/tests
+      - name: Reproduce the team conflict and check every handoff fork
+        run: |
+          python labs/regression/verify_team.py
+          python labs/regression/verify_team_ui.py --browser
+          parent="$RUNNER_TEMP/team.json"
+          child="$RUNNER_TEMP/team-shared.json"
+          winnilab-team run labs/regression/team.json --schedule SBSBSBSBS -o "$parent"
+          winnilab-team verify "$parent"
+          status=0
+          winnilab-team check "$parent" || status=$?
+          test "$status" -eq 1
+          winnilab-team fork "$parent" --at handoff --policy local -o "$RUNNER_TEMP/control.json"
+          cmp "$parent" "$RUNNER_TEMP/control.json"
+          winnilab-team fork "$parent" --at handoff --policy shared -o "$child"
+          winnilab-team check "$child"
+          winnilab-team sweep labs/regression/team.json

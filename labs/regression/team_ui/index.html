@@ -1,0 +1,80 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'unsafe-inline'; style-src 'unsafe-inline'; img-src data:; base-uri 'none'; form-action 'none'">
+<title>Team Lab · Winnilab</title>
+<link rel="icon" href="@ICON@">
+<style>@STYLE@</style>
+</head>
+<body>
+<header>
+  <div class="brand"><img class="logo" alt="" src="@ICON@" width="38" height="38">Winnilab<span>/</span><b>Team Lab</b></div>
+  <a href="https://arielsmoliar.github.io/Winnilab/team.html" target="_blank" rel="noreferrer">Tutorial 19 ↗</a>
+  <button id="download"><svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3v12m-5-5 5 5 5-5M4 16v5h16v-5"/></svg>Download parent</button>
+</header>
+<div class="shell">
+<aside>
+  <div>
+    <label for="fault">Delivery</label>
+    <select id="fault"><option value="lost_reply">Support loses reply</option><option value="none">No lost reply</option></select>
+    <p id="setup"></p>
+  </div>
+  <div>
+    <label for="order">Message ordering</label>
+    <div class="presets">
+      <button id="race">Interleaved</button>
+      <button id="serial">Sequential</button>
+    </div>
+    <select id="order"></select>
+    <p>S = Support · B = Billing<br>Each letter gives that agent one turn.</p>
+  </div>
+  <div class="summary">
+    <h2>Ordering sweep</h2>
+    <p id="summary"></p>
+    <div id="bars"></div>
+    <button class="bare" id="sweep">All orderings <span aria-hidden="true">→</span></button>
+  </div>
+  <p class="note">Offline · Saved simulations<br>The service remembers each key for the entire run. All data is fictional.</p>
+</aside>
+<main>
+  <div aria-live="polite">
+    <p id="context"></p>
+    <h1 id="headline"></h1>
+    <p id="story"></p>
+  </div>
+  <section class="panel" aria-labelledby="timeline">
+    <div class="bar">
+      <h2 id="timeline">Agent timeline</h2>
+      <div class="actions" role="group" aria-label="Choose a policy">
+        <button id="parent">Original</button>
+        <button id="fork"><svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><circle cx="6" cy="5" r="2.5"/><circle cx="18" cy="5" r="2.5"/><circle cx="12" cy="19" r="2.5"/><path d="M6 8c0 6 6 3 6 8m6-8c0 6-6 3-6 8"/></svg>Fork at handoff</button>
+      </div>
+    </div>
+    <div class="graph">
+      <div class="axis"><button id="handoff" class="bare">Handoff ↗</button><div id="ticks"></div></div>
+      <div id="lanes"></div>
+    </div>
+    <div class="insight">
+      <div><h3 id="finding"></h3><p id="explain"></p></div>
+      <button id="conflict" class="bare">Inspect decisions →</button>
+    </div>
+  </section>
+  <section class="panel" aria-labelledby="checks">
+    <div class="bar"><h2 id="checks">Outcome checks</h2><button class="bare" id="ledger">Compare ledgers →</button></div>
+    <table>
+      <thead><tr><th>Scope</th><th>Check</th><th>Receipt</th><th>Credited</th><th>Verdict</th></tr></thead>
+      <tbody id="outcomes"></tbody>
+    </table>
+  </section>
+  <div class="foot"><span id="comparison"></span><button class="bare" id="verify">Verify locally →</button></div>
+</main>
+</div>
+<dialog id="detail" aria-labelledby="title">
+  <div class="bar"><h2 id="title"></h2><button id="close">Close</button></div>
+  <div id="content"></div>
+</dialog>
+<script id="payload" type="application/json">@DATA@</script>
+<script>@JS@</script>
+</body></html>

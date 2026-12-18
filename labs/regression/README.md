@@ -6,6 +6,26 @@ A refund handler returned a valid $48 receipt at 110 ms. The payments service po
 
 The first exercise compares three Python handlers. The second lets you call your own recovery function in a test. Everything here uses a single fictional refund and a deterministic service. No model, network service or payment account is involved in the examples.
 
+## Team Lab
+
+[Open Team Lab](https://arielsmoliar.github.io/Winnilab/demos/m141.html) · [Tutorial 19](https://arielsmoliar.github.io/Winnilab/team.html) · [Results](../../docs/demos/m141-results.md)
+
+Simulate Support and Billing processing one request. From the repository root, use a fresh Python 3.12 or 3.13 environment.
+
+```sh
+python -m pip install . ./labs/regression
+winnilab-team run labs/regression/team.json --schedule SBSBSBSBS -o parent.local.json
+winnilab-team fork parent.local.json --at handoff --policy shared -o child.local.json
+winnilab-team check child.local.json
+winnilab-team sweep labs/regression/team.json
+```
+
+The [case](team.json) accepts exactly three fields. Use a fictional `id` of 1–64 ASCII letters, digits, hyphens or underscores and an integer `amount_cents` from 1 to 1,000,000. Set `fault` to `none` or `lost_reply`. Each agent receives its message, decides, sends and publishes. Use four S turns and four B turns for normal delivery. With loss enabled, Support needs an extra S for its retry before publication. Calls that an agent skips keep their original slots.
+
+The [engine](regression/team.py) checks individual receipts and the final ledger. The `local` policy adds an agent suffix to the request key. The `shared` policy keeps the same key across agents and retries. The simulated service atomically remembers each key for the whole run. This example has no expiry, live transactions or model calls.
+
+`verify` reconstructs the entire report. `fork` verifies before restoring both inboxes and the pending scheduler queue. Repeating the original policy gives an identical file. `check` returns 1 for a reproduced team failure. `sweep` returns 1 if any shared-key fork fails. Invalid evidence returns 2. Verification establishes reproducibility of the declared inputs, without authenticating their origin.
+
 ## Use a handler you own
 
 From the repository root with Python 3.12 or 3.13, install into a fresh environment.

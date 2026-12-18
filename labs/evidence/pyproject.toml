@@ -8,7 +8,7 @@ version = "0.1.0.dev13"
 description = "Reconstruct refund incidents from local evidence and test alternative policies"
 requires-python = ">=3.12"
 license = "Apache-2.0"
-dependencies = ["winnilab==0.1.0", "winnilab-regression==0.1.0.dev7"]
+dependencies = ["winnilab==0.1.0", "winnilab-regression==0.1.0.dev141"]
 
 [project.scripts]
 winnilab-incident = "evidence_lab.incident_cli:main"

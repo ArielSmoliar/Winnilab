@@ -144,4 +144,12 @@ LESSONS = [
       "Move to the second order’s checkpoint and try Recover again. Then select Recorded summary to see which inputs prevent playback."],
      "Why does recovery work only at the first order?",
      "The first lookup found R-1. Reusing it avoids a second debit. By the next checkpoint the duplicate has already committed. In Recorded summary, the repair changes both receipt numbers, so Winnilab stops before using a response recorded for different inputs."),
+    ("team", "How did two passing agents refund twice?", "5 min", "Open Team Lab",
+     "m141.html", "19-team",
+     "Support and Billing both received the same $48 refund request. Each agent issued one credit. Follow the two decisions that cost the business an extra $48.",
+     ["Start with Interleaved and choose Inspect decisions. At steps 3 and 4, which receipt could either agent see? Compare their refund keys.",
+      "Close the details and choose Fork at handoff. Compare ledgers. Check whether the retry or the other agent created the extra credit in the original.",
+      "Choose Original, then Sequential. Switch back to Interleaved and select No lost reply. Open All orderings to see whether removing the lost reply fixes every case."],
+     "Would fixing the lost reply prevent the duplicate?",
+     "Even with reliable replies, both agents can decide before either publishes a receipt. Separate keys produced duplicates in 60 of 70 such orderings. The simulated service remembers a shared request key for the full run, so every later attempt gets the first receipt."),
 ]
