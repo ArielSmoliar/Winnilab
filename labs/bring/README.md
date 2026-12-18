@@ -1,5 +1,7 @@
 # Bring your own agent
 
+**[Service Lab](https://arielsmoliar.github.io/Winnilab/demos/m12.html)** lets you configure stock, tool arguments and reply fields in JSON and compare HTTP with local MCP. [Try Tutorial 14](../../docs/tutorials/14-services.md), [define an inventory](services/README.md) or [connect your client](TRANSPORTS.md).
+
 **Start with [Agent Connect](https://arielsmoliar.github.io/Winnilab/demos/m11.html)** if your Python app accepts a reservation service URL or injectable tools. [Tutorial 13](../../docs/tutorials/13-connect.md) covers configuration, fault injection and CI. The application owns the retry. [See the three example apps](agents11/) and [test results](../../docs/demos/m11-results.md).
 
 ## Scripted comparisons for milestones 9 and 10

@@ -8,6 +8,7 @@
   <a href="https://arielsmoliar.github.io/Winnilab/demos/m6-matrix.html">Test matrix</a> &nbsp;·&nbsp;
   <a href="https://arielsmoliar.github.io/Winnilab/demos/m10.html">Regression Studio</a> &nbsp;·&nbsp;
   <a href="https://arielsmoliar.github.io/Winnilab/demos/m11.html">Agent Connect</a> &nbsp;·&nbsp;
+  <a href="https://arielsmoliar.github.io/Winnilab/demos/m12.html">Service Lab</a> &nbsp;·&nbsp;
   <a href="ROADMAP.md">Roadmap</a> &nbsp;·&nbsp;
   <a href="CONTRIBUTING.md">Contribute</a>
 </p>
@@ -22,7 +23,15 @@
 
 Winnilab is an open-source simulator and visual debugger for AI agents. Run weeks of activity on a virtual clock, trace a failure back to an earlier decision, then test a change against the same events.
 
-[Milestones 1–11](docs/demos/README.md#demo-at-every-milestone) ship in one checkout. `pip install .` installs the core debugger. Choose an [optional lab](labs/README.md) to run your own experiments.
+[Milestones 1–12](docs/demos/README.md#demo-at-every-milestone) ship in one checkout. `pip install .` installs the core debugger. Choose an [optional lab](labs/README.md) to run your own experiments.
+
+## What did the service actually do?
+
+One customer asks for a camera. The rental counter saves the order and loses the confirmation. A retry takes a second camera. Compare both ledgers over local HTTP and MCP, switch to a library, then define your own inventory in JSON.
+
+[Open Service Lab](https://arielsmoliar.github.io/Winnilab/demos/m12.html) · [Beginner tutorial](https://arielsmoliar.github.io/Winnilab/services.html) · [Configure a service](labs/bring/services) · [Connect a client](labs/bring/TRANSPORTS.md) · [Results](docs/demos/m12-results.md)
+
+![Camera rental showing the duplicate debit and identical HTTP and MCP ledgers](docs/images/m12-services.png)
 
 ## Would your agent book twice?
 
@@ -144,7 +153,7 @@ A passing test can reproduce an unsafe outcome. Choose **Findings only** to insp
 
 ## Help test Winnilab
 
-Try [one of thirteen browser tutorials](https://arielsmoliar.github.io/Winnilab/#tutorials) and [tell us where you got stuck](https://github.com/ArielSmoliar/Winnilab/issues/new?template=field-test.yml). Product teams can propose a failure using fictional data. Developers can contribute a regression test, a service or a fix. See the [contribution guide](CONTRIBUTING.md) for setup and test commands.
+Try [one of fourteen browser tutorials](https://arielsmoliar.github.io/Winnilab/#tutorials) and [tell us where you got stuck](https://github.com/ArielSmoliar/Winnilab/issues/new?template=field-test.yml). Product teams can propose a failure using fictional data. Developers can contribute a regression test, a service or a fix. See the [contribution guide](CONTRIBUTING.md) for setup and test commands.
 
 ## Project status
 

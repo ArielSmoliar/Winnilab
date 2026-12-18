@@ -36,8 +36,8 @@ with sync_playwright() as pw:
         visit("index.html")
         fits()
         assert page.locator(".row").count() == len(LESSONS)
-        assert page.locator('.latest a[href="demos/m11.html"]').first.is_visible()
-        assert page.locator('.latest a[href="connect.html"]').is_visible()
+        assert page.locator('.latest a[href="demos/m12.html"]').first.is_visible()
+        assert page.locator('.latest a[href="services.html"]').is_visible()
         assert page.locator('.install a[href$="/tree/main/labs"]').is_visible()
         if os.getenv("PREVIEW") and width in (1360, 390):
             page.screenshot(path=f"{os.environ['PREVIEW']}-{width}.png")
@@ -72,7 +72,7 @@ with sync_playwright() as pw:
                 assert ("2 rooms" in page.inner_text("#summary")) == duplicate
     png = ROOT.parents[1] / "src/winnilab/viewer/winni.png"
     expected = "data:image/png;base64," + b64encode(png.read_bytes()).decode("ascii")
-    for name in ("m1", "m2", "m3", "m4", "m5", "m6", "m6-matrix", "m6-study", "m7", "m8", "m9", "m10", "m11"):
+    for name in ("m1", "m2", "m3", "m4", "m5", "m6", "m6-matrix", "m6-study", "m7", "m8", "m9", "m10", "m11", "m12"):
         visit(f"demos/{name}.html")
         logo = page.locator("header img.logo")
         assert logo.get_attribute("src") == expected, name
@@ -81,6 +81,48 @@ with sync_playwright() as pw:
             page.set_viewport_size({"width": width, "height": 900})
             fits()
             assert logo.is_visible() and logo.evaluate("img => img.naturalWidth > 0"), name
+        if name == "m12":
+            assert page.locator(".duplicate").count() == 1
+            with page.expect_download() as download:
+                page.click("#save")
+            assert json.loads(download.value.path().read_text()) == json.loads(
+                (ROOT / "demos/m12.json").read_text())
+            for service, qty in (("camera", 1), ("library", 2)):
+                page.click(f'[data-service="{service}"]')
+                for behavior in ("normal", "stale_read", "lost_reply"):
+                    page.click(f'[data-fault="{behavior}"]')
+                    for policy in ("retry", "recover"):
+                        page.click(f'[data-policy="{policy}"]')
+                        failed = policy == "retry" and behavior != "normal"
+                        assert page.locator(".duplicate").count() == (qty if failed else 0)
+                        assert page.locator("#results .fail").count() == (2 if failed else 0)
+                        assert "match" in page.inner_text("#match")
+                        for protocol in ("http", "mcp"):
+                            page.click(f'[data-protocol="{protocol}"]')
+                            assert protocol.upper() in page.inner_text("#log summary")
+                            page.locator("#calls summary").nth(1).click()
+                            lookup = json.loads(page.locator("#calls pre").nth(1).inner_text())
+                            assert ("R-1" in lookup["reply"].values()) == (behavior != "stale_read")
+                page.click("#edit")
+                page.fill('[name="item"]', "bad;command")
+                assert page.is_disabled("#download") and not page.inner_text("#command")
+                page.fill('[name="item"]', "tripod")
+                page.fill('[name="stock"]', "12")
+                page.fill('[name="debit"]', "rent")
+                page.fill('[name="receipt"]', "slip")
+                assert "--item tripod" in page.inner_text("#command")
+                with page.expect_download() as download:
+                    page.click("#download")
+                custom = json.loads(download.value.path().read_text())
+                assert custom["state"]["tripod"] == 12
+                assert custom["tools"]["rent"]["reply"]["slip"] == "receipt"
+                page.keyboard.press("Escape")
+            page.set_viewport_size({"width": 320, "height": 800})
+            page.click("#log summary")
+            fits()
+            page.click("#edit")
+            assert page.locator("dialog").evaluate("d => d.scrollWidth <= d.clientWidth")
+            page.keyboard.press("Escape")
         if name == "m11":
             assert "2 reservations" in page.inner_text("#pair")
             page.click("#prev")
@@ -210,4 +252,4 @@ with sync_playwright() as pw:
             page.get_by_text("Could not open this report", exact=False).wait_for()
     browser.close()
 assert not errors, errors
-print("Passed: 5 viewport sizes, 13 tutorials, 12 retry checks, 13 standalone demo pages")
+print("Passed: 5 viewport sizes, 14 tutorials, 12 retry checks, 14 standalone demo pages")

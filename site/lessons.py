@@ -104,4 +104,12 @@ LESSONS = [
       "Switch to OpenAI Agents SDK or Anthropic Messages. Choose Test your agent to download the configuration. The full guide runs it locally with Python."],
      "Why does the original policy fail at 101 ms?",
      "Its 100 ms timeout expires before the confirmation arrives. Even though the lookup finds R-1, the original policy retries and the service books R-2. The fixed policy accepts the lookup result. The browser reads saved runs. The local SDK uses scripted model turns."),
+    ("services", "Build a simulated inventory", "5 min", "Open Service Lab",
+     "m12.html", "14-services",
+     "One customer wants a camera. The rental counter loses the confirmation. Find the extra camera in two independent service ledgers.",
+     ["Keep Camera rental and Lost reply. Expand find_order under Tool calls. Find R-1 in the reply and R-2 in the retry.",
+      "Choose Recover receipt. Check how many cameras remain. Switch from HTTP to MCP and inspect the same lookup.",
+      "Choose Library loans and Stale read. Compare the two policies. In Configure service, change the item and download the JSON. Use the full guide for a fresh comparison."],
+     "Why can HTTP and MCP match when both tests fail?",
+     "Both services recorded exactly the same mistake. Agreement means the interfaces reproduced the same behavior. The order passes only when one debit matches the request, the receipt and the final stock."),
 ]

@@ -21,8 +21,9 @@ Maya received one hotel confirmation. The hotel held two rooms. Follow the same 
 | [11 · Test your own agent](11-bring.md) | Export a scenario, map two tools or replace a personal or enterprise policy | Browser and optionally Python 3.13 |
 | [12 · Check a fix against the whole suite](12-suite.md) | Diagnose a partial repair and compare two local policies | Browser and optionally Python 3.13 |
 | [13 · Connect an existing reservation agent](13-connect.md) | Run a local application against a simulated ferry and inspect the ledger | Browser for the demo, Python 3.13 for fresh SDK runs |
+| [14 · Build a simulated inventory](14-services.md) | Compare HTTP and MCP, configure tools and verify the final stock | Browser for the demo, Python 3.13 for local runs |
 
-All examples use fictional data. Tutorials 3–13 include downloadable browser demos.
+All examples use fictional data. Tutorials 3–14 include downloadable browser demos.
 
 ## Adding a tutorial
 

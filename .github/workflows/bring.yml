@@ -31,7 +31,7 @@ jobs:
           winnilab-suite check "$RUNNER_TEMP/pass.json"
       - name: Exercise installed SDKs and verify every saved result
         run: |
-          python -m pip install pytest==9.0.3 './labs/bring[adk,openai,anthropic]'
+          python -m pip install pytest==9.0.3 './labs/bring[adk,openai,anthropic,mcp]'
           python -m pip check
           python -m pytest -q -o pythonpath= labs/bring/tests
           python labs/bring/verify_demo.py
@@ -41,3 +41,5 @@ jobs:
         run: |
           python labs/bring/verify_connect.py
           python labs/bring/verify_project.py
+      - name: Compare independent HTTP and MCP inventories with the published demo
+        run: python labs/bring/verify_services.py

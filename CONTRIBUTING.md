@@ -16,7 +16,7 @@ Replace customer details, tokens, production traces and private URLs with synthe
 
 ## Choose a starting point
 
-Start from `main` and target `main` in your pull request. All eleven milestones are in the same checkout. The [lab setup guide](labs/README.md) lists the optional installations and checks.
+Start from `main` and target `main` in your pull request. All twelve milestones are in the same checkout. The [lab setup guide](labs/README.md) lists the optional installations and checks.
 
 | Area | Guide | Check |
 | --- | --- | --- |
@@ -25,6 +25,7 @@ Start from `main` and target `main` in your pull request. All eleven milestones 
 | SDK and protocol checks | [Compatibility matrix](labs/compatibility) | [Reproduce 292 cases](labs/compatibility/README.md#run-all-checks) |
 | Disputed refunds | [Test a Python handler](labs/regression) | [Refund regression](.github/workflows/regression.yml) |
 | Two records and uncertain timings | [Evidence Lab](labs/evidence) | [Evidence checks](.github/workflows/evidence.yml) |
+| Configurable HTTP and MCP services | [Define a new inventory](labs/bring/services) | [Transport comparison](labs/bring/verify_services.py) |
 | Imported agents and personal policies | [Bring your own agent](labs/bring) | [Regression checks](.github/workflows/bring.yml) |
 | Tutorial site | [Build the site](site/README.md) | [Browser checks](site/README.md#check-the-site) |
 

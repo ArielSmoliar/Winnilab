@@ -1,5 +1,11 @@
 # Winnilab product demos
 
+## Milestone 12 · Service Lab
+
+[Open Service Lab](https://arielsmoliar.github.io/Winnilab/demos/m12.html) · [Tutorial 14](https://arielsmoliar.github.io/Winnilab/services.html) · [Download HTML](https://github.com/ArielSmoliar/Winnilab/raw/refs/heads/main/docs/demos/m12.html) · [Compared runs](m12.json) · [Results](m12-results.md)
+
+Switch from Retry on mismatch to Recover receipt. Inspect the stock and both ledgers. Choose Configure service to download your own inventory.
+
 ## Milestone 11 · Agent Connect
 
 [Open Agent Connect](https://arielsmoliar.github.io/Winnilab/demos/m11.html) · [Tutorial 13](https://arielsmoliar.github.io/Winnilab/connect.html) · [Download HTML](https://github.com/ArielSmoliar/Winnilab/raw/refs/heads/main/docs/demos/m11.html) · [Sample report](m11.json) · [Results](m11-results.md)
@@ -147,6 +153,7 @@ Before closing a milestone, present a live or downloadable demo to the project o
 | 9 · Bring your own agent | Reproduce a fault with local tools or substitute a policy | [Offline demo](m9.html), [case](m9.json), [results](m9-results.md) and [walkthrough](../tutorials/11-bring.md) |
 | 10 · Regression Studio | Compare quick and full fixes, then run your policy | [Offline demo](m10.html), [report](m10.json), [results](m10-results.md) and [guide](../tutorials/12-suite.md) |
 | 11 · Agent Connect | Keep the app in control of retries and verify its ledger | [Offline demo](m11.html), [report](m11.json), [results](m11-results.md) and [guide](../tutorials/13-connect.md) |
+| 12 · Service Lab | Compare custom inventory services over HTTP and MCP | [Offline demo](m12.html), [report](m12.json), [results](m12-results.md) and [guide](../tutorials/14-services.md) |
 
 To regenerate the first demo after reviewing a change, run these commands from the repository root.
 

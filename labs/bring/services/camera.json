@@ -1,0 +1,17 @@
+{
+  "state": {"camera": 4},
+  "tools": {
+    "checkout": {
+      "description": "Check out equipment for an order.",
+      "effect": "debit",
+      "args": {"key": "order", "item": "item", "quantity": "qty"},
+      "reply": {"receipt": "receipt", "available": "remaining"}
+    },
+    "find_order": {
+      "description": "Look up the most recent checkout for an order.",
+      "effect": "lookup",
+      "args": {"key": "order"},
+      "reply": {"receipt": "receipt", "available": "remaining"}
+    }
+  }
+}

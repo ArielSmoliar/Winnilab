@@ -1,0 +1,70 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Service Lab · Winnilab</title>
+<link rel="icon" href="@LOGO@"><style>@STYLE@</style>
+</head>
+<body>
+<header><div class="brand"><img class="logo" alt="" src="@LOGO@" width="42" height="42">Winnilab <span>/</span> <strong>Service Lab</strong></div>
+<a href="https://arielsmoliar.github.io/Winnilab/services.html" target="_blank" rel="noopener">Tutorial 14 ↗</a>
+<button class="primary" id="edit">Configure service</button></header>
+<div class="layout">
+<aside>
+<div class="group" role="group" aria-label="Inventory">
+<h2>Inventory</h2>
+<button data-service="camera">Camera rental</button>
+<button data-service="library">Library loans</button>
+</div>
+<div class="group" role="group" aria-label="Service behavior">
+<h2>Service behavior</h2>
+<button data-fault="normal">Normal delivery</button>
+<button data-fault="lost_reply">Lost reply</button>
+<button data-fault="stale_read">Stale read</button>
+</div>
+<div class="group" role="group" aria-label="Caller policy">
+<h2>Caller policy</h2>
+<button data-policy="retry">Retry on mismatch</button>
+<button data-policy="recover">Recover receipt</button>
+</div>
+<div class="note"><b>Saved local runs</b><p>Each comparison starts two fresh services. Run your own inventory with the Python CLI.</p>
+<button id="save">Export both runs ↓</button></div>
+</aside>
+<main>
+<div aria-live="polite"><div id="context"></div>
+<h1 id="title"></h1><p id="summary"></p></div>
+<section class="shelf">
+<div class="row"><h2 id="stock"></h2><span id="verdict"></span></div>
+<div id="units"></div>
+</section>
+<section class="ledgers">
+<div class="row"><h2>Service ledgers</h2><span id="match"></span></div>
+<table><thead><tr><th>Transport</th><th>Receipts</th><th>Stock left</th><th>Outcome</th></tr></thead>
+<tbody id="results"></tbody></table>
+</section>
+<section>
+<div class="row"><h2>Tool calls</h2><div class="switch" role="group" aria-label="Inspect transport"><button data-protocol="http">HTTP</button><button data-protocol="mcp">MCP</button></div></div>
+<div id="calls"></div>
+<details id="log"><summary>All service events</summary><ol id="events"></ol></details>
+</section>
+</main>
+</div>
+<dialog aria-labelledby="dialog-title">
+<div class="row"><h2 id="dialog-title">Configure service</h2><button id="close">Close</button></div>
+<p>Use this definition with Python to start a fresh HTTP and MCP comparison. The saved runs stay unchanged.</p>
+<form id="form">
+<div class="fields">
+<label>Item name<input name="item"></label><label>Initial stock<input name="stock" type="number" min="1" max="1000000" required></label>
+<label>Debit tool<input name="debit"></label><label>Lookup tool<input name="lookup"></label>
+<label>Receipt field<input name="receipt"></label><label>Balance field<input name="balance"></label>
+</div>
+<p id="error" role="alert"></p>
+<details><summary>Service JSON</summary><pre id="json"></pre></details>
+<p>After <a href="https://github.com/ArielSmoliar/Winnilab/blob/main/docs/tutorials/14-services.md" target="_blank" rel="noopener">installation ↗</a>, run this in the download directory.</p>
+<pre id="command"></pre>
+<button class="primary" id="download">Download service.json ↓</button>
+</form>
+</dialog>
+<script id="evidence" type="application/json">@DATA@</script>
+<script>@JS@</script>
+</body></html>
