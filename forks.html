@@ -1,0 +1,38 @@
+<!doctype html>
+<html lang="en"><head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Which retry took the extra camera? · Winnilab</title>
+<meta name="description" content="Two customers ordered a camera each. The assistant has two receipts, but three cameras left the shelf. Restore the first lookup and try a different decision.">
+<meta property="og:title" content="Which retry took the extra camera? · Winnilab">
+<meta property="og:image" content="https://arielsmoliar.github.io/Winnilab/m14-forks.png">
+<meta property="og:description" content="Two customers ordered a camera each. The assistant has two receipts, but three cameras left the shelf. Restore the first lookup and try a different decision.">
+<meta property="og:url" content="https://arielsmoliar.github.io/Winnilab/forks.html">
+<link rel="icon" type="image/png" href="winni.png">
+<link rel="stylesheet" href="site.css"><script defer src="site.js"></script>
+</head><body><a href="#main" class="skip">Skip to content</a>
+<header><div class="wrap top">
+<a class="brand" href="index.html"><img src="winni.png" width="48" height="48" alt="">Winnilab</a>
+<nav aria-label="Main"><a href="index.html#tutorials">Tutorials</a>
+<a href="demos/m6-matrix.html">Test matrix</a>
+<a href="index.html#contribute">Contribute</a></nav>
+<a class="git" href="https://github.com/ArielSmoliar/Winnilab">GitHub ↗</a></div></header>
+<main id="main" class="wrap"><article class="lesson">
+<a href="index.html#tutorials">← All tutorials</a>
+<div class="lesson-grid">
+<div class="lesson-intro">
+<div class="lesson-meta">Tutorial 18 of 18 · 6 min · Fork Lab</div>
+<h1>Which retry took the extra camera?</h1><p class="lead">Two customers ordered a camera each. The assistant has two receipts, but three cameras left the shelf. Restore the first lookup and try a different decision.</p>
+<div class="actions"><a class="primary" target="_blank" rel="noopener" href="demos/m14.html">Open Fork Lab ↗</a>
+</div><small>Opens in a new tab with fictional data.</small>
+<div class="resources"><a download href="demos/m14-camera.json">Camera case</a><a download href="demos/m14-library.json">Library case</a><a download href="demos/m14-recorded.json">Recorded summary</a><a href="https://github.com/ArielSmoliar/Winnilab/blob/main/labs/bring/FORKING.md">Define a policy ↗</a></div></div>
+<section>
+<h2>Try it</h2><ol class="steps"><li>Keep Camera rental and the first order’s After lookup checkpoint. Choose Retry, then Inspect saved state. Which receipt did the service already have?</li><li>Choose Recover and filter by Unmatched. Open the missing retry, then compare ledgers. What changed for the second order?</li><li>Move to the second order’s checkpoint and try Recover again. Then select Recorded summary to see which inputs prevent playback.</li></ol>
+<div class="answer"><h3>Why does recovery work only at the first order?</h3><details><summary>Check your answer</summary><p>The first lookup found R-1. Reusing it avoids a second debit. By the next checkpoint the duplicate has already committed. In Recorded summary, the repair changes both receipt numbers, so Winnilab stops before using a response recorded for different inputs.</p></details></div>
+</section></div>
+<a class="screen" href="m14-forks.png"><img width="1300" height="1000" src="m14-forks.png" alt="Enlarge the Fork Lab example" loading="lazy"></a>
+<div class="guide-links"><a href="https://github.com/ArielSmoliar/Winnilab/blob/main/docs/tutorials/18-forks.md">Read the full guide ↗</a><a href="https://github.com/ArielSmoliar/Winnilab/issues/new?template=field-test.yml">Report a lesson issue ↗</a></div>
+<a class="next" href="index.html#contribute">Next · Help test Winnilab →</a></article></main>
+<footer><div class="wrap"><span>Winnilab · <a href="https://github.com/ArielSmoliar/Winnilab/blob/main/LICENSE">Apache 2.0</a></span>
+<a href="https://github.com/ArielSmoliar/Winnilab/blob/main/ROADMAP.md">Roadmap</a>
+<a href="https://github.com/ArielSmoliar/Winnilab/blob/main/CONTRIBUTING.md">Contribution guide ↗</a></div></footer>
+</body></html>

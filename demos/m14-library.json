@@ -1,0 +1,70 @@
+{
+  "service": {
+    "state": {
+      "atlas": 8,
+      "almanac": 3
+    },
+    "tools": {
+      "borrow": {
+        "description": "Lend copies of one title.",
+        "effect": "debit",
+        "args": {
+          "key": "ticket",
+          "item": "title",
+          "quantity": "copies"
+        },
+        "reply": {
+          "loan": "receipt",
+          "copies_left": "remaining"
+        }
+      },
+      "by_ticket": {
+        "description": "Retrieve the latest transaction for a library ticket.",
+        "effect": "lookup",
+        "args": {
+          "key": "ticket"
+        },
+        "reply": {
+          "loan": "receipt",
+          "copies_left": "remaining"
+        }
+      },
+      "return_books": {
+        "description": "Add copies back to the shelves.",
+        "effect": "credit",
+        "args": {
+          "key": "ticket",
+          "item": "title",
+          "quantity": "copies"
+        },
+        "reply": {
+          "transaction": "receipt",
+          "shelf_count": "remaining",
+          "result": "status"
+        }
+      }
+    }
+  },
+  "write": "borrow",
+  "read": "by_ticket",
+  "fault": {
+    "kind": "stale_read",
+    "operation": "by_ticket",
+    "attempt": 1
+  },
+  "orders": [
+    {
+      "key": "reader-7",
+      "item": "atlas",
+      "qty": 2,
+      "policy": "retry"
+    },
+    {
+      "key": "reader-8",
+      "item": "almanac",
+      "qty": 1,
+      "policy": "recover"
+    }
+  ],
+  "recording": null
+}
