@@ -116,12 +116,12 @@ def _mcp():
     return mcp
 
 
-async def _serve_mcp(inventory):
+async def _serve_mcp(inventory, *, name="winnilab-inventory", resource=SNAPSHOT, title="Inventory snapshot"):
     mcp = _mcp()
     from mcp.server import Server
     from mcp.server.lowlevel.helper_types import ReadResourceContents
 
-    server = Server("winnilab-inventory")
+    server = Server(name)
 
     @server.list_tools()
     async def tools():
@@ -133,12 +133,12 @@ async def _serve_mcp(inventory):
 
     @server.list_resources()
     async def resources():
-        return [mcp.Resource(uri=SNAPSHOT, name="Inventory snapshot", mimeType="application/json")]
+        return [mcp.Resource(uri=resource, name=title, mimeType="application/json")]
 
     @server.read_resource()
     async def read(uri):
-        if str(uri) != SNAPSHOT:
-            raise ValueError("Unknown inventory resource")
+        if str(uri) != resource:
+            raise ValueError("Unknown snapshot resource")
         return [ReadResourceContents(json.dumps(inventory.snapshot()), "application/json")]
 
     async with mcp.stdio_server() as (reader, writer):

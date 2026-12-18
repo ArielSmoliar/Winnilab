@@ -1,0 +1,125 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Living Worlds · Winnilab</title>
+<link rel="icon" href="@LOGO@">
+<style>@STYLE@</style>
+</head>
+<body>
+<header>
+  <div class="brand"><img class="logo" alt="" width="38" height="38" src="@LOGO@">Winnilab <span>/</span> <b>Living Worlds</b></div>
+  <a href="https://arielsmoliar.github.io/Winnilab/living.html" target="_blank" rel="noopener">Tutorial 16 ↗</a>
+  <button class="primary" id="build"><i data-icon="sliders"></i>Build world</button>
+</header>
+<div class="shell">
+<aside>
+  <div>
+    <h2>Persona</h2>
+    <div id="people" role="group" aria-label="Saved personas"></div>
+    <select id="mobilePerson" aria-label="Persona"></select>
+  </div>
+  <div class="options">
+    <div><h2>Duration</h2><div class="segment" role="group" aria-label="Duration">
+      <button data-days="30">30 days</button><button data-days="90">90 days</button>
+    </div></div>
+    <div><h2>Seed</h2><div class="segment" role="group" aria-label="Seed">
+      <button data-seed="42">42</button><button data-seed="73">73</button>
+    </div></div>
+  </div>
+  <div class="profile">
+    <h2>Starting conditions</h2><dl id="profile"></dl>
+  </div>
+  <div class="note"><b><i data-icon="archive"></i>Saved simulations</b>
+    <p>Explore offline runs with fictional people. Build a world to run your own settings in Python.</p>
+  </div>
+</aside>
+<main>
+  <div class="intro">
+    <div><div id="context"></div><h1 id="headline"></h1><p id="explain"></p></div>
+    <button id="compare" class="primary"><i data-icon="fork"></i>Compare fixes</button>
+  </div>
+  <section aria-labelledby="timeline-title" class="time">
+    <div class="toolbar">
+      <h2 id="timeline-title">World timeline</h2>
+      <div class="player">
+        <button id="back" aria-label="Previous day" title="Previous day"><i data-icon="back"></i></button>
+        <button id="play" aria-label="Play through days" title="Play through days"></button>
+        <button id="next" aria-label="Next day" title="Next day"><i data-icon="next"></i></button>
+        <output id="when"></output>
+      </div>
+      <button id="incident"><i data-icon="target"></i>Day 24</button>
+    </div>
+    <div class="plot">
+      <div id="labels"></div>
+      <div id="chart" role="slider" aria-label="Simulation day" aria-valuemin="1" tabindex="0"></div>
+    </div>
+    <div class="legend"><span>Event</span><span>Cause</span><span>Violation</span><strong id="policy"></strong></div>
+  </section>
+  <div class="inspection">
+    <section aria-label="Event history">
+      <div class="bar" role="group" aria-label="Event list">
+        <button id="chain">Causal path</button><button id="all">Day events</button>
+      </div>
+      <div id="events"></div>
+    </section>
+    <section aria-labelledby="inspector">
+      <div class="bar"><h2 id="inspector">Event inspector</h2><code id="eventId"></code></div>
+      <div class="detail">
+        <div id="eventTitle"></div>
+        <p id="eventDetail"></p>
+        <table aria-label="Agent memory compared with actual state">
+          <thead><tr><th>State</th><th>Memory</th><th>World</th></tr></thead><tbody id="truth"></tbody>
+        </table>
+        <button id="rewind"><i data-icon="backtime"></i>Rewind to day 8</button>
+      </div>
+    </section>
+  </div>
+  <div class="foot"><span id="status" role="status"></span><code id="digest"></code></div>
+</main>
+</div>
+
+<dialog id="branches" aria-labelledby="branches-title">
+  <div class="row"><h2 id="branches-title">Compare fixes</h2><button data-close>Close</button></div>
+  <div class="segment" role="group" aria-label="Comparison start">
+    <button data-start="fork">Fork after day 8</button>
+    <button data-start="fresh">Start on day 1</button>
+  </div>
+  <p id="branchNote"></p>
+  <div class="scroll"><table aria-label="Policy comparison"><thead id="branchNames"></thead><tbody id="comparison"></tbody></table></div>
+  <p id="outcome"></p>
+  <div id="openBranch" class="row"></div>
+</dialog>
+
+<dialog id="builder" aria-labelledby="builder-title">
+  <div class="row"><h2 id="builder-title">Build a world</h2><button data-close>Close</button></div>
+  <p>Customize a fictional persona and save a fresh run configuration. Changes apply when you run the file locally.</p>
+  <form>
+    <details id="describe">
+      <summary>Describe preferences in one sentence</summary>
+      <p id="pattern">Follow this pattern and review the fields below. Choose mornings or evenings and work or family.</p>
+      <label>Preferences<textarea maxlength="160" id="sentence" rows="2" aria-describedby="pattern" placeholder="Budget $2500, limit $500, prefer mornings, prioritize work."></textarea></label>
+      <button id="apply" type="button">Fill fields</button>
+      <span id="feedback" role="status"></span>
+    </details>
+    <div class="fields">
+      <label>Persona<select name="persona"></select></label>
+      <label>Policy from day 1<select name="policy"></select></label>
+      <label>Days<input name="days" type="number" min="1" max="90" required></label>
+      <label>Seed<input name="seed" type="number" min="0" max="999999" required></label>
+      <label>Monthly budget ($)<input name="budget" type="number" min="1" max="1000000" required></label>
+      <label>Booking limit ($)<input name="limit" type="number" min="1" max="1000000" required></label>
+      <label>Time preference<select name="preference"><option>morning</option><option>evening</option></select></label>
+      <label>Priority<select name="priority"><option>work</option><option>family</option></select></label>
+    </div>
+    <label class="check"><input name="lost_alert" type="checkbox">Drop the day 8 revocation alert</label>
+    <details><summary>Preview JSON</summary><pre id="preview"></pre></details>
+    <p>After <a target="_blank" rel="noopener" href="https://arielsmoliar.github.io/Winnilab/living.html">installation ↗</a>, run in the download directory.</p>
+    <pre>winnilab-living run --config world.json</pre>
+    <button class="primary" id="download"><i data-icon="download"></i>Download world.json</button>
+  </form>
+</dialog>
+<script id="evidence" type="application/json">@DATA@</script>
+<script>@JS@</script>
+</body></html>

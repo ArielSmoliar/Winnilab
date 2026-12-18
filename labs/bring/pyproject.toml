@@ -17,6 +17,7 @@ anthropic = ["anthropic==2.22.0"]
 mcp = ["mcp==1.30.0"]
 
 [project.scripts]
+winnilab-living = "bring.living:main"
 winnilab-runner = "bring.runner:main"
 winnilab-service = "bring.trial:main"
 winnilab-connect = "bring.connect:main"

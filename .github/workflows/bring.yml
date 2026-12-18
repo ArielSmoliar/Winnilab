@@ -43,3 +43,14 @@ jobs:
           python labs/bring/verify_project.py
       - name: Compare independent HTTP and MCP inventories with the published demo
         run: python labs/bring/verify_services.py
+      - name: Reproduce CLI and MCP regressions and verify the offline runner
+        run: |
+          python labs/bring/verify_runner.py
+          python labs/bring/runner_demo/build.py
+          winnilab-runner discover --example > "$RUNNER_TEMP/case.json"
+          winnilab-runner validate "$RUNNER_TEMP/case.json"
+      - name: Recompute 100 worlds, SDK trials and world comparisons
+        run: |
+          python labs/bring/verify_living.py
+          python labs/bring/verify_world_ui.py
+          winnilab-living check docs/demos/m122-regression.json
