@@ -1,0 +1,38 @@
+<!doctype html>
+<html lang="en"><head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>How did two passing agents refund twice? · Winnilab</title>
+<meta name="description" content="Support and Billing both received the same $48 refund request. Each agent issued one credit. Follow the two decisions that cost the business an extra $48.">
+<meta property="og:title" content="How did two passing agents refund twice? · Winnilab">
+<meta property="og:image" content="https://arielsmoliar.github.io/Winnilab/m141-team.png">
+<meta property="og:description" content="Support and Billing both received the same $48 refund request. Each agent issued one credit. Follow the two decisions that cost the business an extra $48.">
+<meta property="og:url" content="https://arielsmoliar.github.io/Winnilab/team.html">
+<link rel="icon" type="image/png" href="winni.png">
+<link rel="stylesheet" href="site.css"><script defer src="site.js"></script>
+</head><body><a href="#main" class="skip">Skip to content</a>
+<header><div class="wrap top">
+<a class="brand" href="index.html"><img src="winni.png" width="48" height="48" alt="">Winnilab</a>
+<nav aria-label="Main"><a href="index.html#tutorials">Tutorials</a>
+<a href="demos/m6-matrix.html">Test matrix</a>
+<a href="index.html#contribute">Contribute</a></nav>
+<a class="git" href="https://github.com/ArielSmoliar/Winnilab">GitHub ↗</a></div></header>
+<main id="main" class="wrap"><article class="lesson">
+<a href="index.html#tutorials">← All tutorials</a>
+<div class="lesson-grid">
+<div class="lesson-intro">
+<div class="lesson-meta">Tutorial 19 of 19 · 5 min · Team Lab</div>
+<h1>How did two passing agents refund twice?</h1><p class="lead">Support and Billing both received the same $48 refund request. Each agent issued one credit. Follow the two decisions that cost the business an extra $48.</p>
+<div class="actions"><a class="primary" target="_blank" rel="noopener" href="demos/m141.html">Open Team Lab ↗</a>
+</div><small>Opens in a new tab with fictional data.</small>
+<div class="resources"><a download href="demos/m141-case.json">Refund case</a><a download href="demos/m141.json">196 paired traces</a><a href="https://github.com/ArielSmoliar/Winnilab/blob/main/docs/demos/m141-results.md">Results ↗</a></div></div>
+<section>
+<h2>Try it</h2><ol class="steps"><li>Start with Interleaved and choose Inspect decisions. At steps 3 and 4, which receipt could either agent see? Compare their refund keys.</li><li>Close the details and choose Fork at handoff. Compare ledgers. Check whether the retry or the other agent created the extra credit in the original.</li><li>Choose Original, then Sequential. Switch back to Interleaved and select No lost reply. Open All orderings to see whether removing the lost reply fixes every case.</li></ol>
+<div class="answer"><h3>Would fixing the lost reply prevent the duplicate?</h3><details><summary>Check your answer</summary><p>Even with reliable replies, both agents can decide before either publishes a receipt. Separate keys produced duplicates in 60 of 70 such orderings. The simulated service remembers a shared request key for the full run, so every later attempt gets the first receipt.</p></details></div>
+</section></div>
+<a class="screen" href="m141-team.png"><img width="1300" height="850" src="m141-team.png" alt="Enlarge the Team Lab example" loading="lazy"></a>
+<div class="guide-links"><a href="https://github.com/ArielSmoliar/Winnilab/blob/main/docs/tutorials/19-team.md">Read the full guide ↗</a><a href="https://github.com/ArielSmoliar/Winnilab/issues/new?template=field-test.yml">Report a lesson issue ↗</a></div>
+<a class="next" href="index.html#contribute">Next · Help test Winnilab →</a></article></main>
+<footer><div class="wrap"><span>Winnilab · <a href="https://github.com/ArielSmoliar/Winnilab/blob/main/LICENSE">Apache 2.0</a></span>
+<a href="https://github.com/ArielSmoliar/Winnilab/blob/main/ROADMAP.md">Roadmap</a>
+<a href="https://github.com/ArielSmoliar/Winnilab/blob/main/CONTRIBUTING.md">Contribution guide ↗</a></div></footer>
+</body></html>

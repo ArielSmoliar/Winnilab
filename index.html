@@ -2,10 +2,10 @@
 <html lang="en"><head>
 <meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
 <title>AI agent simulation and replay · Winnilab</title>
-<meta name="description" content="Simulate weeks of AI agent activity, replay a failure and compare a fix. Try eighteen hands-on browser tutorials with fictional data.">
+<meta name="description" content="Simulate weeks of AI agent activity, replay a failure and compare a fix. Try nineteen hands-on browser tutorials with fictional data.">
 <meta property="og:title" content="AI agent simulation and replay · Winnilab">
 <meta property="og:image" content="https://arielsmoliar.github.io/Winnilab/winnilab.png">
-<meta property="og:description" content="Simulate weeks of AI agent activity, replay a failure and compare a fix. Try eighteen hands-on browser tutorials with fictional data.">
+<meta property="og:description" content="Simulate weeks of AI agent activity, replay a failure and compare a fix. Try nineteen hands-on browser tutorials with fictional data.">
 <meta property="og:url" content="https://arielsmoliar.github.io/Winnilab/">
 <link rel="icon" type="image/png" href="winni.png">
 <link rel="stylesheet" href="site.css"><script defer src="site.js"></script>
@@ -104,7 +104,14 @@
 <li><b>Two seconds later · Retry</b>The backup uses its own key. The hotel reserves HH-832. Only that receipt reaches Maya.</li>
 <li><b>Replay · Shared key</b>Preserve <code>trip-482</code> at the handoff. Both workers now get HH-831, even with the same crash.</li></ol>
 <p><a href="fork.html">Compare the fork →</a> · Download the <a download href="demos/release.json">original</a> or <a download href="demos/handoff.json">corrected run</a>.</p></details>
-<section class="matrix latest" aria-labelledby="forks-title">
+<section class="matrix latest" aria-labelledby="team-title">
+<div><div class="eyebrow">Milestone 14.1 · Team Lab</div>
+<h2 id="team-title">Both agents passed. Who paid twice?</h2>
+<p>Support and Billing each refunded $48 for the same request. Find the two decisions that sent $96, then test one shared refund key across 196 message orderings.</p>
+<div class="actions"><a href="demos/m141.html">Open Team Lab →</a>
+<a href="team.html">Follow the tutorial →</a></div></div>
+<a href="demos/m141.html"><img loading="lazy" width="1300" height="850" src="m141-team.png" alt="Support and Billing each pass their own refund check. Together they credit $96 instead of $48."></a></section>
+<section class="matrix" aria-labelledby="forks-title">
 <div><div class="eyebrow">Milestone 14 · Fork Lab</div>
 <h2 id="forks-title">Two orders. Three cameras.</h2>
 <p>The camera desk lost a confirmation. Rewind to the moment the assistant found the receipt. Compare a retry with using that receipt, then see what changed for the next customer.</p>
@@ -163,6 +170,8 @@
 <strong>Did the timeout hide a second refund?</strong><span class="topic">Incident Lab</span><span>5 min</span>
 <span aria-hidden="true">→</span></a><a class="row" href="forks.html"><span class="num">18</span>
 <strong>Which retry took the extra camera?</strong><span class="topic">Fork Lab</span><span>6 min</span>
+<span aria-hidden="true">→</span></a><a class="row" href="team.html"><span class="num">19</span>
+<strong>How did two passing agents refund twice?</strong><span class="topic">Team Lab</span><span>5 min</span>
 <span aria-hidden="true">→</span></a></div></section>
 <section class="matrix"><div><h2>What do 292 tests cover?</h2>
 <p>Inspect 48 local SDK cases, 216 Muse-style personal agent simulations and 28 selected Poppy Operations checks. The personal agents are fictional. Protocol coverage is partial.</p>
@@ -170,7 +179,7 @@
 <a href="worlds.html"><img loading="lazy" width="1839" height="1554" src="worlds.png" alt="Explore the September permission failure in Living Worlds"></a></section>
 <section class="install"><h2>Run your own fork</h2>
 <p>Use Python 3.12 or 3.13 on macOS or Linux. The core debugger is a v0.1 candidate.
-One clone includes all milestones through 14. The command below installs only the core debugger.
+One clone includes all milestones through 14.1. The command below installs only the core debugger.
 <a href="https://github.com/ArielSmoliar/Winnilab/tree/main/labs">Choose an optional lab ↗</a></p>
 <pre tabindex="0"><code>git clone https://github.com/ArielSmoliar/Winnilab.git
 cd Winnilab
