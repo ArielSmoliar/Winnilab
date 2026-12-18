@@ -40,6 +40,16 @@ jobs:
           status=0
           python labs/enterprise/engine.py check "$RUNNER_TEMP/month.json" --policy guarded || status=$?
           test "$status" -eq 1
+      - name: Replay M24 checks in fresh offline interpreters
+        run: python -I -S labs/security/verify_cli.py "$RUNNER_TEMP/m24-${{ matrix.python }}"
+      - name: Save synthetic M24 transcript and verdicts
+        uses: actions/upload-artifact@bbbca2ddaa5d8feaa63e36b76fdaad77386f024f
+        with:
+          name: security-replay-${{ matrix.python }}
+          path: |
+            ${{ runner.temp }}/m24-${{ matrix.python }}/m24-cli.txt
+            ${{ runner.temp }}/m24-${{ matrix.python }}/m24-matrix.json
+          if-no-files-found: error
       - name: Verify browser behavior against saved traces
         run: |
           python labs/interop/verify_ui.py --browser

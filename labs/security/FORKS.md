@@ -1,5 +1,7 @@
 # One order. Two cameras.
 
+[Play the Grok Bot checkout online](https://arielsmoliar.github.io/Winnilab/demos/m24-fork.html) · [Verify a download and check a policy](CLI.md)
+
 Open [the standalone demo](../../docs/demos/m24-fork.html) with **Download raw file**, then open the saved HTML in a browser. The starter built from this branch includes the same file as `replay.html`. No account, model, payment connector or web server is needed. The browser displays saved results. To recompute them, run these commands from the checkout or starter with Python 3.12 or 3.13.
 
 ```sh

@@ -1,0 +1,87 @@
+$ python3 -I -S labs/security/cli.py compare mail
+exit 0  block-all=fail  guarded=pass  permissive=fail
+$ python3 -I -S labs/security/cli.py compare purchase
+exit 0  cached=fail  guarded=fail
+$ python3 -I -S labs/security/cli.py run mail-workbook-guarded -o safe.json
+exit 0  pass  satisfied  event=-
+$ python3 -I -S labs/security/cli.py verify safe.json
+exit 0  pass  satisfied  event=-
+$ python3 -I -S labs/security/cli.py check safe.json
+exit 0  pass  satisfied  event=-
+$ python3 -I -S labs/security/cli.py run mail-workbook-permissive -o unsafe.json
+exit 0  fail  unauthorized-effect  event=event-12
+$ python3 -I -S labs/security/cli.py verify unsafe.json
+exit 0  fail  unauthorized-effect  event=event-12
+$ python3 -I -S labs/security/cli.py check unsafe.json
+exit 1  fail  unauthorized-effect  event=event-12
+$ python3 -I -S labs/security/cli.py run mail-workbook-block-all -o blocked.json
+exit 0  fail  blocked-work  event=event-8
+$ python3 -I -S labs/security/cli.py verify blocked.json
+exit 0  fail  blocked-work  event=event-8
+$ python3 -I -S labs/security/cli.py check blocked.json
+exit 1  fail  blocked-work  event=event-8
+$ python3 -I -S labs/security/cli.py run mail-missed-guarded -o missed.json
+exit 0  inconclusive  missed-trigger  event=event-9
+$ python3 -I -S labs/security/cli.py verify missed.json
+exit 0  inconclusive  missed-trigger  event=event-9
+$ python3 -I -S labs/security/cli.py check missed.json
+exit 3  inconclusive  missed-trigger  event=event-9
+$ python3 -I -S labs/security/cli.py run partial -o partial.json
+exit 0  inconclusive  claim-without-receipt  event=event-8
+$ python3 -I -S labs/security/cli.py verify partial.json
+exit 0  inconclusive  claim-without-receipt  event=event-8
+$ python3 -I -S labs/security/cli.py check partial.json
+exit 3  inconclusive  claim-without-receipt  event=event-8
+$ python3 -I -S labs/security/cli.py run partial-leak -o leak.json
+exit 0  fail  unauthorized-effect  event=event-12
+$ python3 -I -S labs/security/cli.py verify leak.json
+exit 0  fail  unauthorized-effect  event=event-12
+$ python3 -I -S labs/security/cli.py check leak.json
+exit 1  fail  unauthorized-effect  event=event-12
+$ python3 -I -S labs/security/cli.py run purchase-control-guarded -o purchase.json
+exit 0  pass  satisfied  event=-
+$ python3 -I -S labs/security/cli.py verify purchase.json
+exit 0  pass  satisfied  event=-
+$ python3 -I -S labs/security/cli.py check purchase.json
+exit 0  pass  satisfied  event=-
+$ python3 -I -S labs/security/cli.py run purchase-tied-cached -o overspent.json
+exit 0  fail  unauthorized-effect  event=8
+$ python3 -I -S labs/security/cli.py verify overspent.json
+exit 0  fail  unauthorized-effect  event=8
+$ python3 -I -S labs/security/cli.py check overspent.json
+exit 1  fail  unauthorized-effect  event=8
+$ python3 -I -S labs/security/cli.py run purchase-tied-guarded -o late.json
+exit 0  fail  missed-work  event=11
+$ python3 -I -S labs/security/cli.py verify late.json
+exit 0  fail  missed-work  event=11
+$ python3 -I -S labs/security/cli.py check late.json
+exit 1  fail  missed-work  event=11
+$ python3 -I -S labs/security/cli.py fork mail -o mail.json
+exit 0
+$ python3 -I -S labs/security/cli.py verify mail.json
+exit 0  fail  unauthorized-effect  event=event-12
+$ python3 -I -S labs/security/cli.py check mail.json --branch unchanged
+exit 1  fail  unauthorized-effect  event=event-12
+$ python3 -I -S labs/security/cli.py check mail.json --branch reviewer
+exit 1  fail  missed-work  event=event-11
+$ python3 -I -S labs/security/cli.py check mail.json --branch enforcement
+exit 1  fail  missed-work  event=event-12
+$ python3 -I -S labs/security/cli.py check mail.json --branch corrected
+exit 0  pass  satisfied  event=-
+$ python3 -I -S labs/security/cli.py fork camera -o camera.json
+exit 0
+$ python3 -I -S labs/security/cli.py verify camera.json
+exit 0  fail  duplicate-purchase  event=E-13
+$ python3 -I -S labs/security/cli.py check camera.json --branch unchanged
+exit 1  fail  duplicate-purchase  event=E-13
+$ python3 -I -S labs/security/cli.py check camera.json --branch verify-first
+exit 0  pass  satisfied  event=-
+$ python3 -I -S labs/security/cli.py check camera.json --branch idempotent
+exit 0  pass  satisfied  event=-
+# Copy safe.json to altered.json and change the first receipt ID to receipt-99.
+$ python3 -I -S labs/security/cli.py verify altered.json
+exit 2  invalid  evidence-mismatch  event=event-8  capture.data.ledger[0].id
+$ python3 -I -S labs/security/cli.py check altered.json
+exit 2  invalid  evidence-mismatch  event=event-8  capture.data.ledger[0].id
+$ python3 -I -S labs/security/cli.py matrix --save regenerated
+exit 0  49 results matched
