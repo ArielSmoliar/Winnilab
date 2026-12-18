@@ -1,0 +1,101 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'unsafe-inline'; style-src 'unsafe-inline'; img-src data: 'self'; connect-src 'self'; base-uri 'none'; form-action 'none'">
+<title>Workspace · Winnilab</title>
+<link rel="icon" href="/winni.png">
+<style>@STYLE@</style>
+</head>
+<body>
+<header>
+  <div class="brand"><img class="logo" src="/winni.png" width="38" height="38" alt="">Winnilab<span>/</span><b>Workspace</b></div>
+  <a href="https://arielsmoliar.github.io/Winnilab/workspace.html" target="_blank" rel="noreferrer">Tutorial 21 ↗</a>
+  <div class="tools">
+    <input type="file" id="file" accept=".json,application/json" hidden>
+    <button id="open"><i data-icon="open"></i>Open case</button>
+    <button id="save" disabled><i data-icon="save"></i>Save regression</button>
+  </div>
+</header>
+<div id="message" role="status" aria-live="polite"></div>
+<div class="shell">
+  <aside>
+    <section>
+      <h2><i data-icon="agent"></i>Connect agent</h2>
+      <label for="agent">First order policy</label>
+      <select id="agent"></select>
+      <small id="description"></small>
+      <button class="bare" id="connect">Use my agent <span aria-hidden="true">↗</span></button>
+    </section>
+    <section>
+      <h2><i data-icon="sliders"></i>Scenario</h2>
+      <label for="scenario">Service</label>
+      <select id="scenario"></select>
+      <div id="inventory" hidden>
+        <label id="stock-label" for="stock">Starting stock</label>
+        <input type="number" id="stock" min="1" step="1" required>
+      </div>
+      <label for="fault">Delivery</label>
+      <select id="fault">
+        <option value="lost_reply">Lost reply</option>
+        <option value="stale_read">Stale lookup</option>
+        <option value="normal">Normal</option>
+      </select>
+      <dl id="setup"></dl>
+      <button id="run" class="primary"><i data-icon="play"></i>Run simulation</button>
+    </section>
+    <div class="note"><h3 id="mode"></h3><small id="scope"></small><button class="bare" id="guide">Share &amp; verify →</button></div>
+  </aside>
+  <main>
+    <div id="context"></div>
+    <h1 id="headline">Loading the workspace…</h1>
+    <p id="story"></p>
+    <div id="results" hidden>
+      <section class="panel">
+        <div class="bar">
+          <h2 id="compare-heading">Comparison</h2>
+          <button class="bare" id="ledger"><i data-icon="layers"></i>Compare ledgers</button>
+        </div>
+        <div id="lanes"></div>
+        <div id="proof"></div>
+      </section>
+      <section class="panel">
+        <div class="bar">
+          <h2>Timeline <span id="count"></span></h2>
+          <div class="tabs" id="filters" role="group" aria-label="Filter events">
+            <button id="all" aria-pressed="true">All</button>
+            <button id="changed" aria-pressed="false">Differences</button>
+          </div>
+        </div>
+        <div id="timeline"></div>
+      </section>
+    </div>
+  </main>
+  <div id="inspector">
+    <section id="branch-controls" hidden>
+      <h2><i data-icon="fork"></i>Fork simulation</h2>
+      <label for="checkpoint">Restore checkpoint</label>
+      <select id="checkpoint"></select>
+      <button id="snapshot" class="bare">Inspect saved state →</button>
+      <label for="policy">Replacement policy</label>
+      <select id="policy"></select>
+      <small id="replacement"></small>
+      <button id="fork" class="primary"><i data-icon="fork"></i>Fork &amp; compare</button>
+    </section>
+    <section id="inspection">
+      <h2><i data-icon="inspect"></i>Event inspector</h2>
+      <div id="event"></div>
+      <div id="fields"></div>
+      <button class="bare" id="raw" hidden>View event data →</button>
+    </section>
+  </div>
+</div>
+<dialog id="details" aria-labelledby="title">
+  <div class="bar"><h2 id="title"></h2><button id="close">Close</button></div>
+  <div id="content"></div>
+</dialog>
+<script>@RUNTIME@</script>
+<script>@JS@</script>
+</body>
+</html>

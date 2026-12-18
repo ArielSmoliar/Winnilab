@@ -1,6 +1,6 @@
 # Optional Winnilab labs
 
-[Try the nineteen browser tutorials](https://arielsmoliar.github.io/Winnilab/#tutorials) with fictional data, or run a lab locally to change the inputs. All milestones through 14.1 are in the default checkout. The [core package](../README.md#run-it-locally) installs without the labs or their SDKs.
+[Try the twenty-one browser tutorials](https://arielsmoliar.github.io/Winnilab/#tutorials) with fictional data, or run a lab locally to change the inputs. All milestones through 16 are in the default checkout. The [core package](../README.md#run-it-locally) installs without the labs or their SDKs.
 
 ## Pick an experiment
 
@@ -23,6 +23,8 @@ Use a fresh virtual environment from the repository root. Python 3.13 works for 
 | Did a timed-out request still post a refund? | [13 · Incident Lab](../docs/tutorials/17-incident.md) | `python -m pip install . ./labs/regression ./labs/evidence` |
 | Can I repair one order without repeating its checkout? | [14 · Fork Lab](../docs/tutorials/18-forks.md) | `python -m pip install . ./labs/bring` |
 | Can two passing agents issue a duplicate refund? | [14.1 · Team Lab](../docs/tutorials/19-team.md) | `python -m pip install . ./labs/regression` |
+| Can our team repeat a regression in CI? | [15 · Adoption pilot](../docs/tutorials/20-pilot.md) | Browser and [pilot guide](pilot/README.md) |
+| How can an engineer share a fix with a product manager? | [16 · Workspace](../docs/tutorials/21-workspace.md) | `python -m pip install . ./labs/bring` |
 
 ## Try Evidence Lab
 

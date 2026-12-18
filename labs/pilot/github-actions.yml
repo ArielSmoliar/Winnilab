@@ -1,0 +1,29 @@
+# Copy into your agent repository at .github/workflows/winnilab.yml.
+# This example assumes requirements.txt and a reviewed trial.json at its root.
+name: Winnilab reservation regression
+on: [push, pull_request]
+permissions:
+  contents: read
+jobs:
+  reservation:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@de0fac2e4500dabe0009e67214ff5f5447ce83dd
+        with:
+          persist-credentials: false
+      - uses: actions/checkout@de0fac2e4500dabe0009e67214ff5f5447ce83dd
+        with:
+          repository: ArielSmoliar/Winnilab
+          ref: af4c8114e3236f1ba8f23813de748d299afc7170
+          path: .winnilab
+          persist-credentials: false
+      - uses: actions/setup-python@a309ff8b426b58ec0e2a45f0f869d46889d02405
+        with:
+          python-version: "3.13"
+      - name: Install agent dependencies and Agent Connect
+        run: python -m pip install -r requirements.txt ./.winnilab ./.winnilab/labs/bring
+      - name: Identify the exact regression and check the ledger
+        run: |
+          sha256sum trial.json
+          winnilab-connect run trial.json

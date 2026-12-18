@@ -1,0 +1,28 @@
+name: Volunteer for the independent agent pilot
+description: Express public interest in testing an existing agent and repeating one regression in CI.
+title: "[Pilot] Interested in testing an existing agent"
+body:
+  - type: markdown
+    attributes:
+      value: |
+        Public opt-in only. Your GitHub handle and answers will be visible.
+        Leave out company names, contact details, logs, URLs, records, identifiers and code.
+        This issue does not count as adoption or grant permission to publish results.
+        [Read the pilot guide](https://arielsmoliar.github.io/Winnilab/pilot.html).
+  - type: dropdown
+    id: fit
+    attributes:
+      label: How does your test application reach its reservation service?
+      options:
+        - Configurable HTTP URL
+        - Injectable tools
+        - Other or unsure
+    validations:
+      required: true
+  - type: checkboxes
+    id: participation
+    attributes:
+      label: Participation
+      options:
+        - label: I can try a pre-existing agent with fictional inputs and discuss a follow-up CI run.
+          required: true

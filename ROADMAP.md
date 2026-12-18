@@ -6,7 +6,7 @@
 
 **Milestone 15 · Validate adoption with independent teams.** Invite three teams with existing agents. Measure setup effort and check whether at least two teams add a regression to CI and rerun it on a later change.
 
-Engineering through M14.1 is complete. The [independent M11 setup trial](#milestone-11), independent Living Worlds reproduction and a trial on an external sanitized incident remain open. M15–20 follow, with M17’s personal world work delivered in M12.2. Pilot counts and timings are targets.
+The M15 pilot is recruiting and M16 is implemented for inventory workflows. The [independent M11 setup trial](#milestone-11), independent Living Worlds reproduction and a trial on an external sanitized incident remain open. M17’s personal world work shipped in M12.2. M18–20 follow. Pilot counts and timings are targets.
 
 ### P0 · Test real agent code and reproduce failures
 
@@ -30,6 +30,22 @@ Engineering through M14.1 is complete. The [independent M11 setup trial](#milest
 | **18 · Poppy interoperability** | Extend [today’s application decisions](labs/bring/PERSONAL.md) to protocol exchanges against an independent implementation. Pin the protocol version and publish a coverage matrix. | Test discovery, authorization, changed terms, withdrawal and retry after a lost reply. Retain sanitized request, response and ledger evidence. Identify unsupported flows and leave certification claims out of the results. |
 | **19 · Test delegation and governance** | Track who granted each permission, what it covers and when it expires. Check delegated actions against the authority still in effect when the service commits. | Delegate a purchase through two agents. Test an allowed purchase, an amount above the limit, expired approval and revocation during a handoff. Show the authorization chain and verify that only the allowed purchase reaches the ledger. |
 | **20 · Simulate enterprise workflows with digital twins** | Build a synthetic organization with procurement, finance and inventory agents, shared records and independent schedules. Let teams configure budgets, approval rules and workload. | Replay the same simulated month under two approval policies. Freeze a budget while an order is pending and delay a supplier reply. Compare unauthorized spend, duplicate orders, missed deliveries and completion time. Trace each violation to the responsible handoff. |
+
+## Milestone 15
+
+**Recruitment open.** [Volunteer on GitHub](https://github.com/ArielSmoliar/Winnilab/issues/new?template=adoption.yml) · [Try the pilot worksheet](https://arielsmoliar.github.io/Winnilab/pilot.html) · [Study procedure](labs/pilot/README.md)
+
+No eligible independent team results have been verified yet. The target is three teams with existing agents and at least two repeat CI users. Record blocked attempts, setup effort, assistance and code changes. Only share aggregates after permission and private review. Practice worksheets and first-party simulations do not count.
+
+## Milestone 16
+
+**Visual workspace · Engineering complete for inventory workflows.** [Open workspace](https://arielsmoliar.github.io/Winnilab/demos/m16.html) · [Tutorial 21](https://arielsmoliar.github.io/Winnilab/workspace.html) · [Results](docs/demos/m16-results.md)
+
+Connect a trusted decision function locally, configure a service and fault, inspect the timeline, restore a checkpoint and save both versions as one regression. A reviewer can reopen the file without code. The CLI verifies both runs. A browser handoff test exercises both roles. Independent usability feedback is pending. Other labs retain separate interfaces.
+
+## Milestone 17
+
+**Delivered in [M12.2](#milestone-122).** The [Living Worlds results](docs/demos/m122-results.md) were recomputed, including the population of 100 months, the 90-day run and scripted SDK comparisons. Twelve browser examples matched their saved baselines, forks and fresh comparisons. After independent pilots, revisit user realism, the cost of interruptions and any unsupported agent connections. Human validation remains open.
 
 ## Milestone 14.1
 
@@ -120,6 +136,10 @@ The [M9 and M10 SDK examples](labs/bring/README.md) script the tool sequence and
 
 ## Available today
 
+**Milestone 16 · Workspace** · [Open workspace](https://arielsmoliar.github.io/Winnilab/demos/m16.html) · [Tutorial 21](https://arielsmoliar.github.io/Winnilab/workspace.html)
+
+**Milestone 15 · Pilot** · [Volunteer on GitHub](https://github.com/ArielSmoliar/Winnilab/issues/new?template=adoption.yml) · [Try the pilot worksheet](https://arielsmoliar.github.io/Winnilab/pilot.html)
+
 **Milestone 14.1 · Team Lab** · [Open Team Lab](https://arielsmoliar.github.io/Winnilab/demos/m141.html) · [Tutorial 19](https://arielsmoliar.github.io/Winnilab/team.html) · [Results](docs/demos/m141-results.md)
 
 **Milestone 14 · Fork Lab** · [Open Fork Lab](https://arielsmoliar.github.io/Winnilab/demos/m14.html) · [Tutorial 18](https://arielsmoliar.github.io/Winnilab/forks.html) · [Results](docs/demos/m14-results.md)
@@ -209,7 +229,7 @@ GitHub tracks current work. The criteria below define completion. Before closing
 
 ## Optional labs
 
-Milestones 4–14.1 are [optional experiments](labs/README.md) in the same checkout as the debugger. Each lab has its own installation instructions. The core v0.1 candidate still needs independent human pilots and release approval.
+Milestones 4–16 are [optional experiments](labs/README.md) in the same checkout as the debugger. Each lab has its own installation instructions. The core v0.1 candidate still needs independent human pilots and release approval.
 
 | Phase | Candidate deliverables | Evidence for the next investment |
 |---|---|---|

@@ -13,10 +13,10 @@ OUT = ROOT / "dist/site"
 GIT = "https://github.com/ArielSmoliar/Winnilab"
 URL = "https://arielsmoliar.github.io/Winnilab/"
 ISSUE = GIT + "/issues/new?template=field-test.yml"
-SUMMARY = "Simulate weeks of AI agent activity, replay a failure and compare a fix. Try nineteen hands-on browser tutorials with fictional data."
+SUMMARY = "Simulate weeks of AI agent activity, replay a failure and compare a fix. Try twenty-one hands-on browser tutorials with fictional data."
 LOGO = '<img src="winni.png" width="48" height="48" alt="">'
 GROUPS = ("Investigation", "Experiment", "Debugger", "Debugger", "Debugger",
-          "Google ADK", "Experiment Studio", "Living Worlds", "Regression", "Evidence Lab", "Agent lab", "Regression Studio", "Agent Connect", "Service Lab", "Test Runner", "Living Worlds 2.0", "Incident Lab", "Fork Lab", "Team Lab")
+          "Google ADK", "Experiment Studio", "Living Worlds", "Regression", "Evidence Lab", "Agent lab", "Regression Studio", "Agent Connect", "Service Lab", "Test Runner", "Living Worlds 2.0", "Incident Lab", "Fork Lab", "Team Lab", "Adoption pilot", "Workspace")
 
 
 def write(name, content):
@@ -29,7 +29,8 @@ def assets():
     write(".nojekyll", "")
     for name in ("site.css", "site.js"):
         shutil.copy(HERE / name, OUT)
-    for name in ("winni", "winnilab", "studio", "worlds", "replay", "m7-regression", "m8-evidence", "m9-agents", "m10-studio", "m11-connect", "m12-services", "m121-runner", "m122-living", "m13-incident", "m14-forks", "m141-team"):
+    for name in ("winni", "winnilab", "studio", "worlds", "replay", "m7-regression", "m8-evidence", "m9-agents", "m10-studio", "m11-connect", "m12-services", "m121-runner", "m122-living", "m13-incident", "m14-forks", "m141-team",
+                 "m15-pilot", "m16-workspace"):
         shutil.copy(ROOT / f"docs/images/{name}.png", OUT)
     for name in ("release.json", "handoff.json", "m1.html", "m2.html", "m3.html",
                  "m4.html", "m5.html", "m6.html", "m6-matrix.html", "m6-study.html",
@@ -37,7 +38,7 @@ def assets():
                  "m11.html", "m11.json", "m12.html", "m12.json", "m121.html", "m121.json",
                  "m122.html", "m122.json", "m122-regression.json",
                  "m13.html", "m13-incident.json", "m13-handoff.json", "m14.html", "m14.json",
-                 "m141.html", "m141.json"):
+                 "m141.html", "m141.json", "m15.html", "m16.html", "m16.json"):
         shutil.copy(ROOT / "docs/demos" / name, demos)
     shutil.copy(ROOT / "labs/regression/team.json", demos / "m141-case.json")
     for name in ("camera", "library", "recorded"):
@@ -127,34 +128,20 @@ def home():
 <li><b>Two seconds later · Retry</b>The backup uses its own key. The hotel reserves HH-832. Only that receipt reaches Maya.</li>
 <li><b>Replay · Shared key</b>Preserve <code>trip-482</code> at the handoff. Both workers now get HH-831, even with the same crash.</li></ol>
 <p><a href="fork.html">Compare the fork →</a> · Download the <a download href="demos/release.json">original</a> or <a download href="demos/handoff.json">corrected run</a>.</p></details>
-<section class="matrix latest" aria-labelledby="team-title">
-<div><div class="eyebrow">Milestone 14.1 · Team Lab</div>
-<h2 id="team-title">Both agents passed. Who paid twice?</h2>
-<p>Support and Billing each refunded $48 for the same request. Find the two decisions that sent $96, then test one shared refund key across 196 message orderings.</p>
-<div class="actions"><a href="demos/m141.html">Open Team Lab →</a>
-<a href="team.html">Follow the tutorial →</a></div></div>
-<a href="demos/m141.html"><img loading="lazy" {screenshot_size("m141-team")} src="m141-team.png" alt="Support and Billing each pass their own refund check. Together they credit $96 instead of $48."></a></section>
-<section class="matrix" aria-labelledby="forks-title">
-<div><div class="eyebrow">Milestone 14 · Fork Lab</div>
-<h2 id="forks-title">Two orders. Three cameras.</h2>
-<p>The camera desk lost a confirmation. Rewind to the moment the assistant found the receipt. Compare a retry with using that receipt, then see what changed for the next customer.</p>
-<div class="actions"><a href="demos/m14.html">Open Fork Lab →</a>
-<a href="forks.html">Follow the tutorial →</a></div></div>
-<a href="demos/m14.html"><img loading="lazy" {screenshot_size("m14-forks")} src="m14-forks.png" alt="Recover uses the existing receipt and leaves two cameras available. The original retry left one."></a></section>
-<section class="matrix" aria-labelledby="incident-title">
-<div><div class="eyebrow">Milestone 13 · Incident Lab</div>
-<h2 id="incident-title">One receipt. Two refunds.</h2>
-<p>Match a timeout to a $48 credit that posted 460 ms later. Remove the ledger to see what the trace can prove, then test a one-millisecond change.</p>
-<div class="actions"><a href="demos/m13.html">Open Incident Lab →</a>
-<a href="incident.html">Follow the tutorial →</a></div></div>
-<a href="demos/m13.html"><img loading="lazy" {screenshot_size("m13-incident")} src="m13-incident.png" alt="The original request times out, then posts a second credit after the retry"></a></section>
-<section class="matrix" aria-labelledby="living-title">
-<div><div class="eyebrow">Milestone 12.2 · Living Worlds</div>
-<h2 id="living-title">Who approved the $420 flight?</h2>
-<p>Maya withdrew permission sixteen days earlier. Find the lost message, rewind to day 8 and compare two fixes against the same month.</p>
-<div class="actions"><a href="demos/m122.html">Explore Living Worlds →</a>
-<a href="living.html">Follow the tutorial →</a></div></div>
-<a href="demos/m122.html"><img loading="lazy" {screenshot_size("m122-living")} src="m122-living.png" alt="Day 24 purchase traced to a missed alert on day 8"></a></section>
+<section class="matrix latest" aria-labelledby="workspace-title">
+<div><div class="eyebrow">Milestone 16 · Visual workspace</div>
+<h2 id="workspace-title">From failure to regression test</h2>
+<p>Run an inventory agent, inspect the missing reply and try a different policy. Save both versions in one file a teammate can reopen.</p>
+<div class="actions"><a href="demos/m16.html">Open workspace →</a>
+<a href="workspace.html">Follow the tutorial →</a></div></div>
+<a href="demos/m16.html"><img loading="lazy" {screenshot_size("m16-workspace")} src="m16-workspace.png" alt="Workspace compares the original three checkouts with a two-checkout fork"></a></section>
+<section class="matrix" id="pilot" aria-labelledby="pilot-title">
+<div><div class="eyebrow">Open invitation · Adoption pilot</div>
+<h2 id="pilot-title">Can your team reuse a test?</h2>
+<p>We’re looking for three independent teams with an existing agent. Try a fictional reservation, tell us where setup stalls and rerun the test in CI after a code change. Participation is voluntary. Keep your code and worksheet private.</p>
+<div class="actions"><a href="pilot.html">Try the worksheet →</a>
+<a href="{GIT}/issues/new?template=adoption.yml">Volunteer on GitHub ↗</a></div></div>
+<a href="demos/m15.html"><img loading="lazy" {screenshot_size("m15-pilot")} src="m15-pilot.png" alt="Practice worksheet showing a fictional setup that took 17 minutes"></a></section>
 <section id="tutorials"><h2>Choose a tutorial</h2>
 <p>Start anywhere. Each exercise uses saved runs or fictional records. No account or API key required.</p>
 <div class="directory">{links}</div></section>
@@ -164,7 +151,7 @@ def home():
 <a href="worlds.html"><img loading="lazy" {screenshot_size("worlds")} src="worlds.png" alt="Explore the September permission failure in Living Worlds"></a></section>
 <section class="install"><h2>Run your own fork</h2>
 <p>Use Python 3.12 or 3.13 on macOS or Linux. The core debugger is a v0.1 candidate.
-One clone includes all milestones through 14.1. The command below installs only the core debugger.
+One clone includes all milestones through 16. The command below installs only the core debugger.
 <a href="{GIT}/tree/main/labs">Choose an optional lab ↗</a></p>
 <pre tabindex="0"><code>git clone {GIT}.git
 cd Winnilab
@@ -183,6 +170,10 @@ def lessons():
     for i, (slug, title, duration, label, file, guide, intro, steps, q, answer) in enumerate(LESSONS):
         source = f"{GIT}/blob/main/docs/tutorials/{guide}.md"
         extra = {
+            "pilot": (f'<a href="{GIT}/issues/new?template=adoption.yml">Volunteer publicly ↗</a>'
+                      f'<a href="{GIT}/tree/main/labs/pilot">Organizer guide ↗</a>'),
+            "workspace": ('<a download href="demos/m16.json">Example regression</a>'
+                          f'<a href="{GIT}/blob/main/labs/bring/FORKING.md">Policy contract ↗</a>'),
             "team": ('<a download href="demos/m141-case.json">Refund case</a>'
                      '<a download href="demos/m141.json">196 paired traces</a>'
                      f'<a href="{GIT}/blob/main/docs/demos/m141-results.md">Results ↗</a>'),
@@ -215,7 +206,8 @@ def lessons():
         }.get(slug, "")
         preview = {"sweep": "studio", "worlds": "worlds", "handoff": "replay", "regression": "m7-regression",
                    "evidence": "m8-evidence", "bring": "m9-agents", "suite": "m10-studio", "connect": "m11-connect", "services": "m12-services",
-                   "runner": "m121-runner", "living": "m122-living", "incident": "m13-incident", "forks": "m14-forks", "team": "m141-team"}.get(slug)
+                   "runner": "m121-runner", "living": "m122-living", "incident": "m13-incident", "forks": "m14-forks", "team": "m141-team",
+                   "pilot": "m15-pilot", "workspace": "m16-workspace"}.get(slug)
         screenshot = (f'<a class="screen" href="{preview}.png"><img {screenshot_size(preview)} src="{preview}.png" '
                       f'alt="Enlarge the {GROUPS[i]} example" loading="lazy"></a>') if preview else ""
         following = "index.html#contribute", "Help test Winnilab"

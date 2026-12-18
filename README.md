@@ -26,7 +26,21 @@
 
 Winnilab is an open-source simulator and visual debugger for AI agents. Run weeks of activity on a virtual clock, trace a failure back to an earlier decision, then test a change against the same events.
 
-[Milestones 1–14.1](docs/demos/README.md#demo-at-every-milestone) ship in one checkout. `pip install .` installs the core debugger. Choose an [optional lab](labs/README.md) to run your own experiments.
+[Milestones 1–16](docs/demos/README.md#demo-at-every-milestone) ship in one checkout. `pip install .` installs the core debugger. Choose an [optional lab](labs/README.md) to run your own experiments.
+
+## Run, inspect and share a fix
+
+[Open workspace](https://arielsmoliar.github.io/Winnilab/demos/m16.html) · [Tutorial 21](https://arielsmoliar.github.io/Winnilab/workspace.html) · [Download a regression](docs/demos/m16.json)
+
+Run a policy against a simulated inventory, rewind to the lookup and compare the repair. The same file opens in the browser for review and replays locally for a CI check.
+
+[![Winnilab Workspace shows the checkout that disappeared after a policy change](docs/images/m16-workspace.png)](https://arielsmoliar.github.io/Winnilab/demos/m16.html)
+
+## Invitation for teams with an existing agent
+
+We’re looking for three independent teams to test an existing reservation agent with fictional data. Tell us where setup stalls. If you add the regression to CI, try it again after a code change. Participation is voluntary. Keep your code, logs and worksheet private.
+
+[Volunteer on GitHub](https://github.com/ArielSmoliar/Winnilab/issues/new?template=adoption.yml) · [Try the pilot worksheet](https://arielsmoliar.github.io/Winnilab/pilot.html) · [Pilot guide](labs/pilot/README.md)
 
 ## Both agents passed. Why did the customer get $96?
 
@@ -194,7 +208,7 @@ A passing test can reproduce an unsafe outcome. Choose **Findings only** to insp
 
 ## Help test Winnilab
 
-Try [one of nineteen browser tutorials](https://arielsmoliar.github.io/Winnilab/#tutorials) and [tell us where you got stuck](https://github.com/ArielSmoliar/Winnilab/issues/new?template=field-test.yml). Product teams can propose a failure using fictional data. Developers can contribute a regression test, a service or a fix. See the [contribution guide](CONTRIBUTING.md) for setup and test commands.
+Try [one of twenty-one browser tutorials](https://arielsmoliar.github.io/Winnilab/#tutorials) and [tell us where you got stuck](https://github.com/ArielSmoliar/Winnilab/issues/new?template=field-test.yml). Product teams can propose a failure using fictional data. Developers can contribute a regression test, a service or a fix. See the [contribution guide](CONTRIBUTING.md) for setup and test commands.
 
 ## Project status
 

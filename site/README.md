@@ -2,7 +2,7 @@
 
 [Open the site](https://arielsmoliar.github.io/Winnilab/) · [Report a tutorial problem](https://github.com/ArielSmoliar/Winnilab/issues/new?template=field-test.yml)
 
-Use Python 3.12 or 3.13 from the repository root. The builder reads all nineteen lessons, demos and fictional records from the current checkout. A shallow clone or extracted source archive works offline with the Python standard library. The labs are optional.
+Use Python 3.12 or 3.13 from the repository root. The builder reads all twenty-one lessons, demos and fictional records from the current checkout. A shallow clone or extracted source archive works offline with the Python standard library. The labs are optional.
 
 ```sh
 python3 site/build.py

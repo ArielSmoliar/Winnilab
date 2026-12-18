@@ -1,0 +1,46 @@
+<!doctype html>
+<html lang="en">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'unsafe-inline'; style-src 'unsafe-inline'; img-src data:; base-uri 'none'; form-action 'none'">
+<title>Pilot worksheet · Winnilab</title>
+<link rel="icon" href="@LOGO@">
+<style>@STYLE@</style>
+<header><div class="brand"><img class="logo" src="@LOGO@" width="38" height="38" alt="">Winnilab <span>/</span> <b>Pilot worksheet</b></div>
+<a href="https://arielsmoliar.github.io/Winnilab/pilot.html" target="_blank" rel="noreferrer">Tutorial 20 ↗</a>
+<button id="open">Open record</button><input type="file" hidden accept=".json" id="file">
+<button id="export" class="primary">Download record</button></header>
+<main>
+<section class="intro"><div><span id="mode"></span><h1>Can your team reuse the test?</h1>
+<p id="context"></p></div><div class="actions"><button id="reuse">Rehearse repeat use</button><button id="blank">Start blank</button></div></section>
+<div id="notice" role="status"></div>
+<div class="layout">
+<div>
+<section class="panel">
+<div class="bar"><h2>Setup attempts</h2><button class="link" id="add">+ Add attempt</button></div>
+<div class="fields"><label>Assigned code<input id="team" required pattern="T-[0-9]{4}" placeholder="T-0000" maxlength="6"></label><label class="tick"><input id="existing" type="checkbox">Our agent predates the pilot</label></div>
+<div class="scroll"><table><thead><tr><th>Try</th><th>Minutes</th><th>Adapter lines</th><th>App lines</th><th>Help (min)</th><th>Result</th><th></th></tr></thead><tbody id="attempts"></tbody></table></div>
+<p class="sub">Include failed and blocked attempts. A failed ledger check counts as a first result.</p>
+</section>
+<section class="panel">
+<div class="bar"><h2>Continuous integration</h2><button class="link" id="job">+ Add CI run</button></div>
+<div id="jobs"></div>
+<p class="sub">Use the same regression on a later commit. Keep repository names, URLs and logs out of this file.</p>
+</section>
+</div>
+<aside>
+<section class="panel">
+<div class="bar"><h2>Trial progress</h2></div>
+<div class="body"><strong id="status" aria-live="polite"></strong>
+<ol><li id="first">First ledger result</li><li id="installed">Regression added to CI</li><li id="again">Rerun on a later change</li></ol>
+<dl><dt>Time to first result</dt><dd id="time"></dd><dt>Setup target</dt><dd>15 min</dd><dt>Assistance</dt><dd id="help"></dd></dl></div>
+</section>
+<section class="panel"><div class="bar"><h2>Sharing permission</h2></div>
+<div class="body"><label class="tick"><input id="consent" type="checkbox">Allow anonymous totals after private review</label>
+<p class="sub" id="privacy"></p></div></section>
+</aside>
+</div>
+<footer>Local worksheet · No autosave or upload. Download before closing. Never attach your record to a public issue.</footer>
+</main>
+<script>@SCRIPT@</script>
+</html>

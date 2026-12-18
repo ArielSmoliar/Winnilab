@@ -1,5 +1,7 @@
 # Bring your own agent
 
+[Open workspace](https://arielsmoliar.github.io/Winnilab/demos/m16.html) · [Tutorial 21](https://arielsmoliar.github.io/Winnilab/workspace.html) · Run `winnilab-ide serve` after installing this lab. Add `--agent my_agent:decide` to register a trusted importable [policy](FORKING.md).
+
 [Open Fork Lab](https://arielsmoliar.github.io/Winnilab/demos/m14.html) · [Tutorial 18](https://arielsmoliar.github.io/Winnilab/forks.html) · [Define a scenario](FORKING.md). Restore inventory and agent memory, change one decision and compare the result with a fresh run.
 
 [Explore Living Worlds](https://arielsmoliar.github.io/Winnilab/demos/m122.html) · [Tutorial 16](https://arielsmoliar.github.io/Winnilab/living.html) · [Connect a Python, HTTP or MCP policy](WORLD.md). Replay a synthetic month and trace a $420 purchase back to a stale permission.

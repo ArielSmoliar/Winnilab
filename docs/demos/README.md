@@ -1,5 +1,13 @@
 # Winnilab product demos
 
+## Milestone 16 · Visual workspace
+
+[Open workspace](https://arielsmoliar.github.io/Winnilab/demos/m16.html) · [Tutorial 21](https://arielsmoliar.github.io/Winnilab/workspace.html) · [Offline demo](m16.html) · [Example regression](m16.json) · [Results](m16-results.md)
+
+## Milestone 15 · Independent adoption pilot
+
+[Volunteer on GitHub](https://github.com/ArielSmoliar/Winnilab/issues/new?template=adoption.yml) · [Try the pilot worksheet](https://arielsmoliar.github.io/Winnilab/pilot.html) · [Offline worksheet](m15.html) · [Private review procedure](../../labs/pilot/README.md)
+
 ## Milestone 14.1 · Team Lab
 
 [Open Team Lab](https://arielsmoliar.github.io/Winnilab/demos/m141.html) · [Tutorial 19](https://arielsmoliar.github.io/Winnilab/team.html) · [Download HTML](m141.html) · [All paired traces](m141.json) · [Results](m141-results.md)
@@ -185,6 +193,9 @@ Before closing a milestone, present a live or downloadable demo to the project o
 | 13 · Incident Lab | Link client spans to credits and check a simulated repair | [Offline demo](m13.html), [evidence](m13.json), [results](m13-results.md) and [guide](../tutorials/17-incident.md) |
 | 14 · Fork Lab | Change one order’s policy and compare the restored branch with a fresh run | [Offline demo](m14.html), [evidence](m14.json), [results](m14-results.md) and [guide](../tutorials/18-forks.md) |
 | 14.1 · Team Lab | Reproduce a duplicate across agents and check each handoff fork | [Offline demo](m141.html), [evidence](m141.json), [results](m141-results.md) and [guide](../tutorials/19-team.md) |
+| 15 · Pilot | Rehearse setup and separate practice from consented review | [Offline worksheet](m15.html) and [guide](../tutorials/20-pilot.md) |
+| 16 · Visual workspace | Compare versions and hand a regression to a teammate | [Offline demo](m16.html), [results](m16-results.md) and [guide](../tutorials/21-workspace.md) |
+| 17 · Personal worlds | Delivered with M12.2 | [Living Worlds](m122.html) and [results](m122-results.md) |
 
 To regenerate the first demo after reviewing a change, run these commands from the repository root.
 

@@ -27,8 +27,10 @@ Maya received one hotel confirmation. The hotel held two rooms. Follow the same 
 | [17 · Did the timeout hide a second refund?](17-incident.md) | Reconstruct a duplicate, remove evidence and simulate a repair | Browser or Python 3.12 or 3.13 |
 | [18 · Which retry took the extra camera?](18-forks.md) | Restore an inventory checkpoint, compare policies and build a custom demo | Browser or Python 3.13 |
 | [19 · How did two passing agents refund twice?](19-team.md) | Inspect conflicting decisions and replay the handoff across message orderings | Browser or Python 3.12 or 3.13 |
+| [20 · Can your team reuse a regression?](20-pilot.md) | Practice a setup trial and record repeat CI use privately | Browser |
+| [21 · Share a fix with a teammate](21-workspace.md) | Save both versions, reopen them and check a regression | Browser or Python 3.13 |
 
-All examples use fictional data. Tutorials 3–19 include downloadable browser demos.
+All examples use fictional data. Tutorials 3–21 include downloadable browser demos.
 
 ## Adding a tutorial
 

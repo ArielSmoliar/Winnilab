@@ -36,8 +36,8 @@ with sync_playwright() as pw:
         visit("index.html")
         fits()
         assert page.locator(".row").count() == len(LESSONS)
-        assert page.locator('.latest a[href="demos/m141.html"]').first.is_visible()
-        assert page.locator('.latest a[href="team.html"]').is_visible()
+        assert page.locator('.latest a[href="demos/m16.html"]').first.is_visible()
+        assert page.locator('.latest a[href="workspace.html"]').is_visible()
         assert page.locator('.install a[href$="/tree/main/labs"]').is_visible()
         if os.getenv("PREVIEW") and width in (1360, 390):
             page.screenshot(path=f"{os.environ['PREVIEW']}-{width}.png")
@@ -72,7 +72,7 @@ with sync_playwright() as pw:
                 assert ("2 rooms" in page.inner_text("#summary")) == duplicate
     png = ROOT.parents[1] / "src/winnilab/viewer/winni.png"
     expected = "data:image/png;base64," + b64encode(png.read_bytes()).decode("ascii")
-    for name in ("m1", "m2", "m3", "m4", "m5", "m6", "m6-matrix", "m6-study", "m7", "m8", "m9", "m10", "m11", "m12", "m121", "m122", "m13", "m14", "m141"):
+    for name in ("m1", "m2", "m3", "m4", "m5", "m6", "m6-matrix", "m6-study", "m7", "m8", "m9", "m10", "m11", "m12", "m121", "m122", "m13", "m14", "m141", "m15", "m16"):
         visit(f"demos/{name}.html")
         logo = page.locator("header img.logo")
         assert logo.get_attribute("src") == expected, name
@@ -81,6 +81,24 @@ with sync_playwright() as pw:
             page.set_viewport_size({"width": width, "height": 900})
             fits()
             assert logo.is_visible() and logo.evaluate("img => img.naturalWidth > 0"), name
+        if name == "m15":
+            assert "Practice" in page.inner_text("#mode")
+            page.click("#reuse")
+            assert page.inner_text("#status") == "Ready for private review"
+            page.click("#blank")
+            assert not page.is_checked("#consent")
+        if name == "m16":
+            assert page.inner_text("#verdict").strip() == "Pass"
+            page.click("#run")
+            assert page.inner_text("#verdict").strip() == "Fail"
+            page.click("#fork")
+            with page.expect_download() as saved:
+                page.click("#save")
+            content = saved.value.path().read_bytes()
+            assert json.loads(content) == json.loads((ROOT / "demos/m16.json").read_bytes())
+            page.set_input_files("#file", {"name": "trial.local.json", "mimeType": "application/json",
+                                          "buffer": content})
+            page.locator("#message").filter(has_text="Reopened").wait_for()
         if name == "m141":
             assert page.inner_text("#team") == "Fail"
             assert page.inner_text("#total") == "$96"
@@ -347,4 +365,4 @@ with sync_playwright() as pw:
             page.get_by_text("Could not open this report", exact=False).wait_for()
     browser.close()
 assert not errors, errors
-print("Passed: 5 viewport sizes, 19 tutorials, 12 retry checks, 19 standalone demo pages")
+print("Passed: 5 viewport sizes, 21 tutorials, 12 retry checks, 21 standalone demo pages")
