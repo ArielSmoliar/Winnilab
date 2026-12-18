@@ -6,6 +6,7 @@ from html import escape
 from pathlib import Path
 
 from lessons import LESSONS
+from quickstart import walkthrough
 
 HERE = Path(__file__).resolve().parent
 ROOT = HERE.parent
@@ -28,7 +29,7 @@ def assets():
     demos = OUT / "demos"
     demos.mkdir(parents=True, exist_ok=True)
     write(".nojekyll", "")
-    for name in ("site.css", "site.js"):
+    for name in ("site.css", "site.js", "play.css", "play.js"):
         shutil.copy(HERE / name, OUT)
     for name in ("winni", "winnilab", "studio", "worlds", "replay", "m7-regression", "m8-evidence", "m9-agents", "m10-studio", "m11-connect", "m12-services", "m121-runner", "m122-living", "m13-incident", "m14-forks", "m141-team",
                  "m15-pilot", "m16-workspace", "m18-interop", "m19-governance", "m20-enterprise", "m21-reliability", "m22-validation"):
@@ -54,6 +55,7 @@ def assets():
 
 
 def page(name, title, body, desc=SUMMARY, preview="winnilab"):
+    extras = '<link rel="stylesheet" href="play.css">' if name == "play" else ""
     write(name + ".html", f"""<!doctype html>
 <html lang="en"><head>
 <meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
@@ -64,7 +66,7 @@ def page(name, title, body, desc=SUMMARY, preview="winnilab"):
 <meta property="og:description" content="{escape(desc)}">
 <meta property="og:url" content="{URL}{'' if name == 'index' else name + '.html'}">
 <link rel="icon" type="image/png" href="winni.png">
-<link rel="stylesheet" href="site.css"><script defer src="site.js"></script>
+<link rel="stylesheet" href="site.css">{extras}<script defer src="site.js"></script>
 </head><body><a href="#main" class="skip">Skip to content</a>
 <header><div class="wrap top">
 <a class="brand" href="index.html">{LOGO}Winnilab</a>
@@ -123,7 +125,7 @@ def home():
 <h1>One receipt.<br><em id="room-count">Two rooms.</em></h1>
 <p>Why did an AI agent book twice? Rewind 21 simulated days, find the missing booking key and test a fix in your browser.</p>
 <div class="actions"><a class="primary" href="investigate.html">Start the investigation →</a>
-<a href="#tutorials">All tutorials ↓</a></div>
+<a href="play.html">Try two tests without setup</a></div>
 </div>{comparison()}</section>
 <details class="trace"><summary>What happened between day 4 and day 21?</summary>
 <ol><li><b>Day 4 · Handoff</b>The planner provides <code>trip-482</code>. The rate monitor drops the booking key.</li>
@@ -131,6 +133,13 @@ def home():
 <li><b>Two seconds later · Retry</b>The backup uses its own key. The hotel reserves HH-832. Only that receipt reaches Maya.</li>
 <li><b>Replay · Shared key</b>Preserve <code>trip-482</code> at the handoff. Both workers now get HH-831, even with the same crash.</li></ol>
 <p><a href="fork.html">Compare the fork →</a> · Download the <a download href="demos/release.json">original</a> or <a download href="demos/handoff.json">corrected run</a>.</p></details>
+<section class="start" aria-labelledby="start-title"><div>
+<h2 id="start-title">Try your first agent test</h2>
+<p>Stop a workbook from leaving Finance or make two orders compete for $1,000.
+Use the saved examples in your browser or run them locally with Python.</p>
+<div class="actions"><a class="primary" href="play.html">Test the email</a>
+<a href="play.html#orders">Compare orders</a><a href="play.html#local">Get the Python starter</a></div></div>
+</section>
 <section class="matrix latest" aria-labelledby="validation-title">
 <div><div class="eyebrow">Milestone 22 · Validation Lab</div>
 <h2 id="validation-title">Did the fault actually fire?</h2>
@@ -304,5 +313,7 @@ def retry():
 if __name__ == "__main__":
     assets()
     home()
+    page("play", "Try your first agent test", walkthrough(OUT),
+         "Compare email safeguards and competing purchases in two scripted simulations. Download a Python starter.")
     lessons()
     retry()

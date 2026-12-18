@@ -24,6 +24,7 @@ jobs:
       - name: Check every saved exchange, authority chain and enterprise month
         run: |
           python -m pytest -q labs/interop/tests labs/governance/tests labs/enterprise/tests labs/security/tests
+          python -I play.py
           python labs/security/contract.py labs/security/fixtures/fridays.json
           python labs/interop/check.py matrix
           python labs/governance/engine.py matrix

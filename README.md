@@ -28,6 +28,23 @@ Winnilab is an open-source simulator and visual debugger for AI agents. Run week
 
 [Milestones 1–22](docs/demos/README.md#demo-at-every-milestone) ship in one checkout. `pip install .` installs the core debugger. Choose an [optional lab](labs/README.md) to run your own experiments.
 
+## Try your first agent test
+
+**[Play in the browser](https://arielsmoliar.github.io/Winnilab/play.html)** or **[download the Python starter](https://arielsmoliar.github.io/Winnilab/winnilab-starter.zip)**. The M24 preview uses fictional data and scripted agents. No account or dependencies required.
+
+| Try this | Change one thing | Look for |
+|---|---|---|
+| [Budget email](https://arielsmoliar.github.io/Winnilab/play.html#mail) | Restore enforcement, then remove the attachment | The team gets the summary without the workbook. |
+| [Purchase orders](https://arielsmoliar.github.io/Winnilab/play.html#orders) | Reverse the queue | The $500 order wins the budget instead of the $600 order. |
+
+From this checkout or the unzipped starter folder, run five checks with Python 3.12 or 3.13.
+
+```sh
+python3 play.py
+```
+
+[Change the budget and rerun](docs/quickstart.md) · [Review email decisions](labs/security/REVIEW.md) · [Edit the procurement workload](labs/enterprise/CONCURRENT.md) · [Connect your own agent](docs/tutorials/13-connect.md) · [Try a Grok Bot trial](docs/grok-bot.md)
+
 ## Did the fault actually fire?
 
 A passing booking count can hide an untested retry. Try the same fault on the first and second attempts. Inspect the trigger time, compare the final ledger and see why a missed fault makes a test inconclusive.

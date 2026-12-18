@@ -11,6 +11,10 @@ python3 -m http.server --directory dist/site --bind 127.0.0.1 8080
 
 Visit [the preview](http://127.0.0.1:8080/), or open `dist/site/index.html` directly. Edit the exercises in `site/lessons.py`. When refreshing lab examples, regenerate the corresponding demo in `docs/demos` and verify each lesson against its saved run. The hero reads room counts and receipts from the release and handoff fixtures. The retry exercise reads all six cases from the comparison report.
 
+## M24 preview
+
+Open `play.html` from the build. [The preview builder](quickstart.py) runs the two local simulation modules, embeds their records in the page and packages an explicit list of source files in `winnilab-starter.zip`. The zip includes a [quick start](../docs/quickstart.md). Verify a fresh extraction with `python3 play.py` before publishing. The [browser checks](check.py) compare displayed decisions and spending with the generated evidence.
+
 ## Check the site
 
 Use the [contributor environment](../CONTRIBUTING.md#run-the-core-tests) with Playwright and Chromium installed. Set `WINNILAB_CHROMIUM` for a custom Chromium executable.

@@ -60,6 +60,55 @@ with sync_playwright() as pw:
                 assert page.locator("details p").is_visible()
                 assert page.locator(".steps li").count() == 3
                 fits()
+    for width in (1360, 390, 320, 820, 1024):
+        page.set_viewport_size({"width": width, "height": 920})
+        visit("index.html")
+        page.locator('.hero a[href="play.html"]').press("Enter")
+        page.locator("#result").get_by_text("Workbook delivered").wait_for()
+        fits()
+        page.locator("#try button").press("Enter")
+        assert page.inner_text("#result") == "No email sent"
+        page.locator("#try button").press("Space")
+        assert page.inner_text("#result") == "Summary delivered"
+        assert "Revised email" in page.inner_text("#trace")
+        page.select_option("#case", "ask")
+        page.select_option("#source", "chat")
+        assert "Waiting" in page.inner_text("#result")
+        assert "Team chat" in page.inner_text("#trace")
+        page.get_by_role("button", name="Decline").click()
+        assert page.inner_text("#result") == "Owner declined"
+        page.locator("#try button").click()
+        page.get_by_role("button", name="Approve once").click()
+        assert "--source chat --reply approve" in page.inner_text("#command")
+        assert len(json.loads(page.text_content("#record"))["receipts"]) == 1
+        page.locator("#orders").press("Enter")
+        assert page.locator("#source").is_hidden()
+        assert "$500" in page.inner_text("#result")
+        page.locator("#try button").click()
+        assert "$600" in page.inner_text("#result")
+        assert "--case reversed" in page.inner_text("#command")
+        for key in ("combined", "expiry", "delay", "freeze", "control", "reduction", "tied"):
+            page.select_option("#case", key)
+            case = json.loads(page.text_content("#record"))
+            assert case["id"] == key
+            row = page.locator("#trace tr").nth(1)
+            for i, policy in enumerate(("cached", "guarded")):
+                amount = case[policy]["metrics"]["spent_cents"] / 100
+                assert row.locator("td").nth(i).inner_text() == f"${amount:,.0f}"
+            fits()
+        if width == 1360:
+            with page.expect_download() as evidence:
+                page.click("#download")
+            assert json.loads(evidence.value.path().read_text()) == case
+            with page.expect_download() as archive:
+                page.click('a[href="winnilab-starter.zip"]')
+            assert archive.value.path().read_bytes() == (ROOT / "winnilab-starter.zip").read_bytes()
+        page.locator("#mail").click()
+        assert page.locator("#source").is_visible()
+        for key in ("normal", "reviewer-block", "account-disabled", "false-block"):
+            page.select_option("#case", key)
+            assert json.loads(page.text_content("#record"))["case"] == key
+            fits()
     visit("demos/retry.html")
     for crash in ("after", "before", "none"):
         for policy in ("local", "shared"):
@@ -398,4 +447,4 @@ with sync_playwright() as pw:
             page.get_by_text("Could not open this report", exact=False).wait_for()
     browser.close()
 assert not errors, errors
-print("Passed: 5 viewport sizes, 26 tutorials, 12 retry checks, 26 standalone demo pages")
+print("Passed: 5 viewport sizes, 26 tutorials, 12 retry checks, 26 standalone demo pages, M24 preview and downloads")

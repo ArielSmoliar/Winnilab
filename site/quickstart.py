@@ -1,0 +1,48 @@
+"""Build a no-install walkthrough with evidence from the local scripted labs."""
+import json
+from pathlib import Path
+import sys
+from zipfile import ZIP_DEFLATED, ZipFile, ZipInfo
+
+ROOT = Path(__file__).resolve().parents[1]
+sys.path[:0] = [str(ROOT), str(ROOT / "src")]
+
+from labs.enterprise import concurrent
+from labs.security import review
+
+
+def examples():
+    mail = {}
+    for source in review.SOURCES:
+        runs = {case: review.run(case, source=source) for case in review.CASES}
+        for reply in ("approve", "decline"):
+            runs[reply] = review.run("ask", source=source, reply=reply)
+        mail[source] = runs
+    orders = {case["id"]: case for case in concurrent.examples()["cases"]}
+    return {"mail": mail, "orders": orders}
+
+
+def starter(output):
+    # Only the source needed to run the two local examples. No checkout metadata.
+    paths = [
+        "LICENSE", "play.py", "labs/security/review.py", "labs/security/mail.py",
+        "labs/security/contract.py", "labs/governance/mail.py", "labs/governance/engine.py",
+        "labs/enterprise/concurrent.py", "labs/enterprise/concurrent.json",
+        "labs/enterprise/engine.py", "labs/enterprise/month.json",
+    ]
+    paths.extend("src/winnilab/" + name + ".py" for name in (
+        "__init__", "bundle", "engine", "cli", "comparison", "booking", "recording", "checkpoint",
+    ))
+    with ZipFile(output / "winnilab-starter.zip", "w") as archive:
+        for path in paths + ["docs/quickstart.md"]:
+            name = "README.md" if path == "docs/quickstart.md" else path
+            archive.writestr(ZipInfo("winnilab-starter/" + name), (ROOT / path).read_bytes(),
+                             compress_type=ZIP_DEFLATED)
+
+
+def walkthrough(output):
+    starter(output)
+    # Embed the evidence so opening the page from disk also works.
+    data = json.dumps(examples(), separators=(",", ":"), allow_nan=False).replace("<", "\\u003c")
+    template = (ROOT / "site/play.html").read_text(encoding="utf-8")
+    return template.replace("{{runs}}", data)
