@@ -35,4 +35,4 @@ python labs/bring/verify_services.py
 
 HTTP uses a loopback port and MCP uses the Python SDK over standard input and output. Both expose the same configurable inventory behavior. The example caller uses deterministic Python policies. A lost reply produces a simulated timeout response. Each run models one fault. The browser replays saved comparisons and can generate new JSON definitions. Use the CLI for fresh execution or [connect your own client](../../labs/bring/TRANSPORTS.md).
 
-The engine supports stock debits, credits and per-key lookups. Arbitrary service code, concurrent failure combinations and model quality are outside this comparison. Independent setup and adoption trials remain open. The planned M12.1 test controls for coding agents are separate from these inventory tools.
+The engine supports stock debits, credits and per-key lookups. Arbitrary service code, concurrent failure combinations and model quality are outside this comparison. Independent setup and adoption trials remain open. The [M12.1 test controls](m121-results.md) for coding agents are separate from these inventory tools.

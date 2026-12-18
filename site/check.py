@@ -36,8 +36,8 @@ with sync_playwright() as pw:
         visit("index.html")
         fits()
         assert page.locator(".row").count() == len(LESSONS)
-        assert page.locator('.latest a[href="demos/m12.html"]').first.is_visible()
-        assert page.locator('.latest a[href="services.html"]').is_visible()
+        assert page.locator('.latest a[href="demos/m122.html"]').first.is_visible()
+        assert page.locator('.latest a[href="living.html"]').is_visible()
         assert page.locator('.install a[href$="/tree/main/labs"]').is_visible()
         if os.getenv("PREVIEW") and width in (1360, 390):
             page.screenshot(path=f"{os.environ['PREVIEW']}-{width}.png")
@@ -72,7 +72,7 @@ with sync_playwright() as pw:
                 assert ("2 rooms" in page.inner_text("#summary")) == duplicate
     png = ROOT.parents[1] / "src/winnilab/viewer/winni.png"
     expected = "data:image/png;base64," + b64encode(png.read_bytes()).decode("ascii")
-    for name in ("m1", "m2", "m3", "m4", "m5", "m6", "m6-matrix", "m6-study", "m7", "m8", "m9", "m10", "m11", "m12"):
+    for name in ("m1", "m2", "m3", "m4", "m5", "m6", "m6-matrix", "m6-study", "m7", "m8", "m9", "m10", "m11", "m12", "m121", "m122"):
         visit(f"demos/{name}.html")
         logo = page.locator("header img.logo")
         assert logo.get_attribute("src") == expected, name
@@ -81,6 +81,26 @@ with sync_playwright() as pw:
             page.set_viewport_size({"width": width, "height": 900})
             fits()
             assert logo.is_visible() and logo.evaluate("img => img.naturalWidth > 0"), name
+        if name == "m121":
+            saved = json.loads((ROOT / "demos/m121.json").read_text())
+            for key, result in saved.items():
+                page.click(f'[data-run="{key}"]')
+                assert page.inner_text("#verdict").lower() == result["verdict"]
+                assert page.locator("#trace li").count() == len(result["events"])
+                for button, field in (("#save", "regression"), ("#input", "case")):
+                    with page.expect_download() as download:
+                        page.click(button)
+                    assert json.loads(download.value.path().read_text()) == result[field]
+            page.click('[data-mode="mcp"]')
+            assert "winnilab-runner mcp" in page.inner_text("#command")
+        if name == "m122":
+            assert "Withdrawn" in page.inner_text("#truth")
+            page.click("#rewind")
+            assert "Day 8" in page.inner_text("#eventTitle")
+            page.click("#compare")
+            assert "day 5" in page.inner_text("#outcome")
+            page.get_by_role("button", name="View Ask first").click()
+            assert "fresh approval" in page.inner_text("#headline")
         if name == "m12":
             assert page.locator(".duplicate").count() == 1
             with page.expect_download() as download:
@@ -271,4 +291,4 @@ with sync_playwright() as pw:
             page.get_by_text("Could not open this report", exact=False).wait_for()
     browser.close()
 assert not errors, errors
-print("Passed: 5 viewport sizes, 14 tutorials, 12 retry checks, 14 standalone demo pages")
+print("Passed: 5 viewport sizes, 16 tutorials, 12 retry checks, 16 standalone demo pages")

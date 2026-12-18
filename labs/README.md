@@ -1,6 +1,6 @@
 # Optional Winnilab labs
 
-[Try the fourteen browser tutorials](https://arielsmoliar.github.io/Winnilab/#tutorials) with fictional data, or run a lab locally to change the inputs. All twelve milestones are in the default checkout. The [core package](../README.md#run-it-locally) installs without the labs or their SDKs.
+[Try the sixteen browser tutorials](https://arielsmoliar.github.io/Winnilab/#tutorials) with fictional data, or run a lab locally to change the inputs. All milestones through 12.2 are in the default checkout. The [core package](../README.md#run-it-locally) installs without the labs or their SDKs.
 
 ## Pick an experiment
 
@@ -18,6 +18,8 @@ Use a fresh virtual environment from the repository root. Python 3.13 works for 
 | Does the fix pass the whole suite? | [10 · Regression Studio](../docs/tutorials/12-suite.md) | [Choose a starter](bring/STARTER.md) |
 | Can my own app recover a lost receipt? | [11 · Agent Connect](../docs/tutorials/13-connect.md) | `python -m pip install . './labs/bring[adk]'` |
 | Do HTTP and MCP record the same stock changes? | [12 · Service Lab](../docs/tutorials/14-services.md) | `python -m pip install . './labs/bring[mcp]'` |
+| Can my coding agent save a regression? | [12.1 · Test Runner](../docs/tutorials/15-runner.md) | `python -m pip install . './labs/bring[mcp]'` |
+| Why did a stale permission cause a purchase weeks later? | [12.2 · Living Worlds](../docs/tutorials/16-living.md) | `python -m pip install . ./labs/bring` |
 
 ## Try Evidence Lab
 

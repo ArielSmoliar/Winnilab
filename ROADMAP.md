@@ -4,9 +4,9 @@
 
 ## Next up
 
-**Milestone 12.1 · Let coding agents run tests through the CLI and MCP.** Build on the [configurable services](#milestone-12). Give a coding agent and a human the same way to validate a case, reproduce a failure and save a regression.
+**Milestone 13 · Reconstruct an incident from traces.** Match an authorized, sanitized trace against the service ledger and expose missing evidence.
 
-M11 and M12 engineering are complete. The [independent M11 setup trial](#milestone-11) is open. M12.1 and M12.2 are in progress. M13–20 follow, with the personal world work from M17 brought forward. Timings and pilot counts are targets.
+M12.1 and M12.2 engineering are complete. The [independent M11 setup trial](#milestone-11) and independent Living Worlds reproduction remain open. M13–20 follow, with M17’s personal world work delivered in M12.2. Pilot counts and timings are targets.
 
 ### P0 · Test real agent code and reproduce failures
 
@@ -14,7 +14,7 @@ M11 and M12 engineering are complete. The [independent M11 setup trial](#milesto
 |---|---|---|
 | **[11 · Connect an existing agent](#milestone-11)** | A test fixture that maps existing tools to local services. Start with Google ADK, then cover the OpenAI Agents SDK and Anthropic Messages. | Run the agent’s own retry logic. Show the first result within 15 minutes, with no production edits. Record the setup cost for each integration separately. |
 | **[12 · Configure simulated services](#milestone-12)** | Extend M11’s reservation service to user-defined tools, replies and state changes. Support both local MCP and HTTP. | Model a new inventory without editing the engine. Run normal delivery, a lost reply after commit and a stale read through both interfaces. Compare the resulting ledgers. |
-| **12.1 · Let agents run tests through the CLI and MCP** | Give coding agents the same test controls through the command line and Model Context Protocol (MCP). Discover supported tools, validate a scenario, run it locally and retrieve a structured verdict with event IDs. | Have a coding agent reproduce a lost confirmation, test a proposed fix and save a regression. A human rerunning the same case from the CLI must get the same verdict and ledger. Both interfaces must report an untriggered fault as inconclusive. |
+| **[12.1 · Let agents run tests through the CLI and MCP](#milestone-121)** | Give coding agents the same test controls through the command line and Model Context Protocol (MCP). Discover supported tools, validate a scenario, run it locally and retrieve a structured verdict with event IDs. | Have a coding agent reproduce a lost confirmation, test a proposed fix and save a regression. A human rerunning the same case from the CLI must get the same verdict and ledger. Both interfaces must report an untriggered fault as inconclusive. |
 | **[12.2 · Living Worlds 2.0](#milestone-122)** | Bring the adaptive personal world work forward from M17. Test connected agents in evolving digital lives. | Trace a $420 charge on day 24 back to day 8, compare policies and save a reproducible regression. Run the population and SDK checks below. |
 | **13 · Reconstruct an incident from traces** | Import an authorized, sanitized OpenTelemetry trace and service record locally. Link attempts to committed effects and flag missing or contradictory evidence. | Reconstruct a duplicate from a redacted example. Remove the service record and require an inconclusive result. Check that exports omit sensitive fields. |
 | **14 · Fork a user-defined scenario** | Restore agent and service state at a supported checkpoint, change one policy and compare branches outside the built-in booking example. | An unchanged fork reproduces the parent. A changed fork matches a fresh corrected run. Show unmatched operations and stop on changed recorded model inputs with a field-level explanation. |
@@ -31,7 +31,15 @@ M11 and M12 engineering are complete. The [independent M11 setup trial](#milesto
 | **19 · Test delegation and governance** | Track who granted each permission, what it covers and when it expires. Check delegated actions against the authority still in effect when the service commits. | Delegate a purchase through two agents. Test an allowed purchase, an amount above the limit, expired approval and revocation during a handoff. Show the authorization chain and verify that only the allowed purchase reaches the ledger. |
 | **20 · Simulate enterprise workflows with digital twins** | Build a synthetic organization with procurement, finance and inventory agents, shared records and independent schedules. Let teams configure budgets, approval rules and workload. | Replay the same simulated month under two approval policies. Freeze a budget while an order is pending and delay a supplier reply. Compare unauthorized spend, duplicate orders, missed deliveries and completion time. Trace each violation to the responsible handoff. |
 
+## Milestone 12.1
+
+**Test Runner · Engineering complete.** [Open Test Runner](https://arielsmoliar.github.io/Winnilab/demos/m121.html) · [Tutorial 15](https://arielsmoliar.github.io/Winnilab/runner.html) · [Results](docs/demos/m121-results.md) · [Control API](labs/bring/RUNNER.md)
+
+The CLI and MCP stdio returned matching evidence for a duplicate checkout, successful recovery and a fault that never fired. An internal coding agent repeated the exercise with a custom three-seat ferry case. The outside human check remains open.
+
 ## Milestone 12.2
+
+**Engineering complete.** [Explore Living Worlds](https://arielsmoliar.github.io/Winnilab/demos/m122.html) · [Tutorial 16](https://arielsmoliar.github.io/Winnilab/living.html) · [100 synthetic months](docs/demos/m122-results.md) · [Engine and policy interface](labs/bring/WORLD.md)
 
 **Living Worlds 2.0.** A travel agent misses a withdrawal of permission on day 8. An airline changes the itinerary on day 21. On day 24 a replacement ticket costs $420. Find the first stale belief, restore the earlier state and compare safer ways to handle the same disruption.
 
@@ -52,7 +60,7 @@ M11 and M12 engineering are complete. The [independent M11 setup trial](#milesto
 
 Define inventory, debit, credit and lookup tools, argument names and reply fields in [JSON](labs/bring/services). Start fresh local services over [HTTP and MCP stdio](labs/bring/TRANSPORTS.md). Compare calls, events, ledger entries and stock after normal delivery, a lost reply or a stale read. All 12 pairs matched in 24 runs. Eight executions exposed expected duplicates. The recovery policy passed all 12 of its runs.
 
-The browser uses saved runs and exports custom service definitions. The installed Python lab runs new cases. M12 exposes the simulated service to clients. M12.1 will let coding agents operate the test runner itself.
+The browser uses saved runs and exports custom service definitions. The installed Python lab runs new cases. M12 exposes the simulated service to clients. M12.1 lets coding agents operate the test runner itself.
 
 ## Milestone 11
 
@@ -87,6 +95,10 @@ The [M9 and M10 SDK examples](labs/bring/README.md) script the tool sequence and
 **Evidence to publish.** Provide a beginner tutorial, an interactive demo, the test-only diff and reproducible CI results for each supported path. Record independent attempts from M11 onward. A successful starter run leaves the M15 adoption question open.
 
 ## Available today
+
+**Milestone 12.2 · Living Worlds** · [Explore Living Worlds](https://arielsmoliar.github.io/Winnilab/demos/m122.html) · [Tutorial 16](https://arielsmoliar.github.io/Winnilab/living.html) · [Results](docs/demos/m122-results.md)
+
+**Milestone 12.1 · Test Runner** · [Open Test Runner](https://arielsmoliar.github.io/Winnilab/demos/m121.html) · [Tutorial 15](https://arielsmoliar.github.io/Winnilab/runner.html) · [Results](docs/demos/m121-results.md)
 
 **Milestone 12 · Service Lab** · [Compare two inventories](https://arielsmoliar.github.io/Winnilab/demos/m12.html) · [Configure your own](docs/tutorials/14-services.md) · [Results](docs/demos/m12-results.md)
 
@@ -167,7 +179,7 @@ GitHub tracks current work. The criteria below define completion. Before closing
 
 ## Optional labs
 
-Milestones 4–11 are [optional experiments](labs/README.md) in the same checkout as the debugger. Each lab has its own installation instructions. The core v0.1 candidate still needs independent human pilots and release approval.
+Milestones 4–12.2 are [optional experiments](labs/README.md) in the same checkout as the debugger. Each lab has its own installation instructions. The core v0.1 candidate still needs independent human pilots and release approval.
 
 | Phase | Candidate deliverables | Evidence for the next investment |
 |---|---|---|

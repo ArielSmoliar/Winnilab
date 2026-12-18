@@ -1,5 +1,13 @@
 # Winnilab product demos
 
+## Milestone 12.2 · Living Worlds
+
+[Explore Living Worlds](https://arielsmoliar.github.io/Winnilab/demos/m122.html) · [Tutorial 16](https://arielsmoliar.github.io/Winnilab/living.html) · [Download HTML](m122.html) · [Results](m122-results.md)
+
+## Milestone 12.1 · Test Runner
+
+[Open Test Runner](https://arielsmoliar.github.io/Winnilab/demos/m121.html) · [Tutorial 15](https://arielsmoliar.github.io/Winnilab/runner.html) · [Download HTML](m121.html) · [Results](m121-results.md)
+
 ## Milestone 12 · Service Lab
 
 [Open Service Lab](https://arielsmoliar.github.io/Winnilab/demos/m12.html) · [Tutorial 14](https://arielsmoliar.github.io/Winnilab/services.html) · [Download HTML](https://github.com/ArielSmoliar/Winnilab/raw/refs/heads/main/docs/demos/m12.html) · [Compared runs](m12.json) · [Results](m12-results.md)
@@ -154,6 +162,8 @@ Before closing a milestone, present a live or downloadable demo to the project o
 | 10 · Regression Studio | Compare quick and full fixes, then run your policy | [Offline demo](m10.html), [report](m10.json), [results](m10-results.md) and [guide](../tutorials/12-suite.md) |
 | 11 · Agent Connect | Keep the app in control of retries and verify its ledger | [Offline demo](m11.html), [report](m11.json), [results](m11-results.md) and [guide](../tutorials/13-connect.md) |
 | 12 · Service Lab | Compare custom inventory services over HTTP and MCP | [Offline demo](m12.html), [report](m12.json), [results](m12-results.md) and [guide](../tutorials/14-services.md) |
+| 12.1 · Test Runner | Validate, run and recheck the same case via CLI and MCP | [Offline demo](m121.html), [evidence](m121.json), [results](m121-results.md) and [guide](../tutorials/15-runner.md) |
+| 12.2 · Living Worlds | Trace an unauthorized charge and compare fixes | [Offline demo](m122.html), [population](m122.json), [results](m122-results.md) and [guide](../tutorials/16-living.md) |
 
 To regenerate the first demo after reviewing a change, run these commands from the repository root.
 
