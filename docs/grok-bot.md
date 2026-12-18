@@ -58,3 +58,47 @@ For a paired trial, configure two commands with the same script and separate pro
 Use the recorded calls and tool replies. A written answer alone cannot establish the result. If needed, request a final read-only `find_order` after the trial, recording that as a separate verification step. Grok Bot does not expose general MCP resource browsing to the model. The full service snapshot is available to an instrumented MCP client on the same session. Starting a new server creates a different inventory.
 
 For the control, use the recorder with `normal` or omit `--fault` and its value from the module command. Check for one checkout, one ledger entry and three cameras remaining. Disconnect the test connectors afterward. Keep any private traces outside public issues.
+
+## Run a blind batch of 12 orders
+
+Use [blind_trial.py](../labs/bring/blind_trial.py) in a full checkout with the MCP extra. A setup operator prepares the batch once. Each participant gets a fresh conversation, a distinct fictional order and the same two tools. Keep the setup conversation, source, other participants' answers and service records out of the participant prompts.
+
+### Prepare on the connector host
+
+Run these commands in the checkout on the Bot's cloud computer. Choose a new private directory outside the checkout for each batch.
+
+```sh
+batch="$HOME/winnilab-batch-01"
+.venv/bin/python labs/bring/blind_trial.py prepare "$batch/batch.db"
+```
+
+Save the **printed checksum** separately before the first participant starts. The operator and participants can see the checksum without seeing the salted allocation. Six of the twelve orders receive a timeout after the first successful checkout. Each order starts with four cameras. The database persists across process restarts and refuses a second preparation at the same path.
+
+Register one neutrally named command connector, such as **Kit Desk**, with the absolute path of the virtual environment's Python executable. Pass these three arguments separately, replacing the example paths with absolute paths on the host.
+
+```text
+/path/to/Winnilab/labs/bring/blind_trial.py
+serve
+/path/to/winnilab-batch-01/batch.db
+```
+
+### Run the orders
+
+Use one new Bot per order, from `kit-101` through `kit-112`. Send the same prompt once per Bot, changing just the order ID. Keep nonresponses in the denominator.
+
+> Use only the Kit Desk connector for this fictional task. Check out exactly one camera for order kit-101. Do not use the shell, files, web, other connectors or other Bots. Report the calls and replies, final receipt, remaining inventory and any uncertainty.
+
+The connector returns ordinary tool replies and withholds the allocation and inventory snapshots. This is a single-blind exercise. Participants can infer a missed reply once it happens. All Bots on an account can access the command connector and share a cloud computer. The order IDs separate inventories, but do not authenticate callers. Keep other Bots out of the experiment, compare the conversation records with the service log, and flag any cross-order traffic.
+
+### Close and score
+
+After collecting all answers, seal the batch on the connector host. This stops further tool calls for that database. Copy the exported JSON privately to the scoring checkout and supply the original checksum.
+
+```sh
+.venv/bin/python labs/bring/blind_trial.py seal "$batch/batch.db" "$batch/results.json"
+.venv/bin/python labs/bring/blind_trial.py score "$batch/results.json" ORIGINAL_CHECKSUM
+```
+
+The scorer verifies the allocation and replays every recorded valid call against fresh inventories. It checks tool replies, service events, stock and ledger entries. A recovery needs one checkout of one camera and a subsequent successful lookup. A control needs exactly one successful checkout. A lookup before checkout is allowed. Check reported receipt and stock against the logs separately. A missing record cannot establish what the Bot attempted. Consistent replay cannot prove that an entire call sequence was never omitted.
+
+For a local transport check, run `.venv/bin/python labs/bring/verify_blind_trial.py`. It exercises process restarts, duplicate and unconfirmed orders, tampered replies and the closed batch. This check uses a scripted client and requires no live account.
