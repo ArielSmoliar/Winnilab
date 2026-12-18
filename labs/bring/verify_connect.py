@@ -19,7 +19,9 @@ def configurations(base):
         operation = "lookup" if kind == "stale_read" else "reserve"
         for attempt in (1, 2):
             for delay in DELAYS if kind == "delayed_reply" else (150,):
-                fault = dict(kind=kind, operation=operation, attempt=attempt, delay_ms=delay)
+                fault = dict(kind=kind, operation=operation, attempt=attempt)
+                if kind == "delayed_reply":
+                    fault["delay_ms"] = delay
                 yield f"{kind}/{attempt}/{delay}", dict(base, fault=fault)
 
 

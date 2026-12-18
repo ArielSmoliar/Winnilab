@@ -26,8 +26,9 @@ def validate_fault(fault):
     """Fail before binding a port. Attempts are counted per operation from 1."""
     if fault is None:
         return None
-    if type(fault) is not dict or set(fault) != {"kind", "operation", "attempt", "delay_ms"}:
-        raise ValueError("A fault needs exactly kind, operation, attempt and delay_ms")
+    required = {"kind", "operation", "attempt"}
+    if type(fault) is not dict or not required <= set(fault) <= required | {"delay_ms"}:
+        raise ValueError("Supply kind, operation and attempt. Only delayed_reply needs delay_ms.")
     kind = fault["kind"]
     if type(kind) is not str or kind not in OPERATIONS:
         raise ValueError(f"Choose a fault kind from {', '.join(OPERATIONS)}")
@@ -35,7 +36,10 @@ def validate_fault(fault):
         raise ValueError(f"{kind} requires operation {OPERATIONS[kind]}")
     if type(fault["attempt"]) is not int or not 1 <= fault["attempt"] <= 10_000:
         raise ValueError("attempt must be an integer from 1 to 10000")
-    if type(fault["delay_ms"]) is not int or not LATENCY_MS <= fault["delay_ms"] <= 86_400_000:
+    if kind == "delayed_reply" and "delay_ms" not in fault:
+        raise ValueError("delayed_reply needs delay_ms, for example 101 for a reply after timeout.")
+    if "delay_ms" in fault and (type(fault["delay_ms"]) is not int
+                                or not LATENCY_MS <= fault["delay_ms"] <= 86_400_000):
         raise ValueError(f"delay_ms must be an integer from {LATENCY_MS} to 86400000")
     return fault.copy()
 

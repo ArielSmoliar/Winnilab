@@ -37,7 +37,7 @@ One customer asks for a camera. The rental counter saves the order and loses the
 
 A ferry books one seat. Its reply arrives a millisecond past the deadline. The original app books again, even though it found the first receipt. Switch between **100 ms** and **101 ms** in [Agent Connect](https://arielsmoliar.github.io/Winnilab/demos/m11.html) to see the difference.
 
-Use one test configuration to point a compatible Python application at the local HTTP service. The application decides whether to retry. The demo uses saved runs from Google ADK, the OpenAI Agents SDK and Anthropic Messages with scripted model turns.
+Run `winnilab-connect init desk:run` with your own module and function to generate a test configuration. Enter the order once and point a compatible Python application at the local HTTP service. The application decides whether to retry. The demo uses saved runs from Google ADK, the OpenAI Agents SDK and Anthropic Messages with scripted model turns.
 
 [Try the demo](https://arielsmoliar.github.io/Winnilab/demos/m11.html) · [Beginner tutorial](https://arielsmoliar.github.io/Winnilab/connect.html) · [Connect your project](docs/tutorials/13-connect.md#5-point-the-test-at-your-own-project) · [Results and limits](docs/demos/m11-results.md)
 

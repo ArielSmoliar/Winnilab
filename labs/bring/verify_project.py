@@ -33,7 +33,10 @@ def check(sdk):
             return result.stdout
 
         start = time.monotonic()
-        target.write_text(json.dumps(case))
+        invoke("init", case["agent"], "--kwargs", json.dumps(case["kwargs"]),
+               "--fault", "lost_reply", "--out", str(target))
+        if json.loads(target.read_text()) != case:
+            raise ValueError("Generated configuration differs from the sample")
         if json.loads(invoke("preview", str(target))) != case:
             raise ValueError("Preview disagrees with submitted configuration")
         for name, policy, fault, code in (
@@ -46,7 +49,7 @@ def check(sdk):
             invoke("run", str(target), "--report", str(report), expected=code)
             data = json.loads(report.read_text())
             if name == "before":
-                print(f"{sdk}: preview and first verdict in {time.monotonic()-start:.2f}s (automated, installed)")
+                print(f"{sdk}: init, preview and first verdict in {time.monotonic()-start:.2f}s (automated, installed)")
             expected_ledger = [dict(case["expected"], receipt=f"R-{i+1}") for i in range(1 + code)]
             if (data["ledger"] != expected_ledger or data["fired"] != bool(fault)
                     or data["result"]["receipt"] != expected_ledger[-1]["receipt"]

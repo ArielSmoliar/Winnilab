@@ -151,7 +151,16 @@ with sync_playwright() as pw:
                 case = json.loads(config.value.path().read_text())
                 assert case["agent"] == f"agents11.{sdk}_app:run"
                 assert case["kwargs"] == {"policy": "safe"}
+                assert "delay_ms" not in case["fault"]
                 page.click("#custom")
+                page.fill("#entry", "bad:run; echo fail")
+                assert page.is_disabled("#copy") and "echo" not in page.inner_text("#initCommands")
+                page.fill("#entry", "ferry:book")
+                assert page.inner_text("#initCommands").splitlines()[0] == (
+                    "winnilab-connect init ferry:book --fault lost_reply &&")
+                assert not page.is_disabled("#copy")
+                page.click("#manual")
+                assert page.input_value('[name="agent"]') == "ferry:book"
                 page.fill('[name="agent"]', "")
                 assert page.locator("#download").is_disabled()
                 page.fill('[name="agent"]', "ferry:book")
@@ -161,6 +170,16 @@ with sync_playwright() as pw:
                 assert app["agent"] == "ferry:book" and app["kwargs"] == {}
                 page.keyboard.press("Escape")
                 fits()
+            page.click('[data-test="delayed_reply"]')
+            page.select_option("#delay", "101 ms")
+            page.select_option("#attempt", "2")
+            page.click("#setup")
+            page.click("#custom")
+            assert "--fault delayed_reply --attempt 2 --delay-ms 101" in page.inner_text("#initCommands")
+            page.set_viewport_size({"width": 320, "height": 800})
+            assert page.locator("#dialog").evaluate("d => d.scrollWidth <= d.clientWidth")
+            page.keyboard.press("Escape")
+            page.set_viewport_size({"width": 1360, "height": 900})
             page.set_input_files("#file", ROOT / "demos/m11.json")
             page.get_by_text("Unverified local", exact=False).wait_for()
             page.click("#close")

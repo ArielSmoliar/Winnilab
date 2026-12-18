@@ -51,3 +51,11 @@ pre{background:#f3f6fa;white-space:pre-wrap;padding:12px;border-radius:6px}
 #mapper label{min-width:0}input{font:13px var(--mono);border:1px solid #b5c5d8;border-radius:5px;padding:8px;min-width:0;color:inherit}
 #issue{color:var(--red);margin:0}
 @media(max-width:500px){#mapper{grid-template-columns:1fr}}
+
+#automatic{border-top:1px solid var(--line);margin-top:16px;padding-top:18px}
+#automatic label{margin:16px 0 4px}
+#entry{font-size:15px;padding:10px}
+#initCommands{font:13px/1.65 var(--mono);overflow-wrap:anywhere;margin:8px 0}
+#initError,#copyNote{font-size:13px;color:var(--muted)}
+#initError{color:var(--red);margin-bottom:16px}
+@media(max-width:500px){dialog{padding:16px}#mode{gap:4px}#mode button{padding:7px;font-size:12px}}

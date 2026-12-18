@@ -92,6 +92,41 @@ function download(filename,obj) {
 }
 $("save").onclick=()=>download("report-"+app+"-"+policy+".json",pair[policy].report);
 let trial;
+const namePattern=/^[a-zA-Z][a-zA-Z0-9_]{0,127}$/;
+function validEntry(value) {
+  const parts=value.split(":");
+  return parts.length===2 && parts[0].split(".").every(v=>namePattern.test(v)) && namePattern.test(parts[1]);
+}
+function updateInit(){
+  const entry=$("entry").value.trim();
+  const valid=validEntry(entry);
+  $("initError").textContent=entry&&!valid?"Use module:function, for example desk:run.":"";
+  $("entry").setAttribute("aria-invalid",String(Boolean(entry&&!valid)));
+  $("copy").disabled=!valid;
+  $("copyNote").textContent="";
+  const f=pair[policy].config.fault;
+  let flags=f?" --fault "+f.kind:"";
+  if(f?.attempt>1) flags+=" --attempt "+f.attempt;
+  if(f?.kind==="delayed_reply") flags+=" --delay-ms "+f.delay_ms;
+  $("initCommands").textContent=valid ?
+    "winnilab-connect init "+entry+flags+" &&\nwinnilab-connect preview trial.json" :
+    "Enter your Python entry point to generate the commands.";
+}
+$("entry").oninput=updateInit;
+$("copy").onclick=async()=>{
+  const code=$("initCommands");
+  try{
+    await navigator.clipboard.writeText(code.textContent);
+    $("copyNote").textContent="Commands copied.";
+  }catch{
+    const range=document.createRange();
+    range.selectNodeContents(code);
+    const selection=window.getSelection();
+    selection.removeAllRanges();
+    selection.addRange(range);
+    $("copyNote").textContent="Commands selected. Use your device’s Copy action.";
+  }
+};
 function updateForm(){
 
   trial=pair[policy].config;
@@ -100,15 +135,15 @@ function updateForm(){
     if (!$("project").hidden) {
       const values=Object.fromEntries(new FormData($("mapper")));
       const {agent,param,write,read,key,trip,seats,args}=values;
-      const name=v=>/^[a-zA-Z][a-zA-Z0-9_]{0,127}$/.test(v);
-      if(agent.split(":").length!==2||!agent.split(/[.:]/).every(name)||agent.split(":")[1].includes("."))
+      const name=v=>namePattern.test(v);
+      if(!validEntry(agent))
         throw Error("Enter your Python module and function, e.g. ferry.app:run");
       if(![param,write,read].every(name)||write===read||write==="lookup"||read==="reserve")
         throw Error("Use valid parameter and distinct tool names. Keep the built-in route names unchanged.");
       if(!key.trim()||!trip.trim()||!Number.isSafeInteger(+seats)||+seats<1) throw Error("Check your expected order.");
-      const kwargs=JSON.parse(args);
-      if(!kwargs||Array.isArray(kwargs)||typeof kwargs!=="object"||Object.hasOwn(kwargs,param))
-        throw Error("Use a JSON object without the URL parameter.");
+      const kwargs=JSON.parse(args.trim()||"{}");
+      if(!kwargs||Array.isArray(kwargs)||typeof kwargs!=="object"||Object.hasOwn(kwargs,param)||!Object.keys(kwargs).every(name))
+        throw Error("Use a JSON object with valid argument names and omit the URL parameter.");
       trial={...trial,agent,kwargs,url_param:param,tools:{[write]:"reserve",[read]:"lookup"},expected:{key,trip,seats:+seats}};
     }
   } catch(error){
@@ -118,16 +153,21 @@ function updateForm(){
   $("download").disabled=!trial;
   $("preview").textContent=trial?JSON.stringify(trial,null,2):"Complete the fields above.";
 }
-function mode(custom){
-  $("example").hidden=custom;
-  $("project").hidden=!custom;
-  $("sample").setAttribute("aria-pressed",!custom);
-  $("custom").setAttribute("aria-pressed",custom);
-  updateForm();
+function mode(id){
+  const manualEntry=$("mapper").elements.agent;
+  if(!$("project").hidden) $("entry").value=manualEntry.value;
+  if(!$("automatic").hidden) manualEntry.value=$("entry").value.trim();
+  for(const button of ["sample","custom","manual"]) $(button).setAttribute("aria-pressed",button===id);
+  $("fileSetup").hidden=id==="custom";
+  $("automatic").hidden=id!=="custom";
+  $("example").hidden=id!=="sample";
+  $("project").hidden=id!=="manual";
+  $("dialogTitle").textContent=id==="sample"?"Test your agent · "+(policy==="naive"?"Original":"Fixed"):"Test your agent";
+  if(id==="custom") updateInit();
+  else updateForm();
 }
 $("mapper").oninput=updateForm;
-$("custom").onclick=()=>mode(true);
-$("sample").onclick=()=>mode(false);
+for (const id of ["sample","custom","manual"]) $(id).onclick=()=>mode(id);
 $("download").onclick=()=>download("trial.json",trial);
 $("close").onclick=()=>$("dialog").close();
 function modal(title,setup) {
@@ -139,7 +179,7 @@ function modal(title,setup) {
 }
 $("setup").onclick=()=>{
   $("commands").textContent="git clone https://github.com/ArielSmoliar/Winnilab.git\ncd Winnilab\npython3.13 -m venv .venv\n. .venv/bin/activate\npython -m pip install . './labs/bring["+app+"]'\ncd labs/bring";
-  mode(false);
+  mode("sample");
   modal("Test your agent · "+(policy==="naive"?"Original":"Fixed"),true);
 };
 $("load").onclick=()=>$("file").click();

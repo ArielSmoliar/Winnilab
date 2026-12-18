@@ -181,3 +181,109 @@ def test_application_exit_is_not_a_passing_result(project):
     (project / "tour_desk.py").write_text("def book(endpoint): raise SystemExit(0)")
     assert "SystemExit" in invoke(project, CONFIG, code=2)
     assert not (project / "trial.json").exists()
+
+
+def generate(project, *args, code=0):
+    env = dict(os.environ, PYTHONPATH=str(Path(bring.__file__).resolve().parents[1]))
+    proc = subprocess.run([sys.executable, "-m", "bring.connect", "init", *args],
+                          cwd=project, capture_output=True, text=True, env=env, timeout=15)
+    assert proc.returncode == code, proc.stdout + proc.stderr
+    assert "Traceback" not in proc.stderr
+    assert not (project / "invoked").exists()
+    return proc.stderr if code else proc.stdout
+
+
+PILOT = '''
+async def run(service_base_url, *, key, trip, seats, mode="standard"):
+    Path("invoked").touch()
+    assert mode == "standard"
+    data = json.dumps(dict(key=key, trip=trip, seats=seats)).encode()
+    req = Request(service_base_url + "/reserve", data, {"Content-Type":"application/json"})
+    with urlopen(req, timeout=2) as response:
+        return json.load(response)
+'''
+
+
+def test_generated_order_supplies_only_required_named_arguments(project):
+    (project / "desk.py").write_text(APP.split("TOOLS =")[0] + PILOT)
+    args = ["desk:run", "--key", ORDER["key"], "--trip", ORDER["trip"], "--seats", "2",
+            "--out", "new/tests/order.json"]
+    generate(project, *args)
+    path = project / "new/tests/order.json"
+    config = json.loads(path.read_text())
+    assert config["url_param"] == "service_base_url"
+    assert config["expected"] == ORDER and config["kwargs"] == {} and config["fault"] is None
+    assert "already exists" in generate(project, *args, code=2)
+    assert json.loads(path.read_text()) == config
+    del config["kwargs"]
+    assert invoke(project, config, preview=True) == config
+    assert not (project / "invoked").exists()
+    assert invoke(project, config, output="normal.json")["ledger"] == [dict(ORDER, receipt="R-1")]
+    wrong = invoke(project, dict(config, kwargs={"seats": 3}), code=1, output="wrong.json")
+    assert wrong["ledger"][0]["seats"] == 3 and not wrong["checks"]["Correct order"]
+
+
+def test_preserve_defaults_and_catch_all_kwargs(project):
+    (project / "tour_desk.py").write_text(APP + """
+def custom(endpoint, key="default", **kwargs):
+    assert key == "default" and kwargs == {}
+    return book(endpoint)
+""")
+    invoke(project, dict(CONFIG, agent="tour_desk:custom", fault=None))
+
+
+def test_signature_hints_recovery_and_aliases(project):
+    (project / "tour_desk.py").write_text(APP + """
+def choose(endpoint, *, policy, cabin, seats):
+    assert policy == "single" and cabin == "C" and seats == 2
+    return book(endpoint)
+""")
+    args = ["tour_desk:choose", "--reserve", "book_trip", "--lookup", "find_trip", "--seats", "2",
+            "--trip", "island", "--key", "cohort-G"]
+    error = generate(project, *args, code=2)
+    assert all(k in error for k in ("policy", "cabin", "--kwargs", "tour_desk:choose"))
+    assert not (project / "trial.json").exists()
+    generate(project, *args, "--kwargs", '{"policy":"single","cabin":"C"}')
+    case = json.loads((project / "trial.json").read_text())
+    error = invoke(project, dict(case, url_param="not_endpoint"), preview=True, code=2)
+    assert "not_endpoint" in error and "endpoint" in error and "url_param" in error
+    invoke(project, case, output="result.json")
+
+
+def test_in_process_generation_and_ambiguous_injection(project):
+    (project / "tour_desk.py").write_text(APP + """
+def mixed(url, tools=None): pass
+def positional(url, /): pass
+""")
+    error = generate(project, "tour_desk:mixed", code=2)
+    assert "--url-param" in error and "--tools-param" in error
+    generate(project, "tour_desk:positional", "--url-param", "url",
+             "--reserve", "book_trip", "--lookup", "find_trip", code=2)
+    generate(project, "tour_desk:local", "--reserve", "book_trip", "--lookup", "find_trip",
+             "--key", "cohort-G", "--trip", "island", "--seats", "2")
+    case = json.loads((project / "trial.json").read_text())
+    assert case["tools_param"] == "actions"
+    invoke(project, case, output="out.json")
+
+
+@pytest.mark.parametrize("kind", ["lost_reply", "stale_read", "before_commit", "delayed_reply"])
+def test_init_fault_parameters(project, kind):
+    args = ["tour_desk:book", "--reserve", "book_trip", "--lookup", "find_trip", "--fault", kind]
+    if kind == "delayed_reply":
+        assert "--delay-ms" in generate(project, *args, code=2)
+        args += ["--delay-ms", "101"]
+    generate(project, *args)
+    config = json.loads((project / "trial.json").read_text())
+    assert config["fault"]["operation"] == ("lookup" if kind == "stale_read" else "reserve")
+    assert ("delay_ms" in config["fault"]) == (kind == "delayed_reply")
+    assert invoke(project, config, preview=True) == config
+
+
+def test_init_guards_import(project):
+    (project / "danger.py").write_text("""
+import socket
+socket.getaddrinfo("example.invalid", 443)
+def call(url): pass
+""")
+    assert "network" in generate(project, "danger:call", code=2).lower()
+    assert not (project / "trial.json").exists()

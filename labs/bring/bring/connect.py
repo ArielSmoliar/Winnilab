@@ -14,7 +14,7 @@ import sys
 from unittest.mock import patch
 from urllib.parse import urlsplit
 
-from .service import Service, validate_request
+from .service import OPERATIONS, Service, validate_request
 
 CODES = {"pass": 0, "fail": 1, "inconclusive": 3}
 FORMAT = "winnilab.connect/1"
@@ -31,21 +31,25 @@ def _name(s):
     return isinstance(s, str) and s.isidentifier() and not s.startswith("_")
 
 
-def validate(config):
-    required = {"agent", "tools", "model", "expected", "kwargs", "fault"}
-    if type(config) is not dict or set(config) - required not in ({"tools_param"}, {"url_param"}):
-        raise ValueError("Use exactly one of url_param or tools_param and no unknown fields.")
-    if missing := required - set(config):
-        raise ValueError("Missing fields: " + ", ".join(sorted(missing)))
-    agent = config["agent"]
+def _entry(agent):
     if (not isinstance(agent, str) or agent.count(":") != 1
             or not all(map(_name, agent.split(":")[0].split(".")))
             or not _name(agent.split(":")[1])):
         raise ValueError("Use agent in the form package.module:function.")
+    return agent.split(":")
+
+
+def validate(config):
+    required = {"agent", "tools", "model", "expected", "fault"}
+    if type(config) is not dict or set(config) - required - {"kwargs"} not in ({"tools_param"}, {"url_param"}):
+        raise ValueError("Use exactly one of url_param or tools_param and no unknown fields.")
+    if missing := required - set(config):
+        raise ValueError("Missing fields: " + ", ".join(sorted(missing)))
+    _entry(config["agent"])
     if config["model"] != "scripted":
         raise ValueError("Use model 'scripted' and configure an offline model in your application.")
     param = config.get("url_param", config.get("tools_param"))
-    kwargs = config["kwargs"]
+    kwargs = config.get("kwargs", {})
     if (not _name(param) or not isinstance(kwargs, dict) or param in kwargs
             or not all(map(_name, kwargs))):
         raise ValueError("Use a named injection parameter separate from kwargs.")
@@ -143,16 +147,59 @@ class _ProjectImports:
         return None
 
 
-def _load(config, service):
-    module_name, entry = config["agent"].split(":")
-    module = importlib.import_module(module_name)
+def _resolve(agent):
+    module_name, entry = _entry(agent)
+    try:
+        module = importlib.import_module(module_name)
+    except ModuleNotFoundError as exc:
+        if exc.name == module_name or module_name.startswith(f"{exc.name}."):
+            raise ValueError(f"Cannot import {module_name}. Run from your project root and check {agent}.") from exc
+        raise
     fn = getattr(module, entry, None)
+    if not callable(fn):
+        raise ValueError(f"Missing callable {entry} in {module_name}.")
+    return module, fn
+
+
+_NAMED = (inspect.Parameter.POSITIONAL_OR_KEYWORD, inspect.Parameter.KEYWORD_ONLY)
+_URL_NAMES = {"url", "endpoint", "base_url", "service_url", "service_base_url", "api_url"}
+
+
+def _bind(config, fn, inject):
+    signature = inspect.signature(fn)
+    params = signature.parameters
+    named = {k for k, p in params.items() if p.kind in _NAMED}
+    required = {k for k in named if params[k].default is inspect.Parameter.empty}
+    positional = [k for k, p in params.items() if p.kind == p.POSITIONAL_ONLY and p.default is p.empty]
+    if positional:
+        raise ValueError(f"{config['agent']} requires positional-only arguments {', '.join(positional)}. "
+                         "Use an entry point that accepts keyword arguments.")
+    args = {**config.get("kwargs", {}), **inject}
+    # Fill only missing required parameters. Never override defaults, **kwargs or a negative test.
+    for key in required.intersection(config["expected"]) - args.keys():
+        args[key] = config["expected"][key]
+    problems = []
+    if not any(p.kind == p.VAR_KEYWORD for p in params.values()):
+        if unknown := set(args) - named:
+            problems.append(f"Unknown arguments {', '.join(sorted(unknown))}. Check url_param, "
+                            f"tools_param and kwargs. Accepted names: {', '.join(sorted(named)) or 'none'}.")
+    if missing := required - args.keys():
+        example = json.dumps({name: "..." for name in sorted(missing)})
+        problems.append(f"Missing arguments {', '.join(sorted(missing))}. "
+                        f"Add them to kwargs or use init --kwargs '{example}'.")
+    if problems:
+        raise ValueError(f"{config['agent']}: " + " ".join(problems))
+    signature.bind(**args)
+    return args
+
+
+def _load(config, service, resolved=None):
+    module, fn = resolved or _resolve(config["agent"])
     tools = config["tools"]
     declared = getattr(module, "TOOLS", None)
     if declared is not None and (len(declared) != 2 or set(declared) != set(tools)):
-        raise ValueError("Map every tool declared in TOOLS by name before running.")
-    if not callable(fn):
-        raise ValueError(f"Missing callable {entry} in {module_name}.")
+        raise ValueError(f"Map the tools declared in TOOLS ({', '.join(map(str, declared))}) "
+                         "by name with --reserve and --lookup or edit tools in the configuration.")
     if "url_param" in config:
         inject = {config["url_param"]: service.url if service else None}
     else:
@@ -160,9 +207,7 @@ def _load(config, service):
             name: _replacement(getattr(module, name, None), op, service)
             for name, op in tools.items()
         }}
-    args = {**config["kwargs"], **inject}
-    inspect.signature(fn).bind(**args)
-    return fn, args
+    return fn, _bind(config, fn, inject)
 
 
 def evaluate(config, result, observation):
@@ -202,18 +247,82 @@ def run(config):
         return evaluate(config, result, service.report())
 
 
-def main(argv=None):
+def _init(ns):
+    if ns.out.exists() or ns.out.is_symlink():
+        raise ValueError(f"{ns.out} already exists. Use --out with a new filename.")
+    kwargs = json.loads(ns.kwargs, object_pairs_hook=_object)
+    fault = None
+    if ns.fault != "normal":
+        fault = dict(kind=ns.fault, operation=OPERATIONS[ns.fault], attempt=ns.attempt)
+    elif ns.attempt != 1:
+        raise ValueError("Select --fault before setting --attempt.")
+    if ns.delay_ms is not None:
+        if ns.fault != "delayed_reply":
+            raise ValueError("Use --delay-ms only with --fault delayed_reply.")
+        fault["delay_ms"] = ns.delay_ms
+    elif ns.fault == "delayed_reply":
+        raise ValueError("Supply --delay-ms for delayed_reply, for example --delay-ms 101.")
+    with _offline(None):
+        module, fn = _resolve(ns.agent)
+        param = ns.url_param or ns.tools_param
+        field = "tools_param" if ns.tools_param else "url_param"
+        if param is None:
+            names = [k for k, p in inspect.signature(fn).parameters.items() if p.kind in _NAMED]
+            candidates = [k for k in names if k in _URL_NAMES or k in ("tools", "actions")]
+            if len(candidates) != 1:
+                raise ValueError(f"Cannot infer the injection parameter for {ns.agent}. "
+                                 f"Choose --url-param or --tools-param from {', '.join(names) or 'the callable'}.")
+            param = candidates[0]
+            field = "url_param" if param in _URL_NAMES else "tools_param"
+        config = validate({
+            "agent": ns.agent, field: param, "model": "scripted",
+            "tools": {ns.reserve: "reserve", ns.lookup: "lookup"},
+            "kwargs": kwargs, "expected": dict(key=ns.key, trip=ns.trip, seats=ns.seats),
+            "fault": fault,
+        })
+        _load(config, None, (module, fn))
+    ns.out.parent.mkdir(exist_ok=True, parents=True)
+    with ns.out.open("x", encoding="utf-8") as stream:
+        stream.write(json.dumps(config, indent=2) + "\n")
+    print(f"Created {ns.out} for {ns.agent} using {field}={param}. Review the order before running.")
+    return 0
+
+
+def _parse(argv):
     parser = argparse.ArgumentParser(description=__doc__)
-    parser.add_argument("command", choices=["preview", "run"])
-    parser.add_argument("config", type=Path)
-    parser.add_argument("--report", type=Path)
-    ns = parser.parse_args(argv)
-    if ns.command == "preview" and ns.report:
-        parser.error("Use --report only with run.")
+    commands = parser.add_subparsers(dest="command", required=True)
+    init = commands.add_parser("init", help="Generate a configuration from a trusted callable.",
+                               description="Import a trusted module and check its signature without running the agent.")
+    init.add_argument("agent", metavar="module:function")
+    init.add_argument("-o", "--out", type=Path, default=Path("trial.json"), help="New file (default: trial.json)")
+    inject = init.add_mutually_exclusive_group()
+    inject.add_argument("--url-param", help="HTTP service URL argument")
+    inject.add_argument("--tools-param", help="In-process tool dictionary argument")
+    init.add_argument("--reserve", default="reserve", help="Reservation tool name")
+    init.add_argument("--lookup", default="lookup", help="Lookup tool name")
+    init.add_argument("--kwargs", default="{}", help="Other application arguments as a JSON object")
+    init.add_argument("--key", default="order-42")
+    init.add_argument("--trip", default="harbor")
+    init.add_argument("--seats", type=int, default=1)
+    init.add_argument("--fault", choices=["normal", *OPERATIONS], default="normal")
+    init.add_argument("--attempt", type=int, default=1)
+    init.add_argument("--delay-ms", type=int, help="Required for delayed_reply only")
+    preview = commands.add_parser("preview", help="Validate without invoking the entry point.")
+    preview.add_argument("config", type=Path)
+    execute = commands.add_parser("run", help="Run the local test.")
+    execute.add_argument("config", type=Path)
+    execute.add_argument("--report", type=Path)
+    return parser.parse_args(argv)
+
+
+def main(argv=None):
+    ns = _parse(argv)
     sys.path.insert(0, str(Path.cwd()))
     finder = _ProjectImports()
     sys.meta_path.insert(sys.meta_path.index(PathFinder), finder)
     try:
+        if ns.command == "init":
+            return _init(ns)
         config = validate(json.loads(ns.config.read_text(encoding="utf-8"), object_pairs_hook=_object))
         if ns.command == "preview":
             with _offline(None):

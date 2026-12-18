@@ -22,6 +22,8 @@ Across 102 runs, **39 passed, 15 exposed expected duplicates and 48 were intenti
 
 ## Connecting without application edits
 
+The setup timings below were collected before the CLI could generate configurations. Current checks include `winnilab-connect init`, preview and the first verdict. These automated checks do not count as independent human trials.
+
 The [clean-project check](../../labs/bring/verify_project.py) copies the [sample applications](../../labs/bring/agents11/) into fresh project folders outside this checkout. It creates one test file and verifies that the application bytes remain unchanged. It checks both the returned receipt and final ledger in separate CLI processes. Each application already supports a configurable service URL, a scripted model and a retry setting. Another [test application](../../labs/bring/tests/test_connect.py) exercises renamed routes and in-process tools with different argument orders.
 
 | Installed SDK on Python 3.13 | Entry point | New test file | Added adapter lines | Preview + first verdict |

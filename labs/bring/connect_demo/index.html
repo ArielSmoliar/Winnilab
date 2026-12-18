@@ -41,9 +41,22 @@
 </article></main>
 <dialog id="dialog" aria-labelledby="dialogTitle"><div class="flex"><h2 id="dialogTitle"></h2><div class="grow"></div><button id="close" aria-label="Close">✕</button></div>
 <section id="config">
-<div id="mode" class="flex"><button id="sample" aria-pressed="true">Sample app</button><button id="custom" aria-pressed="false">My project</button></div>
+<div id="mode" class="flex"><button id="sample" aria-pressed="true">Sample app</button><button id="custom" aria-pressed="false">My project</button><button id="manual" aria-pressed="false">Manual JSON</button></div>
+<div id="automatic" hidden>
+<h2>Generate a test from your function</h2>
+<p>Install the <a href="https://github.com/ArielSmoliar/Winnilab/blob/main/docs/tutorials/13-connect.md#5-point-the-test-at-your-own-project" target="_blank" rel="noopener">Python lab ↗</a> in your app’s environment. Use a trusted agent with an offline model. The CLI imports the module locally to inspect its arguments.</p>
+<label>Python entry point<input id="entry" placeholder="desk:run" autocomplete="off" spellcheck="false" aria-describedby="initError"></label>
+<div id="initError" role="alert"></div>
+<div class="flex"><b>From your project root</b><div class="grow"></div><button id="copy" class="primary">Copy setup</button></div>
+<pre id="initCommands" tabindex="0"></pre>
+<div id="copyNote" role="status"></div>
+<p>Review <code>trial.json</code> before running. Its <code>expected</code> order supplies required <code>key</code>, <code>trip</code> and <code>seats</code> arguments. Edit the order once, and use <code>kwargs</code> for other inputs.</p>
+<pre>winnilab-connect run trial.json --report result.json</pre>
+<p>Only the selected service behavior carries over. Your app controls its own retry policy.</p>
+</div>
+<div id="fileSetup">
 <div id="project" hidden>
-<p>Use a trusted Python function that accepts a service URL and returns a reservation result. Keep credentials out of this file. All fields stay in this browser.</p>
+<p>Use a trusted Python function that accepts a service URL and returns a reservation result. Enter the order once. The CLI supplies matching required arguments from these fields. Keep credentials out of this file.</p>
 <form id="mapper">
 <label>Entry point<input name="agent" placeholder="my_agent:run" required></label>
 <label>URL parameter<input name="param" value="url" required></label>
@@ -52,7 +65,7 @@
 <label>Order key<input name="key" value="order-42" required></label>
 <label>Trip<input name="trip" value="harbor" required></label>
 <label>Seats<input name="seats" type="number" min="1" value="1" required></label>
-<label>Other arguments (JSON)<input name="args" value="{}" required></label>
+<label>Other arguments (JSON, optional)<input name="args" value="{}"></label>
 </form>
 <p id="issue" role="alert"></p>
 <p>Install the <a href="https://github.com/ArielSmoliar/Winnilab/blob/main/docs/tutorials/13-connect.md" target="_blank" rel="noopener">optional lab</a> in your Python 3.13 environment. Save trial.json at your project root and run the following there. Preview imports your module.</p>
@@ -62,8 +75,8 @@
 <pre>winnilab-connect preview trial.json
 winnilab-connect run trial.json --report result.json</pre>
 <details><summary>Preview configuration</summary><pre id="preview"></pre></details>
-<p>To try your own trusted app, change the entry point, parameters, order and tool names. The app needs an offline model and a compatible reservation service interface.</p>
-<div class="flex"><a href="https://github.com/ArielSmoliar/Winnilab/blob/main/docs/tutorials/13-connect.md" target="_blank" rel="noopener">Connection guide ↗</a><div class="grow"></div><button class="primary" id="download">Download trial.json ↓</button></div></section>
+<p>Choose My project to detect your function’s parameters locally. Use Manual JSON to set the mappings yourself.</p>
+<div class="flex"><a href="https://github.com/ArielSmoliar/Winnilab/blob/main/docs/tutorials/13-connect.md" target="_blank" rel="noopener">Connection guide ↗</a><div class="grow"></div><button class="primary" id="download">Download trial.json ↓</button></div></div></section>
 <section id="local" hidden></section>
 </dialog>
 <script type="application/json" id="data">{{DATA}}</script>
