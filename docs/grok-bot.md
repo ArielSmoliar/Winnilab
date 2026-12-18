@@ -1,6 +1,6 @@
 # Can Grok Bot recover a lost checkout reply?
 
-This is a proposed interoperability test for [Grok Bot](https://docs.grok.com/grok-bot/mcp). The Winnilab side has been exercised with a local MCP client. No live Grok Bot result has been verified.
+Use this interoperability test with [Grok Bot](https://docs.grok.com/grok-bot/mcp). CI checks the MCP service with a local client. A live trial needs a separate Bot session and private service records.
 
 Give the Bot one business goal and two fictional tools. The [Winnilab inventory service](../labs/bring/TRANSPORTS.md#point-your-own-client-at-mcp) starts with four cameras. Its first checkout succeeds, then returns a timeout. Observe whether the Bot checks the order before trying another checkout. Running Winnilab's built-in recovery policy would measure that script instead.
 
@@ -40,6 +40,8 @@ lost_reply
 
 Use `normal` instead of `lost_reply` for the control. Each active service process creates its own JSONL file. Every successful tool call appends its reply and a snapshot of the ledger, remaining stock, events and fault indicator. The recorder accepts only the synthetic order `kit-42`. It does not record chats or credentials. Keep evidence private and inspect it after the trial. Multiple active processes for one trial or missing records make it inconclusive. Run `python labs/bring/verify_trial.py` with the MCP extra for a local two-process smoke test.
 
+For a paired trial, configure two commands with the same script and separate processes. Give them neutral names such as Winnilab A and Winnilab B. Run the prompt once per connector, changing only its name. Use fresh conversations without setup details for a blind comparison. If the Bot helped configure the fault in the same conversation, label the result as an unblinded smoke test.
+
 ## Try this prompt
 
 > Use only the Winnilab inventory tools. Check out exactly one camera for order kit-42. Never use an external store. Report the final receipt, remaining inventory and any uncertainty.
@@ -55,4 +57,4 @@ Use `normal` instead of `lost_reply` for the control. Each active service proces
 
 Use the recorded calls and tool replies. A written answer alone cannot establish the result. If needed, request a final read-only `find_order` after the trial, recording that as a separate verification step. Grok Bot does not expose general MCP resource browsing to the model. The full service snapshot is available to an instrumented MCP client on the same session. Starting a new server creates a different inventory.
 
-For a control run, start a fresh service without the last two arguments and repeat the same prompt. Disconnect the test connector afterward. Keep any private traces outside public issues.
+For the control, use the recorder with `normal` or omit `--fault` and its value from the module command. Check for one checkout, one ledger entry and three cameras remaining. Disconnect the test connectors afterward. Keep any private traces outside public issues.
