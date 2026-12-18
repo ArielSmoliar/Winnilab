@@ -1,0 +1,38 @@
+<!doctype html>
+<html lang="en"><head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Connect an existing reservation agent · Winnilab</title>
+<meta name="description" content="A ferry agent requested one seat. The reply disappeared after the booking. Compare two retry policies against the same service.">
+<meta property="og:title" content="Connect an existing reservation agent · Winnilab">
+<meta property="og:image" content="https://arielsmoliar.github.io/Winnilab/m11-connect.png">
+<meta property="og:description" content="A ferry agent requested one seat. The reply disappeared after the booking. Compare two retry policies against the same service.">
+<meta property="og:url" content="https://arielsmoliar.github.io/Winnilab/connect.html">
+<link rel="icon" type="image/png" href="winni.png">
+<link rel="stylesheet" href="site.css"><script defer src="site.js"></script>
+</head><body><a href="#main" class="skip">Skip to content</a>
+<header><div class="wrap top">
+<a class="brand" href="index.html"><img src="winni.png" width="48" height="48" alt="">Winnilab</a>
+<nav aria-label="Main"><a href="index.html#tutorials">Tutorials</a>
+<a href="demos/m6-matrix.html">Test matrix</a>
+<a href="index.html#contribute">Contribute</a></nav>
+<a class="git" href="https://github.com/ArielSmoliar/Winnilab">GitHub ↗</a></div></header>
+<main id="main" class="wrap"><article class="lesson">
+<a href="index.html#tutorials">← All tutorials</a>
+<div class="lesson-grid">
+<div class="lesson-intro">
+<div class="lesson-meta">Tutorial 13 of 13 · 6 min · Agent Connect</div>
+<h1>Connect an existing reservation agent</h1><p class="lead">A ferry agent requested one seat. The reply disappeared after the booking. Compare two retry policies against the same service.</p>
+<div class="actions"><a class="primary" target="_blank" rel="noopener" href="demos/m11.html">Open Agent Connect ↗</a>
+</div><small>Opens in a new tab with fictional data.</small>
+<div class="resources"><a download href="demos/m11.json">Lost confirmation report</a><a href="https://github.com/ArielSmoliar/Winnilab/blob/main/labs/bring/connect.json">Sample configuration ↗</a></div></div>
+<section>
+<h2>Try it</h2><ol class="steps"><li>In Google ADK, keep Lost confirmation selected. Find both receipt IDs under Original and select the retry in the timeline.</li><li>Choose Delayed reply. Compare 100 ms with 101 ms. Switch to Fixed and find the lookup that recovered the booking.</li><li>Switch to OpenAI Agents SDK or Anthropic Messages. Choose Test your agent to download the configuration. The full guide runs it locally with Python.</li></ol>
+<div class="answer"><h3>Why does the original policy fail at 101 ms?</h3><details><summary>Check your answer</summary><p>Its 100 ms timeout expires before the confirmation arrives. Even though the lookup finds R-1, the original policy retries and the service books R-2. The fixed policy accepts the lookup result. The browser reads saved runs. The local SDK uses scripted model turns.</p></details></div>
+</section></div>
+<a class="screen" href="m11-connect.png"><img width="1300" height="850" src="m11-connect.png" alt="Enlarge the Agent Connect example" loading="lazy"></a>
+<div class="guide-links"><a href="https://github.com/ArielSmoliar/Winnilab/blob/main/docs/tutorials/13-connect.md">Read the full guide ↗</a><a href="https://github.com/ArielSmoliar/Winnilab/issues/new?template=field-test.yml">Report a lesson issue ↗</a></div>
+<a class="next" href="index.html#contribute">Next · Help test Winnilab →</a></article></main>
+<footer><div class="wrap"><span>Winnilab · <a href="https://github.com/ArielSmoliar/Winnilab/blob/main/LICENSE">Apache 2.0</a></span>
+<a href="https://github.com/ArielSmoliar/Winnilab/blob/main/ROADMAP.md">Roadmap</a>
+<a href="https://github.com/ArielSmoliar/Winnilab/blob/main/CONTRIBUTING.md">Contribution guide ↗</a></div></footer>
+</body></html>
