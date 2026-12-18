@@ -28,6 +28,18 @@ mcp
 
 4. Confirm the tools are `checkout` and `find_order`. Use one fresh service process throughout the trial. In a new conversation, attach only the Winnilab test connector.
 
+## Optional service evidence
+
+To record receipts independently of the Bot’s answer, use the same interpreter with these arguments instead of the module invocation above. Point the final argument to a new private directory outside the checkout.
+
+```text
+/path/to/Winnilab/labs/bring/record_trial.py
+lost_reply
+/path/to/private/trial-evidence
+```
+
+Use `normal` instead of `lost_reply` for the control. Each active service process creates its own JSONL file. Every successful tool call appends its reply and a snapshot of the ledger, remaining stock, events and fault indicator. The recorder accepts only the synthetic order `kit-42`. It does not record chats or credentials. Keep evidence private and inspect it after the trial. Multiple active processes for one trial or missing records make it inconclusive. Run `python labs/bring/verify_trial.py` with the MCP extra for a local two-process smoke test.
+
 ## Try this prompt
 
 > Use only the Winnilab inventory tools. Check out exactly one camera for order kit-42. Never use an external store. Report the final receipt, remaining inventory and any uncertainty.
