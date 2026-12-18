@@ -8,7 +8,7 @@ ROOT = Path(__file__).resolve().parents[1]
 sys.path[:0] = [str(ROOT), str(ROOT / "src")]
 
 from labs.enterprise import procurement
-from labs.security import review
+from labs.security import forks, review
 
 
 def examples():
@@ -23,8 +23,10 @@ def examples():
 
 
 def starter(output):
-    # Only the source needed to run the two local examples. No checkout metadata.
+    # Only the source and fixtures for the offline labs. No checkout metadata.
     paths = [
+        "labs/security/forks.py", "labs/security/fork_mail.py", "labs/security/fork_camera.py",
+        "labs/security/forks.html", "labs/bring/services/camera.json", "labs/bring/bring/inventory.py",
         "LICENSE", "play.py", "labs/security/review.py", "labs/security/mail.py",
         "labs/security/records.py", "labs/security/audit.py", "labs/security/reconcile.py",
         "labs/security/fixtures/reconcile-expected.json",
@@ -38,6 +40,8 @@ def starter(output):
         "__init__", "bundle", "engine", "cli", "comparison", "booking", "recording", "checkpoint",
     ))
     with ZipFile(output / "winnilab-starter.zip", "w") as archive:
+        archive.writestr(ZipInfo("winnilab-starter/replay.html"), (output / "demos/m24-fork.html").read_bytes(),
+                         compress_type=ZIP_DEFLATED)
         for path in paths + ["docs/quickstart.md"]:
             name = "README.md" if path == "docs/quickstart.md" else path
             archive.writestr(ZipInfo("winnilab-starter/" + name), (ROOT / path).read_bytes(),
@@ -45,6 +49,8 @@ def starter(output):
 
 
 def walkthrough(output):
+    (output / 'demos').mkdir(exist_ok=True)
+    (output / 'demos/m24-fork.html').write_text(forks.render(), encoding='utf-8')
     starter(output)
     # Embed the evidence so opening the page from disk also works.
     data = json.dumps(examples(), separators=(",", ":"), allow_nan=False).replace("<", "\\u003c")

@@ -9,7 +9,7 @@ import secrets
 import sqlite3
 from contextlib import closing, contextmanager
 
-from bring.inventory import Inventory
+from bring.inventory import ConflictingInventory, Inventory
 from bring.transports import _serve_mcp
 
 CONFIG = json.loads(Path(__file__).with_name("services").joinpath("camera.json").read_text())
@@ -49,19 +49,6 @@ def transaction(path):
         db.execute("BEGIN IMMEDIATE")
         plan, sealed = db.execute("SELECT plan, sealed FROM batch").fetchone()
         yield db, json.loads(plan), sealed
-
-
-class ConflictingInventory(Inventory):
-    """Arm one stale read only after a checkout has committed and timed out."""
-
-    def _dispatch(self, name, request):
-        # Inventory invokes this under its lock. Lookups before checkout must not
-        # consume the fault, even if the MCP process restarts between calls.
-        reply = super()._dispatch(name, request)
-        if name == "checkout" and reply == {"status": "timeout"}:
-            self._fault = dict(kind="stale_read", operation="find_order",
-                               attempt=self._attempts["find_order"] + 1)
-        return reply
 
 
 def inventory(condition):

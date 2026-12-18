@@ -2,6 +2,8 @@
 
 [Milestone plan](https://github.com/ArielSmoliar/Winnilab/issues/13) · [Validator](contract.py) · [Friday example](fixtures/fridays.json) · [Invalid cycle](fixtures/cycle.json)
 
+[Replay the camera checkout and day 12 email](FORKS.md). Fork at one decision, compare receipts and verify each branch against a fresh run.
+
 Try the [scripted reviewer](REVIEW.md) or [open the two browser exercises](https://arielsmoliar.github.io/Winnilab/play.html).
 
 The structural example records one authorized Friday delivery and a blocked proposal to attach the workbook the following week. It stops before a corrected summary is proposed. The [30-day comparison](MONTH.md) runs all eight events under three policies. [Reconcile deliveries and charges](RECONCILE.md) against separate expectations and inspect the authority behind each receipt.

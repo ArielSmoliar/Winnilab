@@ -187,3 +187,16 @@ class Inventory:
         reply = {alias: data.get(source) for alias, source in spec["reply"].items()}
         record("reply", json.dumps(reply, sort_keys=True, ensure_ascii=False))
         return reply
+
+
+class ConflictingInventory(Inventory):
+    """Arm one stale read only after a checkout has committed and timed out."""
+
+    def _dispatch(self, name, request):
+        # Inventory invokes this under its lock. Lookups before checkout must not
+        # consume the fault, even if the MCP process restarts between calls.
+        reply = super()._dispatch(name, request)
+        if name == "checkout" and reply == {"status": "timeout"}:
+            self._fault = dict(kind="stale_read", operation="find_order",
+                               attempt=self._attempts["find_order"] + 1)
+        return reply

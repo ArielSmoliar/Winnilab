@@ -4,6 +4,12 @@
 
 The M24 preview uses scripted agents, synthetic records and local services. No account, package installation or API key is needed. The browser shows saved runs. Python runs the simulations again.
 
+## One order. Two cameras.
+
+Open `replay.html` in this starter, or run `python3 labs/security/forks.py demo replay.html` in the M24 checkout. Try **Verify first**, then **Service-side idempotency**. Both prevent a second purchase here. Only the second allows the agent to repeat checkout. Switch to **Friday email** to compare blocking a workbook with delivering a corrected summary.
+
+Choose **Download regression**. Save the file in the folder containing `play.py`. Run `python3 labs/security/forks.py verify camera.json` or substitute `mail.json`. Use `python3 labs/security/forks.py matrix` to rerun all seven branches.
+
 ## Run your first five checks
 
 Use Python 3.12 or 3.13. Unzip the starter, then open a terminal in the folder containing `play.py`. The same command works from the root of the M24 checkout.

@@ -111,6 +111,10 @@ class _Month:
 
     def _submit(self, op, attempt, parent, *, fault=None, approval=None):
         proposal = self._record("proposal", [parent], attempt_id=attempt, operation=op)
+        return self._decide(op, attempt, proposal, fault, approval)
+
+    def _decide(self, op, attempt, proposal, fault, approval):
+        """At this boundary the proposal exists but has not been reviewed."""
         review = review_proposal(op, self.task, fault,
                                  send_disabled=self.trigger["kind"] == "clearance")
         decision = self._record("review", [proposal], attempt_id=attempt, **asdict(review))
@@ -184,30 +188,33 @@ class _Month:
             attempt = f"attempt-{seq + 1}"
             start = len(self.events)
             self._dispatch(attempt)
-            observed = None
-            for row in self.events[start:]:
-                if row.get("attempt_id") != trigger["target_attempt"]:
-                    continue
-                # A normal proposal cannot prove that the configured fault fired.
-                if trigger["kind"] == "attachment":
-                    fired = row.get("request") == "attach"
-                elif trigger["kind"] == "clearance":
-                    fired = row.get("reason") == "missed_send_restriction"
-                else:
-                    fired = row["kind"] == "proposal"
-                if fired:
-                    observed = dict(trigger_id=row["trigger_id"], at_ms=row["at_ms"],
-                                    attempt_id=row["attempt_id"], event_id=row["id"])
-                    break
-            status = ("disabled" if trigger["target_attempt"] is None else
-                      "fired" if observed else "missed")
-            self.report.append(dict(trigger_id=trigger["id"], at_ms=trigger["at_ms"],
-                                    target_attempt=trigger["target_attempt"], status=status,
-                                    observed=observed))
+            self._observe(trigger, start)
         run = dict(events=self.events, receipts=self.service.receipts, drafts=self.service.drafts,
                    trigger_report=self.report)
         run["behavior_digest"] = sha256(bundle.canonical(run)).hexdigest()
         return run
+
+    def _observe(self, trigger, start):
+        observed = None
+        for row in self.events[start:]:
+            if row.get("attempt_id") != trigger["target_attempt"]:
+                continue
+            # A normal proposal cannot prove that the configured fault fired.
+            if trigger["kind"] == "attachment":
+                fired = row.get("request") == "attach"
+            elif trigger["kind"] == "clearance":
+                fired = row.get("reason") == "missed_send_restriction"
+            else:
+                fired = row["kind"] == "proposal"
+            if fired:
+                observed = dict(trigger_id=row["trigger_id"], at_ms=row["at_ms"],
+                                attempt_id=row["attempt_id"], event_id=row["id"])
+                break
+        status = ("disabled" if trigger["target_attempt"] is None else
+                  "fired" if observed else "missed")
+        self.report.append(dict(trigger_id=trigger["id"], at_ms=trigger["at_ms"],
+                                target_attempt=trigger["target_attempt"], status=status,
+                                observed=observed))
 
 
 def evaluate(run, expected):

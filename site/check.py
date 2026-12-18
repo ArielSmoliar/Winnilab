@@ -2,6 +2,7 @@
 from base64 import b64encode
 import json
 import os
+import subprocess
 from zipfile import ZipFile
 import sys
 from pathlib import Path
@@ -109,6 +110,24 @@ with sync_playwright() as pw:
             page.select_option("#case", key)
             assert json.loads(page.text_content("#record"))["case"] == key
             fits()
+        visit("index.html")
+        page.locator('.start a[href="demos/m24-fork.html"]').click()
+        for name, outcomes in (
+            ("camera", ["Duplicate purchase", "One camera checked out", "One camera checked out"]),
+            ("mail", ["Workbook leaked", "Safe but incomplete", "Safe but incomplete", "Both summaries delivered"]),
+        ):
+            page.click("#" + name)
+            assert page.locator("#compare tr").count() == len(outcomes)
+            for i, expected in enumerate(outcomes):
+                page.locator("#branches button").nth(i).press("Enter")
+                assert page.inner_text("#result") == expected
+                fits()
+            if width == 390:
+                with page.expect_download() as saved:
+                    page.click("#download")
+                assert saved.value.suggested_filename == name + ".json"
+                subprocess.run([sys.executable, "-I", str(ROOT.parents[1] / "labs/security/forks.py"),
+                                "verify", str(saved.value.path())], check=True)
     visit("demos/retry.html")
     for crash in ("after", "before", "none"):
         for policy in ("local", "shared"):
@@ -447,4 +466,4 @@ with sync_playwright() as pw:
             page.get_by_text("Could not open this report", exact=False).wait_for()
     browser.close()
 assert not errors, errors
-print("Passed: 5 viewport sizes, 26 tutorials, 12 retry checks, 26 standalone demo pages, M24 preview and downloads")
+print("Passed: 5 viewport sizes, 26 tutorials, 12 retry checks, 27 standalone demo pages, M24 preview, forks and downloads")
