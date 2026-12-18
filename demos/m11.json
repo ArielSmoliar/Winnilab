@@ -77,7 +77,6 @@
   },
   "fault": {
     "attempt": 1,
-    "delay_ms": 150,
     "kind": "lost_reply",
     "operation": "reserve"
   },
