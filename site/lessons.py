@@ -200,4 +200,12 @@ LESSONS = [
       "Export the regression. Try the same fault with the OpenAI or Anthropic example. Use the guide to rerun the export locally."],
      "What did the checkpoint restore?",
      "The service remembers its ledger, clock and attempts. The candidate starts again and receives the same replies for matching earlier calls. It accepts R-1 and skips the extra booking. A fresh run confirms the result."),
+    ("validation", "Did the fault actually fire?", "5 min", "Open Validation Lab",
+     "m22.html", "26-validation",
+     "A retry test leaves one booking. Check whether the agent recovered or the fault never happened.",
+     ["Choose Google ADK and inspect Lost reply. Compare the service record with normal delivery.",
+      "Switch to Second attempt. Count how many faults fired. Repeat with the OpenAI Agents SDK.",
+      "Try 900 and 901 seconds of setup. Inspect Living Worlds and export the practice evidence."],
+     "Why is the second attempt inconclusive?",
+     "The first request succeeds, so the agent never makes a second call to the targeted operation. The test leaves one booking without exercising recovery. Practice results keep the published score unchanged."),
 ]

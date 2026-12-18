@@ -26,7 +26,17 @@
 
 Winnilab is an open-source simulator and visual debugger for AI agents. Run weeks of activity on a virtual clock, trace a failure back to an earlier decision, then test a change against the same events.
 
-[Milestones 1–21](docs/demos/README.md#demo-at-every-milestone) ship in one checkout. `pip install .` installs the core debugger. Choose an [optional lab](labs/README.md) to run your own experiments.
+[Milestones 1–22](docs/demos/README.md#demo-at-every-milestone) ship in one checkout. `pip install .` installs the core debugger. Choose an [optional lab](labs/README.md) to run your own experiments.
+
+## Did the fault actually fire?
+
+A passing booking count can hide an untested retry. Try the same fault on the first and second attempts. Inspect the trigger time, compare the final ledger and see why a missed fault makes a test inconclusive.
+
+[Open Validation Lab](https://arielsmoliar.github.io/Winnilab/demos/m22.html) · [Tutorial 26](https://arielsmoliar.github.io/Winnilab/validation.html) · [Rehearsal results](docs/demos/m22-results.md)
+
+[![Validation Lab compares a lost reply with normal service delivery](docs/images/m22-validation.png)](https://arielsmoliar.github.io/Winnilab/demos/m22.html)
+
+**Independent validation is open.** We’re looking for engineers with existing Google ADK and second-framework agents. [Volunteer](https://github.com/ArielSmoliar/Winnilab/issues/12) or [read the private trial instructions](labs/validation/README.md). Keep your code and evidence private.
 
 ## Did the retry book a second seat?
 
@@ -226,7 +236,7 @@ A passing test can reproduce an unsafe outcome. Choose **Findings only** to insp
 
 ## Help test Winnilab
 
-Try [one of twenty-five browser tutorials](https://arielsmoliar.github.io/Winnilab/#tutorials) and [tell us where you got stuck](https://github.com/ArielSmoliar/Winnilab/issues/new?template=field-test.yml). Product teams can propose a failure using fictional data. Developers can contribute a regression test, a service or a fix. See the [contribution guide](CONTRIBUTING.md) for setup and test commands.
+Try [one of twenty-six browser tutorials](https://arielsmoliar.github.io/Winnilab/#tutorials) and [tell us where you got stuck](https://github.com/ArielSmoliar/Winnilab/issues/new?template=field-test.yml). Product teams can propose a failure using fictional data. Developers can contribute a regression test, a service or a fix. See the [contribution guide](CONTRIBUTING.md) for setup and test commands.
 
 ## Project status
 

@@ -1,5 +1,9 @@
 # Winnilab product demos
 
+## Milestone 22 · Validation Lab
+
+[Open Validation Lab](https://arielsmoliar.github.io/Winnilab/demos/m22.html) · [Tutorial 26](../tutorials/26-validation.md) · [Offline demo](m22.html) · [Practice evidence](m22.json) · [Results and open gates](m22-results.md)
+
 ## Milestone 21 · Reliability Studio
 
 [Open Reliability Studio](https://arielsmoliar.github.io/Winnilab/demos/m21.html) · [Tutorial 25](../tutorials/25-reliability.md) · [Offline demo](m21.html) · [Example regression](m21.json)
@@ -216,6 +220,7 @@ Before closing a milestone, present a live or downloadable demo to the project o
 | 19 · Delegation Lab | Recheck the full chain of authority at settlement | [Offline demo](m19.html), [evidence](m19.json) and [guide](../tutorials/23-governance.md) |
 | 20 · Enterprise Lab | Simulate a month of procurement, finance and inventory | [Offline demo](m20.html), [evidence](m20.json) and [guide](../tutorials/24-enterprise.md) |
 | 21 · Reliability Studio | Trace a duplicate seat, fork the agent and check the regression | [Offline demo](m21.html), [evidence](m21.json) and [guide](../tutorials/25-reliability.md) |
+| 22 · Validation Lab | Compare fired and missed faults, timing and world controls | [Offline demo](m22.html), [practice evidence](m22.json) and [guide](../tutorials/26-validation.md) |
 
 To regenerate the first demo after reviewing a change, run these commands from the repository root.
 

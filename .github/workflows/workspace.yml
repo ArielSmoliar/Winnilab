@@ -34,3 +34,8 @@ jobs:
           python -m pip install './labs/bring[adk]'
           python labs/bring/verify_reliability_ui.py --browser
           python labs/bring/verify_reliability_live.py
+      - name: Rehearse M22 validation without counting it as an external trial
+        run: |
+          python -m pip install './labs/bring[adk,openai,mcp]'
+          python -m pytest -q -o pythonpath= labs/validation/tests
+          python labs/validation/demo.py --recompute --browser

@@ -1,6 +1,6 @@
 # Optional Winnilab labs
 
-[Try the twenty-five browser tutorials](https://arielsmoliar.github.io/Winnilab/#tutorials) with fictional data, or run a lab locally to change the inputs. All milestones through 21 are in the default checkout. The [core package](../README.md#run-it-locally) installs without the labs or their SDKs.
+[Try the twenty-six browser tutorials](https://arielsmoliar.github.io/Winnilab/#tutorials) with fictional data, or run a lab locally to change the inputs. All milestones through 22 are in the default checkout. The [core package](../README.md#run-it-locally) installs without the labs or their SDKs.
 
 ## Pick an experiment
 
@@ -8,6 +8,7 @@ Use a fresh virtual environment from the repository root. Python 3.13 works for 
 
 | Question | Walkthrough | Install |
 | --- | --- | --- |
+| Did the fault fire, and can someone else reproduce it? | [22 · Independent validation](../docs/tutorials/26-validation.md) | [Start the timer before installation](validation/README.md) |
 | Can I fork my agent’s retry and keep the fix in CI? | [21 · Reliability Studio](../docs/tutorials/25-reliability.md) | `python -m pip install . './labs/bring[adk]'` |
 | Does a Google ADK agent recover when a confirmation gets lost? | [4 · Portability](../docs/tutorials/06-port-agent.md) | `python -m pip install . ./labs/portability` |
 | When does a retry create a duplicate reservation? | [5 · Experiment Studio](../docs/tutorials/07-regression.md) | `python -m pip install . ./labs/portability ./labs/studio` |

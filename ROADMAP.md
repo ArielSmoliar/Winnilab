@@ -4,7 +4,7 @@
 
 ## Milestones 21–26
 
-**[21 · Unified Agent Reliability Studio](#milestone-21)** connects an existing reservation agent to the debugger and CI. **Next · M22** asks external engineers to reproduce the results. The published assessment stays at [14/18](#milestone-11). The controlled AI pilot suggests 17/18. The score changes only with qualifying evidence.
+**[21 · Unified Agent Reliability Studio](#milestone-21)** connects an existing reservation agent to the debugger and CI. **[M22 · Independent validation](#milestone-22)** is open. The recording tools and rehearsal are available. The published assessment stays at [14/18](#milestone-11). The controlled AI pilot suggests 17/18. The score changes only with qualifying evidence.
 
 | Milestone | Deliverable | Acceptance test |
 |---|---|---|
@@ -16,6 +16,14 @@
 | **26 · Independent competitive benchmark** | Publish a reproducible suite and methodology for running identical tasks in Winnilab and other tools. | Freeze workloads, versions, costs and scoring rules in advance. Have an independent operator reproduce results. Report integration effort, failures detected, false positives, runtime, unsupported cases and limitations. |
 
 [The adoption pilot](https://github.com/ArielSmoliar/Winnilab/issues/12) runs in parallel. It needs three independent teams with existing agents and repeat CI use by at least two on a later change. Independent Poppy interoperability also remains open. Neither a demo nor an internal rerun satisfies these checks.
+
+## Milestone 22
+
+**Validation Lab · Rehearsal available, independent trials open** · [Interactive demo](https://arielsmoliar.github.io/Winnilab/demos/m22.html) · [Tutorial 26](docs/tutorials/26-validation.md) · [Before and after](docs/demos/m22-results.md)
+
+The [private trial recorder](labs/validation/README.md) times setup from before installation, records blocked attempts and assistance, and replays service evidence. The public exercise compares 20 saved cases across ADK and OpenAI with fresh Living Worlds controls. Eight intentionally missed faults are inconclusive. Neither practice downloads nor automated checks count as independent evidence.
+
+No qualifying external results have been reviewed. The published score remains **14/18**. Two integration points, one fault-injection point and one Living Worlds point remain open under the M11 and M12.2 criteria. [Volunteer with existing agents](https://github.com/ArielSmoliar/Winnilab/issues/12). Submit only a public expression of interest. Keep private records out of issues.
 
 ## Milestone 21
 
@@ -277,7 +285,7 @@ GitHub tracks current work. The criteria below define completion. Before closing
 
 ## Optional labs
 
-Milestones 4–20 are [optional experiments](labs/README.md) in the same checkout as the debugger. Each lab has its own installation instructions. The core v0.1 candidate still needs independent human pilots and release approval.
+Milestones 4–22 are [optional experiments](labs/README.md) in the same checkout as the debugger. Each lab has its own installation instructions. The core v0.1 candidate still needs independent human pilots and release approval.
 
 | Phase | Candidate deliverables | Evidence for the next investment |
 |---|---|---|
