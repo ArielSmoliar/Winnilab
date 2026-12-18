@@ -3,7 +3,7 @@ import json
 
 import pytest
 
-from labs.enterprise import concurrent as lab
+from labs.enterprise import procurement as lab
 from labs.enterprise import engine
 from winnilab import bundle
 

@@ -27,7 +27,7 @@ python3 labs/security/review.py ask --source inbox --reply approve
 To change the budget, save a copy of `labs/enterprise/concurrent.json` as `trial.json` next to `play.py`. In the `tied` case change `budget_cents` from `100000` to `110000`. Run the command below. Both policies should now spend 110000 cents with no missed deadline.
 
 ```sh
-python3 labs/enterprise/concurrent.py run trial.json --case tied
+python3 labs/enterprise/procurement.py run trial.json --case tied
 ```
 
 ## Keep exploring

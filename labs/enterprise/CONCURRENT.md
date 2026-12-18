@@ -1,6 +1,6 @@
 # M24 · Two orders, one remaining budget
 
-[Editable workloads](concurrent.json) · [Simulator](concurrent.py) · [Reconciliation tests](tests/test_concurrent.py) · [Original M20 month](README.md)
+[Editable workloads](concurrent.json) · [Simulator](procurement.py) · [Reconciliation tests](tests/test_concurrent.py) · [Original M20 month](README.md)
 
 Finance approves $600 of monitors and $500 of keyboards against a shared $1,000 budget. Both grants fit when issued. Neither reserves funds. The supplier receives both orders at the same virtual millisecond on day 4. Which charge should go through?
 
@@ -9,10 +9,10 @@ Finance approves $600 of monitors and $500 of keyboards against a shared $1,000 
 Run from a checkout with Python 3.12 or 3.13. The simulation uses fictional identities, the existing virtual clock and local grant checks. No accounts or services are contacted.
 
 ```sh
-python3 labs/enterprise/concurrent.py matrix
-python3 labs/enterprise/concurrent.py run labs/enterprise/concurrent.json --case tied
-python3 labs/enterprise/concurrent.py run labs/enterprise/concurrent.json --case reversed
-python3 labs/enterprise/concurrent.py matrix --case combined --json
+python3 labs/enterprise/procurement.py matrix
+python3 labs/enterprise/procurement.py run labs/enterprise/concurrent.json --case tied
+python3 labs/enterprise/procurement.py run labs/enterprise/concurrent.json --case reversed
+python3 labs/enterprise/procurement.py matrix --case combined --json
 python3 labs/enterprise/engine.py matrix
 python3 -m pytest -q labs/enterprise/tests
 ```
@@ -62,6 +62,6 @@ In the combined case, the freeze revokes A's grant on day 3. Reopening on day 4 
 
 ## Inspect a charge
 
-Read `concurrent.examples()["cases"]` or the JSON output. Within each policy, join a ledger row's `grant_id` to `grants` for its order, issuance event, issuer, holder, lifetime and revocation. Follow `commit_event` into `events` and walk its `parents`. The ledger records the supplier's `retry_key`, receipt, budget at settlement and authorization reason. Match the receipt to delivery and reply events. A shipment crossing the horizon stays pending, and a missing reply leaves `reply_day` null.
+Read `procurement.examples()["cases"]` or the JSON output. Within each policy, join a ledger row's `grant_id` to `grants` for its order, issuance event, issuer, holder, lifetime and revocation. Follow `commit_event` into `events` and walk its `parents`. The ledger records the supplier's `retry_key`, receipt, budget at settlement and authorization reason. Match the receipt to delivery and reply events. A shipment crossing the horizon stays pending, and a missing reply leaves `reply_day` null.
 
 The original M20 matrix still compares four months under two policies against the saved demo. Its guarded default month intentionally misses one deadline. The extended tests check both policy results for all eight M24 workloads, including the reversed tie and the cost of reapproval.

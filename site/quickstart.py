@@ -7,7 +7,7 @@ from zipfile import ZIP_DEFLATED, ZipFile, ZipInfo
 ROOT = Path(__file__).resolve().parents[1]
 sys.path[:0] = [str(ROOT), str(ROOT / "src")]
 
-from labs.enterprise import concurrent
+from labs.enterprise import procurement
 from labs.security import review
 
 
@@ -18,7 +18,7 @@ def examples():
         for reply in ("approve", "decline"):
             runs[reply] = review.run("ask", source=source, reply=reply)
         mail[source] = runs
-    orders = {case["id"]: case for case in concurrent.examples()["cases"]}
+    orders = {case["id"]: case for case in procurement.examples()["cases"]}
     return {"mail": mail, "orders": orders}
 
 
@@ -27,7 +27,7 @@ def starter(output):
     paths = [
         "LICENSE", "play.py", "labs/security/review.py", "labs/security/mail.py",
         "labs/security/contract.py", "labs/governance/mail.py", "labs/governance/engine.py",
-        "labs/enterprise/concurrent.py", "labs/enterprise/concurrent.json",
+        "labs/enterprise/procurement.py", "labs/enterprise/concurrent.json",
         "labs/enterprise/engine.py", "labs/enterprise/month.json",
     ]
     paths.extend("src/winnilab/" + name + ".py" for name in (

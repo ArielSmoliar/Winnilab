@@ -108,7 +108,7 @@ function showOrders(key) {
   const ledger = p => p.ledger.map(r => r.order + " (" + money(r.amount_cents) + ")").join(", ") || "none";
   return {data, heading, tone:"ok", effect:"Orders paid under cached approval — " + ledger(data.cached) +
     ". After rechecking — " + ledger(data.guarded) + ".",
-    cmd:"python3 labs/enterprise/concurrent.py run labs/enterprise/concurrent.json --case " + key,
+    cmd:"python3 labs/enterprise/procurement.py run labs/enterprise/concurrent.json --case " + key,
     expected:"In spent_cents, expect " + metrics[0].spent_cents + " for cached and " +
       metrics[1].spent_cents + " for guarded (rechecked)."};
 }

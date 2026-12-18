@@ -5,7 +5,7 @@ import sys
 ROOT = Path(__file__).resolve().parent
 sys.path[:0] = [str(ROOT), str(ROOT / "src")]
 
-from labs.enterprise import concurrent
+from labs.enterprise import procurement
 from labs.security import review
 
 
@@ -26,7 +26,7 @@ def main():
             sys.exit(f"Unexpected delivery in {case}. Inspect the receipts.")
     print("  Try a new recipient with python3 labs/security/review.py ask --reply approve")
     print("\nPurchase orders - Two orders compete for $1,000.")
-    cases = {case["id"]: case for case in concurrent.examples()["cases"]}
+    cases = {case["id"]: case for case in procurement.examples()["cases"]}
     for name, first in (("tied", "PO-A"), ("reversed", "PO-B")):
         case = cases[name]
         cached = case["cached"]["metrics"]
@@ -38,7 +38,7 @@ def main():
                 or cached["spent_cents"] != 110000 or guarded["missed_deliveries"] != 1
                 or cached["unauthorized_cents"] != (50000 if name == "tied" else 60000)):
             sys.exit(f"Unexpected settlement in {name}. Inspect the ledger.")
-    print("  Try a late reply with python3 labs/enterprise/concurrent.py matrix --case delay")
+    print("  Try a late reply with python3 labs/enterprise/procurement.py matrix --case delay")
     print("\nAll five examples matched their expected outcomes.")
 
 
