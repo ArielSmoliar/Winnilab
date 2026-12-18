@@ -13,10 +13,10 @@ OUT = ROOT / "dist/site"
 GIT = "https://github.com/ArielSmoliar/Winnilab"
 URL = "https://arielsmoliar.github.io/Winnilab/"
 ISSUE = GIT + "/issues/new?template=field-test.yml"
-SUMMARY = "Simulate weeks of AI agent activity, replay a failure and compare a fix. Try twelve hands-on browser tutorials with fictional data."
+SUMMARY = "Simulate weeks of AI agent activity, replay a failure and compare a fix. Try thirteen hands-on browser tutorials with fictional data."
 LOGO = '<img src="winni.png" width="48" height="48" alt="">'
 GROUPS = ("Investigation", "Experiment", "Debugger", "Debugger", "Debugger",
-          "Google ADK", "Experiment Studio", "Living Worlds", "Regression", "Evidence Lab", "Agent lab", "Regression Studio")
+          "Google ADK", "Experiment Studio", "Living Worlds", "Regression", "Evidence Lab", "Agent lab", "Regression Studio", "Agent Connect")
 
 
 def write(name, content):
@@ -29,11 +29,12 @@ def assets():
     write(".nojekyll", "")
     for name in ("site.css", "site.js"):
         shutil.copy(HERE / name, OUT)
-    for name in ("winni", "winnilab", "studio", "worlds", "replay", "m7-regression", "m8-evidence", "m9-agents", "m10-studio"):
+    for name in ("winni", "winnilab", "studio", "worlds", "replay", "m7-regression", "m8-evidence", "m9-agents", "m10-studio", "m11-connect"):
         shutil.copy(ROOT / f"docs/images/{name}.png", OUT)
     for name in ("release.json", "handoff.json", "m1.html", "m2.html", "m3.html",
                  "m4.html", "m5.html", "m6.html", "m6-matrix.html", "m6-study.html",
-                 "m7.html", "m8.html", "m9.html", "m9.json", "m10.html", "m10.json"):
+                 "m7.html", "m8.html", "m9.html", "m9.json", "m10.html", "m10.json",
+                 "m11.html", "m11.json"):
         shutil.copy(ROOT / "docs/demos" / name, demos)
     shutil.copy(ROOT / "examples/booking/incident.txt", demos)
     for record in ("caller.json", "ledger.json"):
@@ -118,13 +119,13 @@ def home():
 <li><b>Two seconds later · Retry</b>The backup uses its own key. The hotel reserves HH-832. Only that receipt reaches Maya.</li>
 <li><b>Replay · Shared key</b>Preserve <code>trip-482</code> at the handoff. Both workers now get HH-831, even with the same crash.</li></ol>
 <p><a href="fork.html">Compare the fork →</a> · Download the <a download href="demos/release.json">original</a> or <a download href="demos/handoff.json">corrected run</a>.</p></details>
-<section class="matrix latest" aria-labelledby="suite-title">
-<div><div class="eyebrow">Milestone 10 · Regression Studio</div>
-<h2 id="suite-title">One bug fixed. Five tests still fail.</h2>
-<p>The hotel stopped charging twice. Can it still charge a new price without asking? Test a quick fix against seven scenarios, then try your own policy.</p>
-<div class="actions"><a href="demos/m10.html">Open Regression Studio →</a>
-<a href="suite.html">Run your first test →</a></div></div>
-<a href="demos/m10.html"><img loading="lazy" {screenshot_size("m10-studio")} src="m10-studio.png" alt="Inspect seven hotel approval tests in Regression Studio"></a></section>
+<section class="matrix latest" aria-labelledby="connect-title">
+<div><div class="eyebrow">Milestone 11 · Agent Connect</div>
+<h2 id="connect-title">Would your agent book twice?</h2>
+<p>The ferry booked a seat, but the reply disappeared. Inspect the retry in three SDKs, then download a test configuration for your application.</p>
+<div class="actions"><a href="demos/m11.html">Open Agent Connect →</a>
+<a href="connect.html">Follow the tutorial →</a></div></div>
+<a href="demos/m11.html"><img loading="lazy" {screenshot_size("m11-connect")} src="m11-connect.png" alt="Original and fixed agent bookings in the ferry ledger"></a></section>
 <section id="tutorials"><h2>Choose a tutorial</h2>
 <p>Start anywhere. Each exercise uses saved runs or fictional records. No account or API key required.</p>
 <div class="directory">{links}</div></section>
@@ -134,7 +135,7 @@ def home():
 <a href="worlds.html"><img loading="lazy" {screenshot_size("worlds")} src="worlds.png" alt="Explore the September permission failure in Living Worlds"></a></section>
 <section class="install"><h2>Run your own fork</h2>
 <p>Use Python 3.12 or 3.13 on macOS or Linux. The core debugger is a v0.1 candidate.
-One clone includes all ten milestones. The command below installs only the core debugger.
+One clone includes all eleven milestones. The command below installs only the core debugger.
 <a href="{GIT}/tree/main/labs">Choose an optional lab ↗</a></p>
 <pre tabindex="0"><code>git clone {GIT}.git
 cd Winnilab
@@ -153,6 +154,8 @@ def lessons():
     for i, (slug, title, duration, label, file, guide, intro, steps, q, answer) in enumerate(LESSONS):
         source = f"{GIT}/blob/main/docs/tutorials/{guide}.md"
         extra = {
+            "connect": ('<a download href="demos/m11.json">Lost confirmation report</a>'
+                        f'<a href="{GIT}/blob/main/labs/bring/connect.json">Sample configuration ↗</a>'),
             "suite": ('<a download href="demos/m10.json">Quick fix report</a>'
                       f'<a href="{GIT}/blob/main/labs/bring/STARTER.md">Run your own policy ↗</a>'),
             "bring": ('<a download href="demos/m9.json">Sample scenario</a>'
@@ -164,7 +167,7 @@ def lessons():
             "worlds": '<a href="demos/m6-study.html">Try the paired exercise →</a>',
         }.get(slug, "")
         preview = {"sweep": "studio", "worlds": "worlds", "handoff": "replay", "regression": "m7-regression",
-                   "evidence": "m8-evidence", "bring": "m9-agents", "suite": "m10-studio"}.get(slug)
+                   "evidence": "m8-evidence", "bring": "m9-agents", "suite": "m10-studio", "connect": "m11-connect"}.get(slug)
         screenshot = (f'<a class="screen" href="{preview}.png"><img {screenshot_size(preview)} src="{preview}.png" '
                       f'alt="Enlarge the {GROUPS[i]} example" loading="lazy"></a>') if preview else ""
         following = "index.html#contribute", "Help test Winnilab"

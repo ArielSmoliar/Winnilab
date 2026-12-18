@@ -4,7 +4,7 @@ build-backend = "setuptools.build_meta"
 
 [project]
 name = "winnilab-bring"
-version = "0.1.0.dev10"
+version = "0.1.0.dev11"
 description = "Offline agent adapters and local counterparty tests for Winnilab"
 requires-python = ">=3.13"
 license = "Apache-2.0"
@@ -16,6 +16,7 @@ openai = ["openai-agents==0.22.2"]
 anthropic = ["anthropic==2.22.0"]
 
 [project.scripts]
+winnilab-connect = "bring.connect:main"
 winnilab-suite = "bring.regression:main"
 winnilab-start = "bring.starter:main"
 winnilab-bring = "bring.cli:main"

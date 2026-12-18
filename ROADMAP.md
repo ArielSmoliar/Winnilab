@@ -6,7 +6,7 @@
 
 **Milestone 11 · Test an existing agent in 15 minutes.** Start with a Google ADK agent in its own repository. Simulate a lost confirmation, inspect what the service actually booked and keep the test in CI. Aim for **zero production edits** and [move from 14/18 toward 17/18](#milestone-11) by improving integration and fault injection.
 
-Milestones 11–20 are planned. M12.1 and M14.1 extend the service and replay milestones. Timings and pilot counts are targets. [Regression Studio](https://arielsmoliar.github.io/Winnilab/demos/m10.html) and the [five starter projects](labs/bring/STARTER.md) are available today.
+M11 engineering is complete. Its independent setup trial is open. Milestones 12–20 are planned. M12.1 and M14.1 extend the service and replay milestones. Timings and pilot counts are targets. [Regression Studio](https://arielsmoliar.github.io/Winnilab/demos/m10.html) and the [five starter projects](labs/bring/STARTER.md) are available today.
 
 ### P0 · Test real agent code and reproduce failures
 
@@ -32,6 +32,10 @@ Milestones 11–20 are planned. M12.1 and M14.1 extend the service and replay mi
 
 ## Milestone 11
 
+**Engineering complete · Independent pilot pending.** [Open Agent Connect](https://arielsmoliar.github.io/Winnilab/demos/m11.html) · [Tutorial 13](https://arielsmoliar.github.io/Winnilab/connect.html) · [102 executions and setup evidence](docs/demos/m11-results.md) · [Application tests](labs/bring/verify_project.py)
+
+The installed CLI ran three unchanged sample applications in fresh directories with one test configuration each. The results below remain targets for independent engineers. The current score stays at 14/18 until those trials are complete.
+
 **Capability target · 17/18.** Our internal assessment gives M10 14/18. Each dimension carries equal weight, from 0 (unverified) to 3 (strong support). Start with agent setup. Award points only after an independent engineer reproduces the workflows below.
 
 | Capability | M10 → target | Evidence required |
@@ -44,7 +48,7 @@ Publish the before-and-after ratings with the demo, setup diffs, timings and lim
 
 **First demo.** An engineer brings a working ADK reservation agent with a configurable service URL. The service reserves a seat but the reply disappears. The engineer sees whether the agent recovered the original receipt, booked twice or gave up. The only new file lives in the agent’s test directory.
 
-The [current SDK examples](labs/bring/README.md) script the tool sequence and require a read tool and a reservation tool with one `key` argument each. M11 must let the application choose its own next action. Keep the existing examples as controls.
+The [M9 and M10 SDK examples](labs/bring/README.md) script the tool sequence and require a read tool and a reservation tool with one `key` argument each. M11 must let the application choose its own next action. Keep the existing examples as controls.
 
 | Step | Acceptance test |
 |---|---|
@@ -59,6 +63,8 @@ The [current SDK examples](labs/bring/README.md) script the tool sequence and re
 **Evidence to publish.** Provide a beginner tutorial, an interactive demo, the test-only diff and reproducible CI results for each supported path. Record independent attempts from M11 onward. A successful starter run leaves the M15 adoption question open.
 
 ## Available today
+
+**Milestone 11 · Agent Connect** · [Try the ferry example](https://arielsmoliar.github.io/Winnilab/demos/m11.html) · [Run your own app](docs/tutorials/13-connect.md) · [Results](docs/demos/m11-results.md)
 
 **Milestone 10 · Regression Studio** · [Open Regression Studio](https://arielsmoliar.github.io/Winnilab/demos/m10.html) · [Tutorial 12](https://arielsmoliar.github.io/Winnilab/suite.html) · [First contributor trial](labs/bring/STARTER.md) · [Results](docs/demos/m10-results.md)
 
@@ -91,6 +97,7 @@ The [current SDK examples](labs/bring/README.md) script the tool sequence and re
 | **8 · [Evidence Lab](https://arielsmoliar.github.io/Winnilab/evidence.html)** · Engineering complete | Reconstruct a refund from two records, compare policies across uncertain timings and share a verifiable report | [241 compatible timings](https://github.com/ArielSmoliar/Winnilab/blob/main/docs/demos/m8-results.md), [independent checks](https://github.com/ArielSmoliar/Winnilab/blob/main/labs/evidence/tests/test_evidence_acceptance.py) and an [exact counterexample](https://github.com/ArielSmoliar/Winnilab/blob/main/docs/demos/m8-boundary.json). External trial pending. |
 | **9 · [Bring your own agent](docs/tutorials/11-bring.md)** · Engineering complete | Map ADK and OpenAI tools, test Anthropic Messages and substitute Poppy or Muse-style policies | [35 matched pairs](docs/demos/m9-results.md), [SDK and callback tests](labs/bring/tests), [offline demo](https://arielsmoliar.github.io/Winnilab/demos/m9.html). First independent contributor trial pending. |
 | **10 · [Regression Studio](docs/tutorials/12-suite.md)** · Engineering complete | Check a partial fix across a suite, change a local policy and compare before and after | [105 executions](docs/demos/m10-results.md), [five starters](labs/bring/STARTER.md) and [CI checks](.github/workflows/bring.yml). Timed independent trial pending. |
+| **11 · [Agent Connect](docs/tutorials/13-connect.md)** · Engineering complete | Exercise an application’s retry logic with configurable service faults | [SDK reports](docs/demos/m11-results.md), [CI](.github/workflows/bring.yml) and [agent fixtures](labs/bring/agents11/). Independent 15-minute setup trial pending. |
 
 GitHub tracks current work. The criteria below define completion. Before closing each milestone, link the acceptance evidence and [show a working product demo](docs/demos/README.md#demo-at-every-milestone). A time box ending or a prototype screenshot alone cannot demonstrate working software.
 
@@ -134,7 +141,7 @@ GitHub tracks current work. The criteria below define completion. Before closing
 
 ## Optional labs
 
-Milestones 4–10 are [optional experiments](labs/README.md) in the same checkout as the debugger. Each lab has its own installation instructions. The core v0.1 candidate still needs independent human pilots and release approval.
+Milestones 4–11 are [optional experiments](labs/README.md) in the same checkout as the debugger. Each lab has its own installation instructions. The core v0.1 candidate still needs independent human pilots and release approval.
 
 | Phase | Candidate deliverables | Evidence for the next investment |
 |---|---|---|

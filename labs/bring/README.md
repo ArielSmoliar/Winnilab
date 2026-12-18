@@ -1,5 +1,9 @@
 # Bring your own agent
 
+**Start with [Agent Connect](https://arielsmoliar.github.io/Winnilab/demos/m11.html)** if your Python app accepts a reservation service URL or injectable tools. [Tutorial 13](../../docs/tutorials/13-connect.md) covers configuration, fault injection and CI. The application owns the retry. [See the three example apps](agents11/) and [test results](../../docs/demos/m11-results.md).
+
+## Scripted comparisons for milestones 9 and 10
+
 [Try the browser lab](https://arielsmoliar.github.io/Winnilab/demos/m9.html) · [Tutorial 11](../../docs/tutorials/11-bring.md) · [Results](../../docs/demos/m9-results.md) · [CI](../../.github/workflows/bring.yml)
 
 [Regression Studio](https://arielsmoliar.github.io/Winnilab/demos/m10.html) · [Download a failing test](STARTER.md) · [Verify a whole suite](../../docs/tutorials/12-suite.md)

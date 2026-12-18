@@ -96,4 +96,12 @@ LESSONS = [
       "Choose Quick fix and export its report. Try Test your code to download a starter with one failing hotel test. The full guide shows how to run it locally."],
      "Can a report verify successfully while the fix fails?",
      "Yes. Verification checks whether the recorded observations reproduce. The quick fix passes only two of seven cases. The CI check requires a failing baseline and a passing trial across every scenario."),
+    ("connect", "Connect an existing reservation agent", "6 min", "Open Agent Connect",
+     "m11.html", "13-connect",
+     "A ferry agent requested one seat. The reply disappeared after the booking. Compare two retry policies against the same service.",
+     ["In Google ADK, keep Lost confirmation selected. Find both receipt IDs under Original and select the retry in the timeline.",
+      "Choose Delayed reply. Compare 100 ms with 101 ms. Switch to Fixed and find the lookup that recovered the booking.",
+      "Switch to OpenAI Agents SDK or Anthropic Messages. Choose Test your agent to download the configuration. The full guide runs it locally with Python."],
+     "Why does the original policy fail at 101 ms?",
+     "Its 100 ms timeout expires before the confirmation arrives. Even though the lookup finds R-1, the original policy retries and the service books R-2. The fixed policy accepts the lookup result. The browser reads saved runs. The local SDK uses scripted model turns."),
 ]

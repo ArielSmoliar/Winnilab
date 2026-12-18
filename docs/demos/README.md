@@ -1,5 +1,11 @@
 # Winnilab product demos
 
+## Milestone 11 · Agent Connect
+
+[Open Agent Connect](https://arielsmoliar.github.io/Winnilab/demos/m11.html) · [Tutorial 13](https://arielsmoliar.github.io/Winnilab/connect.html) · [Download HTML](https://github.com/ArielSmoliar/Winnilab/raw/refs/heads/main/docs/demos/m11.html) · [Sample report](m11.json) · [Results](m11-results.md)
+
+Select Delayed reply and change 100 ms to 101 ms. Inspect the original and fixed ledger, then choose Test your agent to download the configuration.
+
 ## Milestone 10 · Regression Studio
 
 [Open Regression Studio](https://arielsmoliar.github.io/Winnilab/demos/m10.html) · [Tutorial 12](https://arielsmoliar.github.io/Winnilab/suite.html) · [Download HTML](https://github.com/ArielSmoliar/Winnilab/raw/refs/heads/main/docs/demos/m10.html) · [Quick fix report](m10.json) · [Results](m10-results.md)
@@ -140,6 +146,7 @@ Before closing a milestone, present a live or downloadable demo to the project o
 | 8 · Evidence Lab | Check a policy across an uncertain arrival window | [Offline demo](m8.html), [handoff](m8.json), [results](m8-results.md) and [walkthrough](../tutorials/10-evidence.md) |
 | 9 · Bring your own agent | Reproduce a fault with local tools or substitute a policy | [Offline demo](m9.html), [case](m9.json), [results](m9-results.md) and [walkthrough](../tutorials/11-bring.md) |
 | 10 · Regression Studio | Compare quick and full fixes, then run your policy | [Offline demo](m10.html), [report](m10.json), [results](m10-results.md) and [guide](../tutorials/12-suite.md) |
+| 11 · Agent Connect | Keep the app in control of retries and verify its ledger | [Offline demo](m11.html), [report](m11.json), [results](m11-results.md) and [guide](../tutorials/13-connect.md) |
 
 To regenerate the first demo after reviewing a change, run these commands from the repository root.
 

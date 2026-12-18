@@ -7,6 +7,7 @@
   <a href="https://arielsmoliar.github.io/Winnilab/#tutorials">Tutorials</a> &nbsp;·&nbsp;
   <a href="https://arielsmoliar.github.io/Winnilab/demos/m6-matrix.html">Test matrix</a> &nbsp;·&nbsp;
   <a href="https://arielsmoliar.github.io/Winnilab/demos/m10.html">Regression Studio</a> &nbsp;·&nbsp;
+  <a href="https://arielsmoliar.github.io/Winnilab/demos/m11.html">Agent Connect</a> &nbsp;·&nbsp;
   <a href="ROADMAP.md">Roadmap</a> &nbsp;·&nbsp;
   <a href="CONTRIBUTING.md">Contribute</a>
 </p>
@@ -21,9 +22,17 @@
 
 Winnilab is an open-source simulator and visual debugger for AI agents. Run weeks of activity on a virtual clock, trace a failure back to an earlier decision, then test a change against the same events.
 
-[Milestones 1–10](docs/demos/README.md#demo-at-every-milestone) ship in one checkout. `pip install .` installs the core debugger. Choose an [optional lab](labs/README.md) to run your own experiments.
+[Milestones 1–11](docs/demos/README.md#demo-at-every-milestone) ship in one checkout. `pip install .` installs the core debugger. Choose an [optional lab](labs/README.md) to run your own experiments.
 
-**Next on the [roadmap](ROADMAP.md#next-up)** · [Milestone 11](ROADMAP.md#milestone-11) aims to get an existing Google ADK agent under test in 15 minutes without editing production code. See [current SDK support and limits](labs/bring/README.md) for what works today.
+## Would your agent book twice?
+
+A ferry books one seat. Its reply arrives a millisecond past the deadline. The original app books again, even though it found the first receipt. Switch between **100 ms** and **101 ms** in [Agent Connect](https://arielsmoliar.github.io/Winnilab/demos/m11.html) to see the difference.
+
+Use one test configuration to point a compatible Python application at the local HTTP service. The application decides whether to retry. The demo uses saved runs from Google ADK, the OpenAI Agents SDK and Anthropic Messages with scripted model turns.
+
+[Try the demo](https://arielsmoliar.github.io/Winnilab/demos/m11.html) · [Beginner tutorial](https://arielsmoliar.github.io/Winnilab/connect.html) · [Connect your project](docs/tutorials/13-connect.md#5-point-the-test-at-your-own-project) · [Results and limits](docs/demos/m11-results.md)
+
+![Ferry ledger and event timeline comparing two retry policies](docs/images/m11-connect.png)
 
 ## Does the fix hold up?
 
@@ -135,7 +144,7 @@ A passing test can reproduce an unsafe outcome. Choose **Findings only** to insp
 
 ## Help test Winnilab
 
-Try [one of twelve browser tutorials](https://arielsmoliar.github.io/Winnilab/#tutorials) and [tell us where you got stuck](https://github.com/ArielSmoliar/Winnilab/issues/new?template=field-test.yml). Product teams can propose a failure using fictional data. Developers can contribute a regression test, a service or a fix. See the [contribution guide](CONTRIBUTING.md) for setup and test commands.
+Try [one of thirteen browser tutorials](https://arielsmoliar.github.io/Winnilab/#tutorials) and [tell us where you got stuck](https://github.com/ArielSmoliar/Winnilab/issues/new?template=field-test.yml). Product teams can propose a failure using fictional data. Developers can contribute a regression test, a service or a fix. See the [contribution guide](CONTRIBUTING.md) for setup and test commands.
 
 ## Project status
 

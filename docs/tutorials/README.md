@@ -20,8 +20,9 @@ Maya received one hotel confirmation. The hotel held two rooms. Follow the same 
 | [10 · Check a fix across uncertain timings](10-evidence.md) | Load caller and ledger records, find the first duplicate and verify a fix | A browser and optionally Python 3.12 or 3.13 |
 | [11 · Test your own agent](11-bring.md) | Export a scenario, map two tools or replace a personal or enterprise policy | Browser and optionally Python 3.13 |
 | [12 · Check a fix against the whole suite](12-suite.md) | Diagnose a partial repair and compare two local policies | Browser and optionally Python 3.13 |
+| [13 · Connect an existing reservation agent](13-connect.md) | Run a local application against a simulated ferry and inspect the ledger | Browser for the demo, Python 3.13 for fresh SDK runs |
 
-All examples use fictional data. Tutorials 3–12 include downloadable browser demos.
+All examples use fictional data. Tutorials 3–13 include downloadable browser demos.
 
 ## Adding a tutorial
 

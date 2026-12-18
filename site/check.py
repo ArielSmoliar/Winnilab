@@ -36,8 +36,8 @@ with sync_playwright() as pw:
         visit("index.html")
         fits()
         assert page.locator(".row").count() == len(LESSONS)
-        assert page.locator('.latest a[href="demos/m10.html"]').first.is_visible()
-        assert page.locator('.latest a[href="suite.html"]').is_visible()
+        assert page.locator('.latest a[href="demos/m11.html"]').first.is_visible()
+        assert page.locator('.latest a[href="connect.html"]').is_visible()
         assert page.locator('.install a[href$="/tree/main/labs"]').is_visible()
         if os.getenv("PREVIEW") and width in (1360, 390):
             page.screenshot(path=f"{os.environ['PREVIEW']}-{width}.png")
@@ -72,7 +72,7 @@ with sync_playwright() as pw:
                 assert ("2 rooms" in page.inner_text("#summary")) == duplicate
     png = ROOT.parents[1] / "src/winnilab/viewer/winni.png"
     expected = "data:image/png;base64," + b64encode(png.read_bytes()).decode("ascii")
-    for name in ("m1", "m2", "m3", "m4", "m5", "m6", "m6-matrix", "m6-study", "m7", "m8", "m9", "m10"):
+    for name in ("m1", "m2", "m3", "m4", "m5", "m6", "m6-matrix", "m6-study", "m7", "m8", "m9", "m10", "m11"):
         visit(f"demos/{name}.html")
         logo = page.locator("header img.logo")
         assert logo.get_attribute("src") == expected, name
@@ -81,6 +81,47 @@ with sync_playwright() as pw:
             page.set_viewport_size({"width": width, "height": 900})
             fits()
             assert logo.is_visible() and logo.evaluate("img => img.naturalWidth > 0"), name
+        if name == "m11":
+            assert "2 reservations" in page.inner_text("#pair")
+            page.click("#prev")
+            assert "request" in page.inner_text("#step").lower()
+            page.click("#next")
+            assert "R-2" in page.inner_text("#why")
+            with page.expect_download() as download:
+                page.click("#save")
+            assert json.loads(download.value.path().read_text()) == json.loads(
+                (ROOT / "demos/m11.json").read_text())
+            for sdk in ("adk", "openai", "anthropic"):
+                page.click(f'[data-sdk="{sdk}"]')
+                page.click('[data-test="delayed_reply"]')
+                page.select_option("#delay", "100 ms")
+                assert page.locator(".pass").count() == 2
+                page.select_option("#delay", "101 ms")
+                assert page.locator(".fail").count() == 1
+                page.select_option("#attempt", "2")
+                assert page.inner_text("#pair").count("Inconclusive") == 2
+                page.click('[data-test="lost_reply"]')
+                page.click('[data-policy="safe"]')
+                assert "Retry" not in page.inner_text("#trace")
+                page.click("#setup")
+                with page.expect_download() as config:
+                    page.click("#download")
+                case = json.loads(config.value.path().read_text())
+                assert case["agent"] == f"agents11.{sdk}_app:run"
+                assert case["kwargs"] == {"policy": "safe"}
+                page.click("#custom")
+                page.fill('[name="agent"]', "")
+                assert page.locator("#download").is_disabled()
+                page.fill('[name="agent"]', "ferry:book")
+                with page.expect_download() as mapped:
+                    page.click("#download")
+                app = json.loads(mapped.value.path().read_text())
+                assert app["agent"] == "ferry:book" and app["kwargs"] == {}
+                page.keyboard.press("Escape")
+                fits()
+            page.set_input_files("#file", ROOT / "demos/m11.json")
+            page.get_by_text("Unverified local", exact=False).wait_for()
+            page.click("#close")
         if name == "m7":
             page.click("#beyond")
             assert page.inner_text("#reconcile-status") == "Fail"
@@ -169,4 +210,4 @@ with sync_playwright() as pw:
             page.get_by_text("Could not open this report", exact=False).wait_for()
     browser.close()
 assert not errors, errors
-print("Passed: 5 viewport sizes, 12 tutorials, 12 retry checks, 12 standalone demo pages")
+print("Passed: 5 viewport sizes, 13 tutorials, 12 retry checks, 13 standalone demo pages")

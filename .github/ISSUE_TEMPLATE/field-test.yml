@@ -14,6 +14,7 @@ body:
       options:
         - Booking replay or fork
         - Offline handoff
+        - Agent Connect setup
         - ADK or another SDK
         - Evidence Lab
         - Refund regression

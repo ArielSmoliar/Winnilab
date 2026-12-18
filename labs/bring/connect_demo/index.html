@@ -1,0 +1,71 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Agent Connect · Winnilab</title>
+<link rel="icon" href="/winni.png">
+<style>{{STYLE}}</style>
+</head>
+<body>
+<header><div class="flex frame"><img class="logo" src="/winni.png" width="36" height="36" alt=""><strong>Winnilab</strong><span class="crumb">/</span> Agent Connect
+<div class="grow"></div><button id="load">Open report</button><input type="file" accept=".json" id="file" hidden>
+<button class="primary" id="setup">Test your agent ↗</button></div></header>
+<main class="frame">
+<aside>
+<h2>Application</h2>
+<div id="sdk" class="options" role="group" aria-label="Application">
+<button data-sdk="adk">Google ADK</button><button data-sdk="openai">OpenAI Agents SDK</button><button data-sdk="anthropic">Anthropic Messages</button>
+</div>
+<h2>Service behavior</h2>
+<div id="cases" class="options" role="group" aria-label="Service behavior">
+<button data-test="normal">Normal delivery</button>
+<button data-test="before_commit">Drop before booking</button>
+<button data-test="lost_reply">Lost confirmation</button>
+<button data-test="delayed_reply">Delayed reply</button>
+<button data-test="stale_read">Stale lookup</button>
+</div>
+<div id="settings">
+<label>Inject on <select id="attempt"><option value="1">First attempt</option><option value="2">Second attempt</option></select></label>
+<label id="delayControl">Reply time <select id="delay"><option>50 ms</option><option>100 ms</option><option>101 ms</option><option selected>150 ms</option><option>250 ms</option></select></label>
+</div>
+<div class="bound"><b>Saved SDK runs</b><p>Model turns are scripted. The app decides when to retry. Python runs your code locally.</p><a href="https://arielsmoliar.github.io/Winnilab/connect.html" target="_blank" rel="noopener">Tutorial 13 ↗</a></div>
+</aside>
+<article>
+<div class="context flex"><svg width="21" height="21" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" aria-hidden="true"><path d="M3 13l9-3 9 3-3 6H6L3 13Zm3-1V6h12v6M9 6V3h6v3M2 21q2 2 5 0 2 2 5 0 2 2 5 0 2 2 5 0M12 10v9"/></svg>Harbor ferry <span> / </span> Order 42 <span> / </span> 1 seat</div>
+<div aria-live="polite"><h1 id="title"></h1><p id="reason"></p></div>
+<div id="pair"></div>
+<div class="flex heading"><h2>Service timeline</h2><div class="grow"></div><div id="policies" role="group" aria-label="Inspect policy"><button data-policy="naive">Original</button><button data-policy="safe">Fixed</button></div></div>
+<div id="trace"></div>
+<div class="flex panel"><div><b id="step"></b><p id="why"></p></div><div class="grow"></div><button id="prev" aria-label="Previous event">←</button><button id="next" aria-label="Next event">→</button></div>
+<div class="flex foot"><code id="module"></code><div class="grow"></div><button id="save">Export report ↓</button></div>
+</article></main>
+<dialog id="dialog" aria-labelledby="dialogTitle"><div class="flex"><h2 id="dialogTitle"></h2><div class="grow"></div><button id="close" aria-label="Close">✕</button></div>
+<section id="config">
+<div id="mode" class="flex"><button id="sample" aria-pressed="true">Sample app</button><button id="custom" aria-pressed="false">My project</button></div>
+<div id="project" hidden>
+<p>Use a trusted Python function that accepts a service URL and returns a reservation result. Keep credentials out of this file. All fields stay in this browser.</p>
+<form id="mapper">
+<label>Entry point<input name="agent" placeholder="my_agent:run" required></label>
+<label>URL parameter<input name="param" value="url" required></label>
+<label>Reservation tool<input name="write" value="reserve" required></label>
+<label>Lookup tool<input name="read" value="lookup" required></label>
+<label>Order key<input name="key" value="order-42" required></label>
+<label>Trip<input name="trip" value="harbor" required></label>
+<label>Seats<input name="seats" type="number" min="1" value="1" required></label>
+<label>Other arguments (JSON)<input name="args" value="{}" required></label>
+</form>
+<p id="issue" role="alert"></p>
+<p>Install the <a href="https://github.com/ArielSmoliar/Winnilab/blob/main/docs/tutorials/13-connect.md" target="_blank" rel="noopener">optional lab</a> in your Python 3.13 environment. Save trial.json at your project root and run the following there. Preview imports your module.</p>
+</div><div id="example"><p>Use Python 3.13 in a virtual environment. These commands run the selected sample from a fresh checkout.</p>
+<pre id="commands"></pre>
+<p>Save the configuration in <code>labs/bring</code> as <code>trial.json</code>. Run these commands from that directory.</p></div>
+<pre>winnilab-connect preview trial.json
+winnilab-connect run trial.json --report result.json</pre>
+<details><summary>Preview configuration</summary><pre id="preview"></pre></details>
+<p>To try your own trusted app, change the entry point, parameters, order and tool names. The app needs an offline model and a compatible reservation service interface.</p>
+<div class="flex"><a href="https://github.com/ArielSmoliar/Winnilab/blob/main/docs/tutorials/13-connect.md" target="_blank" rel="noopener">Connection guide ↗</a><div class="grow"></div><button class="primary" id="download">Download trial.json ↓</button></div></section>
+<section id="local" hidden></section>
+</dialog>
+<script type="application/json" id="data">{{DATA}}</script>
+<script>{{SCRIPT}}</script>
+</body></html>

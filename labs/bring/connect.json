@@ -1,0 +1,23 @@
+{
+  "agent": "agents11.adk_app:run",
+  "model": "scripted",
+  "tools": {
+    "lookup": "lookup",
+    "reserve": "reserve"
+  },
+  "url_param": "url",
+  "kwargs": {
+    "policy": "naive"
+  },
+  "expected": {
+    "key": "order-42",
+    "trip": "harbor",
+    "seats": 1
+  },
+  "fault": {
+    "kind": "lost_reply",
+    "operation": "reserve",
+    "attempt": 1,
+    "delay_ms": 150
+  }
+}
