@@ -23,7 +23,8 @@ jobs:
           python -m playwright install --with-deps chromium --only-shell
       - name: Check every saved exchange, authority chain and enterprise month
         run: |
-          python -m pytest -q labs/interop/tests labs/governance/tests labs/enterprise/tests
+          python -m pytest -q labs/interop/tests labs/governance/tests labs/enterprise/tests labs/security/tests
+          python labs/security/contract.py labs/security/fixtures/fridays.json
           python labs/interop/check.py matrix
           python labs/governance/engine.py matrix
           python labs/enterprise/engine.py matrix

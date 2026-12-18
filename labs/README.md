@@ -2,6 +2,8 @@
 
 [Try the twenty-six browser tutorials](https://arielsmoliar.github.io/Winnilab/#tutorials) with fictional data, or run a lab locally to change the inputs. All milestones through 22 are in the default checkout. The [core package](../README.md#run-it-locally) installs without the labs or their SDKs.
 
+[M24 work in progress](security/README.md) · Try the local Friday mail example and inspect a blocked attachment.
+
 ## Pick an experiment
 
 Use a fresh virtual environment from the repository root. Python 3.13 works for every row. The two refund labs also run on Python 3.12. Each install command includes the local packages it needs.

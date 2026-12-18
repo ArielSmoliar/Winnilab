@@ -12,6 +12,14 @@ python labs/security/contract.py labs/security/fixtures/cycle.json
 python -m pytest -q labs/security/tests
 ```
 
+## Reproduce the two Fridays
+
+The [integration tests](tests/test_fridays.py) connect the [recurring instructions and approval rules](../governance/MAIL.md) to the [simulated mail service](MAIL.md). The service schedules both requests, checks current permission at execution and records a receipt only for day 5. The tests also cover a revoked grant, a lost confirmation and an exact retry after the approval has been consumed.
+
+```sh
+python -m pytest -q labs/security/tests/test_fridays.py labs/governance/tests/test_mail_authority.py
+```
+
 ## Exchange record
 
 Use `winnilab-security/1` UTF-8 JSON. The [core decoder](../../src/winnilab/bundle.py) rejects duplicate keys, fractions, non-finite numbers, integers outside the safe range and nesting beyond 32. Limit a file and its canonical representation to 1 MiB each, each table to 4,096 rows and each operation or parent collection to 64 entries per field. Unknown keys and versions are errors.
