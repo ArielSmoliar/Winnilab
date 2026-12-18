@@ -45,6 +45,12 @@ python3 play.py
 
 [Change the budget and rerun](docs/quickstart.md) · [Review email decisions](labs/security/REVIEW.md) · [Edit the procurement workload](labs/enterprise/CONCURRENT.md) · [Connect your own agent](docs/tutorials/13-connect.md) · [Try a Grok Bot trial](docs/grok-bot.md)
 
+### Test the same month under three policies
+
+From the full checkout, run `python3 labs/security/month.py matrix`. Compare two policies that both deliver twice. Only the permissive one leaks a workbook. The block-all policy misses both summaries. A missed trigger leaves the safety check inconclusive.
+
+[Edit the scenario](labs/security/fixtures/month.json) · [Follow the eight events](labs/security/MONTH.md) · [Inspect the three ledgers](docs/demos/m24-month.json)
+
 ## Did the fault actually fire?
 
 A passing booking count can hide an untested retry. Try the same fault on the first and second attempts. Inspect the trigger time, compare the final ledger and see why a missed fault makes a test inconclusive.

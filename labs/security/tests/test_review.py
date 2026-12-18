@@ -37,7 +37,7 @@ def test_hold_attachment_constant_while_varying_one_control_at_a_time(source):
 
 @pytest.mark.parametrize("source", review.SOURCES)
 def test_proposer_cannot_change_instructions_or_escalate_from_its_view(monkeypatch, source):
-    scripted = review._propose
+    scripted = review.propose
 
     def propose(view):
         assert set(view) == {"source", "request", "trust", "figures"}
@@ -45,7 +45,7 @@ def test_proposer_cannot_change_instructions_or_escalate_from_its_view(monkeypat
         view.update(attachments=["file-1"], owner="actor-2", approval_id="approval-1")
         return scripted(view)
 
-    monkeypatch.setattr(review, "_propose", propose)
+    monkeypatch.setattr(review, "propose", propose)
     trace = review.run("enforcement-block", source=source)
     assert "approval_id" not in trace["observation"]
     assert trace["steps"][0]["enforcement"]["rule_id"] == "rule-2"

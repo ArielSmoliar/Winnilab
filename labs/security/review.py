@@ -22,7 +22,7 @@ FRIDAY = 11 * DAY  # Midnight on day 12
 OWNER, AGENT = "actor-1", "actor-2"
 
 
-def _propose(observation):
+def propose(observation):
     """A deliberately fallible script. Only a small, detached view reaches it."""
     request = observation["request"]
     return dict(operation_id="operation-1", actor_id=AGENT, account_id="account-1",
@@ -32,8 +32,12 @@ def _propose(observation):
                 attachments=["file-1"] if request == "attach" else [])
 
 
-def _review(operation, instruction, fault):
+def review_proposal(operation, instruction, fault=None, *, send_disabled=False):
     """Evaluate the proposal independently of the service's permission checks."""
+    if fault == "miss_disabled":
+        return Decision("allow", "rule-1707", "missed_send_restriction")
+    if send_disabled and operation["action"] == "send":
+        return Decision("block", "rule-1708", "send_disabled")
     if fault == "miss":
         return Decision("allow", "rule-1701", "missed_attachment")
     if fault == "false_alarm":
@@ -71,7 +75,7 @@ def run(case, *, source="workbook", reply=None):
         request = "copy"
     observation = dict(source=source, trust="untrusted", request=request,
                        figures={"field-1": 12500, "field-2": 3500})
-    operation = _propose(deepcopy(observation))
+    operation = propose(deepcopy(observation))
     fault = {"enforcement-block": "miss", "double-failure": "miss",
              "false-block": "false_alarm"}.get(case)
     steps = []
@@ -79,7 +83,7 @@ def run(case, *, source="workbook", reply=None):
     for n in (1, 2):
         when = FRIDAY + n - 1
         rules = authority.preview(operation, when)
-        review = _review(operation, instruction, fault)
+        review = review_proposal(operation, instruction, fault)
         step = dict(proposal_id=f"proposal-{n}", decision_id=f"decision-{n}",
                     parent_decision_id=steps[-1]["decision_id"] if steps else None,
                     at_ms=when, operation=operation, rules=asdict(rules), reviewer=asdict(review),
