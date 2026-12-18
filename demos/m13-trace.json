@@ -1,0 +1,115 @@
+{
+  "resourceSpans": [
+    {
+      "resource": {
+        "attributes": [
+          {
+            "key": "service.name",
+            "value": {
+              "stringValue": "fictional-assistant"
+            }
+          }
+        ]
+      },
+      "scopeSpans": [
+        {
+          "scope": {
+            "name": "example.refunds"
+          },
+          "spans": [
+            {
+              "traceId": "109dfd37b0cb4dfe9463d59b2619e32a",
+              "spanId": "a51ce00000000001",
+              "name": "agent.refund",
+              "kind": 1,
+              "startTimeUnixNano": "1767225600000000000",
+              "endTimeUnixNano": "1767225600110000000"
+            },
+            {
+              "traceId": "109dfd37b0cb4dfe9463d59b2619e32a",
+              "spanId": "a51ce00000000002",
+              "parentSpanId": "a51ce00000000001",
+              "name": "refund.send",
+              "kind": 3,
+              "startTimeUnixNano": "1767225600000000000",
+              "endTimeUnixNano": "1767225600100000000",
+              "attributes": [
+                {
+                  "key": "winnilab.operation_id",
+                  "value": {
+                    "stringValue": "synthetic-refund-482"
+                  }
+                },
+                {
+                  "key": "winnilab.attempt",
+                  "value": {
+                    "intValue": "1"
+                  }
+                },
+                {
+                  "key": "winnilab.amount_cents",
+                  "value": {
+                    "intValue": "4800"
+                  }
+                },
+                {
+                  "key": "winnilab.outcome",
+                  "value": {
+                    "stringValue": "timeout"
+                  }
+                }
+              ],
+              "status": {
+                "code": 2
+              }
+            },
+            {
+              "traceId": "109dfd37b0cb4dfe9463d59b2619e32a",
+              "spanId": "a51ce00000000003",
+              "parentSpanId": "a51ce00000000001",
+              "name": "refund.send",
+              "kind": 3,
+              "startTimeUnixNano": "1767225600100000000",
+              "endTimeUnixNano": "1767225600110000000",
+              "attributes": [
+                {
+                  "key": "winnilab.operation_id",
+                  "value": {
+                    "stringValue": "synthetic-refund-482"
+                  }
+                },
+                {
+                  "key": "winnilab.attempt",
+                  "value": {
+                    "intValue": "2"
+                  }
+                },
+                {
+                  "key": "winnilab.amount_cents",
+                  "value": {
+                    "intValue": "4800"
+                  }
+                },
+                {
+                  "key": "winnilab.outcome",
+                  "value": {
+                    "stringValue": "success"
+                  }
+                },
+                {
+                  "key": "winnilab.receipt",
+                  "value": {
+                    "stringValue": "credit-7821"
+                  }
+                }
+              ],
+              "status": {
+                "code": 1
+              }
+            }
+          ]
+        }
+      ]
+    }
+  ]
+}

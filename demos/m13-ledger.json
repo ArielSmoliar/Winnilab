@@ -1,0 +1,19 @@
+{
+  "operation_id": "synthetic-refund-482",
+  "trace_id": "109dfd37b0cb4dfe9463d59b2619e32a",
+  "complete": true,
+  "commits": [
+    {
+      "span_id": "a51ce00000000002",
+      "receipt": "credit-7856",
+      "amount_cents": 4800,
+      "at_ms": 560
+    },
+    {
+      "span_id": "a51ce00000000003",
+      "receipt": "credit-7821",
+      "amount_cents": 4800,
+      "at_ms": 110
+    }
+  ]
+}

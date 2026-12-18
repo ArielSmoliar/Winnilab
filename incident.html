@@ -1,0 +1,38 @@
+<!doctype html>
+<html lang="en"><head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Did the timeout hide a second refund? · Winnilab</title>
+<meta name="description" content="The assistant returned one receipt for $48. Link the two requests to the service ledger and find out how the customer received $96.">
+<meta property="og:title" content="Did the timeout hide a second refund? · Winnilab">
+<meta property="og:image" content="https://arielsmoliar.github.io/Winnilab/m13-incident.png">
+<meta property="og:description" content="The assistant returned one receipt for $48. Link the two requests to the service ledger and find out how the customer received $96.">
+<meta property="og:url" content="https://arielsmoliar.github.io/Winnilab/incident.html">
+<link rel="icon" type="image/png" href="winni.png">
+<link rel="stylesheet" href="site.css"><script defer src="site.js"></script>
+</head><body><a href="#main" class="skip">Skip to content</a>
+<header><div class="wrap top">
+<a class="brand" href="index.html"><img src="winni.png" width="48" height="48" alt="">Winnilab</a>
+<nav aria-label="Main"><a href="index.html#tutorials">Tutorials</a>
+<a href="demos/m6-matrix.html">Test matrix</a>
+<a href="index.html#contribute">Contribute</a></nav>
+<a class="git" href="https://github.com/ArielSmoliar/Winnilab">GitHub ↗</a></div></header>
+<main id="main" class="wrap"><article class="lesson">
+<a href="index.html#tutorials">← All tutorials</a>
+<div class="lesson-grid">
+<div class="lesson-intro">
+<div class="lesson-meta">Tutorial 17 of 17 · 5 min · Incident Lab</div>
+<h1>Did the timeout hide a second refund?</h1><p class="lead">The assistant returned one receipt for $48. Link the two requests to the service ledger and find out how the customer received $96.</p>
+<div class="actions"><a class="primary" target="_blank" rel="noopener" href="demos/m13.html">Open Incident Lab ↗</a>
+</div><small>Opens in a new tab with fictional data.</small>
+<div class="resources"><a download="trace.json" href="demos/m13-trace.json">Example trace</a><a download="ledger.json" href="demos/m13-ledger.json">Service ledger</a><a download href="demos/m13-incident.json">Minimized report</a><a href="https://github.com/ArielSmoliar/Winnilab/blob/main/labs/evidence/INCIDENT.md">Map your trace ↗</a></div></div>
+<section>
+<h2>Try it</h2><ol class="steps"><li>Select R-1 and R-2 under Service ledger. The retry posted first. How long after the timeout did the original request post?</li><li>Select No ledger, then compare Partial ledger with One credit. Both of the latter show one posting. Which one can establish the final count?</li><li>Return to Two credits and select Test a fix. Change the simulated deadline from 400 to 401 ms. Export the report or open the full guide to reconstruct it locally.</li></ol>
+<div class="answer"><h3>Why does a single millisecond change the result?</h3><details><summary>Check your answer</summary><p>With a 400 ms deadline, the retry posts at 410 ms. Its 150 ms key expires at 560 ms, just as the original arrives. Waiting one millisecond longer keeps the key active for this arrival. A later original could still defeat this setting.</p></details></div>
+</section></div>
+<a class="screen" href="m13-incident.png"><img width="1300" height="855" src="m13-incident.png" alt="Enlarge the Incident Lab example" loading="lazy"></a>
+<div class="guide-links"><a href="https://github.com/ArielSmoliar/Winnilab/blob/main/docs/tutorials/17-incident.md">Read the full guide ↗</a><a href="https://github.com/ArielSmoliar/Winnilab/issues/new?template=field-test.yml">Report a lesson issue ↗</a></div>
+<a class="next" href="index.html#contribute">Next · Help test Winnilab →</a></article></main>
+<footer><div class="wrap"><span>Winnilab · <a href="https://github.com/ArielSmoliar/Winnilab/blob/main/LICENSE">Apache 2.0</a></span>
+<a href="https://github.com/ArielSmoliar/Winnilab/blob/main/ROADMAP.md">Roadmap</a>
+<a href="https://github.com/ArielSmoliar/Winnilab/blob/main/CONTRIBUTING.md">Contribution guide ↗</a></div></footer>
+</body></html>
