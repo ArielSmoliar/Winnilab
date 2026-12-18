@@ -1,4 +1,5 @@
 """Build a self-contained tutorial site from reviewable Winnilab examples."""
+from base64 import b64encode
 import json
 import shutil
 import struct
@@ -7,6 +8,7 @@ from pathlib import Path
 
 from lessons import LESSONS
 from quickstart import walkthrough
+from labs.security import debugger
 
 HERE = Path(__file__).resolve().parent
 ROOT = HERE.parent
@@ -14,11 +16,11 @@ OUT = ROOT / "dist/site"
 GIT = "https://github.com/ArielSmoliar/Winnilab"
 URL = "https://arielsmoliar.github.io/Winnilab/"
 ISSUE = GIT + "/issues/new?template=field-test.yml"
-SUMMARY = "Simulate weeks of AI agent activity, replay a failure and compare a fix. Try twenty-six hands-on browser tutorials with fictional data."
+SUMMARY = "Simulate weeks of AI agent activity, replay a failure and compare a fix. Try twenty-seven hands-on browser tutorials with fictional data."
 LOGO = '<img src="winni.png" width="48" height="48" alt="">'
 GROUPS = ("Investigation", "Experiment", "Debugger", "Debugger", "Debugger",
           "Google ADK", "Experiment Studio", "Living Worlds", "Regression", "Evidence Lab", "Agent lab", "Regression Studio", "Agent Connect", "Service Lab", "Test Runner", "Living Worlds 2.0", "Incident Lab", "Fork Lab", "Team Lab", "Adoption pilot", "Workspace",
-          "Poppy Lab", "Delegation Lab", "Enterprise Lab", "Reliability Studio", "Validation Lab")
+          "Poppy Lab", "Delegation Lab", "Enterprise Lab", "Reliability Studio", "Validation Lab", "Agent Security Lab")
 
 
 def write(name, content):
@@ -32,7 +34,7 @@ def assets():
     for name in ("site.css", "site.js", "play.css", "play.js"):
         shutil.copy(HERE / name, OUT)
     for name in ("winni", "winnilab", "studio", "worlds", "replay", "m7-regression", "m8-evidence", "m9-agents", "m10-studio", "m11-connect", "m12-services", "m121-runner", "m122-living", "m13-incident", "m14-forks", "m141-team",
-                 "m15-pilot", "m16-workspace", "m18-interop", "m19-governance", "m20-enterprise", "m21-reliability", "m22-validation"):
+                 "m15-pilot", "m16-workspace", "m18-interop", "m19-governance", "m20-enterprise", "m21-reliability", "m22-validation", "m24-checkout"):
         shutil.copy(ROOT / f"docs/images/{name}.png", OUT)
     for name in ("release.json", "handoff.json", "m1.html", "m2.html", "m3.html",
                  "m4.html", "m5.html", "m6.html", "m6-matrix.html", "m6-study.html",
@@ -136,7 +138,8 @@ def home():
 <section class="start" aria-labelledby="start-title"><div>
 <h2 id="start-title">One order. Two cameras.</h2>
 <p>Replay a Grok Bot checkout failure in a simulated store. Try another lookup or let the service recognize a duplicate. Compare the receipts.</p>
-<div class="actions"><a class="primary" href="demos/m24-debugger.html#camera">Debug the Grok Bot checkout</a>
+<div class="actions"><a class="primary" href="grok-bot.html">Debug the Grok Bot checkout</a>
+<a href="agent-security.html">Follow Tutorial 27</a>
 <a href="demos/m24-fork.html">Quick replay</a>
 <a href="play.html">Test the email</a>
 <a href="play.html#orders">Compare orders</a><a href="play.html#local">Get the Python starter</a></div></div>
@@ -201,9 +204,16 @@ winnilab view booking.local.json</code></pre>
 <div class="actions"><a class="primary" href="{ISSUE}">Share a test report ↗</a><a href="{GIT}/blob/main/CONTRIBUTING.md">Contribute code ↗</a></div></div></section>""")
 
 def lessons():
+    # An embedded copy remains downloadable when opening a lesson via file://.
+    month_input = b64encode((ROOT / "labs/security/fixtures/month.json").read_bytes()).decode()
     for i, (slug, title, duration, label, file, guide, intro, steps, q, answer) in enumerate(LESSONS):
-        source = f"{GIT}/blob/main/docs/tutorials/{guide}.md"
+        # The new guide is on the M24 branch while its implementation is in draft.
+        revision = "d3cdff1b2e9261c8f713c9c2a7594bb7846d72e5" if slug == "agent-security" else "main"
+        source = f"{GIT}/blob/{revision}/docs/tutorials/{guide}.md"
         extra = {
+            "agent-security": ('<a href="grok-bot.html">Debug the Grok Bot checkout</a>'
+                               f'<a download="trial.json" href="data:application/json;base64,{month_input}">Editable month</a>'
+                               '<a href="demos/m24-debugger.html#purchase">Compare purchases</a>'),
             "interop": (f'<a href="{GIT}/tree/main/labs/interop">Coverage and adapter ↗</a>'
                         '<a download href="demos/m18.json">Eight exchanges</a>'),
             "governance": (f'<a href="{GIT}/tree/main/labs/governance">Authority model ↗</a>'
@@ -311,9 +321,30 @@ def retry():
     path.write_text(html)
 
 
+def checkout():
+    # A fragment-free entry point lets link previews and direct visits agree.
+    title = "Why did Grok Bot order twice? · Winnilab"
+    description = "Replay a fictional checkout. Compare the duplicate purchase with two simulated repairs."
+    image = URL + "m24-checkout.png"
+    head = f"""<title>{title}</title>
+<meta name="description" content="{description}">
+<meta property="og:type" content="website">
+<meta property="og:url" content="{URL}grok-bot.html">
+<meta property="og:title" content="{title}">
+<meta property="og:description" content="{description}">
+<meta property="og:image" content="{image}">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="{title}">
+<meta name="twitter:description" content="{description}">
+<meta name="twitter:image" content="{image}">
+<meta name="twitter:image:alt" content="The retry buys two cameras. Verifying first buys one.">"""
+    write("grok-bot.html", debugger.render("camera").replace("<title>Agent Security Lab · Winnilab</title>", head, 1))
+
+
 if __name__ == "__main__":
     assets()
     home()
+    checkout()
     page("play", "Try your first agent test", walkthrough(OUT),
          "Compare email safeguards and competing purchases in two scripted simulations. Download a Python starter.")
     lessons()

@@ -1,6 +1,8 @@
 # Optional Winnilab labs
 
-[Try the twenty-six browser tutorials](https://arielsmoliar.github.io/Winnilab/#tutorials) with fictional data, or run a lab locally to change the inputs. All milestones through 22 are in the default checkout. The [core package](../README.md#run-it-locally) installs without the labs or their SDKs.
+[Try the twenty-seven browser tutorials](https://arielsmoliar.github.io/Winnilab/#tutorials) with fictional data, or run a lab locally to change the inputs. All milestones through 22 are in the default checkout. The [core package](../README.md#run-it-locally) installs without the labs or their SDKs.
+
+**[Agent Security Lab](https://arielsmoliar.github.io/Winnilab/grok-bot.html)** · [Follow Tutorial 27](../docs/tutorials/27-agent-security.md) or [verify a downloaded regression](security/CLI.md). The browser preview is public. Use the M24 branch for the full CLI.
 
 **[Start with the M24 preview](../docs/quickstart.md)** · Compare email controls and competing purchases in the [browser](https://arielsmoliar.github.io/Winnilab/play.html) or run `python3 play.py` from the checkout. No package installation required.
 
@@ -10,6 +12,7 @@ Use a fresh virtual environment from the repository root. Python 3.13 works for 
 
 | Question | Walkthrough | Install |
 | --- | --- | --- |
+| Can a blocked email still leave a task unfinished? | [24 · Agent Security Lab](security/DEBUGGER.md) | Browser or Python 3.12 or 3.13, standard library only |
 | Did the fault fire, and can someone else reproduce it? | [22 · Independent validation](../docs/tutorials/26-validation.md) | [Start the timer before installation](validation/README.md) |
 | Can I fork my agent’s retry and keep the fix in CI? | [21 · Reliability Studio](../docs/tutorials/25-reliability.md) | `python -m pip install . './labs/bring[adk]'` |
 | Does a Google ADK agent recover when a confirmation gets lost? | [4 · Portability](../docs/tutorials/06-port-agent.md) | `python -m pip install . ./labs/portability` |

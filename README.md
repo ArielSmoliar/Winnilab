@@ -30,9 +30,9 @@ Winnilab is an open-source simulator and visual debugger for AI agents. Run week
 
 ## Try your first agent test
 
-[Open the visual debugger](labs/security/DEBUGGER.md) to compare the Grok Bot retry with both repairs, follow the eight Finance events and inspect the simulated service receipts.
+**[Debug the Grok Bot checkout](https://arielsmoliar.github.io/Winnilab/grok-bot.html)** in your browser. Step through the lost reply, stale lookup and duplicate purchase. Compare verification-first with service-side idempotency. [Tutorial 27](docs/tutorials/27-agent-security.md) takes the same workflow into Finance and procurement. [Download the offline debugger](labs/security/DEBUGGER.md).
 
-**[One order. Two cameras.](https://arielsmoliar.github.io/Winnilab/demos/m24-fork.html)** Replay a Grok Bot failure in a fictional checkout. Try verification first, then keep the retry and enable service-side idempotency. Compare the receipts. [Save the standalone HTML](docs/demos/m24-fork.html) with **Download raw file** and open it locally, or [check the replay and compare policies offline](labs/security/CLI.md).
+[Quick replay](https://arielsmoliar.github.io/Winnilab/demos/m24-fork.html) · [Check a regression offline](labs/security/CLI.md) · [M24 draft PR](https://github.com/ArielSmoliar/Winnilab/pull/26)
 
 **[Play in the browser](https://arielsmoliar.github.io/Winnilab/play.html)** or **[download the Python starter](https://arielsmoliar.github.io/Winnilab/winnilab-starter.zip)**. The M24 preview uses fictional data and scripted agents. No account or dependencies required.
 
@@ -267,7 +267,7 @@ A passing test can reproduce an unsafe outcome. Choose **Findings only** to insp
 
 ## Help test Winnilab
 
-Try [one of twenty-six browser tutorials](https://arielsmoliar.github.io/Winnilab/#tutorials) and [tell us where you got stuck](https://github.com/ArielSmoliar/Winnilab/issues/new?template=field-test.yml). Product teams can propose a failure using fictional data. Developers can contribute a regression test, a service or a fix. See the [contribution guide](CONTRIBUTING.md) for setup and test commands.
+Try [one of twenty-seven browser tutorials](https://arielsmoliar.github.io/Winnilab/#tutorials) and [tell us where you got stuck](https://github.com/ArielSmoliar/Winnilab/issues/new?template=field-test.yml). Product teams can propose a failure using fictional data. Developers can contribute a regression test, a service or a fix. See the [contribution guide](CONTRIBUTING.md) for setup and test commands.
 
 ## Project status
 

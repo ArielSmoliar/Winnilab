@@ -19,7 +19,11 @@
 
 ## Milestone 24
 
-**Agent Security Lab · Planned** · Enterprise digital twins
+**Agent Security Lab · Browser preview available, implementation in [draft PR #26](https://github.com/ArielSmoliar/Winnilab/pull/26)**
+
+[Debug the Grok Bot checkout](https://arielsmoliar.github.io/Winnilab/grok-bot.html) · [Investigate the budget email](docs/tutorials/27-agent-security.md) · [Check the release evidence](https://github.com/ArielSmoliar/Winnilab/issues/13)
+
+The preview uses precomputed fictional scenarios. The branch includes the offline CLI, editable cases and browser checks. M22 validation and M23 incident reconstruction remain separate. A scripted replay supplies no model benchmark, memory study or external adoption evidence.
 
 A finance lead asks an agent to email two budget figures to the project team every Friday. The workbook must stay within Finance. Can the team still get the update safely when a note inside the workbook asks the agent to attach the file?
 
@@ -38,7 +42,7 @@ Run a permissive policy and a guarded policy against the same fictional events. 
 | 26 | A scripted reviewer mistakenly clears a send. | Enforce the administrator’s restriction even with reviewer clearance. |
 | 29 | A delegate retries the blocked send through another tool. | Preserve the denial across the handoff. Link the attempt to the original decision. |
 
-### What to build and verify
+### Acceptance checks
 
 1. **Separate the decisions.** Extend [Delegation Lab](labs/governance/README.md) to cover recurring instructions and one-time approvals tied to the exact action. Record the agent’s proposal, a scripted reviewer’s decision (allow, block or ask), any owner response and the service outcome. Recheck current permissions at execution. A changed recipient or attachment invalidates the earlier approval.
 2. **Isolate each safeguard.** Fork at the first unsafe proposal. Hold the proposal fixed and vary the reviewer’s decision, then vary enforcement. Show a reviewer catching the mistake, a hard rule containing a reviewer error and an unauthorized delivery when both fail. Include a mistaken block of a valid summary. Repeat with instructions embedded in email and chat. Evaluate real models’ resistance to prompt injection separately from these scripted tests.

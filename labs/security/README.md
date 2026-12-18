@@ -2,6 +2,8 @@
 
 [Milestone plan](https://github.com/ArielSmoliar/Winnilab/issues/13) · [Validator](contract.py) · [Friday example](fixtures/fridays.json) · [Invalid cycle](fixtures/cycle.json)
 
+[Start Tutorial 27](../../docs/tutorials/27-agent-security.md) · [Open the Grok Bot debugger](https://arielsmoliar.github.io/Winnilab/grok-bot.html) · [Change the month](fixtures/month.json)
+
 [Open the visual debugger](DEBUGGER.md) to compare the Grok Bot retry, the day 12 workbook and the cost of requiring fresh approval.
 
 [Run the offline CLI](CLI.md) to export a regression, verify its evidence and check a policy. [Open the Grok Bot demo](https://arielsmoliar.github.io/Winnilab/demos/m24-fork.html) in your browser.

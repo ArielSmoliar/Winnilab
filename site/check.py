@@ -10,10 +10,12 @@ from urllib.parse import urljoin
 
 from playwright.sync_api import sync_playwright
 
+from check_links import check
 from lessons import LESSONS
 
 ROOT = Path(__file__).resolve().parents[1] / "dist/site"
 url = sys.argv[1] if len(sys.argv) > 1 else ROOT.as_uri() + "/"
+check(ROOT)
 errors = []
 with sync_playwright() as pw:
     browser = pw.chromium.launch(executable_path=os.getenv("WINNILAB_CHROMIUM"))
@@ -54,8 +56,15 @@ with sync_playwright() as pw:
             for slug, _, _, _, file, guide, *_ in LESSONS:
                 visit(slug + ".html")
                 assert page.locator(".primary").get_attribute("href") == "demos/" + file
-                assert page.locator(".guide-links a").first.get_attribute("href").endswith(
-                    f"/blob/main/docs/tutorials/{guide}.md")
+                link = page.locator(".guide-links a").first.get_attribute("href")
+                assert link.endswith(f"/docs/tutorials/{guide}.md")
+                if slug == "agent-security":
+                    with page.expect_download() as saved:
+                        page.locator('a[download="trial.json"]').click()
+                    assert saved.value.suggested_filename == "trial.json"
+                    assert saved.value.path().read_bytes() == (ROOT.parents[1] / "labs/security/fixtures/month.json").read_bytes()
+                else:
+                    assert "/blob/main/" in link
                 assert (ROOT.parents[1] / "docs/tutorials" / f"{guide}.md").is_file()
                 page.locator("summary").click()
                 assert page.locator("details p").is_visible()
@@ -111,7 +120,11 @@ with sync_playwright() as pw:
             assert json.loads(page.text_content("#record"))["case"] == key
             fits()
         visit("index.html")
-        page.locator('.start a[href="demos/m24-debugger.html#camera"]').click()
+        page.locator('.start a[href="grok-bot.html"]').click()
+        assert page.url.endswith("/grok-bot.html")
+        assert page.locator('meta[name="twitter:card"]').get_attribute("content") == "summary_large_image"
+        assert page.locator('meta[name="twitter:image"]').get_attribute("content").endswith("/m24-checkout.png")
+        assert page.evaluate("scrollY") == 0
         assert page.inner_text("#title") == "Why did Grok Bot order twice?"
         assert "E-13" in page.inner_text("#evidence")
         fits()
@@ -471,4 +484,4 @@ with sync_playwright() as pw:
             page.get_by_text("Could not open this report", exact=False).wait_for()
     browser.close()
 assert not errors, errors
-print("Passed: 5 viewport sizes, 26 tutorials, 12 retry checks, 28 standalone demo pages, M24 preview, forks and downloads")
+print("Passed: 5 viewport sizes, 27 tutorials, 12 retry checks, 28 standalone demo pages, M24 preview, forks and downloads")
