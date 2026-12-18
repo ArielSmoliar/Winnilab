@@ -1,0 +1,104 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Test Runner · Winnilab</title><link rel="icon" href="@ICON@">
+<style>
+*{box-sizing:border-box}body{margin:0;background:#f6f8fc;color:#19283e;font:14px/1.5 -apple-system,BlinkMacSystemFont,"Segoe UI",sans-serif}
+header{background:white;border-bottom:1px solid #dee4ed}nav,main{max-width:1140px;margin:auto;padding:0 24px}
+nav,nav a,.bar,.switch,.row{display:flex;align-items:center;gap:10px}nav{height:62px}nav b{font-size:17px;letter-spacing:-.5px}nav span{color:#637289;border-left:1px solid #d7dfec;padding-left:14px;margin-left:6px}
+a{color:#155bbe;text-decoration:none}a:hover{text-decoration:underline}nav a{margin-left:auto}nav img{width:36px;height:36px}
+main{padding-bottom:44px}.bar{justify-content:space-between;flex-wrap:wrap;margin:28px 0 20px}
+h1,h2,p{margin:0}h1{font-size:29px;letter-spacing:-1px}h2{font-size:16px;letter-spacing:-.3px}
+p,small{color:#52647d}small{font-size:12px}button{border:1px solid #d6dfec;background:#fff;color:#334865;font:inherit;font-weight:500;border-radius:7px;padding:8px 14px;cursor:pointer}button:hover{background:#f0f5ff}button:focus-visible,a:focus-visible{outline:3px solid #3485fe;outline-offset:3px}
+button.primary{background:#1060df;color:white;border-color:#1060df}button.primary:hover{background:#004aba}
+.switch{gap:2px;flex-wrap:wrap;background:#e9eef6;border-radius:9px;padding:4px}.switch button{font-size:13px;background:transparent;padding:7px 12px;border:none}
+.switch button[aria-pressed=true]{color:#154faf;background:white;box-shadow:0 1px 4px #15243921}
+section,aside{background:white;border-radius:12px;border:1px solid #dce3ee;min-width:0}
+.summary{display:grid;grid-template-columns:1fr 360px;align-items:center;padding:22px 24px;gap:24px;margin-bottom:18px}
+#verdict{font-size:12px;font-weight:650;border-radius:5px;background:var(--bg);color:var(--ink);padding:4px 9px}
+.fail{--bg:#fff0f1;--ink:#af263e}.pass{--bg:#def8ed;--ink:#08704d}.inconclusive{--bg:#fff1d9;--ink:#90520c}
+#title{font-size:22px;letter-spacing:-.6px;margin:9px 0 3px}#stock{display:grid;grid-template-columns:repeat(4,1fr);gap:8px}
+.camera{text-align:center;border:1px solid #dfe5ef;border-radius:9px;background:#f7f9fd;color:#627189;font-size:12px;padding:11px 0 7px}
+.taken{background:#ecf4ff;border-color:#c5dcff;color:#125aca}.duplicate{background:#fff2f3;border-color:#ffc6d0;color:#bd2644}
+svg{display:block;margin:0 auto 6px;width:36px;height:30px}
+.workspace{display:grid;grid-template-columns:minmax(0,1.55fr) minmax(350px,1fr);gap:18px}
+.row{justify-content:space-between}.head{padding:15px 20px;border-bottom:1px solid #e4e9f2}
+#trace{padding:8px;margin:0;list-style:none}li{display:grid;grid-template-columns:54px 110px 1fr;align-items:baseline;padding:10px;border-radius:6px;overflow-wrap:anywhere}
+li span:first-child,.mono,code,pre{font:12px/1.6 ui-monospace,SFMono-Regular,Consolas,monospace}li span:first-child{color:#627189}
+li b{font-size:13px;font-weight:540}li span:last-child{color:#465976;font-size:13px}
+li:nth-child(even){background:#f7f9fc}li.warn{background:#fff3df;color:#945000}li.commit{background:#ebf4ff;color:#114ba8}li.extra{background:#fff0f1;color:#af263e}
+#checks{display:grid;gap:8px;padding:16px 20px;font-size:13px}#checks b{font-size:12px;color:var(--ink)}
+.controls{padding:16px 20px;border-top:1px solid #e4e9f2}.controls .switch button{padding:4px 10px}
+pre{background:#12233b;color:#e4eeff;white-space:pre-wrap;overflow-wrap:anywhere;padding:14px;border-radius:7px;min-height:86px}
+#actions{flex-wrap:wrap;justify-content:start;gap:8px;margin-top:15px}#actions button{font-size:13px;padding:8px 11px}
+footer{margin-top:14px;font-size:12px;color:#576882}
+@media(max-width:900px){.summary,.workspace{grid-template-columns:1fr}.summary{gap:12px}#stock{max-width:420px}}
+@media(max-width:560px){nav,main{padding-left:12px;padding-right:12px}nav{font-size:12px;gap:5px}nav b{font-size:15px}nav span{padding-left:8px}nav img{width:29px;height:29px}.bar{margin:18px 0 14px}.switch button{padding:7px;font-size:12px}.summary{padding:16px}#title{font-size:19px}li{grid-template-columns:50px 1fr}li span:last-child{grid-column:2}.head,.controls{padding:12px}.camera{font-size:11px}svg{width:29px}h1{font-size:25px}}
+</style></head><body>
+<header><nav><img class="logo" src="@ICON@" alt=""><b>Winnilab</b><span>Test Runner</span>
+<a href="https://arielsmoliar.github.io/Winnilab/runner.html">Tutorial ↗</a></nav></header>
+<main>
+<div class="bar"><div><h1>Camera checkout</h1><p>Order kit-42 · 1 requested · 4 in stock at start</p></div>
+<div class="switch" role="group" aria-label="Saved test">
+<button data-run="failure">Retry</button><button data-run="fixed">Recover receipt</button><button data-run="untriggered">Unused fault</button></div></div>
+<section class="summary" aria-live="polite">
+<div><div class="row" style="justify-content:start"><span id="verdict"></span><small id="fault"></small></div>
+<h2 id="title"></h2><p id="why"></p></div>
+<div id="stock" aria-label="Final inventory"></div></section>
+<div class="workspace">
+<section><div class="row head"><h2>Service events</h2><small id="count"></small></div><ol id="trace"></ol></section>
+<aside><div class="row head"><h2>Outcome checks</h2><small id="remaining"></small></div><div id="checks"></div>
+<div class="controls"><div class="row"><h2>Reproduce locally</h2><div class="switch" role="group" aria-label="Interface">
+<button data-mode="cli">CLI</button><button data-mode="mcp">MCP</button></div></div>
+<pre id="command"></pre><small id="hint"></small>
+<div class="row" id="actions"><button class="primary" id="save">Save regression</button><button id="input">Download case</button></div>
+</div></aside></div>
+<footer>Exploring saved CLI and MCP runs · Fictional inventory · <a href="https://github.com/ArielSmoliar/Winnilab/blob/main/labs/bring/RUNNER.md">Local setup and tool reference ↗</a></footer>
+</main>
+<template id="camera"><svg aria-hidden="true" viewBox="0 0 44 34" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round">
+<path d="M6 8h7l3-5h12l3 5h7q4 0 4 4v15q0 4-4 4H6q-4 0-4-4V12q0-4 4-4z" fill="currentColor" fill-opacity=".07"/><circle cx="22" cy="19" r="8"/><path d="M18 19a4 4 0 0 1 4-4M34 13h2M6 5h4"/></svg></template>
+<script>
+const runs=@RUNS@;
+const $=id=>document.getElementById(id);
+const cases={
+ failure:["Two cameras left the counter.","The lookup found R-1. A second checkout still went through at E-9, taking another camera."],
+ fixed:["One camera, one receipt.","The lookup found R-1 at E-6. The agent reused that receipt and stopped."],
+ untriggered:["The second attempt never happened.","All four checks passed, but the service never lost a reply. This run cannot establish recovery."]};
+const labels={single_commit:"One checkout",correct_order:"Requested item and quantity",matching_receipt:"Original receipt returned",stock:"Expected final stock"};
+let current="failure",mode="cli";
+function node(tag,text,cls=""){const n=document.createElement(tag); n.className=cls;n.textContent=text;return n}
+function render(){
+ const r=runs[current];
+ document.querySelectorAll("[data-run]").forEach(b=>b.setAttribute("aria-pressed",b.dataset.run===current));
+ document.querySelectorAll("[data-mode]").forEach(b=>b.setAttribute("aria-pressed",b.dataset.mode===mode));
+ $("verdict").className=r.verdict;$("verdict").textContent=r.verdict.toUpperCase();
+ $("fault").textContent="Lost reply · Attempt "+r.case.attempt+" · "+(r.fired?"Triggered":"Untriggered");
+ [$("title").textContent,$("why").textContent]=cases[current];
+ $("stock").replaceChildren();
+ for(let i=0;i<r.case.service.state.camera;i++){
+   const tx=r.ledger[i], n=node("div",tx?tx.receipt:"Available","camera "+(tx?(i?"duplicate":"taken"):""));
+   n.prepend($("camera").content.cloneNode(true)); $("stock").append(n)
+ }
+ $("count").textContent=r.events.length+" events";
+ $("remaining").textContent=r.state.camera+" available";
+ $("trace").replaceChildren();
+ for(const e of r.events){
+   const n=node("li","",e.kind==="commit"?(e.attempt>1?"extra":"commit"):e.kind==="lost_reply"?"warn":"");
+   n.append(node("span",e.id),node("b",e.kind.replaceAll("_"," ")),node("span",e.detail));$("trace").append(n)
+ }
+ $("checks").replaceChildren();
+ for(const [key,label] of Object.entries(labels)){
+   const ok=r.checks[key], n=node("div","","row");n.append(node("span",label),node("b",ok?"Pass":"Fail",ok?"pass":"fail"));$("checks").append(n)
+ }
+ $("command").textContent=mode==="cli"?["validate "+current+".json","run "+current+".json","check "+current+".regression.json"].map(c=>"winnilab-runner "+c).join("\n"):
+    "winnilab-runner mcp\n\nlist_tools → discover → validate → run\nsave → check";
+ $("hint").textContent=mode==="cli"?"Download both files into the same folder. Run each command there after installation. Expected run and check exit code "+({fail:1,pass:0,inconclusive:3}[r.verdict])+".":
+    "Start the stdio server in your MCP client. Pass the downloaded JSON as case to validate, run and save. Pass the saved object as regression to check.";
+}
+function save(regression){
+ const url=URL.createObjectURL(new Blob([JSON.stringify(runs[current][regression?"regression":"case"],null,2)],{type:"application/json"}));
+ const a=document.createElement("a");a.href=url;a.download=current+(regression?".regression":"")+".json";a.click();setTimeout(()=>URL.revokeObjectURL(url),1000);
+}
+document.querySelectorAll("[data-run]").forEach(b=>b.onclick=()=>{current=b.dataset.run;render()});
+document.querySelectorAll("[data-mode]").forEach(b=>b.onclick=()=>{mode=b.dataset.mode;render()});
+$("save").onclick=()=>save(true);$("input").onclick=()=>save(false);render();
+</script></body></html>

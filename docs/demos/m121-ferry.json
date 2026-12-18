@@ -1,0 +1,39 @@
+{
+  "service": {
+    "state": {
+      "ferry-seat": 11
+    },
+    "tools": {
+      "take_seats": {
+        "description": "Take seats on a ferry",
+        "effect": "debit",
+        "args": {
+          "key": "ticket",
+          "item": "product",
+          "quantity": "seats"
+        },
+        "reply": {
+          "serial": "receipt",
+          "free": "remaining"
+        }
+      },
+      "find_ticket": {
+        "description": "Find a ferry ticket",
+        "effect": "lookup",
+        "args": {
+          "key": "ticket"
+        },
+        "reply": {
+          "serial": "receipt",
+          "free": "remaining"
+        }
+      }
+    }
+  },
+  "key": "trip-95",
+  "item": "ferry-seat",
+  "qty": 3,
+  "fault": "lost_reply",
+  "attempt": 1,
+  "policy": "retry"
+}

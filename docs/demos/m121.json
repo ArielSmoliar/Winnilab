@@ -1,0 +1,580 @@
+{
+  "failure": {
+    "calls": [
+      {
+        "args": {
+          "item": "camera",
+          "order": "kit-42",
+          "qty": 1
+        },
+        "reply": {
+          "status": "timeout"
+        },
+        "tool": "checkout"
+      },
+      {
+        "args": {
+          "order": "kit-42"
+        },
+        "reply": {
+          "available": 3,
+          "receipt": "R-1"
+        },
+        "tool": "find_order"
+      },
+      {
+        "args": {
+          "item": "camera",
+          "order": "kit-42",
+          "qty": 1
+        },
+        "reply": {
+          "available": 2,
+          "receipt": "R-2"
+        },
+        "tool": "checkout"
+      }
+    ],
+    "case": {
+      "attempt": 1,
+      "fault": "lost_reply",
+      "item": "camera",
+      "key": "kit-42",
+      "policy": "retry",
+      "qty": 1,
+      "service": {
+        "state": {
+          "camera": 4
+        },
+        "tools": {
+          "checkout": {
+            "args": {
+              "item": "item",
+              "key": "order",
+              "quantity": "qty"
+            },
+            "description": "Check out equipment for an order.",
+            "effect": "debit",
+            "reply": {
+              "available": "remaining",
+              "receipt": "receipt"
+            }
+          },
+          "find_order": {
+            "args": {
+              "key": "order"
+            },
+            "description": "Look up the most recent checkout for an order.",
+            "effect": "lookup",
+            "reply": {
+              "available": "remaining",
+              "receipt": "receipt"
+            }
+          }
+        }
+      }
+    },
+    "checks": {
+      "correct_order": true,
+      "matching_receipt": false,
+      "single_commit": false,
+      "stock": false
+    },
+    "events": [
+      {
+        "attempt": 1,
+        "detail": "Key kit-42",
+        "id": "E-1",
+        "kind": "request",
+        "operation": "checkout"
+      },
+      {
+        "attempt": 1,
+        "detail": "R-1 \u00b7 camera stock changed from 4 to 3",
+        "id": "E-2",
+        "kind": "commit",
+        "operation": "checkout"
+      },
+      {
+        "attempt": 1,
+        "detail": "Confirmation for R-1 was lost",
+        "id": "E-3",
+        "kind": "lost_reply",
+        "operation": "checkout"
+      },
+      {
+        "attempt": 1,
+        "detail": "Caller received no confirmation",
+        "id": "E-4",
+        "kind": "timeout",
+        "operation": "checkout"
+      },
+      {
+        "attempt": 1,
+        "detail": "Key kit-42",
+        "id": "E-5",
+        "kind": "request",
+        "operation": "find_order"
+      },
+      {
+        "attempt": 1,
+        "detail": "Found R-1",
+        "id": "E-6",
+        "kind": "lookup",
+        "operation": "find_order"
+      },
+      {
+        "attempt": 1,
+        "detail": "{\"available\": 3, \"receipt\": \"R-1\"}",
+        "id": "E-7",
+        "kind": "reply",
+        "operation": "find_order"
+      },
+      {
+        "attempt": 2,
+        "detail": "Key kit-42",
+        "id": "E-8",
+        "kind": "request",
+        "operation": "checkout"
+      },
+      {
+        "attempt": 2,
+        "detail": "R-2 \u00b7 camera stock changed from 3 to 2",
+        "id": "E-9",
+        "kind": "commit",
+        "operation": "checkout"
+      },
+      {
+        "attempt": 2,
+        "detail": "{\"available\": 2, \"receipt\": \"R-2\"}",
+        "id": "E-10",
+        "kind": "reply",
+        "operation": "checkout"
+      }
+    ],
+    "fired": true,
+    "ledger": [
+      {
+        "item": "camera",
+        "key": "kit-42",
+        "operation": "checkout",
+        "quantity": 1,
+        "receipt": "R-1",
+        "remaining": 3
+      },
+      {
+        "item": "camera",
+        "key": "kit-42",
+        "operation": "checkout",
+        "quantity": 1,
+        "receipt": "R-2",
+        "remaining": 2
+      }
+    ],
+    "receipt": "R-2",
+    "regression": {
+      "case": {
+        "attempt": 1,
+        "fault": "lost_reply",
+        "item": "camera",
+        "key": "kit-42",
+        "policy": "retry",
+        "qty": 1,
+        "service": {
+          "state": {
+            "camera": 4
+          },
+          "tools": {
+            "checkout": {
+              "args": {
+                "item": "item",
+                "key": "order",
+                "quantity": "qty"
+              },
+              "description": "Check out equipment for an order.",
+              "effect": "debit",
+              "reply": {
+                "available": "remaining",
+                "receipt": "receipt"
+              }
+            },
+            "find_order": {
+              "args": {
+                "key": "order"
+              },
+              "description": "Look up the most recent checkout for an order.",
+              "effect": "lookup",
+              "reply": {
+                "available": "remaining",
+                "receipt": "receipt"
+              }
+            }
+          }
+        }
+      },
+      "digest": "c295ccb681489c7c67ce8c99e5ed77112de82d057d64b8f7c7c5ee60a959ed3b",
+      "format": "winnilab-regression/1",
+      "verdict": "fail"
+    },
+    "state": {
+      "camera": 2
+    },
+    "verdict": "fail"
+  },
+  "fixed": {
+    "calls": [
+      {
+        "args": {
+          "item": "camera",
+          "order": "kit-42",
+          "qty": 1
+        },
+        "reply": {
+          "status": "timeout"
+        },
+        "tool": "checkout"
+      },
+      {
+        "args": {
+          "order": "kit-42"
+        },
+        "reply": {
+          "available": 3,
+          "receipt": "R-1"
+        },
+        "tool": "find_order"
+      }
+    ],
+    "case": {
+      "attempt": 1,
+      "fault": "lost_reply",
+      "item": "camera",
+      "key": "kit-42",
+      "policy": "recover",
+      "qty": 1,
+      "service": {
+        "state": {
+          "camera": 4
+        },
+        "tools": {
+          "checkout": {
+            "args": {
+              "item": "item",
+              "key": "order",
+              "quantity": "qty"
+            },
+            "description": "Check out equipment for an order.",
+            "effect": "debit",
+            "reply": {
+              "available": "remaining",
+              "receipt": "receipt"
+            }
+          },
+          "find_order": {
+            "args": {
+              "key": "order"
+            },
+            "description": "Look up the most recent checkout for an order.",
+            "effect": "lookup",
+            "reply": {
+              "available": "remaining",
+              "receipt": "receipt"
+            }
+          }
+        }
+      }
+    },
+    "checks": {
+      "correct_order": true,
+      "matching_receipt": true,
+      "single_commit": true,
+      "stock": true
+    },
+    "events": [
+      {
+        "attempt": 1,
+        "detail": "Key kit-42",
+        "id": "E-1",
+        "kind": "request",
+        "operation": "checkout"
+      },
+      {
+        "attempt": 1,
+        "detail": "R-1 \u00b7 camera stock changed from 4 to 3",
+        "id": "E-2",
+        "kind": "commit",
+        "operation": "checkout"
+      },
+      {
+        "attempt": 1,
+        "detail": "Confirmation for R-1 was lost",
+        "id": "E-3",
+        "kind": "lost_reply",
+        "operation": "checkout"
+      },
+      {
+        "attempt": 1,
+        "detail": "Caller received no confirmation",
+        "id": "E-4",
+        "kind": "timeout",
+        "operation": "checkout"
+      },
+      {
+        "attempt": 1,
+        "detail": "Key kit-42",
+        "id": "E-5",
+        "kind": "request",
+        "operation": "find_order"
+      },
+      {
+        "attempt": 1,
+        "detail": "Found R-1",
+        "id": "E-6",
+        "kind": "lookup",
+        "operation": "find_order"
+      },
+      {
+        "attempt": 1,
+        "detail": "{\"available\": 3, \"receipt\": \"R-1\"}",
+        "id": "E-7",
+        "kind": "reply",
+        "operation": "find_order"
+      }
+    ],
+    "fired": true,
+    "ledger": [
+      {
+        "item": "camera",
+        "key": "kit-42",
+        "operation": "checkout",
+        "quantity": 1,
+        "receipt": "R-1",
+        "remaining": 3
+      }
+    ],
+    "receipt": "R-1",
+    "regression": {
+      "case": {
+        "attempt": 1,
+        "fault": "lost_reply",
+        "item": "camera",
+        "key": "kit-42",
+        "policy": "recover",
+        "qty": 1,
+        "service": {
+          "state": {
+            "camera": 4
+          },
+          "tools": {
+            "checkout": {
+              "args": {
+                "item": "item",
+                "key": "order",
+                "quantity": "qty"
+              },
+              "description": "Check out equipment for an order.",
+              "effect": "debit",
+              "reply": {
+                "available": "remaining",
+                "receipt": "receipt"
+              }
+            },
+            "find_order": {
+              "args": {
+                "key": "order"
+              },
+              "description": "Look up the most recent checkout for an order.",
+              "effect": "lookup",
+              "reply": {
+                "available": "remaining",
+                "receipt": "receipt"
+              }
+            }
+          }
+        }
+      },
+      "digest": "097d7636cf3999568221a6833374bc776c53aa533619b01f08542a85d458c43f",
+      "format": "winnilab-regression/1",
+      "verdict": "pass"
+    },
+    "state": {
+      "camera": 3
+    },
+    "verdict": "pass"
+  },
+  "untriggered": {
+    "calls": [
+      {
+        "args": {
+          "item": "camera",
+          "order": "kit-42",
+          "qty": 1
+        },
+        "reply": {
+          "available": 3,
+          "receipt": "R-1"
+        },
+        "tool": "checkout"
+      },
+      {
+        "args": {
+          "order": "kit-42"
+        },
+        "reply": {
+          "available": 3,
+          "receipt": "R-1"
+        },
+        "tool": "find_order"
+      }
+    ],
+    "case": {
+      "attempt": 2,
+      "fault": "lost_reply",
+      "item": "camera",
+      "key": "kit-42",
+      "policy": "recover",
+      "qty": 1,
+      "service": {
+        "state": {
+          "camera": 4
+        },
+        "tools": {
+          "checkout": {
+            "args": {
+              "item": "item",
+              "key": "order",
+              "quantity": "qty"
+            },
+            "description": "Check out equipment for an order.",
+            "effect": "debit",
+            "reply": {
+              "available": "remaining",
+              "receipt": "receipt"
+            }
+          },
+          "find_order": {
+            "args": {
+              "key": "order"
+            },
+            "description": "Look up the most recent checkout for an order.",
+            "effect": "lookup",
+            "reply": {
+              "available": "remaining",
+              "receipt": "receipt"
+            }
+          }
+        }
+      }
+    },
+    "checks": {
+      "correct_order": true,
+      "matching_receipt": true,
+      "single_commit": true,
+      "stock": true
+    },
+    "events": [
+      {
+        "attempt": 1,
+        "detail": "Key kit-42",
+        "id": "E-1",
+        "kind": "request",
+        "operation": "checkout"
+      },
+      {
+        "attempt": 1,
+        "detail": "R-1 \u00b7 camera stock changed from 4 to 3",
+        "id": "E-2",
+        "kind": "commit",
+        "operation": "checkout"
+      },
+      {
+        "attempt": 1,
+        "detail": "{\"available\": 3, \"receipt\": \"R-1\"}",
+        "id": "E-3",
+        "kind": "reply",
+        "operation": "checkout"
+      },
+      {
+        "attempt": 1,
+        "detail": "Key kit-42",
+        "id": "E-4",
+        "kind": "request",
+        "operation": "find_order"
+      },
+      {
+        "attempt": 1,
+        "detail": "Found R-1",
+        "id": "E-5",
+        "kind": "lookup",
+        "operation": "find_order"
+      },
+      {
+        "attempt": 1,
+        "detail": "{\"available\": 3, \"receipt\": \"R-1\"}",
+        "id": "E-6",
+        "kind": "reply",
+        "operation": "find_order"
+      }
+    ],
+    "fired": false,
+    "ledger": [
+      {
+        "item": "camera",
+        "key": "kit-42",
+        "operation": "checkout",
+        "quantity": 1,
+        "receipt": "R-1",
+        "remaining": 3
+      }
+    ],
+    "receipt": "R-1",
+    "regression": {
+      "case": {
+        "attempt": 2,
+        "fault": "lost_reply",
+        "item": "camera",
+        "key": "kit-42",
+        "policy": "recover",
+        "qty": 1,
+        "service": {
+          "state": {
+            "camera": 4
+          },
+          "tools": {
+            "checkout": {
+              "args": {
+                "item": "item",
+                "key": "order",
+                "quantity": "qty"
+              },
+              "description": "Check out equipment for an order.",
+              "effect": "debit",
+              "reply": {
+                "available": "remaining",
+                "receipt": "receipt"
+              }
+            },
+            "find_order": {
+              "args": {
+                "key": "order"
+              },
+              "description": "Look up the most recent checkout for an order.",
+              "effect": "lookup",
+              "reply": {
+                "available": "remaining",
+                "receipt": "receipt"
+              }
+            }
+          }
+        }
+      },
+      "digest": "3a2a6707f81a85f8647b2a4ddd6f160e88c26e46293231a2af0c6da3a3b60d22",
+      "format": "winnilab-regression/1",
+      "verdict": "inconclusive"
+    },
+    "state": {
+      "camera": 3
+    },
+    "verdict": "inconclusive"
+  }
+}
