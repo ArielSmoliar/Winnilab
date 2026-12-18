@@ -1,6 +1,6 @@
 # Optional Winnilab labs
 
-[Try the twenty-one browser tutorials](https://arielsmoliar.github.io/Winnilab/#tutorials) with fictional data, or run a lab locally to change the inputs. All milestones through 16 are in the default checkout. The [core package](../README.md#run-it-locally) installs without the labs or their SDKs.
+[Try the twenty-four browser tutorials](https://arielsmoliar.github.io/Winnilab/#tutorials) with fictional data, or run a lab locally to change the inputs. All milestones through 20 are in the default checkout. The [core package](../README.md#run-it-locally) installs without the labs or their SDKs.
 
 ## Pick an experiment
 
@@ -25,6 +25,9 @@ Use a fresh virtual environment from the repository root. Python 3.13 works for 
 | Can two passing agents issue a duplicate refund? | [14.1 · Team Lab](../docs/tutorials/19-team.md) | `python -m pip install . ./labs/regression` |
 | Can our team repeat a regression in CI? | [15 · Adoption pilot](../docs/tutorials/20-pilot.md) | Browser and [pilot guide](pilot/README.md) |
 | How can an engineer share a fix with a product manager? | [16 · Workspace](../docs/tutorials/21-workspace.md) | `python -m pip install . ./labs/bring` |
+| Did the traveler approve $62? | [18 · Poppy Lab](../docs/tutorials/22-interop.md) | [Python 3.12 or 3.13](interop/README.md) |
+| Can Checkout still spend $48? | [19 · Delegation Lab](../docs/tutorials/23-governance.md) | [Python 3.12 or 3.13](governance/README.md) |
+| What did a budget freeze cost? | [20 · Enterprise Lab](../docs/tutorials/24-enterprise.md) | [Python 3.12 or 3.13](enterprise/README.md) |
 
 ## Try Evidence Lab
 

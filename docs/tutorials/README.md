@@ -29,8 +29,11 @@ Maya received one hotel confirmation. The hotel held two rooms. Follow the same 
 | [19 · How did two passing agents refund twice?](19-team.md) | Inspect conflicting decisions and replay the handoff across message orderings | Browser or Python 3.12 or 3.13 |
 | [20 · Can your team reuse a regression?](20-pilot.md) | Practice a setup trial and record repeat CI use privately | Browser |
 | [21 · Share a fix with a teammate](21-workspace.md) | Save both versions, reopen them and check a regression | Browser or Python 3.13 |
+| [22 · Did the traveler approve $62?](22-interop.md) | Compare changed terms, withdrawal, approval and retry evidence | Browser or Python 3.12 or 3.13 |
+| [23 · Can Checkout still spend $48?](23-governance.md) | Recheck the full chain of authority at settlement | Browser or Python 3.12 or 3.13 |
+| [24 · What did a budget freeze cost?](24-enterprise.md) | Simulate a month of procurement, finance and inventory | Browser or Python 3.12 or 3.13 |
 
-All examples use fictional data. Tutorials 3–21 include downloadable browser demos.
+All examples use fictional data. Tutorials 3–24 include downloadable browser demos.
 
 ## Adding a tutorial
 

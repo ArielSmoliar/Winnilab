@@ -1,0 +1,39 @@
+name: Protocol, governance and enterprise simulations
+on: [push, pull_request, workflow_dispatch]
+permissions:
+  contents: read
+
+jobs:
+  simulations:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 10
+    strategy:
+      matrix:
+        python: ["3.12", "3.13"]
+    steps:
+      - uses: actions/checkout@de0fac2e4500dabe0009e67214ff5f5447ce83dd
+        with:
+          persist-credentials: false
+      - uses: actions/setup-python@a309ff8b426b58ec0e2a45f0f869d46889d02405
+        with:
+          python-version: ${{ matrix.python }}
+      - name: Install test dependencies
+        run: |
+          python -m pip install -r tools/test-requirements.txt
+          python -m playwright install --with-deps chromium --only-shell
+      - name: Check every saved exchange, authority chain and enterprise month
+        run: |
+          python -m pytest -q labs/interop/tests labs/governance/tests labs/enterprise/tests
+          python labs/interop/check.py matrix
+          python labs/governance/engine.py matrix
+          python labs/enterprise/engine.py matrix
+          python labs/enterprise/engine.py run labs/enterprise/month.json -o "$RUNNER_TEMP/month.json"
+          python labs/enterprise/engine.py verify "$RUNNER_TEMP/month.json"
+          status=0
+          python labs/enterprise/engine.py check "$RUNNER_TEMP/month.json" --policy guarded || status=$?
+          test "$status" -eq 1
+      - name: Verify browser behavior against saved traces
+        run: |
+          python labs/interop/verify_ui.py --browser
+          python labs/governance/verify_ui.py --browser
+          python labs/enterprise/verify_ui.py --browser

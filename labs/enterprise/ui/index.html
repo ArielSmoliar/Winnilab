@@ -1,0 +1,78 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; style-src 'unsafe-inline'; script-src 'unsafe-inline'; img-src data:; base-uri 'none'; form-action 'none'">
+<title>Enterprise Lab · Winnilab</title>
+<link rel="icon" href="@ICON@">
+<style>@STYLE@</style>
+</head>
+<body>
+<header>
+  <div class="brand"><img class="logo" src="@ICON@" width="38" height="38" alt="">Winnilab <span>/</span> <b>Enterprise Lab</b></div>
+  <a href="https://arielsmoliar.github.io/Winnilab/enterprise.html" target="_blank" rel="noreferrer">Tutorial 24 ↗</a>
+  <button id="download"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3v12m-5-5 5 5 5-5M4 16v5h16v-5"/></svg>Download config</button>
+</header>
+<div class="shell">
+<aside>
+  <section>
+    <label for="scenario">Simulation</label>
+    <select id="scenario"></select>
+    <dl id="settings"></dl>
+    <button class="link" id="orders">Inspect workload →</button>
+  </section>
+  <section>
+    <h2>Findings <span id="count"></span></h2>
+    <div id="findings"></div>
+  </section>
+  <div class="note">Saved simulations · Offline<br>Fictional orders and suppliers
+    <button id="guide" class="link">Run locally →</button>
+  </div>
+</aside>
+<main>
+  <div aria-live="polite">
+    <div id="context"></div>
+    <h1 id="headline"></h1>
+    <p id="summary"></p>
+  </div>
+  <section class="panel month" aria-labelledby="month">
+    <div class="bar">
+      <h2 id="month">Activity by day</h2>
+      <div class="switch" role="group" aria-label="Approval policy">
+        <button id="cached">Cached approval</button>
+        <button id="guarded">Recheck &amp; wait</button>
+      </div>
+    </div>
+    <div id="calendar"></div>
+    <div class="legend">
+      <span><i class="activity"></i>Events</span>
+      <span><i class="from"></i>Handoff</span>
+      <span><i class="to"></i>Violation</span>
+      <span id="freeze"><i class="freeze"></i>Budget frozen</span>
+      <span>Choose a day to inspect</span>
+    </div>
+  </section>
+  <div class="panels">
+    <section class="panel">
+      <div class="bar"><h2>Policy comparison</h2><button class="link" id="ledger">Compare ledgers →</button></div>
+      <table>
+        <thead><tr><th>Outcome</th><th>Cached</th><th>Recheck</th></tr></thead>
+        <tbody id="results"></tbody>
+      </table>
+      <p class="hint">Completion is the longest wait from request to first delivery. It stays pending if an order has no delivery.</p>
+    </section>
+    <section class="panel">
+      <div class="bar"><h2 id="title"></h2><button class="link" id="details">View trace →</button></div>
+      <div id="inspector"></div>
+    </section>
+  </div>
+</main>
+</div>
+<dialog id="dialog" aria-labelledby="subject">
+  <div class="bar"><h2 id="subject"></h2><button id="close">Close</button></div>
+  <div id="content"></div>
+</dialog>
+<script id="records" type="application/json">@DATA@</script>
+<script>@JS@</script>
+</body></html>

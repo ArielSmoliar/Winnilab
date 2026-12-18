@@ -26,7 +26,17 @@
 
 Winnilab is an open-source simulator and visual debugger for AI agents. Run weeks of activity on a virtual clock, trace a failure back to an earlier decision, then test a change against the same events.
 
-[Milestones 1–16](docs/demos/README.md#demo-at-every-milestone) ship in one checkout. `pip install .` installs the core debugger. Choose an [optional lab](labs/README.md) to run your own experiments.
+[Milestones 1–20](docs/demos/README.md#demo-at-every-milestone) ship in one checkout. `pip install .` installs the core debugger. Choose an [optional lab](labs/README.md) to run your own experiments.
+
+## What happens when a budget freezes mid-order?
+
+Finance freezes spending on day 8. Procurement has already sent a $1,200 order. A later supplier reply triggers a duplicate. Replaying the same month with fresh approvals and stable order keys prevents both problems, but the monitors arrive late.
+
+[Open Enterprise Lab](https://arielsmoliar.github.io/Winnilab/demos/m20.html) · [Tutorial 24](https://arielsmoliar.github.io/Winnilab/enterprise.html) · [Model and checks](labs/enterprise/README.md)
+
+[![Enterprise Lab shows how a month of approvals and supplier delays affects deliveries](docs/images/m20-enterprise.png)](https://arielsmoliar.github.io/Winnilab/demos/m20.html)
+
+Explore two related questions in [Delegation Lab](https://arielsmoliar.github.io/Winnilab/demos/m19.html) and [Poppy Lab](https://arielsmoliar.github.io/Winnilab/demos/m18.html). Can a delegate spend after the original permission is revoked? Did the customer approve the new price? Poppy coverage uses a scripted peer. Independent interoperability is still open.
 
 ## Run, inspect and share a fix
 
@@ -38,7 +48,7 @@ Run a policy against a simulated inventory, rewind to the lookup and compare the
 
 ## Invitation for teams with an existing agent
 
-We’re looking for three independent teams to test an existing reservation agent with fictional data. Tell us where setup stalls. If you add the regression to CI, try it again after a code change. Participation is voluntary. Keep your code, logs and worksheet private.
+[We’re looking for three independent teams](https://github.com/ArielSmoliar/Winnilab/issues/12) to test an existing reservation agent with fictional data. Tell us where setup stalls. If you add the regression to CI, try it again after a code change. Participation is voluntary. Keep your code, logs and worksheet private.
 
 [Volunteer on GitHub](https://github.com/ArielSmoliar/Winnilab/issues/new?template=adoption.yml) · [Try the pilot worksheet](https://arielsmoliar.github.io/Winnilab/pilot.html) · [Pilot guide](labs/pilot/README.md)
 
@@ -208,7 +218,7 @@ A passing test can reproduce an unsafe outcome. Choose **Findings only** to insp
 
 ## Help test Winnilab
 
-Try [one of twenty-one browser tutorials](https://arielsmoliar.github.io/Winnilab/#tutorials) and [tell us where you got stuck](https://github.com/ArielSmoliar/Winnilab/issues/new?template=field-test.yml). Product teams can propose a failure using fictional data. Developers can contribute a regression test, a service or a fix. See the [contribution guide](CONTRIBUTING.md) for setup and test commands.
+Try [one of twenty-four browser tutorials](https://arielsmoliar.github.io/Winnilab/#tutorials) and [tell us where you got stuck](https://github.com/ArielSmoliar/Winnilab/issues/new?template=field-test.yml). Product teams can propose a failure using fictional data. Developers can contribute a regression test, a service or a fix. See the [contribution guide](CONTRIBUTING.md) for setup and test commands.
 
 ## Project status
 

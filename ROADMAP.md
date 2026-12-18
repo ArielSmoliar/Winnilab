@@ -4,9 +4,9 @@
 
 ## Next up
 
-**Milestone 15 · Validate adoption with independent teams.** Invite three teams with existing agents. Measure setup effort and check whether at least two teams add a regression to CI and rerun it on a later change.
+**[Milestone 15 · Open pilot](https://github.com/ArielSmoliar/Winnilab/issues/12).** Recruit three teams with existing agents. Measure setup effort and check whether at least two teams add a regression to CI and rerun it on a later change.
 
-The M15 pilot is recruiting and M16 is implemented for inventory workflows. The [independent M11 setup trial](#milestone-11), independent Living Worlds reproduction and a trial on an external sanitized incident remain open. M17’s personal world work shipped in M12.2. M18–20 follow. Pilot counts and timings are targets.
+The M15 pilot is recruiting and M16 is implemented for inventory workflows. The [independent M11 setup trial](#milestone-11), independent Living Worlds reproduction and a trial on an external sanitized incident remain open. M17’s personal world work shipped in M12.2. M18 has a local adapter and awaits an independent peer. M19 and M20 have working simulations. Pilot counts and timings are targets.
 
 ### P0 · Test real agent code and reproduce failures
 
@@ -46,6 +46,24 @@ Connect a trusted decision function locally, configure a service and fault, insp
 ## Milestone 17
 
 **Delivered in [M12.2](#milestone-122).** The [Living Worlds results](docs/demos/m122-results.md) were recomputed, including the population of 100 months, the 90-day run and scripted SDK comparisons. Twelve browser examples matched their saved baselines, forks and fresh comparisons. After independent pilots, revisit user realism, the cost of interruptions and any unsupported agent connections. Human validation remains open.
+
+## Milestone 18
+
+**Local exchange harness available · Independent interoperability open.** [Open Poppy Lab](https://arielsmoliar.github.io/Winnilab/demos/m18.html) · [Tutorial 22](https://arielsmoliar.github.io/Winnilab/interop.html) · [Model and checks](labs/interop/README.md)
+
+The pinned Poppy 1.0 Operations v3 profile covers eight exchanges. Five pass, two intentionally fail and one stops on a version mismatch. The local peer uses projected requests and simulated scopes. An independent implementation must still run through the adapter and provide sanitized evidence. No protocol certification or live authentication is claimed.
+
+## Milestone 19
+
+**Delegation checks implemented.** [Open Delegation Lab](https://arielsmoliar.github.io/Winnilab/demos/m19.html) · [Tutorial 23](https://arielsmoliar.github.io/Winnilab/governance.html) · [Model and checks](labs/governance/README.md)
+
+Rechecking the chain at payment blocks revoked and expired grants, preserves the authorized $48 purchase and rejects both an excessive amount and a purchase outside scope. Five fictional purchases exercise ten traces.
+
+## Milestone 20
+
+**Enterprise simulation implemented.** [Open Enterprise Lab](https://arielsmoliar.github.io/Winnilab/demos/m20.html) · [Tutorial 24](https://arielsmoliar.github.io/Winnilab/enterprise.html) · [Model and checks](labs/enterprise/README.md)
+
+The default 30-day run shows $1,200 in unauthorized spend and one duplicate order. The alternative policy prevents both and misses a delivery. The longest order turnaround rises from five to ten days. Both runs fail at least one business requirement. Reopening two days earlier restores on-time delivery under the alternative policy. A normal month passes under both policies. Users can edit spending limits, freeze dates, deadlines and supplier delays.
 
 ## Milestone 14.1
 
@@ -135,6 +153,12 @@ The [M9 and M10 SDK examples](labs/bring/README.md) script the tool sequence and
 **Evidence to publish.** Provide a beginner tutorial, an interactive demo, the test-only diff and reproducible CI results for each supported path. Record independent attempts from M11 onward. A successful starter run leaves the M15 adoption question open.
 
 ## Available today
+
+**Milestone 20 · Enterprise Lab** · [Open Enterprise Lab](https://arielsmoliar.github.io/Winnilab/demos/m20.html) · [Tutorial 24](https://arielsmoliar.github.io/Winnilab/enterprise.html) · [Model and checks](labs/enterprise/README.md)
+
+**Milestone 19 · Delegation Lab** · [Open Delegation Lab](https://arielsmoliar.github.io/Winnilab/demos/m19.html) · [Tutorial 23](https://arielsmoliar.github.io/Winnilab/governance.html) · [Model and checks](labs/governance/README.md)
+
+**Milestone 18 · Poppy Lab** · [Open Poppy Lab](https://arielsmoliar.github.io/Winnilab/demos/m18.html) · [Tutorial 22](https://arielsmoliar.github.io/Winnilab/interop.html) · [Model and checks](labs/interop/README.md)
 
 **Milestone 16 · Workspace** · [Open workspace](https://arielsmoliar.github.io/Winnilab/demos/m16.html) · [Tutorial 21](https://arielsmoliar.github.io/Winnilab/workspace.html)
 
@@ -229,7 +253,7 @@ GitHub tracks current work. The criteria below define completion. Before closing
 
 ## Optional labs
 
-Milestones 4–16 are [optional experiments](labs/README.md) in the same checkout as the debugger. Each lab has its own installation instructions. The core v0.1 candidate still needs independent human pilots and release approval.
+Milestones 4–20 are [optional experiments](labs/README.md) in the same checkout as the debugger. Each lab has its own installation instructions. The core v0.1 candidate still needs independent human pilots and release approval.
 
 | Phase | Candidate deliverables | Evidence for the next investment |
 |---|---|---|

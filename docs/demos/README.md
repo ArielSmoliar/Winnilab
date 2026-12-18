@@ -1,5 +1,17 @@
 # Winnilab product demos
 
+## Milestone 20 · Enterprise Lab
+
+[Open Enterprise Lab](https://arielsmoliar.github.io/Winnilab/demos/m20.html) · [Tutorial 24](https://arielsmoliar.github.io/Winnilab/enterprise.html) · [Model and checks](../../labs/enterprise/README.md)
+
+## Milestone 19 · Delegation Lab
+
+[Open Delegation Lab](https://arielsmoliar.github.io/Winnilab/demos/m19.html) · [Tutorial 23](https://arielsmoliar.github.io/Winnilab/governance.html) · [Model and checks](../../labs/governance/README.md)
+
+## Milestone 18 · Poppy Lab
+
+[Open Poppy Lab](https://arielsmoliar.github.io/Winnilab/demos/m18.html) · [Tutorial 22](https://arielsmoliar.github.io/Winnilab/interop.html) · [Model and checks](../../labs/interop/README.md)
+
 ## Milestone 16 · Visual workspace
 
 [Open workspace](https://arielsmoliar.github.io/Winnilab/demos/m16.html) · [Tutorial 21](https://arielsmoliar.github.io/Winnilab/workspace.html) · [Offline demo](m16.html) · [Example regression](m16.json) · [Results](m16-results.md)
@@ -196,6 +208,9 @@ Before closing a milestone, present a live or downloadable demo to the project o
 | 15 · Pilot | Rehearse setup and separate practice from consented review | [Offline worksheet](m15.html) and [guide](../tutorials/20-pilot.md) |
 | 16 · Visual workspace | Compare versions and hand a regression to a teammate | [Offline demo](m16.html), [results](m16-results.md) and [guide](../tutorials/21-workspace.md) |
 | 17 · Personal worlds | Delivered with M12.2 | [Living Worlds](m122.html) and [results](m122-results.md) |
+| 18 · Poppy Lab | Compare changed terms, withdrawal, approval and retry evidence | [Offline demo](m18.html), [evidence](m18.json) and [guide](../tutorials/22-interop.md) |
+| 19 · Delegation Lab | Recheck the full chain of authority at settlement | [Offline demo](m19.html), [evidence](m19.json) and [guide](../tutorials/23-governance.md) |
+| 20 · Enterprise Lab | Simulate a month of procurement, finance and inventory | [Offline demo](m20.html), [evidence](m20.json) and [guide](../tutorials/24-enterprise.md) |
 
 To regenerate the first demo after reviewing a change, run these commands from the repository root.
 

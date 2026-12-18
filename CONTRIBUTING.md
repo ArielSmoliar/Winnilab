@@ -16,7 +16,7 @@ Replace customer details, tokens, production traces and private URLs with synthe
 
 ## Choose a starting point
 
-Start from `main` and target `main` in your pull request. All milestones through 16 are in the same checkout. The [lab setup guide](labs/README.md) lists the optional installations and checks.
+Start from `main` and target `main` in your pull request. All milestones through 20 are in the same checkout. The [lab setup guide](labs/README.md) lists the optional installations and checks.
 
 | Area | Guide | Check |
 | --- | --- | --- |

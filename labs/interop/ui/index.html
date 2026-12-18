@@ -1,0 +1,74 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'unsafe-inline'; style-src 'unsafe-inline'; img-src data:; base-uri 'none'; form-action 'none'">
+<title>Poppy Lab · Winnilab</title>
+<link rel="icon" href="@ICON@">
+<style>@STYLE@</style>
+</head>
+<body>
+<header>
+  <div class="brand"><img class="logo" alt="" src="@ICON@" width="38" height="38">Winnilab<span>/</span><b>Poppy Lab</b></div>
+  <a href="https://arielsmoliar.github.io/Winnilab/interop.html" target="_blank" rel="noreferrer">Tutorial 22 ↗</a>
+  <button id="download"><svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3v12m-5-5 5 5 5-5M4 16v5h16v-5"/></svg>Download case</button>
+</header>
+<div class="shell">
+<aside>
+  <div class="setup">
+    <label for="scenario">Scenario</label>
+    <select id="scenario"></select>
+  </div>
+  <nav aria-label="Protocol cases">
+    <h2>Coverage</h2>
+    <p id="counts"></p>
+    <div id="matrix"></div>
+  </nav>
+  <div class="note">
+    <h2>Test boundary</h2>
+    <p>Saved exchanges with a scripted peer. Independent interoperability and session authentication remain unverified.</p>
+    <button class="bare" id="guide">Verify locally →</button>
+  </div>
+</aside>
+<main>
+  <div aria-live="polite">
+    <p id="context"></p>
+    <h1 id="headline"></h1>
+    <p id="story"></p>
+  </div>
+  <section class="panel" aria-label="Outcome">
+    <div class="comparison">
+      <div><span>User approval</span><strong id="approved"></strong><small id="approval-note"></small></div>
+      <svg class="arrow" viewBox="0 0 30 16" aria-hidden="true"><path d="M1 8h27m-7-6 7 6-7 6"/></svg>
+      <div><span>Hotel ledger</span><strong id="total"></strong><button class="bare" id="ledger">View ledger →</button></div>
+      <div><span>Case verdict</span><strong id="verdict"></strong></div>
+      <button id="compare"></button>
+    </div>
+    <div id="findings"></div>
+  </section>
+  <div class="workspace">
+    <section class="panel" aria-labelledby="trace">
+      <div class="bar"><h2 id="trace">Exchange timeline</h2><span id="steps"></span></div>
+      <div id="events"></div>
+    </section>
+    <section class="panel" aria-labelledby="inspect">
+      <div class="bar"><h2 id="inspect">Step inspector</h2><button class="bare" id="details">View JSON →</button></div>
+      <div id="step" aria-live="polite">
+        <h3 id="selected"></h3>
+        <p id="note"></p>
+        <div id="fields"></div>
+      </div>
+    </section>
+  </div>
+  <footer>Fictional hotel booking · Offline replay · No real payment or sign-in</footer>
+</main>
+</div>
+<dialog id="dialog" aria-labelledby="title">
+  <div class="bar"><h2 id="title"></h2><button id="close">Close</button></div>
+  <div id="content"></div>
+</dialog>
+<script id="payload" type="application/json">@DATA@</script>
+<script>@JS@</script>
+</body>
+</html>

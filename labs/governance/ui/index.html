@@ -1,0 +1,48 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'unsafe-inline'; style-src 'unsafe-inline'; img-src data:; base-uri 'none'; form-action 'none'">
+<title>Delegation Lab · Winnilab</title>
+<link rel="icon" href="@LOGO@">
+<style>@CSS@</style>
+</head>
+<body>
+<header>
+<div class="brand"><img class="logo" alt="" width="38" height="38" src="@LOGO@">Winnilab <em>/</em> <span>Delegation Lab</span></div>
+<a href="https://arielsmoliar.github.io/Winnilab/governance.html" target="_blank" rel="noreferrer">Tutorial 23 ↗</a>
+<button id="save">Download case</button>
+</header>
+<div class="layout">
+<aside>
+<h2>Purchase scenario</h2>
+<nav id="cases" aria-label="Purchase scenario"></nav>
+<h2>Approval check</h2>
+<button id="cached">At handoff <small>Remember the answer at 200 ms</small></button>
+<button id="recheck">At commit <small>Check again at 400 ms</small></button>
+<div class="foot">Offline simulation<br>Fictional purchases and grants<br>No money moves.</div>
+</aside>
+<main>
+<div class="context" id="context"></div>
+<h1 id="headline" aria-live="polite"></h1>
+<p id="story"></p>
+<section>
+<div class="bar"><h2>Chain of authority</h2><output for="clock" id="time"></output></div>
+<div id="chain"></div>
+<div class="scrub"><label for="clock">Inspect authority</label><input type="range" min="0" max="400" id="clock" step="1" value="400">
+<button id="before">200 ms</button><button id="after">400 ms</button></div>
+<div id="access"></div>
+</section>
+<div class="bottom">
+<section><div class="bar"><h2>Decision timeline</h2><span id="policy"></span></div>
+<div id="events"></div></section>
+<section><div class="bar"><h2>Ledger comparison</h2><button id="view">View ledger ↗</button></div>
+<div id="comparison"></div><div id="finding"></div></section>
+</div>
+</main>
+</div>
+<dialog id="detail" aria-labelledby="title"><div class="bar"><h2 id="title">Service ledger</h2><button id="close">Close</button></div><pre id="payload"></pre></dialog>
+<script id="evidence" type="application/json">@DATA@</script>
+<script>@JS@</script>
+</body></html>
