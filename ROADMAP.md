@@ -4,9 +4,9 @@
 
 ## Next up
 
-**Milestone 14 · Fork a user-defined scenario.** Restore agent and service state at a supported checkpoint, change one policy and compare the branch with a fresh run.
+**Milestone 14.1 · Detect failures across cooperating agents.** Find the handoff that lets two agents refund one request twice. Test a fix across message orderings.
 
-Engineering through M13 is complete. The [independent M11 setup trial](#milestone-11), independent Living Worlds reproduction and a trial on an external sanitized incident remain open. M14–20 follow, with M17’s personal world work delivered in M12.2. Pilot counts and timings are targets.
+Engineering through M14 is complete. The [independent M11 setup trial](#milestone-11), independent Living Worlds reproduction and a trial on an external sanitized incident remain open. M14.1–20 follow, with M17’s personal world work delivered in M12.2. Pilot counts and timings are targets.
 
 ### P0 · Test real agent code and reproduce failures
 
@@ -17,7 +17,7 @@ Engineering through M13 is complete. The [independent M11 setup trial](#mileston
 | **[12.1 · Let agents run tests through the CLI and MCP](#milestone-121)** | Give coding agents the same test controls through the command line and Model Context Protocol (MCP). Discover supported tools, validate a scenario, run it locally and retrieve a structured verdict with event IDs. | Have a coding agent reproduce a lost confirmation, test a proposed fix and save a regression. A human rerunning the same case from the CLI must get the same verdict and ledger. Both interfaces must report an untriggered fault as inconclusive. |
 | **[12.2 · Living Worlds 2.0](#milestone-122)** | Bring the adaptive personal world work forward from M17. Test connected agents in evolving digital lives. | Trace a $420 charge on day 24 back to day 8, compare policies and save a reproducible regression. Run the population and SDK checks below. |
 | **[13 · Reconstruct an incident from traces](#milestone-13)** | Import an authorized, sanitized OpenTelemetry trace and service record locally. Link attempts to committed effects and flag missing or contradictory evidence. | Reconstruct a duplicate from a redacted example. Remove the service record and require an inconclusive result. Check that exports omit sensitive fields. |
-| **14 · Fork a user-defined scenario** | Restore agent and service state at a supported checkpoint, change one policy and compare branches outside the built-in booking example. | An unchanged fork reproduces the parent. A changed fork matches a fresh corrected run. Show unmatched operations and stop on changed recorded model inputs with a field-level explanation. |
+| **[14 · Fork a user-defined scenario](#milestone-14)** | Restore agent and service state at a supported checkpoint, change one policy and compare branches outside the built-in booking example. | An unchanged fork reproduces the parent. A changed fork matches a fresh corrected run. Show unmatched operations and stop on changed recorded model inputs with a field-level explanation. |
 | **14.1 · Detect failures across cooperating agents** | Trace handoffs, retries and shared state across agents. Check team outcomes even when every agent passes its individual tests. | Give two agents the same refund request. Find a message ordering that causes a duplicate even though each agent refunds only once. Show the first conflicting decisions, fork from the handoff and verify that the fix produces exactly one refund across every tested ordering. |
 | **15 · Validate adoption with independent teams** | Start recruiting at M11. Publish aggregate setup times, code changes, failed attempts, assistance and repeat use with permission. | Invite three independent teams with existing agents. At least two must add a regression to their own CI and rerun it on a later change. Report every attempt, including missed targets. |
 
@@ -30,6 +30,14 @@ Engineering through M13 is complete. The [independent M11 setup trial](#mileston
 | **18 · Poppy interoperability** | Extend [today’s application decisions](labs/bring/PERSONAL.md) to protocol exchanges against an independent implementation. Pin the protocol version and publish a coverage matrix. | Test discovery, authorization, changed terms, withdrawal and retry after a lost reply. Retain sanitized request, response and ledger evidence. Identify unsupported flows and leave certification claims out of the results. |
 | **19 · Test delegation and governance** | Track who granted each permission, what it covers and when it expires. Check delegated actions against the authority still in effect when the service commits. | Delegate a purchase through two agents. Test an allowed purchase, an amount above the limit, expired approval and revocation during a handoff. Show the authorization chain and verify that only the allowed purchase reaches the ledger. |
 | **20 · Simulate enterprise workflows with digital twins** | Build a synthetic organization with procurement, finance and inventory agents, shared records and independent schedules. Let teams configure budgets, approval rules and workload. | Replay the same simulated month under two approval policies. Freeze a budget while an order is pending and delay a supplier reply. Compare unauthorized spend, duplicate orders, missed deliveries and completion time. Trace each violation to the responsible handoff. |
+
+## Milestone 14
+
+**Fork Lab · Engineering complete.** [Open Fork Lab](https://arielsmoliar.github.io/Winnilab/demos/m14.html) · [Tutorial 18](https://arielsmoliar.github.io/Winnilab/forks.html) · [Results](docs/demos/m14-results.md)
+
+Restore a checkpoint after a debit or lookup in a [user-defined inventory](labs/bring/FORKING.md). Change one order’s policy, inspect unmatched operations and replay the result from initial stock. All 36 demo branches matched fresh runs. All 12 unchanged branches reproduced the parent. Four stopped because the recorded summary required different receipts.
+
+The optional lab restores explicit policy memory and simulated service state. The browser compares saved runs. Use Python to supply new cases or deterministic policies. Arbitrary process and live SDK session restoration remain outside this scope.
 
 ## Milestone 13
 
@@ -58,7 +66,7 @@ The CLI and MCP stdio returned matching evidence for a duplicate checkout, succe
 | Connectors | Run working Google ADK and OpenAI Agents SDK examples locally. Provide a custom policy interface with limited observations and an HTTP/MCP path. |
 | Diagnosis | Compare three policies with matched external inputs. Verify deterministic replay and a supported checkpoint fork. Export a regression that CI can check. |
 | Population | Exercise 100 synthetic 30-day worlds and a 90-day run offline. Report authorization, spending, interruptions, conflicts and missed tasks. |
-| Tutorial and demo | Let a beginner inspect the incident and compare fixes. Label synthetic and scripted behavior. Keep arbitrary application forks in M14 and Poppy interoperability in M18. |
+| Tutorial and demo | Let a beginner inspect the incident and compare fixes. Label synthetic and scripted behavior. Keep user-defined inventory forks in M14 and Poppy interoperability in M18. |
 
 **Scoring gate.** The published assessment remains 14/18. The controlled AI pilot suggests 17/18. A 3/3 for simulated worlds requires the checks above and independent reproduction. A score of 18/18 also requires the independent M11 trials with existing applications. Report misses and setup changes alongside successes.
 
@@ -103,6 +111,8 @@ The [M9 and M10 SDK examples](labs/bring/README.md) script the tool sequence and
 **Evidence to publish.** Provide a beginner tutorial, an interactive demo, the test-only diff and reproducible CI results for each supported path. Record independent attempts from M11 onward. A successful starter run leaves the M15 adoption question open.
 
 ## Available today
+
+**Milestone 14 · Fork Lab** · [Open Fork Lab](https://arielsmoliar.github.io/Winnilab/demos/m14.html) · [Tutorial 18](https://arielsmoliar.github.io/Winnilab/forks.html) · [Results](docs/demos/m14-results.md)
 
 **Milestone 13 · Incident Lab** · [Open Incident Lab](https://arielsmoliar.github.io/Winnilab/demos/m13.html) · [Tutorial 17](https://arielsmoliar.github.io/Winnilab/incident.html) · [Results](docs/demos/m13-results.md)
 
@@ -189,7 +199,7 @@ GitHub tracks current work. The criteria below define completion. Before closing
 
 ## Optional labs
 
-Milestones 4–13 are [optional experiments](labs/README.md) in the same checkout as the debugger. Each lab has its own installation instructions. The core v0.1 candidate still needs independent human pilots and release approval.
+Milestones 4–14 are [optional experiments](labs/README.md) in the same checkout as the debugger. Each lab has its own installation instructions. The core v0.1 candidate still needs independent human pilots and release approval.
 
 | Phase | Candidate deliverables | Evidence for the next investment |
 |---|---|---|

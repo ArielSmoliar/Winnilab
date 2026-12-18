@@ -1,6 +1,6 @@
 # Optional Winnilab labs
 
-[Try the seventeen browser tutorials](https://arielsmoliar.github.io/Winnilab/#tutorials) with fictional data, or run a lab locally to change the inputs. All milestones through 13 are in the default checkout. The [core package](../README.md#run-it-locally) installs without the labs or their SDKs.
+[Try the eighteen browser tutorials](https://arielsmoliar.github.io/Winnilab/#tutorials) with fictional data, or run a lab locally to change the inputs. All milestones through 14 are in the default checkout. The [core package](../README.md#run-it-locally) installs without the labs or their SDKs.
 
 ## Pick an experiment
 
@@ -21,6 +21,7 @@ Use a fresh virtual environment from the repository root. Python 3.13 works for 
 | Can my coding agent save a regression? | [12.1 · Test Runner](../docs/tutorials/15-runner.md) | `python -m pip install . './labs/bring[mcp]'` |
 | Why did a stale permission cause a purchase weeks later? | [12.2 · Living Worlds](../docs/tutorials/16-living.md) | `python -m pip install . ./labs/bring` |
 | Did a timed-out request still post a refund? | [13 · Incident Lab](../docs/tutorials/17-incident.md) | `python -m pip install . ./labs/regression ./labs/evidence` |
+| Can I repair one order without repeating its checkout? | [14 · Fork Lab](../docs/tutorials/18-forks.md) | `python -m pip install . ./labs/bring` |
 
 ## Try Evidence Lab
 

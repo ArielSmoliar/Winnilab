@@ -54,3 +54,25 @@ jobs:
           python labs/bring/verify_living.py
           python labs/bring/verify_world_ui.py
           winnilab-living check docs/demos/m122-regression.json
+      - name: Restore saved scenarios and verify each branch against a fresh run
+        run: |
+          python labs/bring/verify_forks.py
+          python labs/bring/verify_fork_ui.py
+          python labs/bring/fork_example.py
+          python labs/bring/fork_example.py --sdk adk
+          python labs/bring/fork_example.py --sdk openai
+          parent="$RUNNER_TEMP/parent.json"
+          child="$RUNNER_TEMP/child.json"
+          winnilab-fork run labs/bring/fork_cases/camera.json -o "$parent"
+          winnilab-fork fork "$parent" --at kit-42:checked --policy retry -o "$RUNNER_TEMP/control.json"
+          cmp "$parent" "$RUNNER_TEMP/control.json"
+          winnilab-fork fork "$parent" --at kit-42:checked --policy recover -o "$child"
+          winnilab-fork compare "$parent" "$child"
+          winnilab-fork check "$child"
+          winnilab-fork run labs/bring/fork_cases/recorded.json -o "$RUNNER_TEMP/recorded.json"
+          status=0
+          winnilab-fork fork "$RUNNER_TEMP/recorded.json" --at kit-42:checked --policy recover -o "$RUNNER_TEMP/stopped.json" || status=$?
+          test "$status" -eq 4
+          winnilab-fork verify "$RUNNER_TEMP/stopped.json"
+          winnilab-fork init --from-runner "$RUNNER_TEMP/case.json" -o "$RUNNER_TEMP/local.json"
+          python labs/bring/fork_demo/build.py --case "$RUNNER_TEMP/local.json" -o "$RUNNER_TEMP/local.html"

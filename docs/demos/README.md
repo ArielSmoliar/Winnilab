@@ -1,5 +1,11 @@
 # Winnilab product demos
 
+## Milestone 14 · Fork Lab
+
+[Open Fork Lab](https://arielsmoliar.github.io/Winnilab/demos/m14.html) · [Tutorial 18](https://arielsmoliar.github.io/Winnilab/forks.html) · [Download HTML](m14.html) · [Cases and comparisons](m14.json) · [Results](m14-results.md)
+
+Compare Retry and Recover after the first lookup. Filter by Unmatched to find the extra checkout. Switch to Recorded summary to inspect an input mismatch.
+
 ## Milestone 13 · Incident Lab
 
 [Open Incident Lab](https://arielsmoliar.github.io/Winnilab/demos/m13.html) · [Tutorial 17](https://arielsmoliar.github.io/Winnilab/incident.html) · [Download HTML](m13.html) · [Example report](m13-incident.json) · [Results](m13-results.md)
@@ -171,6 +177,7 @@ Before closing a milestone, present a live or downloadable demo to the project o
 | 12.1 · Test Runner | Validate, run and recheck the same case via CLI and MCP | [Offline demo](m121.html), [evidence](m121.json), [results](m121-results.md) and [guide](../tutorials/15-runner.md) |
 | 12.2 · Living Worlds | Trace an unauthorized charge and compare fixes | [Offline demo](m122.html), [population](m122.json), [results](m122-results.md) and [guide](../tutorials/16-living.md) |
 | 13 · Incident Lab | Link client spans to credits and check a simulated repair | [Offline demo](m13.html), [evidence](m13.json), [results](m13-results.md) and [guide](../tutorials/17-incident.md) |
+| 14 · Fork Lab | Change one order’s policy and compare the restored branch with a fresh run | [Offline demo](m14.html), [evidence](m14.json), [results](m14-results.md) and [guide](../tutorials/18-forks.md) |
 
 To regenerate the first demo after reviewing a change, run these commands from the repository root.
 

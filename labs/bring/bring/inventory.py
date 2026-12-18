@@ -107,6 +107,22 @@ class Inventory:
             return deepcopy(dict(state=self._state, ledger=self._ledger, events=self._events,
                                  fired=self._fired))
 
+    def _checkpoint(self):
+        """Include dispatch counters without changing the public M12 snapshot."""
+        with self._lock:
+            return deepcopy(dict(state=self._state, ledger=self._ledger, events=self._events,
+                                 attempts=self._attempts, fired=self._fired))
+
+    def _restore(self, checkpoint):
+        """Restore an internal checkpoint after full replay validation in bring.forking."""
+        data = deepcopy(checkpoint)
+        with self._lock:
+            self._state = data["state"]
+            self._ledger = data["ledger"]
+            self._events = data["events"]
+            self._attempts = data["attempts"]
+            self._fired = data["fired"]
+
     def invoke(self, name, args):
         if not _name(name) or name not in self._tools:
             raise ValueError("Use a configured tool name")

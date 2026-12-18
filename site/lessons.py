@@ -136,4 +136,12 @@ LESSONS = [
       "Return to Two credits and select Test a fix. Change the simulated deadline from 400 to 401 ms. Export the report or open the full guide to reconstruct it locally."],
      "Why does a single millisecond change the result?",
      "With a 400 ms deadline, the retry posts at 410 ms. Its 150 ms key expires at 560 ms, just as the original arrives. Waiting one millisecond longer keeps the key active for this arrival. A later original could still defeat this setting."),
+    ("forks", "Which retry took the extra camera?", "6 min", "Open Fork Lab",
+     "m14.html", "18-forks",
+     "Two customers ordered a camera each. The assistant has two receipts, but three cameras left the shelf. Restore the first lookup and try a different decision.",
+     ["Keep Camera rental and the first order’s After lookup checkpoint. Choose Retry, then Inspect saved state. Which receipt did the service already have?",
+      "Choose Recover and filter by Unmatched. Open the missing retry, then compare ledgers. What changed for the second order?",
+      "Move to the second order’s checkpoint and try Recover again. Then select Recorded summary to see which inputs prevent playback."],
+     "Why does recovery work only at the first order?",
+     "The first lookup found R-1. Reusing it avoids a second debit. By the next checkpoint the duplicate has already committed. In Recorded summary, the repair changes both receipt numbers, so Winnilab stops before using a response recorded for different inputs."),
 ]

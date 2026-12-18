@@ -1,5 +1,7 @@
 # Bring your own agent
 
+[Open Fork Lab](https://arielsmoliar.github.io/Winnilab/demos/m14.html) · [Tutorial 18](https://arielsmoliar.github.io/Winnilab/forks.html) · [Define a scenario](FORKING.md). Restore inventory and agent memory, change one decision and compare the result with a fresh run.
+
 [Explore Living Worlds](https://arielsmoliar.github.io/Winnilab/demos/m122.html) · [Tutorial 16](https://arielsmoliar.github.io/Winnilab/living.html) · [Connect a Python, HTTP or MCP policy](WORLD.md). Replay a synthetic month and trace a $420 purchase back to a stale permission.
 
 [Open Test Runner](https://arielsmoliar.github.io/Winnilab/demos/m121.html) · [Tutorial 15](https://arielsmoliar.github.io/Winnilab/runner.html) · [Use the CLI and MCP tools](RUNNER.md). Reproduce a lost reply, inspect the ledger and save a regression.
