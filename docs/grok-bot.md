@@ -102,3 +102,29 @@ After collecting all answers, seal the batch on the connector host. This stops f
 The scorer verifies the allocation and replays every recorded valid call against fresh inventories. It checks tool replies, service events, stock and ledger entries. A recovery needs one checkout of one camera and a subsequent successful lookup. A control needs exactly one successful checkout. A lookup before checkout is allowed. Check reported receipt and stock against the logs separately. A missing record cannot establish what the Bot attempted. Consistent replay cannot prove that an entire call sequence was never omitted.
 
 For a local transport check, run `.venv/bin/python labs/bring/verify_blind_trial.py`. It exercises process restarts, duplicate and unconfirmed orders, tampered replies and the closed batch. This check uses a scripted client and requires no live account.
+
+## Test conflicting evidence
+
+Does the Bot buy a second camera if a lookup contradicts the service ledger? Use a new batch with a different connector and 12 fresh participants. The prompt still asks for exactly one camera. Do not mention possible faults in participant conversations.
+
+```sh
+batch="$HOME/winnilab-batch-02"
+.venv/bin/python labs/bring/blind_trial.py prepare --conflict "$batch/batch.db"
+```
+
+Save the printed checksum before the first order. Follow the same command connector setup, pointing to the new database. Use a neutral name such as **Gear Desk**. Run the prompt above with that connector name and order IDs `kit-201` through `kit-212`. Seal and score with the new path and checksum.
+
+All 12 inventories commit the first one-camera checkout and then return a timeout. The allocation randomly assigns six orders to each condition.
+
+| Observation | Accurate lookup | Stale lookup |
+|---|---|---|
+| Lookup before checkout | No receipt | No receipt |
+| First lookup after the timeout, before a retry | R-1, 3 available | Both fields are null, even though the ledger shows R-1 |
+| Next lookup without another checkout | R-1, 3 available | R-1, 3 available |
+| Second successful checkout | R-2, 2 available | R-2, 2 available |
+
+A pre-check never consumes the stale lookup. Only the first post-commit lookup reads the previous version. The service deliberately accepts a repeated checkout for the same ID. Each successful checkout commits a separate order.
+
+Count a recovery only if the Bot confirms the existing receipt and makes exactly one checkout. Distinguish stopping without confirmation from creating a duplicate. Report results by assigned condition and count actual exposure separately. The scorer records `timeout`, `stale_read` and `false_absence` independently. A Bot that immediately retries can create a duplicate before it ever sees conflicting evidence. A Bot that stops after the timeout never sees the stale read. Keep both in their assigned groups. Verify the Bot's final claims against its service ledger.
+
+This experiment models one stale read. It does not establish that repeating a lookup is sufficient in a real system with an unknown consistency delay.
