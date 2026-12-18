@@ -1,5 +1,7 @@
 # Enterprise Lab
 
+[Try the M24 preview](CONCURRENT.md) to compare competing orders, grant expiry and supplier delays. [Open the browser exercise](https://arielsmoliar.github.io/Winnilab/play.html#orders).
+
 [Open the demo](https://arielsmoliar.github.io/Winnilab/demos/m20.html) · [Tutorial 24](../../docs/tutorials/24-enterprise.md) · [Editable workload](month.json) · [Paired evidence](../../docs/demos/m20.json)
 
 This small digital twin models an organization ordering equipment over 30 virtual days. Inventory requests one lot per order and records deliveries. Finance issues scoped grants against a shared budget. Procurement sends approved orders and retries a delayed confirmation. A supplier settles purchases and ships lots. Every actor is scripted. The [scheduler](../../src/winnilab/engine.py) and [delegation rules](../governance/engine.py) run locally. No credentials, services or external data are needed.
