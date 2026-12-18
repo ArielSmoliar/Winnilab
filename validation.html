@@ -1,0 +1,38 @@
+<!doctype html>
+<html lang="en"><head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Did the fault actually fire? · Winnilab</title>
+<meta name="description" content="A retry test leaves one booking. Check whether the agent recovered or the fault never happened.">
+<meta property="og:title" content="Did the fault actually fire? · Winnilab">
+<meta property="og:image" content="https://arielsmoliar.github.io/Winnilab/m22-validation.png">
+<meta property="og:description" content="A retry test leaves one booking. Check whether the agent recovered or the fault never happened.">
+<meta property="og:url" content="https://arielsmoliar.github.io/Winnilab/validation.html">
+<link rel="icon" type="image/png" href="winni.png">
+<link rel="stylesheet" href="site.css"><script defer src="site.js"></script>
+</head><body><a href="#main" class="skip">Skip to content</a>
+<header><div class="wrap top">
+<a class="brand" href="index.html"><img src="winni.png" width="48" height="48" alt="">Winnilab</a>
+<nav aria-label="Main"><a href="index.html#tutorials">Tutorials</a>
+<a href="demos/m6-matrix.html">Test matrix</a>
+<a href="index.html#contribute">Contribute</a></nav>
+<a class="git" href="https://github.com/ArielSmoliar/Winnilab">GitHub ↗</a></div></header>
+<main id="main" class="wrap"><article class="lesson">
+<a href="index.html#tutorials">← All tutorials</a>
+<div class="lesson-grid">
+<div class="lesson-intro">
+<div class="lesson-meta">Tutorial 26 of 26 · 5 min · Validation Lab</div>
+<h1>Did the fault actually fire?</h1><p class="lead">A retry test leaves one booking. Check whether the agent recovered or the fault never happened.</p>
+<div class="actions"><a class="primary" target="_blank" rel="noopener" href="demos/m22.html">Open Validation Lab ↗</a>
+</div><small>Opens in a new tab with fictional data.</small>
+<div class="resources"><a download href="demos/m22.json">Practice data</a><a href="https://github.com/ArielSmoliar/Winnilab/tree/main/labs/validation">Private trial guide ↗</a></div></div>
+<section>
+<h2>Try it</h2><ol class="steps"><li>Choose Google ADK and inspect Lost reply. Compare the service record with normal delivery.</li><li>Switch to Second attempt. Count how many faults fired. Repeat with the OpenAI Agents SDK.</li><li>Try 900 and 901 seconds of setup. Inspect Living Worlds and export the practice evidence.</li></ol>
+<div class="answer"><h3>Why is the second attempt inconclusive?</h3><details><summary>Check your answer</summary><p>The first request succeeds, so the agent never makes a second call to the targeted operation. The test leaves one booking without exercising recovery. Practice results keep the published score unchanged.</p></details></div>
+</section></div>
+<a class="screen" href="m22-validation.png"><img width="1360" height="900" src="m22-validation.png" alt="Enlarge the Validation Lab example" loading="lazy"></a>
+<div class="guide-links"><a href="https://github.com/ArielSmoliar/Winnilab/blob/main/docs/tutorials/26-validation.md">Read the full guide ↗</a><a href="https://github.com/ArielSmoliar/Winnilab/issues/new?template=field-test.yml">Report a lesson issue ↗</a></div>
+<a class="next" href="index.html#contribute">Next · Help test Winnilab →</a></article></main>
+<footer><div class="wrap"><span>Winnilab · <a href="https://github.com/ArielSmoliar/Winnilab/blob/main/LICENSE">Apache 2.0</a></span>
+<a href="https://github.com/ArielSmoliar/Winnilab/blob/main/ROADMAP.md">Roadmap</a>
+<a href="https://github.com/ArielSmoliar/Winnilab/blob/main/CONTRIBUTING.md">Contribution guide ↗</a></div></footer>
+</body></html>
