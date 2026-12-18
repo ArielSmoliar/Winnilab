@@ -111,6 +111,11 @@ with sync_playwright() as pw:
             assert json.loads(page.text_content("#record"))["case"] == key
             fits()
         visit("index.html")
+        page.locator('.start a[href="demos/m24-debugger.html#camera"]').click()
+        assert page.inner_text("#title") == "Why did Grok Bot order twice?"
+        assert "E-13" in page.inner_text("#evidence")
+        fits()
+        visit("index.html")
         page.locator('.start a[href="demos/m24-fork.html"]').click()
         for name, outcomes in (
             ("camera", ["Duplicate purchase", "One camera checked out", "One camera checked out"]),
@@ -466,4 +471,4 @@ with sync_playwright() as pw:
             page.get_by_text("Could not open this report", exact=False).wait_for()
     browser.close()
 assert not errors, errors
-print("Passed: 5 viewport sizes, 26 tutorials, 12 retry checks, 27 standalone demo pages, M24 preview, forks and downloads")
+print("Passed: 5 viewport sizes, 26 tutorials, 12 retry checks, 28 standalone demo pages, M24 preview, forks and downloads")

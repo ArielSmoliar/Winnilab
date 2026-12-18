@@ -1,0 +1,50 @@
+<!doctype html>
+<html lang="en">
+<meta charset="utf-8">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'sha256-{{hash}}'; style-src 'unsafe-inline'; img-src data:; connect-src 'none'; object-src 'none'; base-uri 'none'; form-action 'none'">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Agent Security Lab · Winnilab</title>
+<style>{{css}}</style>
+<header>
+<div class="wrap bar">
+<div class="brand"><img width="42" height="42" alt="" src="data:image/png;base64,{{icon}}">Winnilab <span>Agent Security Lab</span></div>
+<div class="actions"><button id="import">Open regression</button><input hidden type="file" id="file" accept=".json,application/json">
+<button id="download">Download regression ↓</button></div>
+</div>
+</header>
+<main class="wrap" data-start="{{start}}">
+<p id="notice" role="status"></p>
+<nav aria-label="Workload">
+<button id="camera">Grok Bot checkout</button>
+<button id="mail">Finance email</button>
+<button id="purchase">Procurement</button>
+<span>Precomputed simulations</span>
+</nav>
+<h1 id="title"></h1>
+<p id="intro"></p>
+<section aria-label="Event comparison" class="board">
+<div class="toolbar">
+<div class="controls"><button id="back" aria-label="Previous event">←</button><button id="next" aria-label="Next event">→</button>
+<b id="step" aria-live="polite"></b></div>
+<label><span id="label">Compare with</span> <select id="choose"></select></label>
+</div>
+<div id="rail" role="group" aria-label="Timeline"></div>
+<div id="context"></div>
+<svg class="split" viewBox="0 0 1000 32" preserveAspectRatio="none" aria-hidden="true">
+<path d="M500 0V4Q500 15 480 15H270Q250 15 250 30" stroke="#a63d30"/>
+<path d="M500 0V4Q500 15 520 15H730Q750 15 750 30" stroke="#1561b6"/>
+</svg>
+<div class="pair" id="results" role="group" aria-live="polite"></div>
+<div id="first"><button id="jump"></button><span id="change"></span></div>
+<div id="evidence"></div>
+</section>
+<details open id="changes"><summary>Changed fields at this step</summary><div id="fields"></div></details>
+<details open><summary id="ledgerTitle">Full service ledger</summary><div class="pair" id="ledger"></div></details>
+<details><summary>Inspect the source records</summary><p>Event IDs belong to each run. Matching uses the shared schedule, even when a repair adds steps.</p><div class="pair" id="raw"></div></details>
+<details><summary>Run and verify locally</summary><p id="explain"></p><pre tabindex="0" id="commands"></pre>
+<p>The viewer recognizes the built-in camera and mail fork files only. It compares the bytes locally, allowing formatting whitespace and the two export key orders. Python independently regenerates each branch. Verification can succeed even when the policy fails.</p></details>
+<footer>Fictional data. No accounts, live purchases or model calls. Files stay on this device.</footer>
+</main>
+<script id="data" type="application/json">{{data}}</script>
+<script>{{js}}</script>
+</html>

@@ -55,3 +55,10 @@ jobs:
           python labs/interop/verify_ui.py --browser
           python labs/governance/verify_ui.py --browser
           python labs/enterprise/verify_ui.py --browser
+          python -I labs/security/verify_debugger.py --evidence "$RUNNER_TEMP/debugger-${{ matrix.python }}"
+      - name: Save debugger screenshots, browser checks and synthetic downloads
+        uses: actions/upload-artifact@bbbca2ddaa5d8feaa63e36b76fdaad77386f024f
+        with:
+          name: security-debugger-${{ matrix.python }}
+          path: ${{ runner.temp }}/debugger-${{ matrix.python }}/
+          if-no-files-found: error

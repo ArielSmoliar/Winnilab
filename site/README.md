@@ -13,6 +13,8 @@ Visit [the preview](http://127.0.0.1:8080/), or open `dist/site/index.html` dire
 
 ## M24 preview
 
+Open `demos/m24-debugger.html#camera` for the featured checkout or `demos/m24-debugger.html` for the day 12 comparison. The [standalone builder](../labs/security/debugger.py) generates the same self-contained HTML for the site and starter. Regenerate the checked-in copy with `python3 -I -S labs/security/debugger.py docs/demos/m24-debugger.html`. Run the [browser evidence checks](../labs/security/DEBUGGER.md#reproduce-the-browser-evidence) before publishing.
+
 Open `play.html` from the build. [The preview builder](quickstart.py) runs the two local simulation modules, embeds their records in the page and packages an explicit list of source files in `winnilab-starter.zip`. The zip includes a [quick start](../docs/quickstart.md). Verify a fresh extraction with `python3 play.py` before publishing. The [browser checks](check.py) compare displayed decisions and spending with the generated evidence.
 
 ## Check the site

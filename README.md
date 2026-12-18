@@ -30,6 +30,8 @@ Winnilab is an open-source simulator and visual debugger for AI agents. Run week
 
 ## Try your first agent test
 
+[Open the visual debugger](labs/security/DEBUGGER.md) to compare the Grok Bot retry with both repairs, follow the eight Finance events and inspect the simulated service receipts.
+
 **[One order. Two cameras.](https://arielsmoliar.github.io/Winnilab/demos/m24-fork.html)** Replay a Grok Bot failure in a fictional checkout. Try verification first, then keep the retry and enable service-side idempotency. Compare the receipts. [Save the standalone HTML](docs/demos/m24-fork.html) with **Download raw file** and open it locally, or [check the replay and compare policies offline](labs/security/CLI.md).
 
 **[Play in the browser](https://arielsmoliar.github.io/Winnilab/play.html)** or **[download the Python starter](https://arielsmoliar.github.io/Winnilab/winnilab-starter.zip)**. The M24 preview uses fictional data and scripted agents. No account or dependencies required.

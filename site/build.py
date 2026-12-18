@@ -136,7 +136,8 @@ def home():
 <section class="start" aria-labelledby="start-title"><div>
 <h2 id="start-title">One order. Two cameras.</h2>
 <p>Replay a Grok Bot checkout failure in a simulated store. Try another lookup or let the service recognize a duplicate. Compare the receipts.</p>
-<div class="actions"><a class="primary" href="demos/m24-fork.html">Replay the checkout</a>
+<div class="actions"><a class="primary" href="demos/m24-debugger.html#camera">Debug the Grok Bot checkout</a>
+<a href="demos/m24-fork.html">Quick replay</a>
 <a href="play.html">Test the email</a>
 <a href="play.html#orders">Compare orders</a><a href="play.html#local">Get the Python starter</a></div></div>
 </section>
