@@ -1,5 +1,7 @@
 # Winnilab tutorials
 
+New here? [Try the camera](https://arielsmoliar.github.io/Winnilab/#checkout) or [use Python](https://arielsmoliar.github.io/Winnilab/#python). Then [inspect the Agent Security Lab preview](https://arielsmoliar.github.io/Winnilab/agent-security.html) and [compare seven configurations](../benchmark.md).
+
 Maya received one hotel confirmation. The hotel held two rooms. Follow the same incident from a paper investigation through a controlled experiment.
 
 [Try the browser exercises](https://arielsmoliar.github.io/Winnilab/#tutorials) without installing Python, or use the full guides below.

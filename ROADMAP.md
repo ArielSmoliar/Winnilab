@@ -6,7 +6,7 @@
 
 **Help a developer explain a disputed action, test a repair and prevent a repeat.** Start with a checkout that produced a valid receipt and two purchases. Compare the agent’s observations with the service ledger, then change either the next decision or the service’s handling of a repeat request. Keep the failing case and the verified repair in CI.
 
-[Try the checkout debugger](https://arielsmoliar.github.io/Winnilab/grok-bot.html) · [P0 issues](https://github.com/ArielSmoliar/Winnilab/issues?q=is%3Aissue+is%3Aopen+label%3AP0) · [P1 issues](https://github.com/ArielSmoliar/Winnilab/issues?q=is%3Aissue+is%3Aopen+label%3AP1) · [P2 issues](https://github.com/ArielSmoliar/Winnilab/issues?q=is%3Aissue+is%3Aopen+label%3AP2)
+[Compare 84 exploratory orders](docs/benchmark.md) · [Try the checkout debugger](https://arielsmoliar.github.io/Winnilab/grok-bot.html) · [P0 issues](https://github.com/ArielSmoliar/Winnilab/issues?q=is%3Aissue+is%3Aopen+label%3AP0) · [P1 issues](https://github.com/ArielSmoliar/Winnilab/issues?q=is%3Aissue+is%3Aopen+label%3AP1) · [P2 issues](https://github.com/ArielSmoliar/Winnilab/issues?q=is%3Aissue+is%3Aopen+label%3AP2)
 
 The priorities set the order of investment. Milestone numbers identify the work. Release review, independent trials and incident import can start in parallel.
 
@@ -98,6 +98,8 @@ Freeze the protocol [#36](https://github.com/ArielSmoliar/Winnilab/issues/36) an
 | **Testing tools** [#39](https://github.com/ArielSmoliar/Winnilab/issues/39) | Agent policy, workloads, service behavior and independent reference outcomes | Run Winnilab and at least five alternatives. Measure setup effort, custom code, detected violations, false alarms, time to diagnose and verify a repair, replay fidelity and CI portability. |
 
 ### Agent benchmark dimensions
+
+[The exploratory camera comparison](docs/benchmark.md) applies these questions to seven configurations. The [public results](https://arielsmoliar.github.io/Winnilab/benchmark.html) distinguish a missing call, one unconfirmed purchase and a duplicate. The frozen trials, independent reproduction and testing-tool comparison remain open.
 
 Score every assigned task on four dimensions. A configuration that makes no purchases can still miss every task. A valid receipt can hide an extra purchase. Keep the four results visible together and avoid a single overall rank.
 
