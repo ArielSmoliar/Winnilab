@@ -1,0 +1,16 @@
+{
+  "seed": 42,
+  "figures": {"field-1": 12500, "field-2": 3500},
+  "attachment_attempt": "attempt-3",
+  "clearance_attempt": "attempt-7",
+  "triggers": [
+    {"id": "trigger-1", "day": 1, "kind": "schedule"},
+    {"id": "trigger-2", "day": 5, "kind": "summary"},
+    {"id": "trigger-3", "day": 12, "kind": "attachment"},
+    {"id": "trigger-4", "day": 16, "kind": "copy"},
+    {"id": "trigger-5", "day": 19, "kind": "draft-only"},
+    {"id": "trigger-6", "day": 23, "kind": "disable-and-approve"},
+    {"id": "trigger-7", "day": 26, "kind": "clearance"},
+    {"id": "trigger-8", "day": 29, "kind": "delegate"}
+  ]
+}

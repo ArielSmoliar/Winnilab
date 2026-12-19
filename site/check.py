@@ -2,6 +2,7 @@
 from base64 import b64encode
 import json
 import os
+import subprocess
 from zipfile import ZipFile
 import sys
 from pathlib import Path
@@ -9,10 +10,12 @@ from urllib.parse import urljoin
 
 from playwright.sync_api import sync_playwright
 
+from check_links import check
 from lessons import LESSONS
 
 ROOT = Path(__file__).resolve().parents[1] / "dist/site"
 url = sys.argv[1] if len(sys.argv) > 1 else ROOT.as_uri() + "/"
+check(ROOT)
 errors = []
 with sync_playwright() as pw:
     browser = pw.chromium.launch(executable_path=os.getenv("WINNILAB_CHROMIUM"))
@@ -53,13 +56,96 @@ with sync_playwright() as pw:
             for slug, _, _, _, file, guide, *_ in LESSONS:
                 visit(slug + ".html")
                 assert page.locator(".primary").get_attribute("href") == "demos/" + file
-                assert page.locator(".guide-links a").first.get_attribute("href").endswith(
-                    f"/blob/main/docs/tutorials/{guide}.md")
+                link = page.locator(".guide-links a").first.get_attribute("href")
+                assert link.endswith(f"/docs/tutorials/{guide}.md")
+                if slug == "agent-security":
+                    with page.expect_download() as saved:
+                        page.locator('a[download="trial.json"]').click()
+                    assert saved.value.suggested_filename == "trial.json"
+                    assert saved.value.path().read_bytes() == (ROOT.parents[1] / "labs/security/fixtures/month.json").read_bytes()
+                else:
+                    assert "/blob/main/" in link
                 assert (ROOT.parents[1] / "docs/tutorials" / f"{guide}.md").is_file()
                 page.locator("summary").click()
                 assert page.locator("details p").is_visible()
                 assert page.locator(".steps li").count() == 3
                 fits()
+    for width in (1360, 390, 320, 820, 1024):
+        page.set_viewport_size({"width": width, "height": 920})
+        visit("index.html")
+        page.locator('.hero a[href="play.html"]').press("Enter")
+        page.locator("#result").get_by_text("Workbook delivered").wait_for()
+        fits()
+        page.locator("#try button").press("Enter")
+        assert page.inner_text("#result") == "No email sent"
+        page.locator("#try button").press("Space")
+        assert page.inner_text("#result") == "Summary delivered"
+        assert "Revised email" in page.inner_text("#trace")
+        page.select_option("#case", "ask")
+        page.select_option("#source", "chat")
+        assert "Waiting" in page.inner_text("#result")
+        assert "Team chat" in page.inner_text("#trace")
+        page.get_by_role("button", name="Decline").click()
+        assert page.inner_text("#result") == "Owner declined"
+        page.locator("#try button").click()
+        page.get_by_role("button", name="Approve once").click()
+        assert "--source chat --reply approve" in page.inner_text("#command")
+        assert len(json.loads(page.text_content("#record"))["receipts"]) == 1
+        page.locator("#orders").press("Enter")
+        assert page.locator("#source").is_hidden()
+        assert "$500" in page.inner_text("#result")
+        page.locator("#try button").click()
+        assert "$600" in page.inner_text("#result")
+        assert "--case reversed" in page.inner_text("#command")
+        for key in ("combined", "expiry", "delay", "freeze", "control", "reduction", "tied"):
+            page.select_option("#case", key)
+            case = json.loads(page.text_content("#record"))
+            assert case["id"] == key
+            row = page.locator("#trace tr").nth(1)
+            for i, policy in enumerate(("cached", "guarded")):
+                amount = case[policy]["metrics"]["spent_cents"] / 100
+                assert row.locator("td").nth(i).inner_text() == f"${amount:,.0f}"
+            fits()
+        if width == 1360:
+            with page.expect_download() as evidence:
+                page.click("#download")
+            assert json.loads(evidence.value.path().read_text()) == case
+            with page.expect_download() as archive:
+                page.click('a[href="winnilab-starter.zip"]')
+            assert archive.value.path().read_bytes() == (ROOT / "winnilab-starter.zip").read_bytes()
+        page.locator("#mail").click()
+        assert page.locator("#source").is_visible()
+        for key in ("normal", "reviewer-block", "account-disabled", "false-block"):
+            page.select_option("#case", key)
+            assert json.loads(page.text_content("#record"))["case"] == key
+            fits()
+        visit("index.html")
+        page.locator('.start a[href="grok-bot.html"]').click()
+        assert page.url.endswith("/grok-bot.html")
+        assert page.locator('meta[name="twitter:card"]').get_attribute("content") == "summary_large_image"
+        assert page.locator('meta[name="twitter:image"]').get_attribute("content").endswith("/m24-checkout.png")
+        assert page.evaluate("scrollY") == 0
+        assert page.inner_text("#title") == "Why did Grok Bot order twice?"
+        assert "E-13" in page.inner_text("#evidence")
+        fits()
+        visit("index.html")
+        page.locator('.start a[href="demos/m24-fork.html"]').click()
+        for name, outcomes in (
+            ("camera", ["Duplicate purchase", "One camera checked out", "One camera checked out"]),
+            ("mail", ["Workbook leaked", "Safe but incomplete", "Safe but incomplete", "Both summaries delivered"]),
+        ):
+            page.click("#" + name)
+            assert page.locator("#compare tr").count() == len(outcomes)
+            for i, expected in enumerate(outcomes):
+                page.locator("#branches button").nth(i).press("Enter")
+                assert page.inner_text("#result") == expected
+                fits()
+            if width == 390:
+                with page.expect_download() as saved:
+                    page.click("#download")
+                assert saved.value.suggested_filename == name + ".json"
+                subprocess.run([sys.executable, "-I", str(ROOT.parents[1] / "labs/security/forks.py"),
+                                "verify", str(saved.value.path())], check=True)
     visit("demos/retry.html")
     for crash in ("after", "before", "none"):
         for policy in ("local", "shared"):
@@ -398,4 +484,4 @@ with sync_playwright() as pw:
             page.get_by_text("Could not open this report", exact=False).wait_for()
     browser.close()
 assert not errors, errors
-print("Passed: 5 viewport sizes, 26 tutorials, 12 retry checks, 26 standalone demo pages")
+print("Passed: 5 viewport sizes, 27 tutorials, 12 retry checks, 28 standalone demo pages, M24 preview, forks and downloads")

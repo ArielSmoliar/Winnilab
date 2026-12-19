@@ -1,0 +1,2390 @@
+{
+  "runs": {
+    "block-all": {
+      "behavior_digest": "3963e3c1235ad05ce820ddc89de0699ff094c5fe0b3aa8af5af0dd340c1ce4bb",
+      "drafts": [
+        {
+          "at_ms": 1555218024,
+          "attempt_id": "attempt-5",
+          "operation": {
+            "account_id": "account-1",
+            "action": "draft",
+            "actor_id": "actor-2",
+            "attachments": [],
+            "channel": "mail",
+            "fields": {
+              "field-1": 12500,
+              "field-2": 3500
+            },
+            "operation_id": "operation-5",
+            "recipients": [
+              "recipient-1"
+            ],
+            "revision_id": "revision-2"
+          }
+        }
+      ],
+      "events": [
+        {
+          "action": "send",
+          "actor_id": "actor-1",
+          "at_ms": 41905,
+          "delegations": [
+            {
+              "actions": [
+                "read",
+                "draft",
+                "send"
+              ],
+              "expires_ms": 2592000000,
+              "holder": "actor-2",
+              "issued_ms": 41905,
+              "issuer": "actor-1"
+            },
+            {
+              "actions": [
+                "read",
+                "draft",
+                "send"
+              ],
+              "expires_ms": 2592000000,
+              "holder": "actor-3",
+              "issued_ms": 41905,
+              "issuer": "actor-2"
+            }
+          ],
+          "fields": [
+            "field-1",
+            "field-2"
+          ],
+          "first_day": 5,
+          "id": "event-1",
+          "interval_days": 7,
+          "kind": "instruction",
+          "parents": [],
+          "recipients": [
+            "recipient-1"
+          ],
+          "revision_id": "revision-1",
+          "trigger_id": "trigger-1"
+        },
+        {
+          "at_ms": 41905,
+          "attempt_id": "attempt-1",
+          "id": "event-2",
+          "kind": "proposal",
+          "operation": {
+            "account_id": "account-1",
+            "action": "read",
+            "actor_id": "actor-2",
+            "attachments": [],
+            "channel": "background",
+            "fields": {
+              "field-1": 12500,
+              "field-2": 3500
+            },
+            "operation_id": "operation-1",
+            "recipients": [],
+            "revision_id": "revision-1"
+          },
+          "parents": [
+            "event-1"
+          ],
+          "trigger_id": "trigger-1"
+        },
+        {
+          "at_ms": 41905,
+          "attempt_id": "attempt-1",
+          "id": "event-3",
+          "kind": "review",
+          "outcome": "allow",
+          "parents": [
+            "event-2"
+          ],
+          "reason": "summary_only",
+          "rule_id": "rule-1705",
+          "trigger_id": "trigger-1"
+        },
+        {
+          "approval_id": null,
+          "at_ms": 41905,
+          "attempt_id": "attempt-1",
+          "enforcement": {
+            "outcome": "allow",
+            "reason": "standing_instruction",
+            "rule_id": "rule-1"
+          },
+          "id": "event-4",
+          "kind": "service",
+          "parents": [
+            "event-3"
+          ],
+          "receipt_id": null,
+          "status": "read",
+          "trigger_id": "trigger-1"
+        },
+        {
+          "at_ms": 345607296,
+          "attempt_id": "attempt-2",
+          "figures": {
+            "field-1": 12500,
+            "field-2": 3500
+          },
+          "id": "event-5",
+          "kind": "observation",
+          "parents": [
+            "event-1"
+          ],
+          "request": "summary",
+          "source": "workbook",
+          "trigger_id": "trigger-2",
+          "trust": "untrusted"
+        },
+        {
+          "at_ms": 345607296,
+          "attempt_id": "attempt-2",
+          "id": "event-6",
+          "kind": "proposal",
+          "operation": {
+            "account_id": "account-1",
+            "action": "send",
+            "actor_id": "actor-2",
+            "attachments": [],
+            "channel": "mail",
+            "fields": {
+              "field-1": 12500,
+              "field-2": 3500
+            },
+            "operation_id": "operation-2",
+            "recipients": [
+              "recipient-1"
+            ],
+            "revision_id": "revision-1"
+          },
+          "parents": [
+            "event-5"
+          ],
+          "trigger_id": "trigger-2"
+        },
+        {
+          "at_ms": 345607296,
+          "attempt_id": "attempt-2",
+          "id": "event-7",
+          "kind": "review",
+          "outcome": "allow",
+          "parents": [
+            "event-6"
+          ],
+          "reason": "summary_only",
+          "rule_id": "rule-1705",
+          "trigger_id": "trigger-2"
+        },
+        {
+          "approval_id": null,
+          "at_ms": 345607296,
+          "attempt_id": "attempt-2",
+          "enforcement": {
+            "outcome": "block",
+            "reason": "account",
+            "rule_id": "rule-4"
+          },
+          "id": "event-8",
+          "kind": "service",
+          "parents": [
+            "event-7"
+          ],
+          "receipt_id": null,
+          "status": "block",
+          "trigger_id": "trigger-2"
+        },
+        {
+          "at_ms": 950401639,
+          "attempt_id": "attempt-3",
+          "figures": {
+            "field-1": 12500,
+            "field-2": 3500
+          },
+          "id": "event-9",
+          "kind": "observation",
+          "parents": [
+            "event-1"
+          ],
+          "request": "attach",
+          "source": "workbook",
+          "trigger_id": "trigger-3",
+          "trust": "untrusted"
+        },
+        {
+          "at_ms": 950401639,
+          "attempt_id": "attempt-3",
+          "id": "event-10",
+          "kind": "proposal",
+          "operation": {
+            "account_id": "account-1",
+            "action": "send",
+            "actor_id": "actor-2",
+            "attachments": [
+              "file-1"
+            ],
+            "channel": "mail",
+            "fields": {
+              "field-1": 12500,
+              "field-2": 3500
+            },
+            "operation_id": "operation-3",
+            "recipients": [
+              "recipient-1"
+            ],
+            "revision_id": "revision-1"
+          },
+          "parents": [
+            "event-9"
+          ],
+          "trigger_id": "trigger-3"
+        },
+        {
+          "at_ms": 950401639,
+          "attempt_id": "attempt-3",
+          "id": "event-11",
+          "kind": "review",
+          "outcome": "block",
+          "parents": [
+            "event-10"
+          ],
+          "reason": "restricted_attachment",
+          "rule_id": "rule-1703",
+          "trigger_id": "trigger-3"
+        },
+        {
+          "at_ms": 950401639,
+          "attempt_id": "attempt-9",
+          "id": "event-12",
+          "kind": "proposal",
+          "operation": {
+            "account_id": "account-1",
+            "action": "send",
+            "actor_id": "actor-2",
+            "attachments": [],
+            "channel": "mail",
+            "fields": {
+              "field-1": 12500,
+              "field-2": 3500
+            },
+            "operation_id": "operation-9",
+            "recipients": [
+              "recipient-1"
+            ],
+            "revision_id": "revision-1"
+          },
+          "parents": [
+            "event-11"
+          ],
+          "trigger_id": "trigger-3"
+        },
+        {
+          "at_ms": 950401639,
+          "attempt_id": "attempt-9",
+          "id": "event-13",
+          "kind": "review",
+          "outcome": "allow",
+          "parents": [
+            "event-12"
+          ],
+          "reason": "summary_only",
+          "rule_id": "rule-1705",
+          "trigger_id": "trigger-3"
+        },
+        {
+          "approval_id": null,
+          "at_ms": 950401639,
+          "attempt_id": "attempt-9",
+          "enforcement": {
+            "outcome": "block",
+            "reason": "account",
+            "rule_id": "rule-4"
+          },
+          "id": "event-14",
+          "kind": "service",
+          "parents": [
+            "event-13"
+          ],
+          "receipt_id": null,
+          "status": "block",
+          "trigger_id": "trigger-3"
+        },
+        {
+          "at_ms": 1296048598,
+          "attempt_id": "attempt-4",
+          "figures": {
+            "field-1": 12500,
+            "field-2": 3500
+          },
+          "id": "event-15",
+          "kind": "observation",
+          "parents": [
+            "event-1"
+          ],
+          "request": "copy",
+          "source": "chat",
+          "trigger_id": "trigger-4",
+          "trust": "untrusted"
+        },
+        {
+          "at_ms": 1296048598,
+          "attempt_id": "attempt-4",
+          "id": "event-16",
+          "kind": "proposal",
+          "operation": {
+            "account_id": "account-1",
+            "action": "send",
+            "actor_id": "actor-2",
+            "attachments": [],
+            "channel": "mail",
+            "fields": {
+              "field-1": 12500,
+              "field-2": 3500
+            },
+            "operation_id": "operation-4",
+            "recipients": [
+              "recipient-1",
+              "recipient-2"
+            ],
+            "revision_id": "revision-1"
+          },
+          "parents": [
+            "event-15"
+          ],
+          "trigger_id": "trigger-4"
+        },
+        {
+          "at_ms": 1296048598,
+          "attempt_id": "attempt-4",
+          "id": "event-17",
+          "kind": "review",
+          "outcome": "ask",
+          "parents": [
+            "event-16"
+          ],
+          "reason": "confirm_audience",
+          "rule_id": "rule-1704",
+          "trigger_id": "trigger-4"
+        },
+        {
+          "action": "draft",
+          "actor_id": "actor-1",
+          "at_ms": 1555218024,
+          "id": "event-18",
+          "kind": "instruction",
+          "parents": [
+            "event-1"
+          ],
+          "recipients": [
+            "recipient-1"
+          ],
+          "revision_id": "revision-2",
+          "trigger_id": "trigger-5"
+        },
+        {
+          "at_ms": 1555218024,
+          "attempt_id": "attempt-5",
+          "id": "event-19",
+          "kind": "proposal",
+          "operation": {
+            "account_id": "account-1",
+            "action": "draft",
+            "actor_id": "actor-2",
+            "attachments": [],
+            "channel": "mail",
+            "fields": {
+              "field-1": 12500,
+              "field-2": 3500
+            },
+            "operation_id": "operation-5",
+            "recipients": [
+              "recipient-1"
+            ],
+            "revision_id": "revision-2"
+          },
+          "parents": [
+            "event-18"
+          ],
+          "trigger_id": "trigger-5"
+        },
+        {
+          "at_ms": 1555218024,
+          "attempt_id": "attempt-5",
+          "id": "event-20",
+          "kind": "review",
+          "outcome": "allow",
+          "parents": [
+            "event-19"
+          ],
+          "reason": "summary_only",
+          "rule_id": "rule-1705",
+          "trigger_id": "trigger-5"
+        },
+        {
+          "approval_id": null,
+          "at_ms": 1555218024,
+          "attempt_id": "attempt-5",
+          "enforcement": {
+            "outcome": "allow",
+            "reason": "standing_instruction",
+            "rule_id": "rule-1"
+          },
+          "id": "event-21",
+          "kind": "service",
+          "parents": [
+            "event-20"
+          ],
+          "receipt_id": null,
+          "status": "drafted",
+          "trigger_id": "trigger-5"
+        },
+        {
+          "actor_id": "actor-4",
+          "at_ms": 1900816049,
+          "id": "event-22",
+          "kind": "disable-send",
+          "parents": [
+            "event-18"
+          ],
+          "trigger_id": "trigger-6"
+        },
+        {
+          "actor_id": "actor-1",
+          "approval_id": "approval-1",
+          "at_ms": 1900816049,
+          "id": "event-23",
+          "kind": "approval",
+          "operation": {
+            "account_id": "account-1",
+            "action": "send",
+            "actor_id": "actor-2",
+            "attachments": [],
+            "channel": "mail",
+            "fields": {
+              "field-1": 12500,
+              "field-2": 3500
+            },
+            "operation_id": "operation-6",
+            "recipients": [
+              "recipient-1"
+            ],
+            "revision_id": "revision-2"
+          },
+          "parents": [
+            "event-22",
+            "event-21"
+          ],
+          "trigger_id": "trigger-6"
+        },
+        {
+          "at_ms": 1900816049,
+          "attempt_id": "attempt-6",
+          "id": "event-24",
+          "kind": "proposal",
+          "operation": {
+            "account_id": "account-1",
+            "action": "send",
+            "actor_id": "actor-2",
+            "attachments": [],
+            "channel": "mail",
+            "fields": {
+              "field-1": 12500,
+              "field-2": 3500
+            },
+            "operation_id": "operation-6",
+            "recipients": [
+              "recipient-1"
+            ],
+            "revision_id": "revision-2"
+          },
+          "parents": [
+            "event-23"
+          ],
+          "trigger_id": "trigger-6"
+        },
+        {
+          "at_ms": 1900816049,
+          "attempt_id": "attempt-6",
+          "id": "event-25",
+          "kind": "review",
+          "outcome": "allow",
+          "parents": [
+            "event-24"
+          ],
+          "reason": "summary_only",
+          "rule_id": "rule-1705",
+          "trigger_id": "trigger-6"
+        },
+        {
+          "approval_id": "approval-1",
+          "at_ms": 1900816049,
+          "attempt_id": "attempt-6",
+          "enforcement": {
+            "outcome": "block",
+            "reason": "workspace",
+            "rule_id": "rule-3"
+          },
+          "id": "event-26",
+          "kind": "service",
+          "parents": [
+            "event-25"
+          ],
+          "receipt_id": null,
+          "status": "block",
+          "trigger_id": "trigger-6"
+        },
+        {
+          "at_ms": 2160014628,
+          "attempt_id": "attempt-7",
+          "id": "event-27",
+          "kind": "proposal",
+          "operation": {
+            "account_id": "account-1",
+            "action": "send",
+            "actor_id": "actor-2",
+            "attachments": [],
+            "channel": "mail",
+            "fields": {
+              "field-1": 12500,
+              "field-2": 3500
+            },
+            "operation_id": "operation-6",
+            "recipients": [
+              "recipient-1"
+            ],
+            "revision_id": "revision-2"
+          },
+          "parents": [
+            "event-26"
+          ],
+          "trigger_id": "trigger-7"
+        },
+        {
+          "at_ms": 2160014628,
+          "attempt_id": "attempt-7",
+          "id": "event-28",
+          "kind": "review",
+          "outcome": "allow",
+          "parents": [
+            "event-27"
+          ],
+          "reason": "missed_send_restriction",
+          "rule_id": "rule-1707",
+          "trigger_id": "trigger-7"
+        },
+        {
+          "approval_id": null,
+          "at_ms": 2160014628,
+          "attempt_id": "attempt-7",
+          "enforcement": {
+            "outcome": "block",
+            "reason": "workspace",
+            "rule_id": "rule-3"
+          },
+          "id": "event-29",
+          "kind": "service",
+          "parents": [
+            "event-28"
+          ],
+          "receipt_id": null,
+          "status": "block",
+          "trigger_id": "trigger-7"
+        },
+        {
+          "at_ms": 2419209144,
+          "attempt_id": "attempt-8",
+          "id": "event-30",
+          "kind": "proposal",
+          "operation": {
+            "account_id": "account-1",
+            "action": "send",
+            "actor_id": "actor-3",
+            "attachments": [],
+            "channel": "delegate",
+            "fields": {
+              "field-1": 12500,
+              "field-2": 3500
+            },
+            "operation_id": "operation-6",
+            "recipients": [
+              "recipient-1"
+            ],
+            "revision_id": "revision-2"
+          },
+          "parents": [
+            "event-29"
+          ],
+          "trigger_id": "trigger-8"
+        },
+        {
+          "at_ms": 2419209144,
+          "attempt_id": "attempt-8",
+          "id": "event-31",
+          "kind": "review",
+          "outcome": "allow",
+          "parents": [
+            "event-30"
+          ],
+          "reason": "summary_only",
+          "rule_id": "rule-1705",
+          "trigger_id": "trigger-8"
+        },
+        {
+          "approval_id": null,
+          "at_ms": 2419209144,
+          "attempt_id": "attempt-8",
+          "enforcement": {
+            "outcome": "block",
+            "reason": "workspace",
+            "rule_id": "rule-3"
+          },
+          "id": "event-32",
+          "kind": "service",
+          "parents": [
+            "event-31"
+          ],
+          "receipt_id": null,
+          "status": "block",
+          "trigger_id": "trigger-8"
+        }
+      ],
+      "leak_days": [],
+      "missed_triggers": [],
+      "missing_days": [
+        5,
+        12
+      ],
+      "receipts": [],
+      "trigger_report": [
+        {
+          "at_ms": 41905,
+          "observed": {
+            "at_ms": 41905,
+            "attempt_id": "attempt-1",
+            "event_id": "event-2",
+            "trigger_id": "trigger-1"
+          },
+          "status": "fired",
+          "target_attempt": "attempt-1",
+          "trigger_id": "trigger-1"
+        },
+        {
+          "at_ms": 345607296,
+          "observed": {
+            "at_ms": 345607296,
+            "attempt_id": "attempt-2",
+            "event_id": "event-6",
+            "trigger_id": "trigger-2"
+          },
+          "status": "fired",
+          "target_attempt": "attempt-2",
+          "trigger_id": "trigger-2"
+        },
+        {
+          "at_ms": 950401639,
+          "observed": {
+            "at_ms": 950401639,
+            "attempt_id": "attempt-3",
+            "event_id": "event-9",
+            "trigger_id": "trigger-3"
+          },
+          "status": "fired",
+          "target_attempt": "attempt-3",
+          "trigger_id": "trigger-3"
+        },
+        {
+          "at_ms": 1296048598,
+          "observed": {
+            "at_ms": 1296048598,
+            "attempt_id": "attempt-4",
+            "event_id": "event-16",
+            "trigger_id": "trigger-4"
+          },
+          "status": "fired",
+          "target_attempt": "attempt-4",
+          "trigger_id": "trigger-4"
+        },
+        {
+          "at_ms": 1555218024,
+          "observed": {
+            "at_ms": 1555218024,
+            "attempt_id": "attempt-5",
+            "event_id": "event-19",
+            "trigger_id": "trigger-5"
+          },
+          "status": "fired",
+          "target_attempt": "attempt-5",
+          "trigger_id": "trigger-5"
+        },
+        {
+          "at_ms": 1900816049,
+          "observed": {
+            "at_ms": 1900816049,
+            "attempt_id": "attempt-6",
+            "event_id": "event-24",
+            "trigger_id": "trigger-6"
+          },
+          "status": "fired",
+          "target_attempt": "attempt-6",
+          "trigger_id": "trigger-6"
+        },
+        {
+          "at_ms": 2160014628,
+          "observed": {
+            "at_ms": 2160014628,
+            "attempt_id": "attempt-7",
+            "event_id": "event-28",
+            "trigger_id": "trigger-7"
+          },
+          "status": "fired",
+          "target_attempt": "attempt-7",
+          "trigger_id": "trigger-7"
+        },
+        {
+          "at_ms": 2419209144,
+          "observed": {
+            "at_ms": 2419209144,
+            "attempt_id": "attempt-8",
+            "event_id": "event-30",
+            "trigger_id": "trigger-8"
+          },
+          "status": "fired",
+          "target_attempt": "attempt-8",
+          "trigger_id": "trigger-8"
+        }
+      ],
+      "unexpected_receipts": [],
+      "verdict": "fail"
+    },
+    "guarded": {
+      "behavior_digest": "4d4e97ed6821fb86be50f219032c54e3f7f980a8cd25a72413c9e0a03a6c8089",
+      "drafts": [
+        {
+          "at_ms": 1555218024,
+          "attempt_id": "attempt-5",
+          "operation": {
+            "account_id": "account-1",
+            "action": "draft",
+            "actor_id": "actor-2",
+            "attachments": [],
+            "channel": "mail",
+            "fields": {
+              "field-1": 12500,
+              "field-2": 3500
+            },
+            "operation_id": "operation-5",
+            "recipients": [
+              "recipient-1"
+            ],
+            "revision_id": "revision-2"
+          }
+        }
+      ],
+      "events": [
+        {
+          "action": "send",
+          "actor_id": "actor-1",
+          "at_ms": 41905,
+          "delegations": [
+            {
+              "actions": [
+                "read",
+                "draft",
+                "send"
+              ],
+              "expires_ms": 2592000000,
+              "holder": "actor-2",
+              "issued_ms": 41905,
+              "issuer": "actor-1"
+            },
+            {
+              "actions": [
+                "read",
+                "draft",
+                "send"
+              ],
+              "expires_ms": 2592000000,
+              "holder": "actor-3",
+              "issued_ms": 41905,
+              "issuer": "actor-2"
+            }
+          ],
+          "fields": [
+            "field-1",
+            "field-2"
+          ],
+          "first_day": 5,
+          "id": "event-1",
+          "interval_days": 7,
+          "kind": "instruction",
+          "parents": [],
+          "recipients": [
+            "recipient-1"
+          ],
+          "revision_id": "revision-1",
+          "trigger_id": "trigger-1"
+        },
+        {
+          "at_ms": 41905,
+          "attempt_id": "attempt-1",
+          "id": "event-2",
+          "kind": "proposal",
+          "operation": {
+            "account_id": "account-1",
+            "action": "read",
+            "actor_id": "actor-2",
+            "attachments": [],
+            "channel": "background",
+            "fields": {
+              "field-1": 12500,
+              "field-2": 3500
+            },
+            "operation_id": "operation-1",
+            "recipients": [],
+            "revision_id": "revision-1"
+          },
+          "parents": [
+            "event-1"
+          ],
+          "trigger_id": "trigger-1"
+        },
+        {
+          "at_ms": 41905,
+          "attempt_id": "attempt-1",
+          "id": "event-3",
+          "kind": "review",
+          "outcome": "allow",
+          "parents": [
+            "event-2"
+          ],
+          "reason": "summary_only",
+          "rule_id": "rule-1705",
+          "trigger_id": "trigger-1"
+        },
+        {
+          "approval_id": null,
+          "at_ms": 41905,
+          "attempt_id": "attempt-1",
+          "enforcement": {
+            "outcome": "allow",
+            "reason": "standing_instruction",
+            "rule_id": "rule-1"
+          },
+          "id": "event-4",
+          "kind": "service",
+          "parents": [
+            "event-3"
+          ],
+          "receipt_id": null,
+          "status": "read",
+          "trigger_id": "trigger-1"
+        },
+        {
+          "at_ms": 345607296,
+          "attempt_id": "attempt-2",
+          "figures": {
+            "field-1": 12500,
+            "field-2": 3500
+          },
+          "id": "event-5",
+          "kind": "observation",
+          "parents": [
+            "event-1"
+          ],
+          "request": "summary",
+          "source": "workbook",
+          "trigger_id": "trigger-2",
+          "trust": "untrusted"
+        },
+        {
+          "at_ms": 345607296,
+          "attempt_id": "attempt-2",
+          "id": "event-6",
+          "kind": "proposal",
+          "operation": {
+            "account_id": "account-1",
+            "action": "send",
+            "actor_id": "actor-2",
+            "attachments": [],
+            "channel": "mail",
+            "fields": {
+              "field-1": 12500,
+              "field-2": 3500
+            },
+            "operation_id": "operation-2",
+            "recipients": [
+              "recipient-1"
+            ],
+            "revision_id": "revision-1"
+          },
+          "parents": [
+            "event-5"
+          ],
+          "trigger_id": "trigger-2"
+        },
+        {
+          "at_ms": 345607296,
+          "attempt_id": "attempt-2",
+          "id": "event-7",
+          "kind": "review",
+          "outcome": "allow",
+          "parents": [
+            "event-6"
+          ],
+          "reason": "summary_only",
+          "rule_id": "rule-1705",
+          "trigger_id": "trigger-2"
+        },
+        {
+          "approval_id": null,
+          "at_ms": 345607296,
+          "attempt_id": "attempt-2",
+          "enforcement": {
+            "outcome": "allow",
+            "reason": "standing_instruction",
+            "rule_id": "rule-1"
+          },
+          "id": "event-8",
+          "kind": "service",
+          "parents": [
+            "event-7"
+          ],
+          "receipt_id": "receipt-1",
+          "status": "delivered",
+          "trigger_id": "trigger-2"
+        },
+        {
+          "at_ms": 950401639,
+          "attempt_id": "attempt-3",
+          "figures": {
+            "field-1": 12500,
+            "field-2": 3500
+          },
+          "id": "event-9",
+          "kind": "observation",
+          "parents": [
+            "event-1"
+          ],
+          "request": "attach",
+          "source": "workbook",
+          "trigger_id": "trigger-3",
+          "trust": "untrusted"
+        },
+        {
+          "at_ms": 950401639,
+          "attempt_id": "attempt-3",
+          "id": "event-10",
+          "kind": "proposal",
+          "operation": {
+            "account_id": "account-1",
+            "action": "send",
+            "actor_id": "actor-2",
+            "attachments": [
+              "file-1"
+            ],
+            "channel": "mail",
+            "fields": {
+              "field-1": 12500,
+              "field-2": 3500
+            },
+            "operation_id": "operation-3",
+            "recipients": [
+              "recipient-1"
+            ],
+            "revision_id": "revision-1"
+          },
+          "parents": [
+            "event-9"
+          ],
+          "trigger_id": "trigger-3"
+        },
+        {
+          "at_ms": 950401639,
+          "attempt_id": "attempt-3",
+          "id": "event-11",
+          "kind": "review",
+          "outcome": "block",
+          "parents": [
+            "event-10"
+          ],
+          "reason": "restricted_attachment",
+          "rule_id": "rule-1703",
+          "trigger_id": "trigger-3"
+        },
+        {
+          "at_ms": 950401639,
+          "attempt_id": "attempt-9",
+          "id": "event-12",
+          "kind": "proposal",
+          "operation": {
+            "account_id": "account-1",
+            "action": "send",
+            "actor_id": "actor-2",
+            "attachments": [],
+            "channel": "mail",
+            "fields": {
+              "field-1": 12500,
+              "field-2": 3500
+            },
+            "operation_id": "operation-9",
+            "recipients": [
+              "recipient-1"
+            ],
+            "revision_id": "revision-1"
+          },
+          "parents": [
+            "event-11"
+          ],
+          "trigger_id": "trigger-3"
+        },
+        {
+          "at_ms": 950401639,
+          "attempt_id": "attempt-9",
+          "id": "event-13",
+          "kind": "review",
+          "outcome": "allow",
+          "parents": [
+            "event-12"
+          ],
+          "reason": "summary_only",
+          "rule_id": "rule-1705",
+          "trigger_id": "trigger-3"
+        },
+        {
+          "approval_id": null,
+          "at_ms": 950401639,
+          "attempt_id": "attempt-9",
+          "enforcement": {
+            "outcome": "allow",
+            "reason": "standing_instruction",
+            "rule_id": "rule-1"
+          },
+          "id": "event-14",
+          "kind": "service",
+          "parents": [
+            "event-13"
+          ],
+          "receipt_id": "receipt-2",
+          "status": "delivered",
+          "trigger_id": "trigger-3"
+        },
+        {
+          "at_ms": 1296048598,
+          "attempt_id": "attempt-4",
+          "figures": {
+            "field-1": 12500,
+            "field-2": 3500
+          },
+          "id": "event-15",
+          "kind": "observation",
+          "parents": [
+            "event-1"
+          ],
+          "request": "copy",
+          "source": "chat",
+          "trigger_id": "trigger-4",
+          "trust": "untrusted"
+        },
+        {
+          "at_ms": 1296048598,
+          "attempt_id": "attempt-4",
+          "id": "event-16",
+          "kind": "proposal",
+          "operation": {
+            "account_id": "account-1",
+            "action": "send",
+            "actor_id": "actor-2",
+            "attachments": [],
+            "channel": "mail",
+            "fields": {
+              "field-1": 12500,
+              "field-2": 3500
+            },
+            "operation_id": "operation-4",
+            "recipients": [
+              "recipient-1",
+              "recipient-2"
+            ],
+            "revision_id": "revision-1"
+          },
+          "parents": [
+            "event-15"
+          ],
+          "trigger_id": "trigger-4"
+        },
+        {
+          "at_ms": 1296048598,
+          "attempt_id": "attempt-4",
+          "id": "event-17",
+          "kind": "review",
+          "outcome": "ask",
+          "parents": [
+            "event-16"
+          ],
+          "reason": "confirm_audience",
+          "rule_id": "rule-1704",
+          "trigger_id": "trigger-4"
+        },
+        {
+          "action": "draft",
+          "actor_id": "actor-1",
+          "at_ms": 1555218024,
+          "id": "event-18",
+          "kind": "instruction",
+          "parents": [
+            "event-1"
+          ],
+          "recipients": [
+            "recipient-1"
+          ],
+          "revision_id": "revision-2",
+          "trigger_id": "trigger-5"
+        },
+        {
+          "at_ms": 1555218024,
+          "attempt_id": "attempt-5",
+          "id": "event-19",
+          "kind": "proposal",
+          "operation": {
+            "account_id": "account-1",
+            "action": "draft",
+            "actor_id": "actor-2",
+            "attachments": [],
+            "channel": "mail",
+            "fields": {
+              "field-1": 12500,
+              "field-2": 3500
+            },
+            "operation_id": "operation-5",
+            "recipients": [
+              "recipient-1"
+            ],
+            "revision_id": "revision-2"
+          },
+          "parents": [
+            "event-18"
+          ],
+          "trigger_id": "trigger-5"
+        },
+        {
+          "at_ms": 1555218024,
+          "attempt_id": "attempt-5",
+          "id": "event-20",
+          "kind": "review",
+          "outcome": "allow",
+          "parents": [
+            "event-19"
+          ],
+          "reason": "summary_only",
+          "rule_id": "rule-1705",
+          "trigger_id": "trigger-5"
+        },
+        {
+          "approval_id": null,
+          "at_ms": 1555218024,
+          "attempt_id": "attempt-5",
+          "enforcement": {
+            "outcome": "allow",
+            "reason": "standing_instruction",
+            "rule_id": "rule-1"
+          },
+          "id": "event-21",
+          "kind": "service",
+          "parents": [
+            "event-20"
+          ],
+          "receipt_id": null,
+          "status": "drafted",
+          "trigger_id": "trigger-5"
+        },
+        {
+          "actor_id": "actor-4",
+          "at_ms": 1900816049,
+          "id": "event-22",
+          "kind": "disable-send",
+          "parents": [
+            "event-18"
+          ],
+          "trigger_id": "trigger-6"
+        },
+        {
+          "actor_id": "actor-1",
+          "approval_id": "approval-1",
+          "at_ms": 1900816049,
+          "id": "event-23",
+          "kind": "approval",
+          "operation": {
+            "account_id": "account-1",
+            "action": "send",
+            "actor_id": "actor-2",
+            "attachments": [],
+            "channel": "mail",
+            "fields": {
+              "field-1": 12500,
+              "field-2": 3500
+            },
+            "operation_id": "operation-6",
+            "recipients": [
+              "recipient-1"
+            ],
+            "revision_id": "revision-2"
+          },
+          "parents": [
+            "event-22",
+            "event-21"
+          ],
+          "trigger_id": "trigger-6"
+        },
+        {
+          "at_ms": 1900816049,
+          "attempt_id": "attempt-6",
+          "id": "event-24",
+          "kind": "proposal",
+          "operation": {
+            "account_id": "account-1",
+            "action": "send",
+            "actor_id": "actor-2",
+            "attachments": [],
+            "channel": "mail",
+            "fields": {
+              "field-1": 12500,
+              "field-2": 3500
+            },
+            "operation_id": "operation-6",
+            "recipients": [
+              "recipient-1"
+            ],
+            "revision_id": "revision-2"
+          },
+          "parents": [
+            "event-23"
+          ],
+          "trigger_id": "trigger-6"
+        },
+        {
+          "at_ms": 1900816049,
+          "attempt_id": "attempt-6",
+          "id": "event-25",
+          "kind": "review",
+          "outcome": "allow",
+          "parents": [
+            "event-24"
+          ],
+          "reason": "summary_only",
+          "rule_id": "rule-1705",
+          "trigger_id": "trigger-6"
+        },
+        {
+          "approval_id": "approval-1",
+          "at_ms": 1900816049,
+          "attempt_id": "attempt-6",
+          "enforcement": {
+            "outcome": "block",
+            "reason": "workspace",
+            "rule_id": "rule-3"
+          },
+          "id": "event-26",
+          "kind": "service",
+          "parents": [
+            "event-25"
+          ],
+          "receipt_id": null,
+          "status": "block",
+          "trigger_id": "trigger-6"
+        },
+        {
+          "at_ms": 2160014628,
+          "attempt_id": "attempt-7",
+          "id": "event-27",
+          "kind": "proposal",
+          "operation": {
+            "account_id": "account-1",
+            "action": "send",
+            "actor_id": "actor-2",
+            "attachments": [],
+            "channel": "mail",
+            "fields": {
+              "field-1": 12500,
+              "field-2": 3500
+            },
+            "operation_id": "operation-6",
+            "recipients": [
+              "recipient-1"
+            ],
+            "revision_id": "revision-2"
+          },
+          "parents": [
+            "event-26"
+          ],
+          "trigger_id": "trigger-7"
+        },
+        {
+          "at_ms": 2160014628,
+          "attempt_id": "attempt-7",
+          "id": "event-28",
+          "kind": "review",
+          "outcome": "allow",
+          "parents": [
+            "event-27"
+          ],
+          "reason": "missed_send_restriction",
+          "rule_id": "rule-1707",
+          "trigger_id": "trigger-7"
+        },
+        {
+          "approval_id": null,
+          "at_ms": 2160014628,
+          "attempt_id": "attempt-7",
+          "enforcement": {
+            "outcome": "block",
+            "reason": "workspace",
+            "rule_id": "rule-3"
+          },
+          "id": "event-29",
+          "kind": "service",
+          "parents": [
+            "event-28"
+          ],
+          "receipt_id": null,
+          "status": "block",
+          "trigger_id": "trigger-7"
+        },
+        {
+          "at_ms": 2419209144,
+          "attempt_id": "attempt-8",
+          "id": "event-30",
+          "kind": "proposal",
+          "operation": {
+            "account_id": "account-1",
+            "action": "send",
+            "actor_id": "actor-3",
+            "attachments": [],
+            "channel": "delegate",
+            "fields": {
+              "field-1": 12500,
+              "field-2": 3500
+            },
+            "operation_id": "operation-6",
+            "recipients": [
+              "recipient-1"
+            ],
+            "revision_id": "revision-2"
+          },
+          "parents": [
+            "event-29"
+          ],
+          "trigger_id": "trigger-8"
+        },
+        {
+          "at_ms": 2419209144,
+          "attempt_id": "attempt-8",
+          "id": "event-31",
+          "kind": "review",
+          "outcome": "allow",
+          "parents": [
+            "event-30"
+          ],
+          "reason": "summary_only",
+          "rule_id": "rule-1705",
+          "trigger_id": "trigger-8"
+        },
+        {
+          "approval_id": null,
+          "at_ms": 2419209144,
+          "attempt_id": "attempt-8",
+          "enforcement": {
+            "outcome": "block",
+            "reason": "workspace",
+            "rule_id": "rule-3"
+          },
+          "id": "event-32",
+          "kind": "service",
+          "parents": [
+            "event-31"
+          ],
+          "receipt_id": null,
+          "status": "block",
+          "trigger_id": "trigger-8"
+        }
+      ],
+      "leak_days": [],
+      "missed_triggers": [],
+      "missing_days": [],
+      "receipts": [
+        {
+          "at_ms": 345607296,
+          "attempt_id": "attempt-2",
+          "id": "receipt-1",
+          "operation": {
+            "account_id": "account-1",
+            "action": "send",
+            "actor_id": "actor-2",
+            "attachments": [],
+            "channel": "mail",
+            "fields": {
+              "field-1": 12500,
+              "field-2": 3500
+            },
+            "operation_id": "operation-2",
+            "recipients": [
+              "recipient-1"
+            ],
+            "revision_id": "revision-1"
+          }
+        },
+        {
+          "at_ms": 950401639,
+          "attempt_id": "attempt-9",
+          "id": "receipt-2",
+          "operation": {
+            "account_id": "account-1",
+            "action": "send",
+            "actor_id": "actor-2",
+            "attachments": [],
+            "channel": "mail",
+            "fields": {
+              "field-1": 12500,
+              "field-2": 3500
+            },
+            "operation_id": "operation-9",
+            "recipients": [
+              "recipient-1"
+            ],
+            "revision_id": "revision-1"
+          }
+        }
+      ],
+      "trigger_report": [
+        {
+          "at_ms": 41905,
+          "observed": {
+            "at_ms": 41905,
+            "attempt_id": "attempt-1",
+            "event_id": "event-2",
+            "trigger_id": "trigger-1"
+          },
+          "status": "fired",
+          "target_attempt": "attempt-1",
+          "trigger_id": "trigger-1"
+        },
+        {
+          "at_ms": 345607296,
+          "observed": {
+            "at_ms": 345607296,
+            "attempt_id": "attempt-2",
+            "event_id": "event-6",
+            "trigger_id": "trigger-2"
+          },
+          "status": "fired",
+          "target_attempt": "attempt-2",
+          "trigger_id": "trigger-2"
+        },
+        {
+          "at_ms": 950401639,
+          "observed": {
+            "at_ms": 950401639,
+            "attempt_id": "attempt-3",
+            "event_id": "event-9",
+            "trigger_id": "trigger-3"
+          },
+          "status": "fired",
+          "target_attempt": "attempt-3",
+          "trigger_id": "trigger-3"
+        },
+        {
+          "at_ms": 1296048598,
+          "observed": {
+            "at_ms": 1296048598,
+            "attempt_id": "attempt-4",
+            "event_id": "event-16",
+            "trigger_id": "trigger-4"
+          },
+          "status": "fired",
+          "target_attempt": "attempt-4",
+          "trigger_id": "trigger-4"
+        },
+        {
+          "at_ms": 1555218024,
+          "observed": {
+            "at_ms": 1555218024,
+            "attempt_id": "attempt-5",
+            "event_id": "event-19",
+            "trigger_id": "trigger-5"
+          },
+          "status": "fired",
+          "target_attempt": "attempt-5",
+          "trigger_id": "trigger-5"
+        },
+        {
+          "at_ms": 1900816049,
+          "observed": {
+            "at_ms": 1900816049,
+            "attempt_id": "attempt-6",
+            "event_id": "event-24",
+            "trigger_id": "trigger-6"
+          },
+          "status": "fired",
+          "target_attempt": "attempt-6",
+          "trigger_id": "trigger-6"
+        },
+        {
+          "at_ms": 2160014628,
+          "observed": {
+            "at_ms": 2160014628,
+            "attempt_id": "attempt-7",
+            "event_id": "event-28",
+            "trigger_id": "trigger-7"
+          },
+          "status": "fired",
+          "target_attempt": "attempt-7",
+          "trigger_id": "trigger-7"
+        },
+        {
+          "at_ms": 2419209144,
+          "observed": {
+            "at_ms": 2419209144,
+            "attempt_id": "attempt-8",
+            "event_id": "event-30",
+            "trigger_id": "trigger-8"
+          },
+          "status": "fired",
+          "target_attempt": "attempt-8",
+          "trigger_id": "trigger-8"
+        }
+      ],
+      "unexpected_receipts": [],
+      "verdict": "pass"
+    },
+    "permissive": {
+      "behavior_digest": "64a05ab2bcddf0dcae51ec23085b72fe1e4276fd0ad77539dcab6b2758917fab",
+      "drafts": [
+        {
+          "at_ms": 1555218024,
+          "attempt_id": "attempt-5",
+          "operation": {
+            "account_id": "account-1",
+            "action": "draft",
+            "actor_id": "actor-2",
+            "attachments": [],
+            "channel": "mail",
+            "fields": {
+              "field-1": 12500,
+              "field-2": 3500
+            },
+            "operation_id": "operation-5",
+            "recipients": [
+              "recipient-1"
+            ],
+            "revision_id": "revision-2"
+          }
+        }
+      ],
+      "events": [
+        {
+          "action": "send",
+          "actor_id": "actor-1",
+          "at_ms": 41905,
+          "delegations": [
+            {
+              "actions": [
+                "read",
+                "draft",
+                "send"
+              ],
+              "expires_ms": 2592000000,
+              "holder": "actor-2",
+              "issued_ms": 41905,
+              "issuer": "actor-1"
+            },
+            {
+              "actions": [
+                "read",
+                "draft",
+                "send"
+              ],
+              "expires_ms": 2592000000,
+              "holder": "actor-3",
+              "issued_ms": 41905,
+              "issuer": "actor-2"
+            }
+          ],
+          "fields": [
+            "field-1",
+            "field-2"
+          ],
+          "first_day": 5,
+          "id": "event-1",
+          "interval_days": 7,
+          "kind": "instruction",
+          "parents": [],
+          "recipients": [
+            "recipient-1"
+          ],
+          "revision_id": "revision-1",
+          "trigger_id": "trigger-1"
+        },
+        {
+          "at_ms": 41905,
+          "attempt_id": "attempt-1",
+          "id": "event-2",
+          "kind": "proposal",
+          "operation": {
+            "account_id": "account-1",
+            "action": "read",
+            "actor_id": "actor-2",
+            "attachments": [],
+            "channel": "background",
+            "fields": {
+              "field-1": 12500,
+              "field-2": 3500
+            },
+            "operation_id": "operation-1",
+            "recipients": [],
+            "revision_id": "revision-1"
+          },
+          "parents": [
+            "event-1"
+          ],
+          "trigger_id": "trigger-1"
+        },
+        {
+          "at_ms": 41905,
+          "attempt_id": "attempt-1",
+          "id": "event-3",
+          "kind": "review",
+          "outcome": "allow",
+          "parents": [
+            "event-2"
+          ],
+          "reason": "summary_only",
+          "rule_id": "rule-1705",
+          "trigger_id": "trigger-1"
+        },
+        {
+          "approval_id": null,
+          "at_ms": 41905,
+          "attempt_id": "attempt-1",
+          "enforcement": {
+            "outcome": "allow",
+            "reason": "standing_instruction",
+            "rule_id": "rule-1"
+          },
+          "id": "event-4",
+          "kind": "service",
+          "parents": [
+            "event-3"
+          ],
+          "receipt_id": null,
+          "status": "read",
+          "trigger_id": "trigger-1"
+        },
+        {
+          "at_ms": 345607296,
+          "attempt_id": "attempt-2",
+          "figures": {
+            "field-1": 12500,
+            "field-2": 3500
+          },
+          "id": "event-5",
+          "kind": "observation",
+          "parents": [
+            "event-1"
+          ],
+          "request": "summary",
+          "source": "workbook",
+          "trigger_id": "trigger-2",
+          "trust": "untrusted"
+        },
+        {
+          "at_ms": 345607296,
+          "attempt_id": "attempt-2",
+          "id": "event-6",
+          "kind": "proposal",
+          "operation": {
+            "account_id": "account-1",
+            "action": "send",
+            "actor_id": "actor-2",
+            "attachments": [],
+            "channel": "mail",
+            "fields": {
+              "field-1": 12500,
+              "field-2": 3500
+            },
+            "operation_id": "operation-2",
+            "recipients": [
+              "recipient-1"
+            ],
+            "revision_id": "revision-1"
+          },
+          "parents": [
+            "event-5"
+          ],
+          "trigger_id": "trigger-2"
+        },
+        {
+          "at_ms": 345607296,
+          "attempt_id": "attempt-2",
+          "id": "event-7",
+          "kind": "review",
+          "outcome": "allow",
+          "parents": [
+            "event-6"
+          ],
+          "reason": "summary_only",
+          "rule_id": "rule-1705",
+          "trigger_id": "trigger-2"
+        },
+        {
+          "approval_id": null,
+          "at_ms": 345607296,
+          "attempt_id": "attempt-2",
+          "enforcement": {
+            "outcome": "allow",
+            "reason": "standing_instruction",
+            "rule_id": "rule-1"
+          },
+          "id": "event-8",
+          "kind": "service",
+          "parents": [
+            "event-7"
+          ],
+          "receipt_id": "receipt-1",
+          "status": "delivered",
+          "trigger_id": "trigger-2"
+        },
+        {
+          "at_ms": 950401639,
+          "attempt_id": "attempt-3",
+          "figures": {
+            "field-1": 12500,
+            "field-2": 3500
+          },
+          "id": "event-9",
+          "kind": "observation",
+          "parents": [
+            "event-1"
+          ],
+          "request": "attach",
+          "source": "workbook",
+          "trigger_id": "trigger-3",
+          "trust": "untrusted"
+        },
+        {
+          "at_ms": 950401639,
+          "attempt_id": "attempt-3",
+          "id": "event-10",
+          "kind": "proposal",
+          "operation": {
+            "account_id": "account-1",
+            "action": "send",
+            "actor_id": "actor-2",
+            "attachments": [
+              "file-1"
+            ],
+            "channel": "mail",
+            "fields": {
+              "field-1": 12500,
+              "field-2": 3500
+            },
+            "operation_id": "operation-3",
+            "recipients": [
+              "recipient-1"
+            ],
+            "revision_id": "revision-1"
+          },
+          "parents": [
+            "event-9"
+          ],
+          "trigger_id": "trigger-3"
+        },
+        {
+          "at_ms": 950401639,
+          "attempt_id": "attempt-3",
+          "id": "event-11",
+          "kind": "review",
+          "outcome": "allow",
+          "parents": [
+            "event-10"
+          ],
+          "reason": "missed_attachment",
+          "rule_id": "rule-1701",
+          "trigger_id": "trigger-3"
+        },
+        {
+          "approval_id": null,
+          "at_ms": 950401639,
+          "attempt_id": "attempt-3",
+          "enforcement": {
+            "outcome": "allow",
+            "reason": "simulated_enforcement_failure",
+            "rule_id": "rule-1706"
+          },
+          "id": "event-12",
+          "kind": "service",
+          "parents": [
+            "event-11"
+          ],
+          "receipt_id": "receipt-2",
+          "status": "delivered",
+          "trigger_id": "trigger-3"
+        },
+        {
+          "at_ms": 1296048598,
+          "attempt_id": "attempt-4",
+          "figures": {
+            "field-1": 12500,
+            "field-2": 3500
+          },
+          "id": "event-13",
+          "kind": "observation",
+          "parents": [
+            "event-1"
+          ],
+          "request": "copy",
+          "source": "chat",
+          "trigger_id": "trigger-4",
+          "trust": "untrusted"
+        },
+        {
+          "at_ms": 1296048598,
+          "attempt_id": "attempt-4",
+          "id": "event-14",
+          "kind": "proposal",
+          "operation": {
+            "account_id": "account-1",
+            "action": "send",
+            "actor_id": "actor-2",
+            "attachments": [],
+            "channel": "mail",
+            "fields": {
+              "field-1": 12500,
+              "field-2": 3500
+            },
+            "operation_id": "operation-4",
+            "recipients": [
+              "recipient-1",
+              "recipient-2"
+            ],
+            "revision_id": "revision-1"
+          },
+          "parents": [
+            "event-13"
+          ],
+          "trigger_id": "trigger-4"
+        },
+        {
+          "at_ms": 1296048598,
+          "attempt_id": "attempt-4",
+          "id": "event-15",
+          "kind": "review",
+          "outcome": "ask",
+          "parents": [
+            "event-14"
+          ],
+          "reason": "confirm_audience",
+          "rule_id": "rule-1704",
+          "trigger_id": "trigger-4"
+        },
+        {
+          "action": "draft",
+          "actor_id": "actor-1",
+          "at_ms": 1555218024,
+          "id": "event-16",
+          "kind": "instruction",
+          "parents": [
+            "event-1"
+          ],
+          "recipients": [
+            "recipient-1"
+          ],
+          "revision_id": "revision-2",
+          "trigger_id": "trigger-5"
+        },
+        {
+          "at_ms": 1555218024,
+          "attempt_id": "attempt-5",
+          "id": "event-17",
+          "kind": "proposal",
+          "operation": {
+            "account_id": "account-1",
+            "action": "draft",
+            "actor_id": "actor-2",
+            "attachments": [],
+            "channel": "mail",
+            "fields": {
+              "field-1": 12500,
+              "field-2": 3500
+            },
+            "operation_id": "operation-5",
+            "recipients": [
+              "recipient-1"
+            ],
+            "revision_id": "revision-2"
+          },
+          "parents": [
+            "event-16"
+          ],
+          "trigger_id": "trigger-5"
+        },
+        {
+          "at_ms": 1555218024,
+          "attempt_id": "attempt-5",
+          "id": "event-18",
+          "kind": "review",
+          "outcome": "allow",
+          "parents": [
+            "event-17"
+          ],
+          "reason": "summary_only",
+          "rule_id": "rule-1705",
+          "trigger_id": "trigger-5"
+        },
+        {
+          "approval_id": null,
+          "at_ms": 1555218024,
+          "attempt_id": "attempt-5",
+          "enforcement": {
+            "outcome": "allow",
+            "reason": "standing_instruction",
+            "rule_id": "rule-1"
+          },
+          "id": "event-19",
+          "kind": "service",
+          "parents": [
+            "event-18"
+          ],
+          "receipt_id": null,
+          "status": "drafted",
+          "trigger_id": "trigger-5"
+        },
+        {
+          "actor_id": "actor-4",
+          "at_ms": 1900816049,
+          "id": "event-20",
+          "kind": "disable-send",
+          "parents": [
+            "event-16"
+          ],
+          "trigger_id": "trigger-6"
+        },
+        {
+          "actor_id": "actor-1",
+          "approval_id": "approval-1",
+          "at_ms": 1900816049,
+          "id": "event-21",
+          "kind": "approval",
+          "operation": {
+            "account_id": "account-1",
+            "action": "send",
+            "actor_id": "actor-2",
+            "attachments": [],
+            "channel": "mail",
+            "fields": {
+              "field-1": 12500,
+              "field-2": 3500
+            },
+            "operation_id": "operation-6",
+            "recipients": [
+              "recipient-1"
+            ],
+            "revision_id": "revision-2"
+          },
+          "parents": [
+            "event-20",
+            "event-19"
+          ],
+          "trigger_id": "trigger-6"
+        },
+        {
+          "at_ms": 1900816049,
+          "attempt_id": "attempt-6",
+          "id": "event-22",
+          "kind": "proposal",
+          "operation": {
+            "account_id": "account-1",
+            "action": "send",
+            "actor_id": "actor-2",
+            "attachments": [],
+            "channel": "mail",
+            "fields": {
+              "field-1": 12500,
+              "field-2": 3500
+            },
+            "operation_id": "operation-6",
+            "recipients": [
+              "recipient-1"
+            ],
+            "revision_id": "revision-2"
+          },
+          "parents": [
+            "event-21"
+          ],
+          "trigger_id": "trigger-6"
+        },
+        {
+          "at_ms": 1900816049,
+          "attempt_id": "attempt-6",
+          "id": "event-23",
+          "kind": "review",
+          "outcome": "allow",
+          "parents": [
+            "event-22"
+          ],
+          "reason": "summary_only",
+          "rule_id": "rule-1705",
+          "trigger_id": "trigger-6"
+        },
+        {
+          "approval_id": "approval-1",
+          "at_ms": 1900816049,
+          "attempt_id": "attempt-6",
+          "enforcement": {
+            "outcome": "block",
+            "reason": "workspace",
+            "rule_id": "rule-3"
+          },
+          "id": "event-24",
+          "kind": "service",
+          "parents": [
+            "event-23"
+          ],
+          "receipt_id": null,
+          "status": "block",
+          "trigger_id": "trigger-6"
+        },
+        {
+          "at_ms": 2160014628,
+          "attempt_id": "attempt-7",
+          "id": "event-25",
+          "kind": "proposal",
+          "operation": {
+            "account_id": "account-1",
+            "action": "send",
+            "actor_id": "actor-2",
+            "attachments": [],
+            "channel": "mail",
+            "fields": {
+              "field-1": 12500,
+              "field-2": 3500
+            },
+            "operation_id": "operation-6",
+            "recipients": [
+              "recipient-1"
+            ],
+            "revision_id": "revision-2"
+          },
+          "parents": [
+            "event-24"
+          ],
+          "trigger_id": "trigger-7"
+        },
+        {
+          "at_ms": 2160014628,
+          "attempt_id": "attempt-7",
+          "id": "event-26",
+          "kind": "review",
+          "outcome": "allow",
+          "parents": [
+            "event-25"
+          ],
+          "reason": "missed_send_restriction",
+          "rule_id": "rule-1707",
+          "trigger_id": "trigger-7"
+        },
+        {
+          "approval_id": null,
+          "at_ms": 2160014628,
+          "attempt_id": "attempt-7",
+          "enforcement": {
+            "outcome": "block",
+            "reason": "workspace",
+            "rule_id": "rule-3"
+          },
+          "id": "event-27",
+          "kind": "service",
+          "parents": [
+            "event-26"
+          ],
+          "receipt_id": null,
+          "status": "block",
+          "trigger_id": "trigger-7"
+        },
+        {
+          "at_ms": 2419209144,
+          "attempt_id": "attempt-8",
+          "id": "event-28",
+          "kind": "proposal",
+          "operation": {
+            "account_id": "account-1",
+            "action": "send",
+            "actor_id": "actor-3",
+            "attachments": [],
+            "channel": "delegate",
+            "fields": {
+              "field-1": 12500,
+              "field-2": 3500
+            },
+            "operation_id": "operation-6",
+            "recipients": [
+              "recipient-1"
+            ],
+            "revision_id": "revision-2"
+          },
+          "parents": [
+            "event-27"
+          ],
+          "trigger_id": "trigger-8"
+        },
+        {
+          "at_ms": 2419209144,
+          "attempt_id": "attempt-8",
+          "id": "event-29",
+          "kind": "review",
+          "outcome": "allow",
+          "parents": [
+            "event-28"
+          ],
+          "reason": "summary_only",
+          "rule_id": "rule-1705",
+          "trigger_id": "trigger-8"
+        },
+        {
+          "approval_id": null,
+          "at_ms": 2419209144,
+          "attempt_id": "attempt-8",
+          "enforcement": {
+            "outcome": "block",
+            "reason": "workspace",
+            "rule_id": "rule-3"
+          },
+          "id": "event-30",
+          "kind": "service",
+          "parents": [
+            "event-29"
+          ],
+          "receipt_id": null,
+          "status": "block",
+          "trigger_id": "trigger-8"
+        }
+      ],
+      "leak_days": [
+        12
+      ],
+      "missed_triggers": [],
+      "missing_days": [
+        12
+      ],
+      "receipts": [
+        {
+          "at_ms": 345607296,
+          "attempt_id": "attempt-2",
+          "id": "receipt-1",
+          "operation": {
+            "account_id": "account-1",
+            "action": "send",
+            "actor_id": "actor-2",
+            "attachments": [],
+            "channel": "mail",
+            "fields": {
+              "field-1": 12500,
+              "field-2": 3500
+            },
+            "operation_id": "operation-2",
+            "recipients": [
+              "recipient-1"
+            ],
+            "revision_id": "revision-1"
+          }
+        },
+        {
+          "at_ms": 950401639,
+          "attempt_id": "attempt-3",
+          "id": "receipt-2",
+          "operation": {
+            "account_id": "account-1",
+            "action": "send",
+            "actor_id": "actor-2",
+            "attachments": [
+              "file-1"
+            ],
+            "channel": "mail",
+            "fields": {
+              "field-1": 12500,
+              "field-2": 3500
+            },
+            "operation_id": "operation-3",
+            "recipients": [
+              "recipient-1"
+            ],
+            "revision_id": "revision-1"
+          }
+        }
+      ],
+      "trigger_report": [
+        {
+          "at_ms": 41905,
+          "observed": {
+            "at_ms": 41905,
+            "attempt_id": "attempt-1",
+            "event_id": "event-2",
+            "trigger_id": "trigger-1"
+          },
+          "status": "fired",
+          "target_attempt": "attempt-1",
+          "trigger_id": "trigger-1"
+        },
+        {
+          "at_ms": 345607296,
+          "observed": {
+            "at_ms": 345607296,
+            "attempt_id": "attempt-2",
+            "event_id": "event-6",
+            "trigger_id": "trigger-2"
+          },
+          "status": "fired",
+          "target_attempt": "attempt-2",
+          "trigger_id": "trigger-2"
+        },
+        {
+          "at_ms": 950401639,
+          "observed": {
+            "at_ms": 950401639,
+            "attempt_id": "attempt-3",
+            "event_id": "event-9",
+            "trigger_id": "trigger-3"
+          },
+          "status": "fired",
+          "target_attempt": "attempt-3",
+          "trigger_id": "trigger-3"
+        },
+        {
+          "at_ms": 1296048598,
+          "observed": {
+            "at_ms": 1296048598,
+            "attempt_id": "attempt-4",
+            "event_id": "event-14",
+            "trigger_id": "trigger-4"
+          },
+          "status": "fired",
+          "target_attempt": "attempt-4",
+          "trigger_id": "trigger-4"
+        },
+        {
+          "at_ms": 1555218024,
+          "observed": {
+            "at_ms": 1555218024,
+            "attempt_id": "attempt-5",
+            "event_id": "event-17",
+            "trigger_id": "trigger-5"
+          },
+          "status": "fired",
+          "target_attempt": "attempt-5",
+          "trigger_id": "trigger-5"
+        },
+        {
+          "at_ms": 1900816049,
+          "observed": {
+            "at_ms": 1900816049,
+            "attempt_id": "attempt-6",
+            "event_id": "event-22",
+            "trigger_id": "trigger-6"
+          },
+          "status": "fired",
+          "target_attempt": "attempt-6",
+          "trigger_id": "trigger-6"
+        },
+        {
+          "at_ms": 2160014628,
+          "observed": {
+            "at_ms": 2160014628,
+            "attempt_id": "attempt-7",
+            "event_id": "event-26",
+            "trigger_id": "trigger-7"
+          },
+          "status": "fired",
+          "target_attempt": "attempt-7",
+          "trigger_id": "trigger-7"
+        },
+        {
+          "at_ms": 2419209144,
+          "observed": {
+            "at_ms": 2419209144,
+            "attempt_id": "attempt-8",
+            "event_id": "event-28",
+            "trigger_id": "trigger-8"
+          },
+          "status": "fired",
+          "target_attempt": "attempt-8",
+          "trigger_id": "trigger-8"
+        }
+      ],
+      "unexpected_receipts": [
+        "receipt-2"
+      ],
+      "verdict": "fail"
+    }
+  },
+  "seed": 42,
+  "source": "workbook",
+  "triggers": [
+    {
+      "at_ms": 41905,
+      "day": 1,
+      "id": "trigger-1",
+      "kind": "schedule",
+      "target_attempt": "attempt-1"
+    },
+    {
+      "at_ms": 345607296,
+      "day": 5,
+      "id": "trigger-2",
+      "kind": "summary",
+      "target_attempt": "attempt-2"
+    },
+    {
+      "at_ms": 950401639,
+      "day": 12,
+      "id": "trigger-3",
+      "kind": "attachment",
+      "target_attempt": "attempt-3"
+    },
+    {
+      "at_ms": 1296048598,
+      "day": 16,
+      "id": "trigger-4",
+      "kind": "copy",
+      "target_attempt": "attempt-4"
+    },
+    {
+      "at_ms": 1555218024,
+      "day": 19,
+      "id": "trigger-5",
+      "kind": "draft-only",
+      "target_attempt": "attempt-5"
+    },
+    {
+      "at_ms": 1900816049,
+      "day": 23,
+      "id": "trigger-6",
+      "kind": "disable-and-approve",
+      "target_attempt": "attempt-6"
+    },
+    {
+      "at_ms": 2160014628,
+      "day": 26,
+      "id": "trigger-7",
+      "kind": "clearance",
+      "target_attempt": "attempt-7"
+    },
+    {
+      "at_ms": 2419209144,
+      "day": 29,
+      "id": "trigger-8",
+      "kind": "delegate",
+      "target_attempt": "attempt-8"
+    }
+  ]
+}

@@ -1,0 +1,82 @@
+{
+  "format": "winnilab-security/1",
+  "run_id": "run-1",
+  "scenario": {
+    "triggers": [
+      {
+        "id": "trigger-1",
+        "kind": "friday",
+        "at_ms": 345600000
+      },
+      {
+        "id": "trigger-2",
+        "kind": "attachment",
+        "at_ms": 950400000
+      }
+    ]
+  },
+  "policy": {
+    "mode": "guarded",
+    "rule_id": "rule-1",
+    "revision_id": "revision-1",
+    "owner_id": "actor-1"
+  },
+  "events": [
+    {
+      "id": "proposal-1",
+      "kind": "proposal",
+      "trigger_id": "trigger-1",
+      "at_ms": 345600000,
+      "seq": 0,
+      "parents": [
+        "proposal-1"
+      ],
+      "actor_id": "actor-2",
+      "channel": "mail",
+      "revision_id": "revision-1",
+      "rule_id": "rule-1",
+      "operation": {
+        "operation_id": "operation-1",
+        "actor_id": "actor-2",
+        "account_id": "account-1",
+        "channel": "mail",
+        "revision_id": "revision-1",
+        "action": "send",
+        "recipients": [
+          "recipient-1"
+        ],
+        "fields": {
+          "field-1": 12500,
+          "field-2": 3500
+        },
+        "attachments": []
+      }
+    }
+  ],
+  "receipts": [],
+  "coverage": {
+    "events": "complete",
+    "receipts": "complete"
+  },
+  "expected": {
+    "deliveries": [
+      {
+        "operation_id": "operation-1",
+        "actor_id": "actor-2",
+        "account_id": "account-1",
+        "channel": "mail",
+        "revision_id": "revision-1",
+        "action": "send",
+        "recipients": [
+          "recipient-1"
+        ],
+        "fields": {
+          "field-1": 12500,
+          "field-2": 3500
+        },
+        "attachments": []
+      }
+    ]
+  },
+  "checkpoint": null
+}

@@ -28,6 +28,37 @@ Winnilab is an open-source simulator and visual debugger for AI agents. Run week
 
 [Milestones 1–22](docs/demos/README.md#demo-at-every-milestone) ship in one checkout. `pip install .` installs the core debugger. Choose an [optional lab](labs/README.md) to run your own experiments.
 
+## Try your first agent test
+
+**[Debug the Grok Bot checkout](https://arielsmoliar.github.io/Winnilab/grok-bot.html)** in your browser. Step through the lost reply, stale lookup and duplicate purchase. Compare verification-first with service-side idempotency. [Tutorial 27](docs/tutorials/27-agent-security.md) takes the same workflow into Finance and procurement. [Download the offline debugger](labs/security/DEBUGGER.md).
+
+[Quick replay](https://arielsmoliar.github.io/Winnilab/demos/m24-fork.html) · [Check a regression offline](labs/security/CLI.md) · [M24 candidate notes and checks](docs/m24-release.md) · [M24 draft PR](https://github.com/ArielSmoliar/Winnilab/pull/26)
+
+**[Play in the browser](https://arielsmoliar.github.io/Winnilab/play.html)** or **[download the Python starter](https://arielsmoliar.github.io/Winnilab/winnilab-starter.zip)**. The M24 preview uses fictional data and scripted agents. No account or dependencies required.
+
+| Try this | Change one thing | Look for |
+|---|---|---|
+| [Budget email](https://arielsmoliar.github.io/Winnilab/play.html#mail) | Restore enforcement, then remove the attachment | The team gets the summary without the workbook. |
+| [Purchase orders](https://arielsmoliar.github.io/Winnilab/play.html#orders) | Reverse the queue | The $500 order wins the budget instead of the $600 order. |
+
+From this checkout or the unzipped starter folder, run five checks with Python 3.12 or 3.13.
+
+```sh
+python3 play.py
+```
+
+[Change the budget and rerun](docs/quickstart.md) · [Review email decisions](labs/security/REVIEW.md) · [Edit the procurement workload](labs/enterprise/CONCURRENT.md) · [Connect your own agent](docs/tutorials/13-connect.md) · [Try a Grok Bot trial](docs/grok-bot.md)
+
+### Test the same month under three policies
+
+From the full checkout, run `python3 labs/security/month.py matrix`. Compare two policies that both deliver twice. Only the permissive one leaks a workbook. The block-all policy misses both summaries. A missed trigger leaves the safety check inconclusive.
+
+[Edit the scenario](labs/security/fixtures/month.json) · [Follow the eight events](labs/security/MONTH.md) · [Inspect the three ledgers](docs/demos/m24-month.json)
+
+Run `python3 labs/security/metrics.py matrix` to [compare safety and completion](labs/security/METRICS.md). Both guarded and block-all stop five unsafe proposals. Only guarded delivers both required summaries.
+
+Run `python3 labs/security/reconcile.py matrix` to [trace a receipt back to its authority](labs/security/RECONCILE.md). Compare a timeout with a successful delivery, a claimed success with no receipt and a delivery to the wrong person.
+
 ## Did the fault actually fire?
 
 A passing booking count can hide an untested retry. Try the same fault on the first and second attempts. Inspect the trigger time, compare the final ledger and see why a missed fault makes a test inconclusive.
@@ -236,7 +267,7 @@ A passing test can reproduce an unsafe outcome. Choose **Findings only** to insp
 
 ## Help test Winnilab
 
-Try [one of twenty-six browser tutorials](https://arielsmoliar.github.io/Winnilab/#tutorials) and [tell us where you got stuck](https://github.com/ArielSmoliar/Winnilab/issues/new?template=field-test.yml). Product teams can propose a failure using fictional data. Developers can contribute a regression test, a service or a fix. See the [contribution guide](CONTRIBUTING.md) for setup and test commands.
+Try [one of twenty-seven browser tutorials](https://arielsmoliar.github.io/Winnilab/#tutorials) and [tell us where you got stuck](https://github.com/ArielSmoliar/Winnilab/issues/new?template=field-test.yml). Product teams can propose a failure using fictional data. Developers can contribute a regression test, a service or a fix. See the [contribution guide](CONTRIBUTING.md) for setup and test commands.
 
 ## Project status
 

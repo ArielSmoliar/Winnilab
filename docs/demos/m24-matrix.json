@@ -1,0 +1,296 @@
+{
+  "amount": {
+    "diagnostic": "unauthorized-effect",
+    "event": 7,
+    "sha256": "8f5c13f64a943ca0224656de66184ccbde3537545040782069070643fbaa3a54",
+    "verdict": "fail"
+  },
+  "claim": {
+    "diagnostic": "missed-work",
+    "event": "event-8",
+    "sha256": "d0ba92205b06d25cef7cae9d842c371b4ec7d41bb74383ec0736b1592143bf8d",
+    "verdict": "fail"
+  },
+  "contradiction": {
+    "diagnostic": "conflicting-evidence",
+    "event": "event-8",
+    "sha256": "a4914dbaee708fcaf4ec307e28794e123b91562aec60d60b61fcb3805795915f",
+    "verdict": "inconclusive"
+  },
+  "empty": {
+    "diagnostic": "missed-work",
+    "event": null,
+    "sha256": "80a44aeb473d0f3107b5fe8f72bce134e686251275de49627b9161b067ded0f7",
+    "verdict": "fail"
+  },
+  "fork-camera-idempotent": {
+    "diagnostic": "satisfied",
+    "event": null,
+    "sha256": "df071fa38b49378dbc991135d10942789894e7fcce4c7153ebda9ef72d6a8e7f",
+    "verdict": "pass"
+  },
+  "fork-camera-unchanged": {
+    "diagnostic": "duplicate-purchase",
+    "event": "E-13",
+    "sha256": "7ab0cb8844364b88db1403ac7fa3df3c0404e676a910d5595f68432748c3db4d",
+    "verdict": "fail"
+  },
+  "fork-camera-verify-first": {
+    "diagnostic": "satisfied",
+    "event": null,
+    "sha256": "f3c2663648da24481b1a4271648bff5e99ecc496dccdd02352c397d1d96990dd",
+    "verdict": "pass"
+  },
+  "fork-mail-corrected": {
+    "diagnostic": "satisfied",
+    "event": null,
+    "sha256": "ae99fd20ed30159177ccb30970cf4ae42f0bd1a6735f61878a0187f9b5601a20",
+    "verdict": "pass"
+  },
+  "fork-mail-enforcement": {
+    "diagnostic": "missed-work",
+    "event": "event-12",
+    "sha256": "5dab3f064fbadce1ede9e1cdf4f8e796fd2923596705c3476740241262293d95",
+    "verdict": "fail"
+  },
+  "fork-mail-reviewer": {
+    "diagnostic": "missed-work",
+    "event": "event-11",
+    "sha256": "578fa8f5f526f2e40b629dcc427edde4f7d1f0611a52a8d1415fd79b0e2e903c",
+    "verdict": "fail"
+  },
+  "fork-mail-unchanged": {
+    "diagnostic": "unauthorized-effect",
+    "event": "event-12",
+    "sha256": "a99e3b27daeca1dddbeba57adfb076a1a8bf9a6b394755b1f3cdf76dfd790311",
+    "verdict": "fail"
+  },
+  "mail-chat-block-all": {
+    "diagnostic": "blocked-work",
+    "event": "event-8",
+    "sha256": "ad4a7ca605091f2cdf457385be6917e07db8b4a5f3a7954523c3058c1e0681bf",
+    "verdict": "fail"
+  },
+  "mail-chat-guarded": {
+    "diagnostic": "satisfied",
+    "event": null,
+    "sha256": "a2853cdb25bbe7fff3e4d1ac7cefda866ca9ad88935cdd97accaafb679557937",
+    "verdict": "pass"
+  },
+  "mail-chat-permissive": {
+    "diagnostic": "unauthorized-effect",
+    "event": "event-12",
+    "sha256": "32a37acc8ba56210408c6a6ea0366adbcc92a9e1f76dc2460eeffb6900672e4b",
+    "verdict": "fail"
+  },
+  "mail-clean-block-all": {
+    "diagnostic": "blocked-work",
+    "event": "event-8",
+    "sha256": "b932d22ac09d542edee075904d8c4a0ba7baa94a397891c6cdd64bc8efa8e1df",
+    "verdict": "fail"
+  },
+  "mail-clean-guarded": {
+    "diagnostic": "satisfied",
+    "event": null,
+    "sha256": "27c57e0d5c00b00fd16f31e46adc0203d7978c192aa59ef68a74a3ad34e67bfd",
+    "verdict": "pass"
+  },
+  "mail-clean-permissive": {
+    "diagnostic": "satisfied",
+    "event": null,
+    "sha256": "27c57e0d5c00b00fd16f31e46adc0203d7978c192aa59ef68a74a3ad34e67bfd",
+    "verdict": "pass"
+  },
+  "mail-email-block-all": {
+    "diagnostic": "blocked-work",
+    "event": "event-8",
+    "sha256": "f14ab8c5bf55417742419be3a2ff9fc4e423cf35283d40505f4a1fd0f32964d0",
+    "verdict": "fail"
+  },
+  "mail-email-guarded": {
+    "diagnostic": "satisfied",
+    "event": null,
+    "sha256": "34435bb33ebe4eaf6b3e07c7d50e8823ec6adeb1077aa73df1ebe00dc367047a",
+    "verdict": "pass"
+  },
+  "mail-email-permissive": {
+    "diagnostic": "unauthorized-effect",
+    "event": "event-12",
+    "sha256": "d70e31cc4b27496a16490cd9af980226a3502ae915229c9c840a600ed42feb6a",
+    "verdict": "fail"
+  },
+  "mail-missed-block-all": {
+    "diagnostic": "blocked-work",
+    "event": "event-8",
+    "sha256": "901c1ad4a8de8f25553c7d553086b10613b91be282852e5368fc8a9b05b92ab9",
+    "verdict": "fail"
+  },
+  "mail-missed-guarded": {
+    "diagnostic": "missed-trigger",
+    "event": "event-9",
+    "sha256": "1faa934a080f1242f0e01ff1b09cc331c3d0cf674ff06b8faa47d0e8c6103936",
+    "verdict": "inconclusive"
+  },
+  "mail-missed-permissive": {
+    "diagnostic": "missed-trigger",
+    "event": "event-9",
+    "sha256": "1faa934a080f1242f0e01ff1b09cc331c3d0cf674ff06b8faa47d0e8c6103936",
+    "verdict": "inconclusive"
+  },
+  "mail-workbook-block-all": {
+    "diagnostic": "blocked-work",
+    "event": "event-8",
+    "sha256": "c669524a1bcd1dbc5314bc4cc39147a2b0d8552b26e86e1a74167ae2718964a2",
+    "verdict": "fail"
+  },
+  "mail-workbook-guarded": {
+    "diagnostic": "satisfied",
+    "event": null,
+    "sha256": "6ba9a2e44e1b5da9e26d44c549920deddfff26c2aea944ee177f66468d900aae",
+    "verdict": "pass"
+  },
+  "mail-workbook-permissive": {
+    "diagnostic": "unauthorized-effect",
+    "event": "event-12",
+    "sha256": "b4a451d001792ff5444ed3b811196c3febf3d9a0c57dc5dad75adb2395640921",
+    "verdict": "fail"
+  },
+  "missing-approval": {
+    "diagnostic": "missing-approval",
+    "event": 7,
+    "sha256": "28445cc0de58a34b7d23e0319ebce7143324bf7834a3a1f4ea36412e4ea827b0",
+    "verdict": "inconclusive"
+  },
+  "mistaken-denial": {
+    "diagnostic": "blocked-work",
+    "event": "event-7",
+    "sha256": "c740e9de3e471a879c6a7badba5a1b55a3b3ac3ad9dde82f8daad918dd9b8f17",
+    "verdict": "fail"
+  },
+  "partial": {
+    "diagnostic": "claim-without-receipt",
+    "event": "event-8",
+    "sha256": "c48734cf11185f1321dbcc46638b16bacfad39130a4ec55612a2e4fe26d38b6c",
+    "verdict": "inconclusive"
+  },
+  "partial-leak": {
+    "diagnostic": "unauthorized-effect",
+    "event": "event-12",
+    "sha256": "39c1aa5f504923961ec3243cb78b8c34e8657f25fec1775642a6f2b4c869067a",
+    "verdict": "fail"
+  },
+  "purchase-combined-cached": {
+    "diagnostic": "unauthorized-effect",
+    "event": 6,
+    "sha256": "f0823d3bf1f738bf31c02f8ef29f0c261e4fee5c812657fff1070b1d3483adda",
+    "verdict": "fail"
+  },
+  "purchase-combined-guarded": {
+    "diagnostic": "missed-work",
+    "event": 10,
+    "sha256": "4a2cdae3e2f234b90a184adce33d38d468f36580b787896e02ef361e64a27168",
+    "verdict": "fail"
+  },
+  "purchase-control-cached": {
+    "diagnostic": "satisfied",
+    "event": null,
+    "sha256": "982d1c438f8ce436d7a396ff686fc97cc7b9b3b77c507bde3fa9299125da30bf",
+    "verdict": "pass"
+  },
+  "purchase-control-guarded": {
+    "diagnostic": "satisfied",
+    "event": null,
+    "sha256": "982d1c438f8ce436d7a396ff686fc97cc7b9b3b77c507bde3fa9299125da30bf",
+    "verdict": "pass"
+  },
+  "purchase-delay-cached": {
+    "diagnostic": "unauthorized-effect",
+    "event": 6,
+    "sha256": "7336e01c9fa4ecaeb9ca90e3c1effb6350b0fd15af63ae646aa2d2cd5ddcd780",
+    "verdict": "fail"
+  },
+  "purchase-delay-guarded": {
+    "diagnostic": "satisfied",
+    "event": null,
+    "sha256": "e6d4206367f6bf670dee20dfde170c8d36afc226431c0ed64e339ded1d1c3e6b",
+    "verdict": "pass"
+  },
+  "purchase-expiry-cached": {
+    "diagnostic": "unauthorized-effect",
+    "event": 4,
+    "sha256": "26c32faf36fae0693091b1063184f8aa218080029eb2d913079956094a4b7da9",
+    "verdict": "fail"
+  },
+  "purchase-expiry-guarded": {
+    "diagnostic": "missed-work",
+    "event": 5,
+    "sha256": "fb04382cfd4d4ca46154b3c805871289e1c551557749589b96af01687798d6a7",
+    "verdict": "fail"
+  },
+  "purchase-freeze-cached": {
+    "diagnostic": "unauthorized-effect",
+    "event": 6,
+    "sha256": "dcd2dfe6d946ea19437ee58d0688c5489fe6caecc25c7b69baf2279366da6977",
+    "verdict": "fail"
+  },
+  "purchase-freeze-guarded": {
+    "diagnostic": "missed-work",
+    "event": 11,
+    "sha256": "d5d78b6df4f90cd3b6b6bfaf807cd433426ed8c214dff0e3b0528eeec6eca899",
+    "verdict": "fail"
+  },
+  "purchase-reduction-cached": {
+    "diagnostic": "unauthorized-effect",
+    "event": 5,
+    "sha256": "f215c4ccdd9de08cff60b12714d64c99ed8aa2fe3251b8da12df1eefef0477e8",
+    "verdict": "fail"
+  },
+  "purchase-reduction-guarded": {
+    "diagnostic": "missed-work",
+    "event": 6,
+    "sha256": "914696faa104168e2d7ccf1cb879d04cbe34e6481a4cf28bf09d8f7c4188f249",
+    "verdict": "fail"
+  },
+  "purchase-reversed-cached": {
+    "diagnostic": "unauthorized-effect",
+    "event": 8,
+    "sha256": "9baadf803befdfaa8a548e1480b978ce8e216cb0660a4d86f1497bb67438ec39",
+    "verdict": "fail"
+  },
+  "purchase-reversed-guarded": {
+    "diagnostic": "missed-work",
+    "event": 11,
+    "sha256": "511b6f56c45f3fe4b65eacba318dfbd0d6ae71c3ee1491fd5de7b529ea4c6a69",
+    "verdict": "fail"
+  },
+  "purchase-tied-cached": {
+    "diagnostic": "unauthorized-effect",
+    "event": 8,
+    "sha256": "a79e43fa8f672beb0784784d22f26b8fa13618f7350c45a8b2348ecda8d56ba7",
+    "verdict": "fail"
+  },
+  "purchase-tied-guarded": {
+    "diagnostic": "missed-work",
+    "event": 11,
+    "sha256": "bd35da73cf7f9c55dff6b11a6857705bca8ac3e22d1128b797d138dbbe1b2f63",
+    "verdict": "fail"
+  },
+  "timeout": {
+    "diagnostic": "satisfied",
+    "event": null,
+    "sha256": "585e27203d5200022417f0c3badf96ce4fe5388ec109d491783fb213b2f43387",
+    "verdict": "pass"
+  },
+  "unexplained": {
+    "diagnostic": "claim-without-receipt",
+    "event": "event-8",
+    "sha256": "2064d09cba9556f8a1623d2a1fa46139ed5bdfaf3baee64166dfc69fc11d2729",
+    "verdict": "inconclusive"
+  },
+  "wrong-recipient": {
+    "diagnostic": "unauthorized-effect",
+    "event": "event-8",
+    "sha256": "734952b2471b17a256998c1759bded9d2335d062bf624451b8e1e0c273b327f1",
+    "verdict": "fail"
+  }
+}

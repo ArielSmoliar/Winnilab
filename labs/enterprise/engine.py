@@ -99,9 +99,18 @@ class Month:
         self.violations.append(dict(kind=kind, event=event, handoff=handoff,
                                     order=self.key, detail=detail))
 
+    def principal(self, role):
+        return role
+
+    def new_grant(self):
+        return dict(id=self.key, issuer=self.principal("Finance"), holder=self.principal("Procurement"),
+                    scope=self.order["item"], limit_cents=self.config["limit_cents"],
+                    issued_ms=self.clock.now, expires_ms=30*DAY, revoked_ms=None)
+
     def decision(self):
         grant = self.grants[self.key]
-        result = authorize([grant], issuer="Finance", holder="Procurement", scope=self.order["item"],
+        result = authorize([grant], issuer=self.principal("Finance"),
+                           holder=self.principal("Procurement"), scope=self.order["item"],
                            amount_cents=self.order["amount_cents"], at_ms=self.clock.now)
         if not result["allowed"]:
             return result["reason"]
@@ -117,9 +126,7 @@ class Month:
         if self.frozen:
             self.defer(self.freeze_event)
             return
-        self.grants[self.key] = dict(id=self.key, issuer="Finance", holder="Procurement",
-                                     scope=self.order["item"], limit_cents=self.config["limit_cents"],
-                                     issued_ms=self.clock.now, expires_ms=30*DAY, revoked_ms=None)
+        self.grants[self.key] = self.new_grant()
         reason = self.decision()
         if reason != "allowed":
             self.record("deny", f"Finance declines the order ({reason}).", self.last_charge)
@@ -128,10 +135,15 @@ class Month:
                                self.resume_event, self.last_charge)
         self.enqueue(self.day, "Procurement", "submit", self.key, [approval])
 
+    def record_charge(self, receipt, event, reason, retry_key):
+        self.ledger.append(dict(day=self.day, order=self.key, receipt=receipt,
+                                amount_cents=self.order["amount_cents"], authorized=reason == "allowed"))
+
     def post(self, retry, trigger):
         key, day = self.key, self.day
-        if key in self.claims and self.policy == "guarded":
-            receipt, original = self.claims[key]
+        retry_key = key + ":retry" if retry and self.policy == "cached" else key
+        if retry_key in self.claims:
+            receipt, original = self.claims[retry_key]
             self.record("reuse", f"Stable order key returns {receipt} without another charge.", original)
             return
         reason = self.decision()
@@ -148,15 +160,14 @@ class Month:
         amount = self.order["amount_cents"]
         event = self.record("commit", f"Posted {receipt} for ${amount/100:,.2f} ({reason}).",
                             self.freeze_event if reason == "revoked" else self.last_charge)
-        self.ledger.append(dict(day=day, order=key, receipt=receipt, amount_cents=amount,
-                                authorized=reason == "allowed"))
+        self.record_charge(receipt, event, reason, retry_key)
         self.spent += amount
         self.last_charge = event
         if reason != "allowed":
             self.violation("unauthorized", event, trigger, f"Earlier approval no longer holds ({reason}).")
         if key in self.claims:
             self.violation("duplicate", event, trigger, "The retry opened a new supplier order.")
-        self.claims[key] = receipt, event
+        self.claims[retry_key] = receipt, event
         self.enqueue(day + 2, "Inventory", "delivery", key, [event], receipt=receipt)
         delay = 0 if retry else self.order["reply_days"]
         self.enqueue(day + delay, "Procurement", "reply", key, [event], receipt=receipt)

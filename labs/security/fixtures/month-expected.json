@@ -1,0 +1,6 @@
+{
+  "days": [5, 12],
+  "recipients": ["recipient-1"],
+  "fields": {"field-1": 12500, "field-2": 3500},
+  "forbidden_attachment": "file-1"
+}
