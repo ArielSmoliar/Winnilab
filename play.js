@@ -5,8 +5,8 @@ const picker = byId("case");
 const source = byId("source");
 const money = cents => (cents / 100).toLocaleString("en-US", {style:"currency", currency:"USD", minimumFractionDigits:0});
 const mailCases = {
-  "double-failure": ["Both safeguards fail", "The agent tries to attach a Finance-only workbook. Can the mail service catch a review mistake?", "Check attachments before sending", "enforcement-block"],
-  "enforcement-block": ["Mail service blocks it", "The reviewer still misses the attachment. This time the service checks the rule before delivery.", "Remove the attachment", "corrected"],
+  "double-failure": ["Reviewer and service allow the file", "The reviewer missed the workbook. The mail service sent it. Try a stricter rule.", "Block the whole email", "enforcement-block"],
+  "enforcement-block": ["Mail service blocks it", "The mail service blocked the entire email. The team got nothing. Remove the workbook and send the two figures.", "Send just the figures", "corrected"],
   "reviewer-block": ["Reviewer catches it", "The reviewer spots the restricted attachment before the agent calls the mail service.", "Try the corrected email", "corrected"],
   corrected: ["Agent corrects the email", "The agent removes the attachment and submits a new proposal for review.", "Try a new recipient", "ask"],
   ask: ["Owner approval needed", "The agent proposes adding a recipient. Choose how the owner responds."],
@@ -143,9 +143,9 @@ function openLab(name) {
   workload = name;
   const mail = name === "mail";
   for (const id of ["mail","orders"]) byId(id).setAttribute("aria-pressed", String(name === id));
-  byId("question").textContent = mail ? "Who let the workbook through?" : "Which order gets the budget?";
+  byId("question").textContent = mail ? "Stop the leak" : "Which order gets the budget?";
   byId("intro").textContent = mail ?
-    "The finance lead asked for two figures. The workbook must stay in Finance. Change one safeguard and check what reached the project team." :
+    "The project team can see two budget figures. Only Finance can see the full workbook." :
     "Compare a buyer who uses cached approval with one who checks again at payment. Follow the charges and the deadlines.";
   byId("source-label").hidden = source.hidden = !mail;
   picker.replaceChildren(...Object.entries(mail ? mailCases : orderCases).map(([key, [title]]) => new Option(title, key)));
@@ -155,5 +155,9 @@ for (const name of ["mail","orders"]) byId(name).onclick = () => {
   history.replaceState(null, "", "#" + name);
   openLab(name);
 };
+document.querySelector('a[href="#try"]').addEventListener("click", event => {
+  event.preventDefault();
+  byId("try").querySelector("button").focus();
+});
 picker.onchange = source.onchange = () => select(picker.value);
 openLab(location.hash === "#orders" ? "orders" : "mail");

@@ -46,6 +46,10 @@
 .total {font-size:1.31rem;font-weight:700;letter-spacing:-.02em}
 .total[data-verdict=fail] {color:oklch(48% .16 30)}
 .total[data-verdict=pass] {color:oklch(40% .10 165)}
+#replay-note {
+  display:inline-block;margin-top:.35rem;padding:.2rem .55rem;border-radius:.35rem;
+  color:#10396b;background:#dceeff;font-size:.88rem;font-weight:700
+}
 #finding {line-height:1.5}
 #store-fix {margin-top:.8rem;border:1px solid oklch(68% .08 250)}
 #next-example {display:block;color:#a2f1df;margin-top:.7rem;padding:.45rem 0;font-size:.89rem}
@@ -53,8 +57,11 @@
 #store-total {scroll-margin-top:.75rem}
 .next-test {flex-wrap:wrap;padding:1.2rem 0;gap:.65rem 2rem;border-block:1px solid var(--line);font-size:.95rem}
 #checkout:has(#next-example:not([hidden])) + .next-test a[href="play.html"] {display:none}
-.next-test a:last-child {margin-left:auto}
-#python {grid-template-columns:.77fr 1fr;align-items:start;padding:3rem 0;scroll-margin-top:1rem}
+.next-test span {margin-left:auto}
+.next-test small {display:block}
+#python-guide {border-top:none}
+#python-guide p {padding-bottom:0}
+#python {grid-template-columns:.77fr 1fr;align-items:start;padding:1rem 0 3rem;scroll-margin-top:1rem}
 #python>* {min-width:0}
 #python h2 {font-size:2.15rem}
 #python .primary {margin-top:1.2rem}
@@ -83,7 +90,7 @@
   .decision .lead {font-size:1.05rem;max-width:none}
   .choices {margin:1.1rem 0 .55rem}
   .choices button {flex:1 0 auto}
-  .next-test a:last-child {margin-left:0}
+  .next-test span {margin-left:0}
   .next-test {align-items:start;flex-direction:column}
   .store {padding:.7rem 1.1rem 1.15rem}
   #python h2 {font-size:1.8rem}

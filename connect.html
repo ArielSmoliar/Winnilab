@@ -30,14 +30,14 @@
 <div class="answer"><h3>Why does the original policy fail at 101 ms?</h3><details><summary>Check your answer</summary><p>Its 100 ms timeout expires before the confirmation arrives. Even though the lookup finds R-1, the original policy retries and the service books R-2. The fixed policy accepts the lookup result. The browser reads saved runs. The local SDK uses scripted model turns.</p></details></div>
 </section></div>
 <section id="your-agent" class="install" aria-labelledby="agent-title">
-<h2 id="agent-title">Test your own agent with Python</h2>
-<p>The camera order, hotel room and ferry seat all test the same question. When a confirmation goes missing, can the agent avoid a second purchase?</p>
+<h2 id="agent-title">Test a reservation agent with Python</h2>
+<p>The Python connector expects a reservation agent. A shopping agent needs an adapter to handle reservation requests. Both examples ask what happens when a confirmation goes missing.</p>
 <ul class="agent-paths">
 <li><strong>Explore in your browser.</strong> <a href="demos/m11.html" target="_blank" rel="noopener">Open the interactive ferry demo ↗</a> to compare saved runs. Choose <strong>Test your agent</strong> to see how to set up your project.</li>
 <li><strong>Run a sample.</strong> <code>winnilab-bring</code> checks the included hotel example on your computer.</li>
 <li><strong>Test your code.</strong> <code>winnilab-connect</code> runs a fictional reservation through your own Python function.</li>
 </ul>
-<p>Already have a reservation app? <a href="https://github.com/ArielSmoliar/Winnilab/blob/main/docs/tutorials/13-connect.md#5-point-the-test-at-your-own-project">Connect your app in Tutorial 13, step 5 ↗</a></p>
+<p>Already have a reservation app? <a href="#own-reservation">Skip to your own function</a> or <a href="https://github.com/ArielSmoliar/Winnilab/blob/main/docs/tutorials/13-connect.md#5-point-the-test-at-your-own-project">read Tutorial 13, step 5 ↗</a></p>
 <h3>Run the hotel sample without an API key</h3>
 <p>Use Git and Python 3.13 in a fresh folder on macOS or Linux. Installation requires internet access. The sample uses fictional reservations.</p>
 <pre tabindex="0"><code>git clone https://github.com/ArielSmoliar/Winnilab.git
@@ -47,8 +47,8 @@ python3.13 -m venv .venv
 python -m pip install . ./labs/bring
 winnilab-bring check docs/demos/m9.json --strict</code></pre>
 <p>Look for two bookings ($396) in the original run and one ($198) in the corrected run, with five checks passing.</p>
-<h3>Connect your own reservation agent</h3>
-<p>This example expects a trusted offline reservation agent with a replaceable service URL or tools. A shopping agent would need an adapter for the reservation interface. In your project, replace <code>desk:run</code> with your Python module and function. Follow the <a href="https://github.com/ArielSmoliar/Winnilab/blob/main/docs/tutorials/13-connect.md#5-point-the-test-at-your-own-project">setup instructions</a> before running these commands.</p>
+<h3 id="own-reservation" tabindex="-1">Connect your own reservation agent</h3>
+<p>This example expects a trusted offline reservation agent with a replaceable service URL or tools. In your project, replace <code>desk:run</code> with your Python module and function. Follow the <a href="https://github.com/ArielSmoliar/Winnilab/blob/main/docs/tutorials/13-connect.md#5-point-the-test-at-your-own-project">setup instructions</a> before running these commands.</p>
 <pre tabindex="0"><code>winnilab-connect init desk:run
 winnilab-connect preview trial.json</code></pre>
 <p>Check the function, order and service parameter in the preview. With <code>url_param</code>, Winnilab starts a temporary local server and supplies its address when you run the test. With <code>tools_param</code>, it supplies the tools directly.</p>
