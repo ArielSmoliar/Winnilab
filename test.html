@@ -21,14 +21,16 @@ ol {padding-left:1.35rem;margin:.6rem 0}
 li {padding-left:.25rem;margin:.55rem 0}
 li::marker {color:#064dab;font-weight:bold}
 a {color:#064dab;font-weight:600;text-underline-offset:.18em}
-a:focus-visible {outline:3px solid #b84b0b;outline-offset:4px}
+summary {color:#064dab;cursor:pointer;font-weight:600;min-height:44px;align-content:center}
+a:focus-visible,summary:focus-visible {outline:3px solid #b84b0b;outline-offset:4px}
 .start {display:inline-block;background:#0755c9;color:white;text-decoration:none;padding:.72rem 1.1rem;border-radius:.5rem;margin:.45rem 0 .2rem}
 .start:hover {background:#063f96}
 small {display:block;color:#455b78;font-size:.91rem}
 .note {background:#e5f0ff;padding:.85rem 1rem;border-radius:.45rem}
 @media print {
- @page {size:A4;margin:16mm 19mm}
- body {background:white;font:11.5pt/1.37 Arial,sans-serif}
+ @page {size:A4;margin:14mm 19mm}
+ details {display:none}
+ body {background:white;font:11pt/1.34 Arial,sans-serif}
  main {padding:0;max-width:none}
  h1 {font-size:25pt;margin-top:15pt}
  h2 {font-size:15pt}
@@ -52,9 +54,11 @@ small {display:block;color:#455b78;font-size:.91rem}
 <ol>
 <li><strong>On the Winnilab homepage, before choosing anything,</strong> what do you think you can do? What would you try first?</li>
 <li><strong>Try the first example.</strong> What did you expect? What actually happened? What on the screen tells you that?</li>
-<li><strong>Try the other original button.</strong><br>
-Press that same button again. What changed or stayed the same?<br>
-Start over. Try either of the original buttons again.</li>
+<li><strong>Switch choices.</strong> Go back to the same pair of buttons and use the one you skipped. Leave any new buttons for later.
+<details><summary>Which two buttons? Open after your first choice.</summary>
+<p>Use “Buy again” and “Check the order again.” Save the protection comparison for later.</p></details></li>
+<li><strong>Repeat that choice.</strong> Press the same button again. What changed or stayed the same?</li>
+<li><strong>Start over.</strong> Try either starting choice again.</li>
 <li><strong>Find another example.</strong> Try one action, then use Back in the Winnilab tab. Can you continue where you left off?</li>
 </ol>
 <a class="start" href="index.html" target="_blank" rel="noopener">Open Winnilab in a new tab ↗</a>

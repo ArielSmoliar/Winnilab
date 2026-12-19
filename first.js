@@ -127,7 +127,8 @@
     if (!event.ctrlKey && !event.metaKey && !event.shiftKey && !event.altKey) openPython();
   });
   window.addEventListener("hashchange", () => {
-    if (location.hash === "#python") openPython();
+    // A shortcut click already opened the guide. Leave subsequent Tab navigation alone.
+    if (location.hash === "#python" && !get("python-guide").open) openPython();
   });
   if (location.hash === "#python") openPython();
 
