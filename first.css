@@ -139,7 +139,10 @@
 #result-feedback:focus-visible {outline-color:oklch(85% .13 80)}
 .replay-actions,.form-actions {display:flex;flex-wrap:wrap;align-items:center;gap:.6rem}
 .replay-actions:not(:has([hidden])) {margin-top:.9rem}
-#store-fix {border:1px solid oklch(68% .08 250);flex:1 1 15rem;line-height:1.4}
+#store-fix {
+  flex:1 1 15rem;line-height:1.4;text-align:left;text-decoration:underline;
+  text-underline-offset:.2em;padding-inline:0
+}
 #reset-choice {flex:none}
 #python h3 {font-size:1.22rem;line-height:1.3;margin:0 0 .7rem}
 #python h3:not(:first-child) {margin-top:1.6rem}
@@ -169,7 +172,7 @@
   #next-example {margin-top:.35rem}
   .replay-actions:not(:has([hidden])) {margin-top:.5rem}
   .form-actions button {flex:1 1 100%}
-  #store-fix {font-size:.84rem;padding:.55rem}
+  #store-fix {font-size:.84rem;padding:.55rem 0}
   #python h3 {font-size:1.15rem}
 }
 
