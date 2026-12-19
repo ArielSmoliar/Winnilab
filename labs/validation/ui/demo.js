@@ -145,16 +145,28 @@ $("reset").onclick = () => {
   refresh();
   setup();
 };
+// Browsers can drop downloads in a burst. Start the first one immediately,
+// then space out subsequent requests without losing any selection.
+const exportsPending = [];
+function downloadNext() {
+  const a = el("a","");
+  a.download = "winnilab-practice.json";
+  a.href = URL.createObjectURL(new Blob([exportsPending[0]], {type:"application/json"}));
+  a.click();
+  setTimeout(() => URL.revokeObjectURL(a.href),30000);
+  setTimeout(() => {
+    exportsPending.shift();
+    if (exportsPending.length) downloadNext();
+  }, 200);
+}
+
 $("export").onclick = () => {
   const practice = {
     practice:true, agent:$("agent").value, attempt:$("attempt").value,
     rows:rows(), worlds:data.worlds, setup:setup(),
   };
-  const a = el("a","");
-  a.download = "winnilab-practice.json";
-  a.href = URL.createObjectURL(new Blob([JSON.stringify(practice,null,2)], {type:"application/json"}));
-  a.click();
-  setTimeout(() => URL.revokeObjectURL(a.href),30000);
+  exportsPending.push(JSON.stringify(practice,null,2));
+  if (exportsPending.length === 1) downloadNext();
   $("export-status").textContent = "Practice export requested. Independent review remains open.";
 };
 refresh();
