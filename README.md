@@ -73,6 +73,8 @@ If the starter itself changed, extract a fresh ZIP into a new folder. For a modi
 
 ### Keep testing
 
+New to Winnilab? [Take a short first-use test](https://arielsmoliar.github.io/Winnilab/test.html) on your phone or computer. You can also try the optional Python exercise.
+
 - [Debug the Grok Bot checkout](https://arielsmoliar.github.io/Winnilab/grok-bot.html) or [open the offline debugger](labs/security/DEBUGGER.md). The repairs are scripted simulations.
 - [Try a budget email](https://arielsmoliar.github.io/Winnilab/play.html#mail) or [reverse two orders](https://arielsmoliar.github.io/Winnilab/play.html#orders). Run `python3 play.py` for five checks. [Change the budget](docs/quickstart.md).
 - [Follow Tutorial 27](docs/tutorials/27-agent-security.md), [check a regression offline](labs/security/CLI.md), [connect your own agent](docs/tutorials/13-connect.md) or [set up a Grok Bot trial](docs/grok-bot.md).

@@ -32,7 +32,7 @@ def assets():
     demos = OUT / "demos"
     demos.mkdir(parents=True, exist_ok=True)
     write(".nojekyll", "")
-    for name in ("site.css", "site.js", "play.css", "play.js", "first.css", "first.js"):
+    for name in ("site.css", "site.js", "play.css", "play.js", "first.css", "first.js", "test.html"):
         shutil.copy(HERE / name, OUT)
     for name in ("winni", "winnilab", "studio", "worlds", "replay", "m7-regression", "m8-evidence", "m9-agents", "m10-studio", "m11-connect", "m12-services", "m121-runner", "m122-living", "m13-incident", "m14-forks", "m141-team",
                  "m15-pilot", "m16-workspace", "m18-interop", "m19-governance", "m20-enterprise", "m21-reliability", "m22-validation", "m24-checkout"):
@@ -222,7 +222,7 @@ winnilab view booking.local.json</code></pre>
 <a href="{GIT}#run-it-locally">See the terminal walkthrough ↗</a></p></section>
 <section id="contribute"><img src="winni.png" alt="Winni, the Cavapoo who gave Winnilab her name">
 <div><h2>Help test Winnilab</h2><p>Tell us where you got stuck. Use fictional examples and leave out private information.</p>
-<div class="actions"><a class="primary" href="#feedback">Give feedback</a><a href="{ISSUE}">Public GitHub report</a><a href="{GIT}/blob/main/CONTRIBUTING.md">Contribute code</a></div></div></section>""")
+<div class="actions"><a class="primary" href="#feedback">Give feedback</a><a href="{ISSUE}">Public GitHub report</a><a href="test.html">First-time tester brief</a><a href="{GIT}/blob/main/CONTRIBUTING.md">Contribute code</a></div></div></section>""")
 
 def lessons():
     # An embedded copy remains downloadable when opening a lesson via file://.
@@ -286,8 +286,13 @@ def lessons():
                    "pilot": "m15-pilot", "workspace": "m16-workspace",
                    "interop": "m18-interop", "governance": "m19-governance",
                    "enterprise": "m20-enterprise", "reliability": "m21-reliability", "validation": "m22-validation"}.get(slug)
-        screenshot = (f'<a class="screen" href="{preview}.png"><img {screenshot_size(preview)} src="{preview}.png" '
-                      f'alt="Enlarge the {GROUPS[i]} example" loading="lazy"></a>') if preview else ""
+        screenshot = f"""<figure class="demo-preview">
+<figcaption><strong>Preview · {GROUPS[i]}</strong>
+<a href="demos/{file}" target="_blank" rel="noopener">Open interactive demo ↗</a>
+<a href="{preview}.png">View full-size image</a></figcaption>
+<a class="screen" href="demos/{file}" target="_blank" rel="noopener">
+<img {screenshot_size(preview)} src="{preview}.png" alt="Open the interactive {GROUPS[i]} demo in a new tab" loading="lazy"></a>
+</figure>""" if preview else ""
         following = "index.html#contribute", "Help test Winnilab"
         if i + 1 < len(LESSONS):
             following = LESSONS[i+1][0] + ".html", LESSONS[i+1][1]
@@ -313,9 +318,14 @@ def lessons():
 def agent_start():
     return f"""<section id="your-agent" class="install" aria-labelledby="agent-title">
 <h2 id="agent-title">Test your own agent with Python</h2>
-<p>The browser replays fictional cases. To run code locally, try a hotel booking first. Like the camera store, the hotel accepts a request but loses the reply. Can the agent avoid booking twice?</p>
+<p>The camera order, hotel room and ferry seat all test the same question. When a confirmation goes missing, can the agent avoid a second purchase?</p>
+<ul class="agent-paths">
+<li><strong>Explore in your browser.</strong> <a href="demos/m11.html" target="_blank" rel="noopener">Open the interactive ferry demo ↗</a> to compare saved runs. Choose <strong>Test your agent</strong> to see how to set up your project.</li>
+<li><strong>Run a sample.</strong> <code>winnilab-bring</code> checks the included hotel example on your computer.</li>
+<li><strong>Test your code.</strong> <code>winnilab-connect</code> runs a fictional reservation through your own Python function.</li>
+</ul>
 <p>Already have a reservation app? <a href="{GIT}/blob/main/docs/tutorials/13-connect.md#5-point-the-test-at-your-own-project">Connect your app in Tutorial 13, step 5 ↗</a></p>
-<h3>Try the sample without an API key</h3>
+<h3>Run the hotel sample without an API key</h3>
 <p>Use Git and Python 3.13 in a fresh folder on macOS or Linux. Installation requires internet access. The sample uses fictional reservations.</p>
 <pre tabindex="0"><code>git clone {GIT}.git
 cd Winnilab
@@ -324,7 +334,7 @@ python3.13 -m venv .venv
 python -m pip install . ./labs/bring
 winnilab-bring check docs/demos/m9.json --strict</code></pre>
 <p>Look for two bookings ($396) in the original run and one ($198) in the corrected run, with five checks passing.</p>
-<h3>Switch to your code</h3>
+<h3>Connect your own reservation agent</h3>
 <p>This example expects a trusted offline reservation agent with a replaceable service URL or tools. A shopping agent would need an adapter for the reservation interface. In your project, replace <code>desk:run</code> with your Python module and function. Follow the <a href="{GIT}/blob/main/docs/tutorials/13-connect.md#5-point-the-test-at-your-own-project">setup instructions</a> before running these commands.</p>
 <pre tabindex="0"><code>winnilab-connect init desk:run
 winnilab-connect preview trial.json</code></pre>

@@ -35,6 +35,16 @@ with sync_playwright() as pw:
         # The debugger redraws its chart after ResizeObserver fires.
         page.wait_for_function("document.documentElement.scrollWidth <= innerWidth", timeout=2500)
 
+    for width in (320, 1360):
+        page.set_viewport_size({"width": width, "height": 800})
+        visit("test.html")
+        fits()
+        with page.expect_popup() as start:
+            page.get_by_role("link", name="Open Winnilab").press("Enter")
+        start.value.wait_for_url("**/index.html")
+        assert start.value.inner_text("#store-total") == "Purchase unconfirmed"
+        start.value.close()
+
     # Returning from the next exercise can leave the button visible above a scrolled-away receipt.
     for width, height in ((375, 667), (390, 844)):
         page.set_viewport_size({"width": width, "height": height})
@@ -51,10 +61,33 @@ with sync_playwright() as pw:
         for target in ("#store-total", "#finding", "#next-example"):
             rect = page.locator(target).bounding_box()
             assert 0 <= rect["y"] and rect["y"] + rect["height"] <= height, (width, target, rect)
+        for policy, receipts in (("unchanged", 2), ("verify-first", 1)):
+            button = page.locator(f'[data-policy="{policy}"]')
+            if receipts == 1:
+                button.press("Enter")
+                assert "Replay" not in page.inner_text("#finding")
+            for n in (1, 2):
+                button.press("Space")
+                assert f"Replay {n} · Same receipt" in page.inner_text("#finding")
+                assert page.locator("#paper-lines div").count() == receipts
+                assert page.locator("#finding").get_attribute("role") == "status"
+                assert f"Replay {n}" in page.locator("#finding").get_attribute("aria-label")
         page.click("#reset-choice")
+        assert page.locator('[data-policy="unchanged"]').evaluate("el => el === document.activeElement")
+        for target in ("#first-title", "#checkout .lead", "#checkout .choices"):
+            rect = page.locator(target).bounding_box()
+            assert 0 <= rect["y"] and rect["y"] + rect["height"] <= height, (width, target, rect)
+        assert "Replay" not in page.inner_text("#finding")
         page.locator(".next-test").get_by_text("Test your own agent with Python").click()
         assert page.url.endswith("connect.html#your-agent")
         assert "winnilab-bring check" in page.inner_text("#your-agent")
+        assert "winnilab-connect" in page.inner_text(".agent-paths")
+        assert page.locator(".agent-paths a").get_attribute("href") == "demos/m11.html"
+        with page.expect_popup() as interactive:
+            page.locator(".demo-preview .screen").press("Enter")
+        interactive.value.wait_for_url("**/demos/m11.html")
+        interactive.value.get_by_role("button", name="Test your agent").first.wait_for()
+        interactive.value.close()
         fits()
 
     for width in (1360, 390, 320, 820, 1024):
@@ -187,6 +220,12 @@ with sync_playwright() as pw:
             for slug, _, _, _, file, guide, *_ in LESSONS:
                 visit(slug + ".html")
                 assert page.locator(".primary").get_attribute("href") == "demos/" + file
+                if page.locator(".demo-preview").count():
+                    assert "Preview" in page.inner_text(".demo-preview figcaption")
+                    for target in (".demo-preview .screen", ".demo-preview figcaption a:first-of-type"):
+                        assert page.locator(target).get_attribute("href") == "demos/" + file
+                    assert page.locator(".demo-preview img").get_attribute("src") == page.locator(
+                        ".demo-preview a[href$='.png']").get_attribute("href")
                 link = page.locator(".guide-links a").first.get_attribute("href")
                 assert link.endswith(f"/docs/tutorials/{guide}.md")
                 if slug == "agent-security":

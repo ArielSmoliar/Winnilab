@@ -19,6 +19,7 @@
   const initialMessage = get("finding").textContent;
   const initialTotal = get("store-total").textContent;
   let choice = null;
+  let replays = 0;
   let pending = null;
 
   function feedbackChoice() {
@@ -28,6 +29,7 @@
   // Keep only a fictional branch ID for this tab. Never persist the free-text note.
   const storageKey = "winnilab.camera.v1";
   function show(policy, restoring = false) {
+    replays = policy && policy === choice ? replays + 1 : 0;
     choice = policy;
     try {
       if (choice) sessionStorage.setItem(storageKey, choice);
@@ -57,7 +59,8 @@
       const total = count === 1 ? "1 camera bought" : count + " cameras bought";
       get("store-total").textContent = total;
       const verdict = run.result.verdict === "pass" ? "Pass. " : "Fail. ";
-      get("finding").textContent = verdict + explanation[policy];
+      const again = replays ? "Replay " + replays + (run.ledger.length === 1 ? " · Same receipt. " : " · Same receipts. ") : "";
+      get("finding").textContent = verdict + again + explanation[policy];
       get("finding").setAttribute("aria-label", total + ". " + get("finding").textContent);
       get("store-total").dataset.verdict = run.result.verdict;
       // Back may restore a scroll position with the action visible but its result above it.
@@ -72,6 +75,8 @@
       delete get("store-total").dataset.verdict;
       get("finding").removeAttribute("aria-label");
       get("finding").textContent = initialMessage;
+      // Restore the question as well as focus, even if the first button is already visible.
+      get("checkout").scrollIntoView({block:"start"});
       actions[0].focus();
     }
   }
