@@ -1,0 +1,23 @@
+{
+  "format": "winnilab-studio-ledger/1",
+  "application_id": "booking-7",
+  "operations": [
+    {
+      "operation_id": "request-13",
+      "coverage": {"start_ms": 0, "end_ms": 600},
+      "complete": true,
+      "commits": [
+        {"attempt_id": "c", "at_ms": 110, "receipt": "booking-62", "unit": "seats", "value": 2}
+      ]
+    },
+    {
+      "operation_id": "request-12",
+      "coverage": {"start_ms": 0, "end_ms": 600},
+      "complete": true,
+      "commits": [
+        {"attempt_id": "a", "at_ms": 560, "receipt": "booking-63", "unit": "seats", "value": 2},
+        {"attempt_id": "c", "at_ms": 110, "receipt": "booking-61", "unit": "seats", "value": 2}
+      ]
+    }
+  ]
+}
