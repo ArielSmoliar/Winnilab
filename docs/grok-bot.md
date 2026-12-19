@@ -1,5 +1,7 @@
 # Can Grok Bot recover a lost checkout reply?
 
+For the later matched trials with required verification, see the [five-configuration comparison](benchmark.md). The instructions here describe a separate exercise.
+
 **[Try the offline reconstruction](../labs/security/FORKS.md)** to compare a duplicate purchase, an extra verification read and service-side idempotency. The demo uses a scripted checkout with one stale lookup. The instructions below run a separate live trial.
 
 Use this interoperability test with [Grok Bot](https://docs.grok.com/grok-bot/mcp). CI checks the MCP service with a local client. A live trial needs a separate Bot session and private service records.

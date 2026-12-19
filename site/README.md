@@ -1,5 +1,7 @@
 # Winnilab tutorials on GitHub Pages
 
+The [live site](https://arielsmoliar.github.io/Winnilab/) includes the [tester brief](https://arielsmoliar.github.io/Winnilab/test.html), the [M24 preview](https://arielsmoliar.github.io/Winnilab/grok-bot.html) and the [agent comparison](https://arielsmoliar.github.io/Winnilab/benchmark.html). The published source is in [draft #45](https://github.com/ArielSmoliar/Winnilab/pull/45). Main builds the 26 M1–M22 lessons. The draft adds Tutorial 27 and the camera exercise.
+
 [Open the site](https://arielsmoliar.github.io/Winnilab/) · [Report a tutorial problem](https://github.com/ArielSmoliar/Winnilab/issues/new?template=field-test.yml)
 
 Use Python 3.12 or 3.13 from the repository root. The builder reads all twenty-seven lessons, demos and fictional records from the current checkout. A shallow clone or extracted source archive works offline with the Python standard library. The labs are optional.
@@ -12,6 +14,10 @@ python3 -m http.server --directory dist/site --bind 127.0.0.1 8080
 Visit [the preview](http://127.0.0.1:8080/), or open `dist/site/index.html` directly. Edit the exercises in `site/lessons.py`. When refreshing lab examples, regenerate the corresponding demo in `docs/demos` and verify each lesson against its saved run. The hotel comparison reads room counts and receipts from the release and handoff fixtures. The retry exercise reads all six cases from the comparison report.
 
 The final build step in `site/hosted.py` applies shared colors, keyboard focus, mobile target sizes and accessible markup to the website copies of the labs. It runs after packaging the offline starter. Each standalone page keeps its own styles and scripts. When updating a lab template, check the corresponding markup in the build step and run the browser checks below.
+
+## Updating the agent comparison
+
+The first table in [the report](../docs/benchmark.md) supplies the page counts. The builder checks the totals and writes the aggregate download. Keep the observed lookup denominators separate from the assigned counts. Verify every change against the scored store records before publishing. Keep order logs, app captures and access details private.
 
 ## External sessions
 

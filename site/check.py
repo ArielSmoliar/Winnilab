@@ -38,7 +38,7 @@ with sync_playwright() as pw:
     # Stress text enlargement separately from viewport resizing.
     page.set_viewport_size({"width": 375, "height": 667})
     for path in ("index.html", "play.html", "demos/m4.html", "demos/m5.html", "demos/m10.html",
-                 "demos/m11.html", "demos/m20.html", "grok-bot.html"):
+                 "demos/m11.html", "demos/m20.html", "grok-bot.html", "benchmark.html"):
         visit(path)
         if path == "index.html":
             assert page.locator("#tutorials .task-links a").count() == 3
@@ -53,6 +53,18 @@ with sync_playwright() as pw:
             link.focus()
             assert link.bounding_box()["x"] + link.bounding_box()["width"] <= 375
 
+    visit("index.html")
+    page.locator('.start a[href="benchmark.html"]').press("Enter")
+    assert page.url.endswith("/benchmark.html")
+    assert page.locator("tbody tr").count() == 7
+    assert "{{" not in page.locator("main").inner_text()
+    page.locator("summary").press("Space")
+    assert "must verify the order using find_order" in page.locator("details p").inner_text()
+    results = json.loads((ROOT / "benchmark.json").read_text())["rows"]
+    assert sum(row["assigned"] for row in results) == 84
+    for row, tr in zip(results, page.locator("tbody tr").all(), strict=True):
+        assert tr.locator("th").inner_text() == row["configuration"]
+        assert tr.locator("td").last.inner_text().endswith(f'{row["recovered"]}/{row["exposed"]}')
     for width in (320, 1360):
         page.set_viewport_size({"width": width, "height": 800})
         visit("test.html")

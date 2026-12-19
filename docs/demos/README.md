@@ -1,4 +1,7 @@
 # Winnilab product demos
+[Compare seven agent configurations](../benchmark.md) · [See the results](https://arielsmoliar.github.io/Winnilab/benchmark.html) · [Replay the earlier Grok Bot example](https://arielsmoliar.github.io/Winnilab/grok-bot.html)
+
+The first two links cover live trials with a fictional store. The debugger replays a scripted example from the [M24 preview](https://github.com/ArielSmoliar/Winnilab/pull/26).
 
 ## Milestone 24 · Agent Security Lab preview
 

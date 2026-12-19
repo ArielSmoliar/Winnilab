@@ -6,6 +6,7 @@ import struct
 from html import escape
 from pathlib import Path
 
+import benchmark
 from hosted import style_site
 from lessons import LESSONS
 from quickstart import walkthrough
@@ -33,7 +34,7 @@ def assets():
     demos = OUT / "demos"
     demos.mkdir(parents=True, exist_ok=True)
     write(".nojekyll", "")
-    for name in ("site.css", "site.js", "play.css", "play.js", "first.css", "first.js", "test.html"):
+    for name in ("site.css", "benchmark.css", "site.js", "play.css", "play.js", "first.css", "first.js", "test.html"):
         shutil.copy(HERE / name, OUT)
     shutil.copy(ROOT / "src/winnilab/viewer/winni.png", OUT / "winni.png")
     shutil.copy(ROOT / "docs/images/winni.png", OUT / "winni-large.png")
@@ -66,6 +67,8 @@ def page(name, title, body, desc=SUMMARY, preview="winnilab"):
             else '<a href="#main" class="skip">Skip to content</a>')
     if name == "index":
         skip = '<a href="#choices" class="skip">Skip to the camera choices</a>'
+    if name == "benchmark":
+        extras = '<link rel="stylesheet" href="benchmark.css">'
     home_path = "" if name == "index" else "index.html"
     if name == "index":
         extras = '<link rel="stylesheet" href="first.css">'
@@ -89,6 +92,7 @@ def page(name, title, body, desc=SUMMARY, preview="winnilab"):
 <a class="git" href="{GIT}">GitHub ↗</a></div></header>
 <main id="main" class="wrap">{body}</main>
 <footer><div class="wrap"><span>Winnilab · <a href="{GIT}/blob/main/LICENSE">Apache 2.0</a></span>
+<a href="benchmark.html">Agent results</a>
 <a href="{GIT}/blob/main/ROADMAP.md">Roadmap</a>
 <a href="{GIT}/blob/main/CONTRIBUTING.md">Contribution guide ↗</a></div></footer>
 </body></html>""")
@@ -166,9 +170,10 @@ def home():
 <li><b>Replay · Shared key</b>Preserve <code>trip-482</code> at the handoff. Both workers now get HH-831, even with the same crash.</li></ol>
 <p><a href="fork.html">Compare the fork →</a> · Download the <a download href="demos/release.json">original</a> or <a download href="demos/handoff.json">corrected run</a>.</p></details>
 <section class="start" aria-labelledby="start-title"><div>
-<h2 id="start-title">Explore the full camera replay</h2>
-<p>Step through the original Grok Bot example in the debugger. Compare what the agent saw with the store’s records.</p>
-<div class="actions"><a class="primary" href="grok-bot.html">Debug the Grok Bot checkout</a>
+<h2 id="start-title">Did the agent buy just one camera?</h2>
+<p>Compare seven agent configurations across 84 fictional orders. Then step through the earlier Grok Bot example and try two simulated fixes in the Agent Security Lab preview.</p>
+<div class="actions"><a class="primary" href="benchmark.html">Compare agent results</a>
+<a href="grok-bot.html">Debug the Grok Bot checkout</a>
 <a href="agent-security.html">Follow Tutorial 27</a>
 <a href="demos/m24-fork.html">Quick replay</a>
 </div></div>
@@ -244,14 +249,16 @@ def lessons():
         revision = "d3cdff1b2e9261c8f713c9c2a7594bb7846d72e5" if slug == "agent-security" else "main"
         source = f"{GIT}/blob/{revision}/docs/tutorials/{guide}.md"
         extra = {
-            "agent-security": ('<a href="grok-bot.html">Debug the Grok Bot checkout</a>'
+            "agent-security": ('<a href="benchmark.html">Compare agent results</a>'
+                               '<a href="grok-bot.html">Debug the Grok Bot checkout</a>'
                                f'<a download="trial.json" href="data:application/json;base64,{month_input}">Editable month</a>'
                                '<a href="demos/m24-debugger.html#purchase">Compare purchases</a>'),
             "interop": (f'<a href="{GIT}/tree/main/labs/interop">Coverage and adapter ↗</a>'
                         '<a download href="demos/m18.json">Eight exchanges</a>'),
             "governance": (f'<a href="{GIT}/tree/main/labs/governance">Authority model ↗</a>'
                            '<a download href="demos/m19.json">Five cases</a>'),
-            "validation": ('<a download href="demos/m22.json">Practice data</a>'
+            "validation": ('<a href="benchmark.html">Compare agent results</a>'
+                           '<a download href="demos/m22.json">Practice data</a>'
                            f'<a href="{GIT}/tree/main/labs/validation">Private trial guide ↗</a>'),
             "reliability": ('<a download href="demos/m21.json">Sample regression</a>'
                             f'<a href="{GIT}/tree/main/labs/bring">Connect your agent ↗</a>'),
@@ -402,7 +409,7 @@ def retry():
     path = OUT / "demos/retry.html"
     # Keep local navigation, assets and anchors relative when opened from a ZIP.
     html = path.read_text()
-    for name in ("site.css", "site.js", "winni.png", "index.html", "retry.html", "demos/m6-matrix.html"):
+    for name in ("site.css", "benchmark.html", "site.js", "winni.png", "index.html", "retry.html", "demos/m6-matrix.html"):
         html = html.replace(f'="{name}', f'="../{name}')
     path.write_text(html)
 
@@ -440,6 +447,8 @@ if __name__ == "__main__":
     assets()
     home()
     checkout()
+    page("benchmark", "Did the agent buy just one camera?", benchmark.render(ROOT, OUT),
+         "Explore 84 fictional orders across Grok Bot, GPT-5.4 mini, GPT-6.3 Astra, Gemini 4 Neon, Muse, Claude Sonnet 5.5 and Claude Opus 5.5. See who checked again after an empty lookup.")
     page("play", "Try your first agent test", walkthrough(OUT),
          "Compare email safeguards and competing purchases in two scripted simulations. Download a Python starter.")
     standalone_icons()

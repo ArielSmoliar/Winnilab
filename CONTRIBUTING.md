@@ -4,7 +4,9 @@ A small, reproducible failure is a useful contribution. You can also try a tutor
 
 Want to test your own policy? Try the [one-hour contributor trial](labs/bring/STARTER.md) and tell us where you needed help.
 
-First time here? [Try a five-minute exercise](https://arielsmoliar.github.io/Winnilab/investigate.html) and tell us which step was unclear.
+First time here? [Start with the tester brief](https://arielsmoliar.github.io/Winnilab/test.html) and [send a private note](https://arielsmoliar.github.io/Winnilab/#feedback). Keep personal details and credentials out of reports.
+
+To review agent evaluations, start with the [camera results and scoring rules](docs/benchmark.md). The [M26 plan](ROADMAP.md#agent-benchmark-dimensions) covers tool availability, task completion, duplicate actions and recovery. Report counts and denominators separately and keep any retries outside the primary sample.
 
 ## Share a failure
 
