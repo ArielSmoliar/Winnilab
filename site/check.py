@@ -50,6 +50,14 @@ with sync_playwright() as pw:
         visit("index.html")
         assert page.locator("#python").is_hidden()
         assert "Reproduce the duplicate" not in page.locator("body").aria_snapshot()
+        first_y = page.locator(".choices").bounding_box()["y"]
+        page.click('[data-policy="verify-first"]')
+        reset_y = page.locator("#reset-choice").bounding_box()["y"]
+        for _ in range(2):
+            page.click('[data-policy="unchanged"]')
+            assert abs(page.locator("#reset-choice").bounding_box()["y"] - reset_y) < 1
+        page.click("#reset-choice")
+        assert abs(page.locator(".choices").bounding_box()["y"] - first_y) < 1
         visit("index.html#python")
         page.locator("#first-command").wait_for()
         page.locator("#python-guide > summary").press("Enter")
@@ -70,6 +78,7 @@ with sync_playwright() as pw:
         action = page.locator("#try button")
         rect = action.bounding_box()
         assert 0 <= rect["y"] and rect["y"] + rect["height"] <= height, (width, rect)
+        assert page.locator("a.skip").count() == 1
         page.keyboard.press("Tab")
         assert page.evaluate("document.activeElement.hash") == "#try"
         page.keyboard.press("Enter")
@@ -81,6 +90,7 @@ with sync_playwright() as pw:
         for target in ("#store-total", "#finding", "#next-example"):
             rect = page.locator(target).bounding_box()
             assert 0 <= rect["y"] and rect["y"] + rect["height"] <= height, (width, target, rect)
+        choice_y = None
         for policy, receipts in (("unchanged", 2), ("verify-first", 1)):
             button = page.locator(f'[data-policy="{policy}"]')
             if receipts == 1:
@@ -89,9 +99,12 @@ with sync_playwright() as pw:
             for n in (1, 2):
                 button.press("Space")
                 assert f"Replay {n} · Same receipt" in page.inner_text("#replay-note")
-                for target in ("#paper-lines", "#replay-note", "#finding"):
+                for target in (".choices", "#paper-lines", "#replay-note", "#finding"):
                     rect = page.locator(target).bounding_box()
                     assert 0 <= rect["y"] and rect["y"] + rect["height"] <= height, (width, target, rect)
+                y = page.locator(".choices").bounding_box()["y"]
+                assert choice_y is None or abs(choice_y - y) < 1
+                choice_y = y
                 assert page.locator("#paper-lines div").count() == receipts
                 assert page.locator("#finding").get_attribute("role") == "status"
                 assert f"Replay {n}" in page.locator("#finding").get_attribute("aria-label")

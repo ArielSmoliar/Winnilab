@@ -59,7 +59,8 @@ def assets():
 
 def page(name, title, body, desc=SUMMARY, preview="winnilab"):
     extras = '<link rel="stylesheet" href="play.css">' if name == "play" else ""
-    exercise = '<a href="#try" class="skip">Skip to exercise</a>' if name == "play" else ""
+    skip = ('<a href="#try" class="skip">Skip to exercise</a>' if name == "play"
+            else '<a href="#main" class="skip">Skip to content</a>')
     home_path = "" if name == "index" else "index.html"
     if name == "index":
         extras = '<link rel="stylesheet" href="first.css">'
@@ -74,7 +75,7 @@ def page(name, title, body, desc=SUMMARY, preview="winnilab"):
 <meta property="og:url" content="{URL}{'' if name == 'index' else name + '.html'}">
 <link rel="icon" type="image/png" href="winni.png">
 <link rel="stylesheet" href="site.css">{extras}<script defer src="site.js"></script>
-</head><body>{exercise}<a href="#main" class="skip">Skip to content</a>
+</head><body>{skip}
 <header><div class="wrap top">
 <a class="brand" href="index.html">{LOGO}Winnilab</a>
 <nav aria-label="Main"><a href="{home_path}#tutorials">Tutorials</a>
