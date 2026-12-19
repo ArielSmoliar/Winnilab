@@ -12,7 +12,7 @@
   const actions = document.querySelectorAll("[data-policy]");
   const explanation = {
     unchanged: "The first purchase went through. The order history was out of date, so buying again created a second order. Try checking again.",
-    "verify-first": "The agent found the first receipt and stopped. Compare what happens if the store prevents duplicates.",
+    "verify-first": "The agent found the first receipt and stopped. The store can also prevent duplicate purchases.",
     idempotent: "The agent tried to buy twice. The store recognized the retry and returned the first receipt."
   };
   const labels = {unchanged:"Buy again", "verify-first":"Check the order again", idempotent:"Buy again with duplicate protection"};
@@ -42,6 +42,8 @@
     replay.hidden = !replays;
     replay.textContent = "";
     const run = runs[policy];
+    // The adapter comparison would give away the first decision on a wide screen.
+    get("adapter-scope").hidden = !run;
     for (const button of actions) button.setAttribute("aria-pressed", String(button.dataset.policy === policy));
     retry.hidden = get("reset-choice").hidden = !run;
     get("unprotected").hidden = policy !== "idempotent";

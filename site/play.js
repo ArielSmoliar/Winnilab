@@ -166,3 +166,5 @@ document.querySelector('a[href="#try"]').addEventListener("click", event => {
 });
 picker.onchange = source.onchange = () => select(picker.value);
 openLab(location.hash === "#orders" ? "orders" : "mail");
+byId("play-loading").hidden = true;
+byId("play-examples").hidden = false;

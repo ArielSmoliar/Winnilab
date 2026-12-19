@@ -77,14 +77,20 @@ with sync_playwright() as pw:
         visit("index.html")
         assert page.locator("#next-example").is_visible()
         assert page.locator("#python").is_hidden()
-        assert "Reproduce the duplicate" not in page.locator("body").aria_snapshot()
+        initial = page.locator("body").aria_snapshot()
+        assert "Reproduce the duplicate" not in initial and "delayed order history" not in initial
+        assert not page.locator("#adapter-scope").is_visible()
+        assert page.locator('.next-test a[href$="#shopping-adapter"]').is_visible()
         first_y = page.locator(".choices").bounding_box()["y"]
         page.click('[data-policy="verify-first"]')
+        assert "delayed order history" in page.inner_text(".next-test")
+        assert "order history is up to date" in page.inner_text(".next-test")
         reset_y = page.locator("#reset-choice").bounding_box()["y"]
         for _ in range(2):
             page.click('[data-policy="unchanged"]')
             assert abs(page.locator("#reset-choice").bounding_box()["y"] - reset_y) < 1
         page.click("#reset-choice")
+        assert not page.locator("#adapter-scope").is_visible()
         assert abs(page.locator(".choices").bounding_box()["y"] - first_y) < 1
         visit("index.html#python")
         page.locator("#first-command").wait_for()
@@ -108,6 +114,8 @@ with sync_playwright() as pw:
         page.locator("#store-fix").evaluate("el => el.scrollIntoView({block:'start'})")
         page.click("#next-example")
         page.wait_for_url("**/play.html")
+        assert page.locator("#play-loading").is_hidden()
+        assert page.locator("#play-examples").is_visible()
         action = page.locator("#try button")
         rect = action.bounding_box()
         assert 0 <= rect["y"] and rect["y"] + rect["height"] <= height, (width, rect)
@@ -234,9 +242,8 @@ with sync_playwright() as pw:
         page.locator('#checkout a[href="#python"]').press("Enter")
         assert page.url.endswith("#python")
         assert page.locator("#save-case").is_visible() and page.locator("#verify-command").is_visible()
-        for selector in (".next-test", "#python"):
-            note = page.inner_text(selector).lower()
-            assert "camera order to a ferry seat" in note and "order history is up to date" in note
+        note = page.inner_text("#python").lower()
+        assert "camera order to a ferry seat" in note and "order history is up to date" in note
         assert "optional offline demos" in page.inner_text(".local-copy")
         page.locator("#python details summary").focus()
         page.keyboard.press("Tab")
