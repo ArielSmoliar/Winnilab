@@ -8,13 +8,14 @@
   }
   const lines = get("paper-lines");
   const initial = lines.cloneNode(true);
+  const retry = get("store-fix");
   const actions = document.querySelectorAll("[data-policy]");
   const explanation = {
     unchanged: "The first purchase went through. The order history was out of date, so buying again created a second order. Try checking again.",
     "verify-first": "The next check found the original receipt. The agent stopped before buying a second camera.",
-    idempotent: "The store recognized the retry and returned the first receipt. Press the replay button again to try without protection."
+    idempotent: "The agent tried to buy twice. The store recognized the retry and returned the first receipt."
   };
-  const labels = {unchanged:"Buy again", "verify-first":"Check the order again", idempotent:"Replay the purchase with duplicate protection"};
+  const labels = {unchanged:"Buy again", "verify-first":"Check the order again", idempotent:"Retry with duplicate protection"};
   const initialMessage = get("finding").textContent;
   const initialTotal = get("store-total").textContent;
   let choice = null;
@@ -37,9 +38,11 @@
     get("notes-status").textContent = "";
     const run = runs[policy];
     for (const button of actions) button.setAttribute("aria-pressed", String(button.dataset.policy === policy));
-    get("store-fix").hidden = get("reset-choice").hidden = !run;
+    retry.hidden = get("reset-choice").hidden = get("next-example").hidden = !run;
+    retry.textContent = policy === "idempotent" ? "Retry without duplicate protection" : labels.idempotent;
     get("perspective").textContent = policy === "idempotent" ? "Duplicate protection on"
-      : run ? "What the store recorded" : "What the agent sees";
+      : policy === "unchanged" ? "Duplicate protection off"
+      : run ? "Order checked again" : "What the agent sees";
     if (run) {
       lines.replaceChildren();
       for (const receipt of run.ledger) {
@@ -56,8 +59,11 @@
       get("finding").textContent = verdict + explanation[policy];
       get("finding").setAttribute("aria-label", total + ". " + get("finding").textContent);
       get("store-total").dataset.verdict = run.result.verdict;
-      if (!restoring && matchMedia("(max-width: 820px)").matches) {
-        get("store-fix").scrollIntoView({block:"nearest"});
+      // Back may restore a scroll position with the action visible but its result above it.
+      if (!restoring) {
+        const store = retry.closest(".store");
+        if (store.offsetHeight <= innerHeight) store.scrollIntoView({block:"nearest"});
+        else get("store-total").scrollIntoView({block:"start"});
       }
     } else {
       lines.replaceChildren(...initial.cloneNode(true).childNodes);
@@ -68,10 +74,8 @@
       actions[0].focus();
     }
   }
-  for (const button of actions) button.addEventListener("click", () => {
-    const policy = button.dataset.policy;
-    show(policy === "idempotent" && choice === policy ? "unchanged" : policy);
-  });
+  for (const button of actions) button.addEventListener("click", () => show(button.dataset.policy));
+  retry.addEventListener("click", () => show(choice === "idempotent" ? "unchanged" : "idempotent"));
   get("reset-choice").addEventListener("click", () => show(null));
 
   let saved;
@@ -85,14 +89,15 @@
     get("first-command").textContent = python + " camera.py";
     get("version-command").textContent = python + " --version";
     get("verify-command").textContent = python + " camera.py camera.json";
+    get("stock-command").textContent = python + " camera.py --stock 1";
     get("launcher-help").textContent = python === "python3"
       ? "If needed, use python3.13 or python3.12 instead."
       : "For Python 3.12, replace py -3.13 with py -3.12.";
-    get("copy-status").textContent = get("verify-copy-status").textContent = "";
+    for (const status of document.querySelectorAll(".terminal [role=status]")) status.textContent = "";
   });
   for (const button of document.querySelectorAll("[data-copy]")) button.addEventListener("click", async () => {
     const command = get(button.dataset.copy);
-    const status = get(button.id === "copy-first" ? "copy-status" : "verify-copy-status");
+    const status = button.closest(".command-line").nextElementSibling;
     try {
       await navigator.clipboard.writeText(command.textContent);
       status.textContent = "Command copied.";

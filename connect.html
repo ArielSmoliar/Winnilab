@@ -29,7 +29,25 @@
 <h2>Try it</h2><ol class="steps"><li>In Google ADK, keep Lost confirmation selected. Find both receipt IDs under Original and select the retry in the timeline.</li><li>Choose Delayed reply. Compare 100 ms with 101 ms. Switch to Fixed and find the lookup that recovered the booking.</li><li>Switch to OpenAI Agents SDK or Anthropic Messages. Choose Test your agent → My project and enter desk:run to preview the setup commands. Use the full guide to connect your own Python function.</li></ol>
 <div class="answer"><h3>Why does the original policy fail at 101 ms?</h3><details><summary>Check your answer</summary><p>Its 100 ms timeout expires before the confirmation arrives. Even though the lookup finds R-1, the original policy retries and the service books R-2. The fixed policy accepts the lookup result. The browser reads saved runs. The local SDK uses scripted model turns.</p></details></div>
 </section></div>
-<a class="screen" href="m11-connect.png"><img width="1300" height="850" src="m11-connect.png" alt="Enlarge the Agent Connect example" loading="lazy"></a>
+<section id="your-agent" class="install" aria-labelledby="agent-title">
+<h2 id="agent-title">Test your own agent with Python</h2>
+<p>The browser replays fictional cases. To run code locally, try a hotel booking first. Like the camera store, the hotel accepts a request but loses the reply. Can the agent avoid booking twice?</p>
+<p>Already have a reservation app? <a href="https://github.com/ArielSmoliar/Winnilab/blob/main/docs/tutorials/13-connect.md#5-point-the-test-at-your-own-project">Connect your app in Tutorial 13, step 5 ↗</a></p>
+<h3>Try the sample without an API key</h3>
+<p>Use Git and Python 3.13 in a fresh folder on macOS or Linux. Installation requires internet access. The sample uses fictional reservations.</p>
+<pre tabindex="0"><code>git clone https://github.com/ArielSmoliar/Winnilab.git
+cd Winnilab
+python3.13 -m venv .venv
+. .venv/bin/activate
+python -m pip install . ./labs/bring
+winnilab-bring check docs/demos/m9.json --strict</code></pre>
+<p>Look for two bookings ($396) in the original run and one ($198) in the corrected run, with five checks passing.</p>
+<h3>Switch to your code</h3>
+<p>Use a trusted offline agent with a replaceable service URL or tools. In your project, replace <code>desk:run</code> with your Python module and function. Follow the <a href="https://github.com/ArielSmoliar/Winnilab/blob/main/docs/tutorials/13-connect.md#5-point-the-test-at-your-own-project">setup instructions</a> before running these commands.</p>
+<pre tabindex="0"><code>winnilab-connect init desk:run
+winnilab-connect preview trial.json</code></pre>
+<p>Review <code>trial.json</code> and confirm the service is local. Run <code>winnilab-connect run trial.json</code> to check one reservation under normal delivery before adding a lost reply.</p>
+</section><a class="screen" href="m11-connect.png"><img width="1300" height="850" src="m11-connect.png" alt="Enlarge the Agent Connect example" loading="lazy"></a>
 <div class="guide-links"><a href="https://github.com/ArielSmoliar/Winnilab/blob/main/docs/tutorials/13-connect.md">Read the full guide ↗</a><a href="https://github.com/ArielSmoliar/Winnilab/issues/new?template=field-test.yml">Report a lesson issue ↗</a></div>
 <a class="next" href="services.html">Next · Build a simulated inventory →</a></article></main>
 <footer><div class="wrap"><span>Winnilab · <a href="https://github.com/ArielSmoliar/Winnilab/blob/main/LICENSE">Apache 2.0</a></span>

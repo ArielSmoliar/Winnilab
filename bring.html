@@ -24,7 +24,7 @@
 <h1>Test your own agent</h1><p class="lead">A personal agent retries after a hotel loses its reply. Find the extra $198 charge, then test a policy that checks for an existing receipt.</p>
 <div class="actions"><a class="primary" target="_blank" rel="noopener" href="demos/m9.html">Open agent lab ↗</a>
 </div><small>Opens in a new tab with fictional data.</small>
-<div class="resources"><a download href="demos/m9.json">Sample scenario</a><a href="https://github.com/ArielSmoliar/Winnilab/tree/main/labs/bring">Connect your code ↗</a></div></div>
+<div class="resources"><a download href="demos/m9.json">Sample scenario</a><a href="connect.html#your-agent">Test your own agent with Python →</a></div></div>
 <section>
 <h2>Try it</h2><ol class="steps"><li>In Poppy, keep Lost confirmation selected. At step 7 compare Book with Reuse. Check both receipt IDs in the ledger.</li><li>Choose Muse-style agent. On day 15, Maya switches off automatic booking. Compare the evening decisions and total spending.</li><li>Choose OpenAI Agents SDK and Late arrival. Clear Exactly one booking. Both runs now pass. Restore All and export the scenario for the Python guide.</li></ol>
 <div class="answer"><h3>Why does a matching receipt miss the bug?</h3><details><summary>Check your answer</summary><p>At 115 ms the caller has receipt 2A. At 355 ms the delayed request arrives. With a new retry key, the ferry books seat 2B as well. Checking the final ledger catches the duplicate. Try Late arrival in Google ADK and Anthropic SDK too.</p></details></div>
