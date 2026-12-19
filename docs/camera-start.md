@@ -22,4 +22,4 @@ python3 camera.py camera.json
 
 Look for **Browser case verified. All three outcomes matched.** This confirms that the file matches the simulation, including the original failure. A missing or edited file exits with code 2.
 
-[Save test notes without signing in](https://arielsmoliar.github.io/Winnilab/#feedback) or [try the email and procurement examples](https://arielsmoliar.github.io/Winnilab/play.html).
+[Send feedback without signing in](https://arielsmoliar.github.io/Winnilab/#feedback) or [try the email and procurement examples](https://arielsmoliar.github.io/Winnilab/play.html).

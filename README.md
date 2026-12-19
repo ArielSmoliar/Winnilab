@@ -61,7 +61,7 @@ One expected failure and two passes mean **Camera test complete. All three outco
 python3 camera.py camera.json
 ```
 
-Look for **Browser case verified. All three outcomes matched.** [Save test notes without signing in](https://arielsmoliar.github.io/Winnilab/#feedback) and return them privately to the person who invited you, or [open a public GitHub report](https://github.com/ArielSmoliar/Winnilab/issues/new?template=field-test.yml). Use fictional details only.
+Look for **Browser case verified. All three outcomes matched.** [Send a private note without signing in](https://arielsmoliar.github.io/Winnilab/#feedback), save a copy on your device or [open a public GitHub report](https://github.com/ArielSmoliar/Winnilab/issues/new?template=field-test.yml). Use fictional details only.
 
 ### Keep testing
 

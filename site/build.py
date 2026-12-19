@@ -15,7 +15,7 @@ ROOT = HERE.parent
 OUT = ROOT / "dist/site"
 GIT = "https://github.com/ArielSmoliar/Winnilab"
 URL = "https://arielsmoliar.github.io/Winnilab/"
-FEEDBACK_API = ""
+FEEDBACK_API = "https://winnilab-feedback.ariel-smoliar.chatgpt.site/api/feedback"
 ISSUE = GIT + "/issues/new?template=field-test.yml"
 SUMMARY = "Simulate weeks of AI agent activity, replay a failure and compare a fix. Try twenty-seven hands-on browser tutorials with fictional data."
 LOGO = '<img src="winni.png" width="48" height="48" alt="">'

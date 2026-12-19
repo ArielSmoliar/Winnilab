@@ -1,6 +1,6 @@
 # Guest feedback service
 
-GitHub Pages serves the camera test. The optional POST endpoint runs separately. Keep `FEEDBACK_API` in `site/build.py` empty until the collection endpoint is deployed and tested. The page then offers local notes and the public GitHub form. Never put credentials in the site build.
+GitHub Pages serves the camera test. The write-only endpoint runs on [Sites](https://winnilab-feedback.ariel-smoliar.chatgpt.site). The owner can review the `feedback` table in the private `DB` binding through Sites. To disable collection, clear `FEEDBACK_API` in `site/build.py` and rebuild. The page then offers local notes and the public GitHub form. Never put credentials in the site build.
 
 ## Service contract
 
