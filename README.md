@@ -33,29 +33,35 @@ Winnilab is an open-source simulator and visual debugger for AI agents. Run week
 
 You ask an agent to buy one camera. The store never replies. Your order history looks empty.
 
-**[Try it in your browser](https://arielsmoliar.github.io/Winnilab/#checkout)** · Choose **Buy again**, then **Check the order again**. Compare the receipts. Try duplicate protection to see how the store handles a repeated purchase. These are saved simulations in a fictional store. No sign-in, coding or payment needed.
+**[Try it in your browser](https://arielsmoliar.github.io/Winnilab/#checkout)** · Choose **Buy again**, then **Check the order again**. Compare the receipts. **Replay the purchase with duplicate protection** repeats the checkout with a store that recognizes the order. Each choice starts from the same moment in a saved simulation. No sign-in, coding or payment needed.
 
 ### Run the same test in Python
 
-[Download the starter ZIP](https://arielsmoliar.github.io/Winnilab/winnilab-starter.zip) and unzip it. In a terminal, open the folder containing `play.py`. You can also use this draft checkout. Use Python 3.12 or 3.13. No packages or API keys are needed.
+[Download the camera starter ZIP](https://arielsmoliar.github.io/Winnilab/winnilab-camera.zip) and unzip it. Open a terminal in the folder containing `camera.py`, or use this draft checkout. No packages or API keys are needed.
+
+Check `python3 --version` first. Use Python 3.12 or 3.13. If necessary, replace `python3` with `python3.13` or `python3.12` on macOS or Linux. On Windows, use `py -3.13` or `py -3.12`. [Copy the commands for your system](https://arielsmoliar.github.io/Winnilab/#python).
 
 ```sh
-python3 labs/security/forks.py matrix
+python3 camera.py
 ```
 
-On Windows, use `py -3.13` or `py -3.12` in place of `python3`. [Copy the command and troubleshoot](https://arielsmoliar.github.io/Winnilab/#python).
+One expected failure and two passes mean **Camera test complete. All three outcomes matched.**
 
-Read the **camera** rows first. The first failure means you reproduced the problem.
+| Choice | What the store recorded |
+|---|---|
+| Buy again | Fail. Two purchases, R-1 and R-2. |
+| Check the order again | Pass. A second lookup finds R-1. |
+| Replay the purchase with duplicate protection | Pass. The store returns R-1 on the retry. |
 
-| Browser choice | Python row | What the store recorded |
-|---|---|---|
-| Buy again | `unchanged` | Fail. Two purchases, R-1 and R-2. |
-| Check the order again | `verify-first` | Pass. A second lookup finds R-1. |
-| Try again with duplicate protection | `idempotent` | Pass. The store returns R-1 on the retry. |
+### Verify this browser run
 
-[Save the browser case](https://arielsmoliar.github.io/Winnilab/demos/first-camera.json) as `camera.json` beside `play.py`, then run `python3 labs/security/forks.py verify camera.json`. The verifier checks all three outcomes, including the failure.
+[Save the browser case](https://arielsmoliar.github.io/Winnilab/demos/first-camera.json) as `camera.json` beside `camera.py`. The verifier checks all three outcomes against fresh simulations, including the failure.
 
-**Stuck or surprised?** [Save a feedback template](https://arielsmoliar.github.io/Winnilab/#feedback) or [open a public GitHub report](https://github.com/ArielSmoliar/Winnilab/issues/new?template=field-test.yml). Tell us what you tried, what you expected and what happened. Share only fictional details. Omit credentials, private links and logs.
+```sh
+python3 camera.py camera.json
+```
+
+Look for **Browser case verified. All three outcomes matched.** [Save test notes without signing in](https://arielsmoliar.github.io/Winnilab/#feedback) and return them privately to the person who invited you, or [open a public GitHub report](https://github.com/ArielSmoliar/Winnilab/issues/new?template=field-test.yml). Use fictional details only.
 
 ### Keep testing
 

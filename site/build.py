@@ -15,6 +15,7 @@ ROOT = HERE.parent
 OUT = ROOT / "dist/site"
 GIT = "https://github.com/ArielSmoliar/Winnilab"
 URL = "https://arielsmoliar.github.io/Winnilab/"
+FEEDBACK_API = ""
 ISSUE = GIT + "/issues/new?template=field-test.yml"
 SUMMARY = "Simulate weeks of AI agent activity, replay a failure and compare a fix. Try twenty-seven hands-on browser tutorials with fictional data."
 LOGO = '<img src="winni.png" width="48" height="48" alt="">'
@@ -58,6 +59,7 @@ def assets():
 
 def page(name, title, body, desc=SUMMARY, preview="winnilab"):
     extras = '<link rel="stylesheet" href="play.css">' if name == "play" else ""
+    home_path = "" if name == "index" else "index.html"
     if name == "index":
         extras = '<link rel="stylesheet" href="first.css">'
     write(name + ".html", f"""<!doctype html>
@@ -74,9 +76,9 @@ def page(name, title, body, desc=SUMMARY, preview="winnilab"):
 </head><body><a href="#main" class="skip">Skip to content</a>
 <header><div class="wrap top">
 <a class="brand" href="index.html">{LOGO}Winnilab</a>
-<nav aria-label="Main"><a href="index.html#tutorials">Tutorials</a>
+<nav aria-label="Main"><a href="{home_path}#tutorials">Tutorials</a>
 <a href="demos/m6-matrix.html">Test matrix</a>
-<a href="index.html#contribute">Contribute</a></nav>
+<a href="{home_path}#contribute">Contribute</a></nav>
 <a class="git" href="{GIT}">GitHub ↗</a></div></header>
 <main id="main" class="wrap">{body}</main>
 <footer><div class="wrap"><span>Winnilab · <a href="{GIT}/blob/main/LICENSE">Apache 2.0</a></span>
@@ -125,7 +127,15 @@ def first_test():
     # The embedded text doubles as an offline download for file:// browsers.
     data = json.dumps(case, indent=2, allow_nan=False).replace("<", r"\u003c") + "\n"
     write("demos/first-camera.json", data)
-    return (HERE / "first.html").read_text(encoding="utf-8").replace("{{first-runs}}", data)
+    intro = ("Send the Winnilab owner a private note. No sign-in required." if FEEDBACK_API else
+             "Save notes without signing in. Direct guest delivery is not available yet.")
+    privacy = ("Your note and the choice shown above go to the private feedback inbox." if FEEDBACK_API else
+               "If someone invited you to test, return the saved file to them privately.")
+    return ((HERE / "first.html").read_text(encoding="utf-8")
+            .replace("{{feedback-api}}", escape(FEEDBACK_API))
+            .replace("{{feedback-intro}}", intro)
+            .replace("{{feedback-privacy}}", privacy)
+            .replace("{{first-runs}}", data))
 
 
 def home():
@@ -211,8 +221,8 @@ winnilab view booking.local.json</code></pre>
 <p>Open the local URL. Select <strong>Rewind to day 4</strong>, <strong>Shared</strong>, then <strong>Fork &amp; compare</strong>.
 <a href="{GIT}#run-it-locally">See the terminal walkthrough ↗</a></p></section>
 <section id="contribute"><img src="winni.png" alt="Winni, the Cavapoo who gave Winnilab her name">
-<div><h2>Help test Winnilab</h2><p>Try one lesson and tell us where you got stuck. Or propose a case where the agent reported success but the service did something else. GitHub reports are public. Use fictional data only.</p>
-<div class="actions"><a class="primary" href="{ISSUE}">Share a test report ↗</a><a href="{GIT}/blob/main/CONTRIBUTING.md">Contribute code ↗</a></div></div></section>""")
+<div><h2>Help test Winnilab</h2><p>Tell us where you got stuck. Use fictional examples and leave out private information.</p>
+<div class="actions"><a class="primary" href="#feedback">Give feedback</a><a href="{ISSUE}">Public GitHub report</a><a href="{GIT}/blob/main/CONTRIBUTING.md">Contribute code</a></div></div></section>""")
 
 def lessons():
     # An embedded copy remains downloadable when opening a lesson via file://.

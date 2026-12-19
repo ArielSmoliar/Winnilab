@@ -4,6 +4,7 @@ import json
 import os
 import subprocess
 from zipfile import ZipFile
+from tempfile import TemporaryDirectory
 import sys
 from pathlib import Path
 from urllib.parse import urljoin
@@ -58,23 +59,37 @@ with sync_playwright() as pw:
             fits()
         page.locator("#store-fix").press("Enter")
         assert page.inner_text("#store-total") == "2 cameras bought"
+        assert page.inner_text("#feedback-choice") == "Buy again"
+        page.locator("#result-feedback").press("Enter")
+        assert page.url.endswith("#feedback")
+        assert page.locator("#feedback-note").is_visible()
+        page.locator('nav a[href="#contribute"]').press("Enter")
+        assert page.url.endswith("#contribute")
+        page.locator('#contribute a[href="#feedback"]').press("Enter")
+        assert page.inner_text("#store-total") == "2 cameras bought"
+        assert page.inner_text("#feedback-choice") == "Buy again"
         if width == 390:
+            page.locator("#feedback-note").fill("Test copy only")
             with page.expect_download() as notes:
                 page.click("#save-notes")
             assert notes.value.suggested_filename == "winnilab-feedback.txt"
-            assert "Buy again" in notes.value.path().read_text(encoding="utf-8")
+            body = notes.value.path().read_text(encoding="utf-8")
+            assert "Buy again" in body and "Test copy only" in body
+            page.locator("#feedback-note").fill("")
             assert page.locator("#report-first").get_attribute("href").endswith("/issues/new?template=field-test.yml")
         page.locator("#reset-choice").press("Enter")
         assert page.inner_text("#store-total") == "Purchase unconfirmed"
         assert page.locator("#checkout [aria-pressed=true]").count() == 0
         assert first.evaluate("el => el === document.activeElement")
-        page.locator('a[href="#python"]').press("Enter")
+        assert page.inner_text("#feedback-choice") == "No choice yet"
+        page.locator('#checkout a[href="#python"]').press("Enter")
         assert page.url.endswith("#python")
+        assert page.locator("#save-case").is_visible() and page.locator("#verify-command").is_visible()
         page.locator("#python summary").press("Enter")
         for python in ("py -3.13", "python3"):
             page.locator(f'[data-python="{python}"]').press("Enter")
-            assert page.inner_text("#first-command") == python + " labs/security/forks.py matrix"
-            assert page.inner_text("#verify-command") == python + " labs/security/forks.py verify camera.json"
+            assert page.inner_text("#first-command") == python + " camera.py"
+            assert page.inner_text("#verify-command") == python + " camera.py camera.json"
             fits()
         if width == 1360:
             # Keep the check independent of OS clipboard permissions.
@@ -82,6 +97,8 @@ with sync_playwright() as pw:
                           value:{writeText: async text => {window.copied = text}}})""")
             page.click("#copy-first")
             assert page.evaluate("window.copied") == page.inner_text("#first-command")
+            page.click("#copy-verify")
+            assert page.evaluate("window.copied") == page.inner_text("#verify-command")
             page.evaluate('Object.defineProperty(navigator, "clipboard", {value:null})')
             page.click("#copy-first")
             assert page.evaluate("getSelection().toString()") == page.inner_text("#first-command")
@@ -90,8 +107,22 @@ with sync_playwright() as pw:
             assert saved_case.value.suggested_filename == "camera.json"
             assert json.loads(saved_case.value.path().read_bytes()) == case
             with page.expect_download() as starter:
-                page.click('#python a[href="winnilab-starter.zip"]')
-            assert starter.value.path().read_bytes() == (ROOT / "winnilab-starter.zip").read_bytes()
+                page.click('#python a[href="winnilab-camera.zip"]')
+            trusted = ROOT / "winnilab-camera.zip"
+            assert starter.value.path().read_bytes() == trusted.read_bytes()
+            with TemporaryDirectory() as folder, ZipFile(trusted) as package:
+                package.extractall(folder)
+                camera = Path(folder) / "winnilab-camera"
+                (camera / "camera.json").write_bytes(saved_case.value.path().read_bytes())
+                for params, expected in (([], "Camera test complete."), (["camera.json"], "Browser case verified.")):
+                    out = subprocess.check_output([sys.executable, "-I", "-S", "camera.py", *params],
+                                                  cwd=camera, env={}, text=True, timeout=30)
+                    assert expected in out and "All three outcomes matched." in out and "mail" not in out
+                    assert out.count("PASS") == 2 and out.count("FAIL") == 1
+                (camera / "camera.json").write_text("{}", encoding="utf-8")
+                invalid = subprocess.run([sys.executable, "-I", "-S", "camera.py", "camera.json"],
+                                         cwd=camera, env={}, capture_output=True, timeout=30)
+                assert invalid.returncode == 2 and not invalid.stdout
         assert page.locator(".row").count() == len(LESSONS)
         assert page.locator('.latest a[href="demos/m22.html"]').first.is_visible()
         assert page.locator('.latest a[href="validation.html"]').is_visible()

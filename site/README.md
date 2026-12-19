@@ -13,9 +13,9 @@ Visit [the preview](http://127.0.0.1:8080/), or open `dist/site/index.html` dire
 
 ## First test
 
-The [browser test](https://arielsmoliar.github.io/Winnilab/#checkout) starts with one camera and a missing reply. [Run in Python](https://arielsmoliar.github.io/Winnilab/#python) skips to the starter. The build generates `demos/first-camera.json` with the same fork simulator used by the debugger, verifies it and embeds the same JSON for offline downloads. The downloadable file contains all three branches. No browser input leaves the page. The feedback template is generated locally. Submitting a public issue requires a separate action on GitHub.
+The [browser test](https://arielsmoliar.github.io/Winnilab/#checkout) starts with one camera and a missing reply. [Run in Python](https://arielsmoliar.github.io/Winnilab/#python) skips to the starter. The build generates `demos/first-camera.json` with the same fork simulator used by the debugger, verifies it and embeds the same JSON for offline downloads. The downloadable file contains all three branches. The homepage keeps only the fictional choice in session storage so it survives navigation in that tab. Start over clears the choice. While `FEEDBACK_API` is empty, the send button is hidden and the form explicitly offers local notes. With the write-only service configured, sending a note requires an explicit action on the public page. Each submission contains the camera scenario, the choice (or none), a note up to 1,000 characters and a random retry ID. Saving a text file is local. Opening a public GitHub issue is a separate action.
 
-For a fresh check, download both files from the Python section and save `camera.json` next to the extracted `play.py`. Run `python3 labs/security/forks.py matrix` and `python3 labs/security/forks.py verify camera.json`. Expect two receipts for the failing retry and one for each repair. The browser suite also exercises keyboard decisions, reset, both launcher options, clipboard fallback and the text template.
+For a fresh check, download the camera ZIP and JSON from the Python section. Save `camera.json` beside the extracted `camera.py`. Run `python3 camera.py` and `python3 camera.py camera.json`. Expect two receipts for the failing retry and one for each repair. The older `winnilab-starter.zip` remains unchanged for M24 release verification.
 
 ## M24 preview
 
