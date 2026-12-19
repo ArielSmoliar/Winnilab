@@ -149,3 +149,8 @@
   #store-fix {font-size:.84rem;padding:.55rem}
   #python h3 {font-size:1.15rem}
 }
+
+#unprotected:not([hidden]) {display:block;font-size:.82em}
+.choices:has(#unprotected:not([hidden])) {align-items:stretch}
+.launcher {display:flex;gap:.6rem;flex-wrap:wrap;align-items:center;font-size:.9rem;margin-top:.8rem}
+.launcher select {font:inherit;color:var(--ink);background:white;min-height:44px;width:auto;padding:.45rem}

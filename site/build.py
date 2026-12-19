@@ -325,10 +325,11 @@ python -m pip install . ./labs/bring
 winnilab-bring check docs/demos/m9.json --strict</code></pre>
 <p>Look for two bookings ($396) in the original run and one ($198) in the corrected run, with five checks passing.</p>
 <h3>Switch to your code</h3>
-<p>Use a trusted offline agent with a replaceable service URL or tools. In your project, replace <code>desk:run</code> with your Python module and function. Follow the <a href="{GIT}/blob/main/docs/tutorials/13-connect.md#5-point-the-test-at-your-own-project">setup instructions</a> before running these commands.</p>
+<p>This example expects a trusted offline reservation agent with a replaceable service URL or tools. A shopping agent would need an adapter for the reservation interface. In your project, replace <code>desk:run</code> with your Python module and function. Follow the <a href="{GIT}/blob/main/docs/tutorials/13-connect.md#5-point-the-test-at-your-own-project">setup instructions</a> before running these commands.</p>
 <pre tabindex="0"><code>winnilab-connect init desk:run
 winnilab-connect preview trial.json</code></pre>
-<p>Review <code>trial.json</code> and confirm the service is local. Run <code>winnilab-connect run trial.json</code> to check one reservation under normal delivery before adding a lost reply.</p>
+<p>Check the function, order and service parameter in the preview. With <code>url_param</code>, Winnilab starts a temporary local server and supplies its address when you run the test. With <code>tools_param</code>, it supplies the tools directly.</p>
+<p>Run <code>winnilab-connect run trial.json</code> to check one reservation under normal delivery before adding a lost reply.</p>
 </section>"""
 
 

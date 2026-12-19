@@ -4,7 +4,7 @@
 <h1 id="first-title">Would you <br><em>buy it again?</em></h1>
 <p class="lead">You asked an AI agent to buy one camera. The store didn’t reply, and the order history looks empty. What should the agent do?</p>
 <div class="choices" role="group" aria-label="Choose the agent’s next action">
-<button data-policy="unchanged" aria-pressed="false">Buy again</button>
+<button data-policy="unchanged" aria-pressed="false">Buy again<span id="unprotected" hidden> without protection</span></button>
 <button data-policy="verify-first" aria-pressed="false">Check the order again</button>
 </div>
 <p class="disclosure">Each choice replays the same moment. No real purchases, code or sign-in.</p>
@@ -50,7 +50,8 @@
 <p>Download and unzip the camera starter. Open a terminal in the folder containing <code>camera.py</code>. No packages or API keys are needed.</p>
 <a class="primary" download href="winnilab-camera.zip">Download camera starter ZIP</a>
 <div class="systems" role="group" aria-label="Operating system"><button aria-pressed="true" data-python="python3">macOS / Linux</button><button aria-pressed="false" data-python="py -3.13">Windows</button></div>
-<p>Check <code id="version-command">python3 --version</code> first. <span id="launcher-help">If needed, use <code>python3.13</code> or <code>python3.12</code> instead.</span></p>
+<p>Check <code id="version-command">python3 --version</code> first. If needed, choose an installed Python 3.12 or 3.13 command to update all three steps.</p>
+<label class="launcher">Python command <select id="launcher"><option>python3</option><option>python3.13</option><option>python3.12</option></select></label>
 </div>
 <div class="terminal">
 <h3>1. Reproduce the duplicate</h3>

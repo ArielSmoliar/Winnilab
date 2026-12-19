@@ -78,6 +78,7 @@ with sync_playwright() as pw:
             assert page.inner_text("#finding").lower().startswith(branch["result"]["verdict"] + ".")
             if policy == "idempotent":
                 assert button.inner_text() == "Retry without duplicate protection"
+                assert first.get_by_text("without protection").is_visible()
             else:
                 assert button.get_attribute("aria-pressed") == "true"
             assert abs(first.evaluate("el => el.getBoundingClientRect().top + scrollY") - top) < 1
@@ -113,10 +114,14 @@ with sync_playwright() as pw:
         page.locator("#python summary").press("Enter")
         for python in ("py -3.13", "python3"):
             page.locator(f'[data-python="{python}"]').press("Enter")
-            assert page.inner_text("#first-command") == python + " camera.py"
-            assert page.inner_text("#stock-command") == python + " camera.py --stock 1"
-            assert page.inner_text("#verify-command") == python + " camera.py camera.json"
-            fits()
+            assert page.input_value("#launcher") == python
+            for launcher in page.locator("#launcher option").all_text_contents():
+                page.select_option("#launcher", label=launcher)
+                assert page.inner_text("#first-command") == launcher + " camera.py"
+                assert page.inner_text("#stock-command") == launcher + " camera.py --stock 1"
+                assert page.inner_text("#verify-command") == launcher + " camera.py camera.json"
+                assert page.inner_text("#version-command") == launcher + " --version"
+                fits()
         if width == 1360:
             # Keep the check independent of OS clipboard permissions.
             page.evaluate("""Object.defineProperty(navigator, "clipboard", {configurable:true,
