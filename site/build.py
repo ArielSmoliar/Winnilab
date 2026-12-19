@@ -273,7 +273,7 @@ def lessons():
             "suite": ('<a download href="demos/m10.json">Quick fix report</a>'
                       f'<a href="{GIT}/blob/main/labs/bring/STARTER.md">Run your own policy ↗</a>'),
             "bring": ('<a download href="demos/m9.json">Sample scenario</a>'
-                      f'<a href="{GIT}/tree/main/labs/bring">Connect your code ↗</a>'),
+                      '<a href="connect.html#your-agent">Test your own agent with Python →</a>'),
             "handoff": '<a download href="demos/release.json">Download the parent JSON</a>',
             "evidence": ('<a download href="demos/caller.json">Caller JSON</a>'
                          '<a download href="demos/ledger.json">Ledger JSON</a>'),
@@ -304,10 +304,32 @@ def lessons():
 <h2>Try it</h2><ol class="steps">{''.join(f'<li>{step}</li>' for step in steps)}</ol>
 <div class="answer"><h3>{q}</h3><details><summary>Check your answer</summary><p>{answer}</p></details></div>
 </section></div>
-{screenshot}
+{agent_start() if slug == "connect" else ""}{screenshot}
 <div class="guide-links"><a href="{source}">Read the full guide ↗</a><a href="{ISSUE}">Report a lesson issue ↗</a></div>
 <a class="next" href="{following[0]}">Next · {following[1]} →</a></article>""",
              intro, preview or "winnilab")
+
+
+def agent_start():
+    return f"""<section id="your-agent" class="install" aria-labelledby="agent-title">
+<h2 id="agent-title">Test your own agent with Python</h2>
+<p>The browser replays fictional cases. To run code locally, try a hotel booking first. Like the camera store, the hotel accepts a request but loses the reply. Can the agent avoid booking twice?</p>
+<p>Already have a reservation app? <a href="{GIT}/blob/main/docs/tutorials/13-connect.md#5-point-the-test-at-your-own-project">Connect your app in Tutorial 13, step 5 ↗</a></p>
+<h3>Try the sample without an API key</h3>
+<p>Use Git and Python 3.13 in a fresh folder on macOS or Linux. Installation requires internet access. The sample uses fictional reservations.</p>
+<pre tabindex="0"><code>git clone {GIT}.git
+cd Winnilab
+python3.13 -m venv .venv
+. .venv/bin/activate
+python -m pip install . ./labs/bring
+winnilab-bring check docs/demos/m9.json --strict</code></pre>
+<p>Look for two bookings ($396) in the original run and one ($198) in the corrected run, with five checks passing.</p>
+<h3>Switch to your code</h3>
+<p>Use a trusted offline agent with a replaceable service URL or tools. In your project, replace <code>desk:run</code> with your Python module and function. Follow the <a href="{GIT}/blob/main/docs/tutorials/13-connect.md#5-point-the-test-at-your-own-project">setup instructions</a> before running these commands.</p>
+<pre tabindex="0"><code>winnilab-connect init desk:run
+winnilab-connect preview trial.json</code></pre>
+<p>Review <code>trial.json</code> and confirm the service is local. Run <code>winnilab-connect run trial.json</code> to check one reservation under normal delivery before adding a lost reply.</p>
+</section>"""
 
 
 def retry():

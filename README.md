@@ -33,7 +33,7 @@ Winnilab is an open-source simulator and visual debugger for AI agents. Run week
 
 You ask an agent to buy one camera. The store never replies. Your order history looks empty.
 
-**[Try it in your browser](https://arielsmoliar.github.io/Winnilab/#checkout)** · Choose **Buy again**, then **Check the order again**. Compare the receipts. **Replay the purchase with duplicate protection** repeats the checkout with a store that recognizes the order. Each choice starts from the same moment in a saved simulation. No sign-in, coding or payment needed.
+**[Try it in your browser](https://arielsmoliar.github.io/Winnilab/#checkout)** · Choose **Buy again**, then **Check the order again**. Compare the receipts. **Retry with duplicate protection** repeats the checkout with a store that recognizes the order. **Retry without duplicate protection** shows the duplicate again. Each choice starts from the same moment in a saved simulation. No sign-in, coding or payment needed.
 
 ### Run the same test in Python
 
@@ -51,17 +51,25 @@ One expected failure and two passes mean **Camera test complete. All three outco
 |---|---|
 | Buy again | Fail. Two purchases, R-1 and R-2. |
 | Check the order again | Pass. A second lookup finds R-1. |
-| Replay the purchase with duplicate protection | Pass. The store returns R-1 on the retry. |
+| Retry with duplicate protection | Pass. The store returns R-1 on the retry. |
 
-### Verify this browser run
+### Verify all three camera outcomes
 
-[Save the browser case](https://arielsmoliar.github.io/Winnilab/demos/first-camera.json) as `camera.json` beside `camera.py`. The verifier checks all three outcomes against fresh simulations, including the failure.
+[Save the browser case](https://arielsmoliar.github.io/Winnilab/demos/first-camera.json) as `camera.json` beside `camera.py`. The file contains the same three outcomes for every visitor. It does not record your clicks. The verifier checks all three outcomes against fresh simulations, including the failure.
 
 ```sh
 python3 camera.py camera.json
 ```
 
 Look for **Browser case verified. All three outcomes matched.** [Send a private note without signing in](https://arielsmoliar.github.io/Winnilab/#feedback), save a copy on your device or [open a public GitHub report](https://github.com/ArielSmoliar/Winnilab/issues/new?template=field-test.yml). Use fictional details only.
+
+### Try one change
+
+Run `python3 camera.py --stock 1`, then `python3 camera.py --stock 4`. This separate experiment leaves the starter and the verification file unchanged. With one camera left the retry still makes two checkout attempts, but stock runs out after one purchase. With four in stock it buys twice. Checking again makes just one checkout attempt. Duplicate protection returns the same receipt for both attempts.
+
+If the starter itself changed, extract a fresh ZIP into a new folder. For a modified verification file, download the original case again.
+
+[Test your own agent with Python](https://arielsmoliar.github.io/Winnilab/connect.html#your-agent) · Try the lost hotel confirmation locally without API keys or connect an existing reservation app.
 
 ### Keep testing
 

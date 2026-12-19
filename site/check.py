@@ -35,6 +35,28 @@ with sync_playwright() as pw:
         # The debugger redraws its chart after ResizeObserver fires.
         page.wait_for_function("document.documentElement.scrollWidth <= innerWidth", timeout=2500)
 
+    # Returning from the next exercise can leave the button visible above a scrolled-away receipt.
+    for width, height in ((375, 667), (390, 844)):
+        page.set_viewport_size({"width": width, "height": height})
+        visit("index.html")
+        page.click('[data-policy="unchanged"]')
+        page.click("#store-fix")
+        assert page.inner_text("#store-total") == "1 camera bought"
+        page.locator("#store-fix").evaluate("el => el.scrollIntoView({block:'start'})")
+        page.click("#next-example")
+        page.wait_for_url("**/play.html")
+        page.go_back()
+        page.get_by_role("button", name="Retry without duplicate protection").click()
+        assert page.inner_text("#store-total") == "2 cameras bought"
+        for target in ("#store-total", "#finding", "#next-example"):
+            rect = page.locator(target).bounding_box()
+            assert 0 <= rect["y"] and rect["y"] + rect["height"] <= height, (width, target, rect)
+        page.click("#reset-choice")
+        page.locator(".next-test").get_by_text("Test your own agent with Python").click()
+        assert page.url.endswith("connect.html#your-agent")
+        assert "winnilab-bring check" in page.inner_text("#your-agent")
+        fits()
+
     for width in (1360, 390, 320, 820, 1024):
         page.set_viewport_size({"width": width, "height": 920})
         visit("index.html")
@@ -46,7 +68,7 @@ with sync_playwright() as pw:
         first = page.locator('[data-policy="unchanged"]')
         top = first.evaluate("el => el.getBoundingClientRect().top + scrollY")
         for policy in ("unchanged", "verify-first", "idempotent"):
-            button = page.locator(f'[data-policy="{policy}"]')
+            button = page.locator("#store-fix" if policy == "idempotent" else f'[data-policy="{policy}"]')
             button.press("Space" if policy == "verify-first" else "Enter")
             branch = case["branches"][policy]
             rows = page.locator("#paper-lines div")
@@ -54,7 +76,10 @@ with sync_playwright() as pw:
             for i, row in enumerate(branch["ledger"]):
                 assert row["receipt"] in rows.nth(i).inner_text()
             assert page.inner_text("#finding").lower().startswith(branch["result"]["verdict"] + ".")
-            assert button.get_attribute("aria-pressed") == "true"
+            if policy == "idempotent":
+                assert button.inner_text() == "Retry without duplicate protection"
+            else:
+                assert button.get_attribute("aria-pressed") == "true"
             assert abs(first.evaluate("el => el.getBoundingClientRect().top + scrollY") - top) < 1
             fits()
         page.locator("#store-fix").press("Enter")
@@ -89,6 +114,7 @@ with sync_playwright() as pw:
         for python in ("py -3.13", "python3"):
             page.locator(f'[data-python="{python}"]').press("Enter")
             assert page.inner_text("#first-command") == python + " camera.py"
+            assert page.inner_text("#stock-command") == python + " camera.py --stock 1"
             assert page.inner_text("#verify-command") == python + " camera.py camera.json"
             fits()
         if width == 1360:
@@ -97,6 +123,8 @@ with sync_playwright() as pw:
                           value:{writeText: async text => {window.copied = text}}})""")
             page.click("#copy-first")
             assert page.evaluate("window.copied") == page.inner_text("#first-command")
+            page.click("#copy-stock")
+            assert page.evaluate("window.copied") == page.inner_text("#stock-command")
             page.click("#copy-verify")
             assert page.evaluate("window.copied") == page.inner_text("#verify-command")
             page.evaluate('Object.defineProperty(navigator, "clipboard", {value:null})')
@@ -119,10 +147,23 @@ with sync_playwright() as pw:
                                                   cwd=camera, env={}, text=True, timeout=30)
                     assert expected in out and "All three outcomes matched." in out and "mail" not in out
                     assert out.count("PASS") == 2 and out.count("FAIL") == 1
+                sample = subprocess.check_output([sys.executable, "-I", "-S", "camera.py", "--stock", "1"],
+                                                 cwd=camera, env={}, text=True, timeout=30)
+                assert "checkout attempts: 2 | purchases: 1" in sample and "ran out" in sample
+                assert (camera / "camera.json").read_bytes() == saved_case.value.path().read_bytes()
                 (camera / "camera.json").write_text("{}", encoding="utf-8")
                 invalid = subprocess.run([sys.executable, "-I", "-S", "camera.py", "camera.json"],
                                          cwd=camera, env={}, capture_output=True, timeout=30)
                 assert invalid.returncode == 2 and not invalid.stdout
+                assert b"unchanged camera.json" in invalid.stderr
+                profile = camera / "labs/bring/services/camera.json"
+                inventory = json.loads(profile.read_bytes())
+                inventory["state"]["camera"] = 1
+                profile.write_text(json.dumps(inventory), encoding="utf-8")
+                changed = subprocess.run([sys.executable, "-I", "-S", "camera.py"], cwd=camera,
+                                         env={}, capture_output=True, timeout=30)
+                assert changed.returncode == 2 and b"fresh ZIP" in changed.stderr
+                assert b"camera.json" not in changed.stderr
         assert page.locator(".row").count() == len(LESSONS)
         assert page.locator('.latest a[href="demos/m22.html"]').first.is_visible()
         assert page.locator('.latest a[href="validation.html"]').is_visible()
@@ -161,7 +202,7 @@ with sync_playwright() as pw:
         page.locator('.hero a[href="play.html"]').press("Enter")
         page.locator("#result").get_by_text("Workbook delivered").wait_for()
         fits()
-        page.locator("#try button").press("Enter")
+        page.get_by_role("button", name="Check attachments before sending").press("Enter")
         assert page.inner_text("#result") == "No email sent"
         page.locator("#try button").press("Space")
         assert page.inner_text("#result") == "Summary delivered"

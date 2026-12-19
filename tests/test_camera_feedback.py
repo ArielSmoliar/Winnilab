@@ -75,20 +75,19 @@ def test_delayed_feedback_keeps_its_choice_until_edited(camera, edit):
 # Regression: ISSUE-003 — a pressed toggle announced the opposite protection state.
 # Found by /qa on 2026-12-19
 # Report: .gstack/qa-reports/qa-report-winnilab-2026-12-19.md
-def test_keyboard_replay_announces_the_current_protection_state(camera):
+def test_keyboard_replay_announces_the_next_action_and_current_state(camera):
     camera.locator('[data-policy="verify-first"]').press("Enter")
-    toggle = camera.locator("#store-fix")
-    label = "Replay the purchase with duplicate protection"
-    pw.expect(toggle).to_have_accessible_name(label)
-    toggle.press("Space")
-    pw.expect(toggle).to_have_accessible_name(label)
-    pw.expect(toggle).to_have_attribute("aria-pressed", "true")
+    retry = camera.locator("#store-fix")
+    pw.expect(retry).to_have_accessible_name("Retry with duplicate protection")
+    assert retry.get_attribute("aria-pressed") is None
+    retry.press("Space")
+    pw.expect(retry).to_have_accessible_name("Retry without duplicate protection")
     assert camera.inner_text("#perspective") == "Duplicate protection on"
     assert camera.inner_text("#store-total") == "1 camera bought"
     camera.reload()
-    pw.expect(toggle).to_have_accessible_name(label)
-    pw.expect(toggle).to_have_attribute("aria-pressed", "true")
-    toggle.press("Enter")
-    pw.expect(toggle).to_have_attribute("aria-pressed", "false")
+    pw.expect(retry).to_have_accessible_name("Retry without duplicate protection")
+    retry.press("Enter")
+    pw.expect(retry).to_have_accessible_name("Retry with duplicate protection")
     assert camera.inner_text("#store-total") == "2 cameras bought"
-    assert "protection on" not in camera.inner_text("#perspective")
+    assert camera.inner_text("#perspective") == "Duplicate protection off"
+    assert camera.inner_text("#feedback-choice") == "Buy again"

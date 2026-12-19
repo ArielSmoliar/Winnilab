@@ -176,3 +176,8 @@ select {display:block;max-width:100%;width:100%;margin-top:.35rem;border-radius:
 .start h2 {font-size:clamp(1.65rem,3vw,2rem);margin-top:0}
 .start .actions {margin-top:1rem}
 .start p {max-width:76ch}
+
+#your-agent {scroll-margin-top:1rem;padding:2rem 0}
+#your-agent h3 {margin-top:1.5rem}
+#your-agent p {margin-top:.8rem}
+#your-agent pre {white-space:pre-wrap;overflow-wrap:anywhere}

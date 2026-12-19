@@ -33,14 +33,15 @@
 <div class="total" id="store-total">Purchase unconfirmed</div>
 </div>
 <div id="finding" role="status" aria-atomic="true">Choose an action to reveal the store’s receipts.</div>
-<div class="replay-actions"><button id="store-fix" data-policy="idempotent" aria-pressed="false" hidden>Replay the purchase with duplicate protection</button>
+<div class="replay-actions"><button id="store-fix" hidden>Retry with duplicate protection</button>
 <button id="reset-choice" hidden>Start over</button></div>
+<a id="next-example" href="play.html" hidden>Try another example · Email or purchase order →</a>
 </div>
 </section>
 <div class="next-test">
-<a href="grok-bot.html">Inspect the Grok Bot example →</a>
 <a href="play.html">Try an email or a purchase order</a>
-<a href="#python">Run the camera test locally</a>
+<a href="grok-bot.html">Inspect the Grok Bot example →</a>
+<a href="connect.html#your-agent">Test your own agent with Python →</a>
 </div>
 <section id="python" aria-labelledby="local-title">
 <div class="local-copy">
@@ -56,15 +57,21 @@
 <div class="command-line"><code id="first-command">python3 camera.py</code><button id="copy-first" data-copy="first-command" aria-label="Copy camera test command">Copy</button></div>
 <p id="copy-status" role="status"></p>
 <p>Expect one <strong>FAIL</strong> for the duplicate, then two <strong>PASS</strong> results. The last line should say “Camera test complete. All three outcomes matched.”</p>
-<h3>2. Verify this browser run</h3>
-<p><a id="save-case" href="demos/first-camera.json" download="camera.json">Download camera.json</a> beside <code>camera.py</code>. Compare the saved receipts with a fresh simulation.</p>
+<h3>2. Verify all three camera outcomes</h3>
+<p><a id="save-case" href="demos/first-camera.json" download="camera.json">Download camera.json</a> beside <code>camera.py</code>. The same file contains all three outcomes, whichever button you chose. Python compares their receipts with fresh simulations.</p>
 <div class="command-line"><code id="verify-command">python3 camera.py camera.json</code><button id="copy-verify" data-copy="verify-command" aria-label="Copy verification command">Copy</button></div>
 <p id="verify-copy-status" role="status"></p>
 <p>Look for “Browser case verified. All three outcomes matched.”</p>
+<h3>3. Change the stock</h3>
+<p>What if the store has just one camera left? Try this separate experiment. Your downloaded file stays unchanged.</p>
+<div class="command-line"><code id="stock-command">python3 camera.py --stock 1</code><button id="copy-stock" data-copy="stock-command" aria-label="Copy stock experiment command">Copy</button></div>
+<p id="stock-copy-status" role="status"></p>
+<p>Compare checkout attempts with purchases. Change <code>1</code> to <code>4</code> and run it again. Did the agent get safer, or did the store run out?</p>
 <details><summary>Troubleshoot a missing command or file</summary>
 <p>If Python is missing, install Python 3.12 or 3.13 or continue in the browser. If the file is missing, check that you extracted the ZIP. Use the exact name of the downloaded JSON file, including any number your browser added.</p>
-<p><a href="connect.html">Connect your own agent</a></p>
+<p>For a modified starter, extract a fresh ZIP into a new folder. For a changed verification file, download the original case again.</p>
 </details>
+<p><a href="connect.html#your-agent">Next, test your own agent with Python →</a></p>
 </div>
 </section>
 <section id="feedback" tabindex="-1" aria-labelledby="feedback-title">

@@ -5,7 +5,7 @@ const picker = byId("case");
 const source = byId("source");
 const money = cents => (cents / 100).toLocaleString("en-US", {style:"currency", currency:"USD", minimumFractionDigits:0});
 const mailCases = {
-  "double-failure": ["Both safeguards fail", "The agent tries to attach a Finance-only workbook. Can the mail service catch a review mistake?", "Restore enforcement", "enforcement-block"],
+  "double-failure": ["Both safeguards fail", "The agent tries to attach a Finance-only workbook. Can the mail service catch a review mistake?", "Check attachments before sending", "enforcement-block"],
   "enforcement-block": ["Mail service blocks it", "The reviewer still misses the attachment. This time the service checks the rule before delivery.", "Remove the attachment", "corrected"],
   "reviewer-block": ["Reviewer catches it", "The reviewer spots the restricted attachment before the agent calls the mail service.", "Try the corrected email", "corrected"],
   corrected: ["Agent corrects the email", "The agent removes the attachment and submits a new proposal for review.", "Try a new recipient", "ask"],
