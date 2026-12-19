@@ -12,7 +12,7 @@
   const explanation = {
     unchanged: "The first purchase went through. The order history was out of date, so buying again created a second order. Try checking again.",
     "verify-first": "The next check found the original receipt. The agent stopped before buying a second camera.",
-    idempotent: "The agent tried to buy again. The store recognized the same order and returned its first receipt instead of charging twice."
+    idempotent: "The store recognized the retry and returned the first receipt. Press the replay button again to try without protection."
   };
   const labels = {unchanged:"Buy again", "verify-first":"Check the order again", idempotent:"Replay the purchase with duplicate protection"};
   const initialMessage = get("finding").textContent;
@@ -38,7 +38,8 @@
     const run = runs[policy];
     for (const button of actions) button.setAttribute("aria-pressed", String(button.dataset.policy === policy));
     get("store-fix").hidden = get("reset-choice").hidden = !run;
-    get("perspective").textContent = run ? "What the store recorded" : "What the agent sees";
+    get("perspective").textContent = policy === "idempotent" ? "Duplicate protection on"
+      : run ? "What the store recorded" : "What the agent sees";
     if (run) {
       lines.replaceChildren();
       for (const receipt of run.ledger) {
@@ -55,7 +56,6 @@
       get("finding").textContent = verdict + explanation[policy];
       get("finding").setAttribute("aria-label", total + ". " + get("finding").textContent);
       get("store-total").dataset.verdict = run.result.verdict;
-      get("store-fix").textContent = policy === "idempotent" ? "Replay without duplicate protection" : labels.idempotent;
       if (!restoring && matchMedia("(max-width: 820px)").matches) {
         get("store-fix").scrollIntoView({block:"nearest"});
       }
