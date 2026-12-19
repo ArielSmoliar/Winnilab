@@ -2,6 +2,27 @@
 
 [Live milestones](https://github.com/ArielSmoliar/Winnilab/milestones) · [Engineering plan](docs/engineering-plan.md) · [Acceptance tests](docs/test-plan.md) · [Tutorials](docs/tutorials/README.md)
 
+## Current priorities
+
+**Help a developer explain a disputed action, test a repair and prevent a repeat.** Start with a checkout that produced a valid receipt and two purchases. Compare the agent’s observations with the service ledger, then change either the next decision or the service’s handling of a repeat request. Keep the failing case and the verified repair in CI.
+
+[Try the checkout debugger](https://arielsmoliar.github.io/Winnilab/grok-bot.html) · [P0 issues](https://github.com/ArielSmoliar/Winnilab/issues?q=is%3Aissue+is%3Aopen+label%3AP0) · [P1 issues](https://github.com/ArielSmoliar/Winnilab/issues?q=is%3Aissue+is%3Aopen+label%3AP1) · [P2 issues](https://github.com/ArielSmoliar/Winnilab/issues?q=is%3Aissue+is%3Aopen+label%3AP2)
+
+The priorities set the order of investment. Milestone numbers identify the work. Release review, independent trials and incident import can start in parallel.
+
+| Priority | Work | Evidence we need |
+|---|---|---|
+| **P0 · Release** | [M24 · Agent Security Lab](https://github.com/ArielSmoliar/Winnilab/milestone/4) · [#27](https://github.com/ArielSmoliar/Winnilab/issues/27) | A new user reaches the debugger from GitHub or the website and runs a verified regression from the supported release. |
+| **P0 · Validate** | [M22 · Independent validation and adoption](https://github.com/ArielSmoliar/Winnilab/milestone/5) · [#28](https://github.com/ArielSmoliar/Winnilab/issues/28) [#29](https://github.com/ArielSmoliar/Winnilab/issues/29) [#30](https://github.com/ArielSmoliar/Winnilab/issues/30) | An outside engineer connects two existing agents. Three teams try the pilot and at least two reuse a regression in CI on a later change. |
+| **P0 · Reproduce** | [M23 · Production incidents](https://github.com/ArielSmoliar/Winnilab/milestone/6) · [#31](https://github.com/ArielSmoliar/Winnilab/issues/31) [#32](https://github.com/ArielSmoliar/Winnilab/issues/32) [#33](https://github.com/ArielSmoliar/Winnilab/issues/33) | An external operator confirms a real failure against independent records and verifies a repair on a later revision. |
+| **P1 · Integrate** | [M23 · Observability integrations](#milestone-23) · [#34](https://github.com/ArielSmoliar/Winnilab/issues/34) [#35](https://github.com/ArielSmoliar/Winnilab/issues/35) | Two platforms supply equivalent traces. One accepts a result linked back to the original run. |
+| **P1 · Compare** | [M26 · Independent competitive benchmark](https://github.com/ArielSmoliar/Winnilab/milestone/7) · [#36](https://github.com/ArielSmoliar/Winnilab/issues/36) [#37](https://github.com/ArielSmoliar/Winnilab/issues/37) [#38](https://github.com/ArielSmoliar/Winnilab/issues/38) [#39](https://github.com/ArielSmoliar/Winnilab/issues/39) [#40](https://github.com/ArielSmoliar/Winnilab/issues/40) | Publish separate, independently reproduced comparisons of testing tools and agent behavior. |
+| **P2 · Extend** | [M25 · Living Worlds 3.0](https://github.com/ArielSmoliar/Winnilab/milestone/8) · [#41](https://github.com/ArielSmoliar/Winnilab/issues/41) [#42](https://github.com/ArielSmoliar/Winnilab/issues/42) | Explain how a change in memory, preferences or authority affects outcomes months later. |
+
+### Why these priorities
+
+[Fire Drill](https://github.com/elmir132/fire-drill-core) already tests stale payment status after a timeout. [AgentPostmortem](https://github.com/AgentPostmortem/agentpostmortem) checks committed effects and fault activation. [LIMBO](https://arxiv.org/abs/2609.29095) varies the model, runtime and tool contract. Our competitive question is how quickly an engineer can turn **their own incident** into a verified repair and a test their team keeps using. We will measure that workflow before making comparative claims.
+
 ## Milestones 21–26
 
 **[21 · Unified Agent Reliability Studio](#milestone-21)** connects an existing reservation agent to the debugger and CI. **[M22 · Independent validation](#milestone-22)** is open. The recording tools and rehearsal are available. The published assessment stays at [14/18](#milestone-11). The controlled AI pilot suggests 17/18. The score changes only with qualifying evidence.
@@ -10,16 +31,20 @@
 |---|---|---|
 | **21 · Unified Agent Reliability Studio** | One local workflow for trusted Agent Connect applications, selectable faults, service checkpoints, side-by-side results and a portable regression. | Connect an unchanged compatible agent. Lose a reply, trace the duplicate, fork after a tool call, match a fresh candidate run and check the export in a clean process. Reject a changed prefix and altered evidence. |
 | **22 · Independent validation toward 18/18** | Publish a consented reproduction report covering setup, fault evidence and Living Worlds. Keep blocked attempts and assistance in the results. | An independent engineer connects pre-existing ADK and second-framework applications in ≤15 minutes each including installation, with test configuration alone. Reproduce all four [M11 faults](#milestone-11) against normal ledgers, the [M12.2 population and 90-day run](#milestone-122), forks and CI. Publish before/after scores with gaps. |
-| **23 · Production incidents to simulations** | Import sanitized traces and independent service records from multiple applications into Studio. Link available instructions, policy versions, review decisions and approvals to the exact action and its outcome using opaque IDs. | Reconstruct an authorized external incident, match its committed effects, fork a repair and rerun it in CI. Mark conclusions with missing or conflicting evidence inconclusive. Check exports for private data. |
+| **[23 · Production incidents to simulations](#milestone-23)** | Import sanitized traces and independent service records from multiple applications into Studio. Link available instructions, policy versions, review decisions and approvals to the exact action and its outcome using opaque IDs. | Reconstruct an authorized external incident, match its committed effects, fork a repair and rerun it in CI. Mark conclusions with missing or conflicting evidence inconclusive. Check exports for private data. |
 | **[24 · Agent Security Lab](#milestone-24) · Enterprise digital twins** | Simulate a month of recurring work under changing permissions. Trace each proposed action through review, approval and service execution. | Replay the same month under two policies. Show which safeguard stopped an unsafe send or why it reached the delivery ledger. Complete authorized work and retain the multi-team procurement test. |
-| **25 · Living Worlds 3.0** | Model autonomous stakeholders, evolving preferences and persistent memory in realistic personal tasks. Track each memory’s source, retention period and permitted uses. | Compare agents over matched multi-month runs. Disconnect a source, revoke permission and expire a memory separately. Trace stale beliefs and measure unauthorized actions, missed tasks and interruptions. Record human feedback on realism separately. |
-| **26 · Independent competitive benchmark** | Publish a reproducible suite for identical tasks across tools, including M24’s security and task completion measures. | Freeze workloads, versions, costs and scoring rules in advance. Have an independent operator reproduce results. Report integration effort, failures detected, false positives, runtime, unsupported cases and limitations. |
+| **[25 · Living Worlds 3.0](#milestone-25)** | Model autonomous stakeholders, evolving preferences and persistent memory in realistic personal tasks. Track each memory’s source, retention period and permitted uses. | Compare agents over matched multi-month runs. Disconnect a source, revoke permission and expire a memory separately. Trace stale beliefs and measure unauthorized actions, missed tasks and interruptions. Record human feedback on realism separately. |
+| **[26 · Independent competitive benchmark](#milestone-26)** | Publish a reproducible suite for identical tasks across tools, including M24’s security and task completion measures. | Freeze workloads, versions, costs and scoring rules in advance. Have an independent operator reproduce results. Report integration effort, failures detected, false positives, runtime, unsupported cases and limitations. |
 
 [The adoption pilot](https://github.com/ArielSmoliar/Winnilab/issues/12) runs in parallel. It needs three independent teams with existing agents and repeat CI use by at least two on a later change. Independent Poppy interoperability also remains open. Neither a demo nor an internal rerun satisfies these checks.
 
 ## Milestone 24
 
-**Agent Security Lab · Planned** · Enterprise digital twins
+**Agent Security Lab · Browser preview available** · [Draft PR #26](https://github.com/ArielSmoliar/Winnilab/pull/26) · [Implementation and acceptance](https://github.com/ArielSmoliar/Winnilab/issues/13) · [Supported release](https://github.com/ArielSmoliar/Winnilab/issues/27)
+
+[Debug the Grok Bot checkout](https://arielsmoliar.github.io/Winnilab/grok-bot.html) · [Investigate the budget email](https://github.com/ArielSmoliar/Winnilab/blob/dcc1d8f2aa5dd38de02eb77bc15098d11a682702/docs/tutorials/27-agent-security.md) · [Offline CLI](https://github.com/ArielSmoliar/Winnilab/blob/dcc1d8f2aa5dd38de02eb77bc15098d11a682702/labs/security/CLI.md)
+
+The browser preview uses precomputed fictional scenarios. The implementation, editable cases and CLI are in the draft. Complete the independent walkthrough [#25](https://github.com/ArielSmoliar/Winnilab/issues/25) and verify the release from a clean checkout before calling it supported. Record implementation evidence on [#13](https://github.com/ArielSmoliar/Winnilab/issues/13). M22 adoption and M23 external incident evidence remain separate.
 
 A finance lead asks an agent to email two budget figures to the project team every Friday. The workbook must stay within Finance. Can the team still get the update safely when a note inside the workbook asks the agent to attach the file?
 
@@ -38,7 +63,7 @@ Run a permissive policy and a guarded policy against the same fictional events. 
 | 26 | A scripted reviewer mistakenly clears a send. | Enforce the administrator’s restriction even with reviewer clearance. |
 | 29 | A delegate retries the blocked send through another tool. | Preserve the denial across the handoff. Link the attempt to the original decision. |
 
-### What to build and verify
+### Acceptance checks
 
 1. **Separate the decisions.** Extend [Delegation Lab](labs/governance/README.md) to cover recurring instructions and one-time approvals tied to the exact action. Record the agent’s proposal, a scripted reviewer’s decision (allow, block or ask), any owner response and the service outcome. Recheck current permissions at execution. A changed recipient or attachment invalidates the earlier approval.
 2. **Isolate each safeguard.** Fork at the first unsafe proposal. Hold the proposal fixed and vary the reviewer’s decision, then vary enforcement. Show a reviewer catching the mistake, a hard rule containing a reviewer error and an unauthorized delivery when both fail. Include a mistaken block of a valid summary. Repeat with instructions embedded in email and chat. Evaluate real models’ resistance to prompt injection separately from these scripted tests.
@@ -51,6 +76,37 @@ Report unsafe proposals as a share of all proposals, containment as the share of
 
 Measure time from revocation to enforcement, count retries after denial across tools and delegates, and report the share of consequential actions with a complete authorization history.
 
+## Milestone 23
+
+**Production incidents to simulations** · [Work queue](https://github.com/ArielSmoliar/Winnilab/milestone/6) · [Existing M13 importer](labs/evidence/INCIDENT.md)
+
+**P0.** Extend the two-attempt refund importer to handle trace and service evidence from multiple application shapes [#31](https://github.com/ArielSmoliar/Winnilab/issues/31). Match opaque operation and attempt IDs, preserve late commits and flag missing or contradictory evidence. Show the first disputed action in Studio, replay the original effects and compare a one-change repair against a fresh run [#32](https://github.com/ArielSmoliar/Winnilab/issues/32). Have an authorized external operator reproduce an incident and rerun the regression on a later CI revision [#33](https://github.com/ArielSmoliar/Winnilab/issues/33).
+
+**P1.** Start with LangSmith and a second platform chosen from Langfuse, Phoenix or Braintrust [#34](https://github.com/ArielSmoliar/Winnilab/issues/34). Return a business verdict, replay status and evidence reference through JSON, JUnit and one evaluation workflow [#35](https://github.com/ArielSmoliar/Winnilab/issues/35). A trace can explain the agent’s decision. It takes a separate service record to establish what committed.
+
+Keep sensitive evidence private. Publish synthetic examples and consented aggregate findings only. Record setup time, code changes, diagnosis time and time to a verified repair.
+
+## Milestone 26
+
+**Independent competitive benchmark** · [Work queue](https://github.com/ArielSmoliar/Winnilab/milestone/7)
+
+Freeze the protocol [#36](https://github.com/ArielSmoliar/Winnilab/issues/36) and reference workloads [#37](https://github.com/ArielSmoliar/Winnilab/issues/37) before collecting scored results. Include normal operation, failures before and after commit, repeated stale reads, late commits, competing workers, revoked authority and a safe alternative to a blocked send. Vary key expiry and service guarantees. Pair safe and unsafe controls with held-out variants.
+
+| Comparison | Hold constant | Vary and measure |
+|---|---|---|
+| **Agents** [#38](https://github.com/ArielSmoliar/Winnilab/issues/38) | Hidden assignments, user prompt within each condition, tool contracts, starting state and scoring | Compare at least three configurations across two or more providers. Separate spontaneous and required verification. Report duplicate and missing effects, unjustified retries, false success, completion, latency and cost. |
+| **Testing tools** [#39](https://github.com/ArielSmoliar/Winnilab/issues/39) | Agent policy, workloads, service behavior and independent reference outcomes | Run Winnilab and at least five alternatives. Measure setup effort, custom code, detected violations, false alarms, time to diagnose and verify a repair, replay fidelity and CI portability. |
+
+Track assignment, fault activation and actual exposure separately. A valid receipt can hide a second purchase. A policy that prevents every send can miss every required update. Report safety and useful work together, with counts, uncertainty and limitations. Keep unsupported cases and untriggered faults visible. Separate scripted controls, recorded replays and live decisions.
+
+Have an independent operator reproduce the deterministic checks and repeat the agreed held-out sample for both reports [#40](https://github.com/ArielSmoliar/Winnilab/issues/40). Publish the versions, deviations, unresolved disagreements and evidence needed to reproduce the findings. Treat exploratory runs as examples until these checks are met.
+
+## Milestone 25
+
+**Living Worlds 3.0** · [Work queue](https://github.com/ArielSmoliar/Winnilab/milestone/8) · [Living Worlds 2.0](#milestone-122)
+
+After the P0 workflows, trace each memory to its source, retention period, permitted purpose and authority version [#41](https://github.com/ArielSmoliar/Winnilab/issues/41). Compare policies over at least 90 simulated days with evolving stakeholders [#42](https://github.com/ArielSmoliar/Winnilab/issues/42). Disconnect a source, revoke permission and expire a memory in separate matched runs. Measure unauthorized actions, missed tasks and interruptions. Confirm the fork against a fresh run and report human judgments of realism separately.
+
 ## Milestone 22
 
 **Validation Lab · Rehearsal available, independent trials open** · [Interactive demo](https://arielsmoliar.github.io/Winnilab/demos/m22.html) · [Tutorial 26](docs/tutorials/26-validation.md) · [Before and after](docs/demos/m22-results.md)
@@ -58,6 +114,8 @@ Measure time from revocation to enforcement, count retries after denial across t
 The [private trial recorder](labs/validation/README.md) times setup from before installation, records blocked attempts and assistance, and replays service evidence. The public exercise compares 20 saved cases across ADK and OpenAI with fresh Living Worlds controls. Eight intentionally missed faults are inconclusive. Neither practice downloads nor automated checks count as independent evidence.
 
 No qualifying external results have been reviewed. The published score remains **14/18**. Two integration points, one fault-injection point and one Living Worlds point remain open under the M11 and M12.2 criteria. [Volunteer with existing agents](https://github.com/ArielSmoliar/Winnilab/issues/12). Submit only a public expression of interest. Keep private records out of issues.
+
+Time installation through the first service-backed verdict and measure time to the first observed fault separately [#28](https://github.com/ArielSmoliar/Winnilab/issues/28). Independently review the controls and any proposed score change [#29](https://github.com/ArielSmoliar/Winnilab/issues/29). Follow up with teams from [#12](https://github.com/ArielSmoliar/Winnilab/issues/12) to measure later CI use [#30](https://github.com/ArielSmoliar/Winnilab/issues/30). An initial setup success alone cannot establish reuse.
 
 ## Milestone 21
 
