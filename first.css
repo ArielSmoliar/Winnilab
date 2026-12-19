@@ -56,7 +56,11 @@
   .store:has([data-verdict]) #finding {min-height:4.5em}
   .receipt-total:has([data-verdict]) {min-height:4.2rem;align-content:flex-start}
 }
-#next-example {display:block;color:#a2f1df;margin-top:.7rem;padding:.45rem 0;font-size:.89rem}
+#next-example {
+  display:flex;align-items:center;min-height:44px;color:#a2f1df;margin-top:.65rem;
+  border-top:1px solid oklch(55% .06 252);padding-top:.4rem;font-size:.9rem;
+  text-decoration:underline;text-underline-offset:.2em
+}
 #next-example:focus-visible {outline-color:var(--focus-dark)}
 #store-total {scroll-margin-top:.75rem}
 .next-test {flex-wrap:wrap;padding:1.2rem 0;gap:.65rem 2rem;border-block:1px solid var(--line);font-size:.95rem}
@@ -103,8 +107,9 @@
 @media(max-width:480px) {
   #first-title {font-size:2.45rem}
   .first-top a,.store-heading {font-size:.87rem}
-  #checkout {padding-top:1.15rem}
+  #checkout {padding-top:.85rem}
   .decision .lead {font-size:1rem}
+  #first-title {margin:.65rem 0}
   .choices button {padding:.68rem .4rem;font-size:.89rem}
   .product-line svg {width:68px;height:52px}
   .product-line {gap:.65rem}
@@ -180,7 +185,10 @@
 #launcher label:has(:focus-visible) {outline:3px solid var(--focus);outline-offset:2px}
 #launcher input:focus-visible {outline:none}
 @media(max-width:480px) {
-  #next-example {min-height:44px}
+  #next-example {font-size:.85rem}
+  #checkout {gap:.85rem}
+  .store:not(:has([data-verdict])) #finding {font-size:.85rem}
+  .store {padding-bottom:.65rem}
   .store-heading {flex-wrap:wrap}
   .store-heading span {flex:1 1 6rem}
   .first-top,.systems,.command-line {flex-wrap:wrap}
