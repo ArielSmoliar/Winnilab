@@ -119,6 +119,17 @@ with sync_playwright() as pw:
         page.locator(".next-test").get_by_text("Test a reservation agent with Python").click()
         assert page.url.endswith("connect.html#your-agent")
         assert "shopping agent needs an adapter" in page.inner_text("#your-agent")
+        page.locator('a[href="#shopping-adapter"]').press("Enter")
+        assert page.url.endswith("#shopping-adapter")
+        page.locator("#shopping-adapter summary").press("Enter")
+        assert "shopping_adapter:run --fault lost_reply" in page.inner_text("#shopping-adapter")
+        fits()
+        if width == 375:
+            with page.expect_download() as adapter:
+                page.locator("#shopping-adapter a[download]").click()
+            assert adapter.value.suggested_filename == "shopping_adapter.py"
+            source = ROOT.parents[1] / "examples/shopping_adapter.py"
+            assert adapter.value.path().read_bytes() == source.read_bytes()
         page.locator('a[href="#own-reservation"]').click()
         assert page.url.endswith("#own-reservation")
         assert "winnilab-bring check" in page.inner_text("#your-agent")
@@ -160,6 +171,8 @@ with sync_playwright() as pw:
         page.locator("#store-fix").press("Enter")
         assert page.inner_text("#store-total") == "2 cameras bought"
         assert page.inner_text("#feedback-choice") == "Buy again"
+        assert page.locator("#result-feedback").inner_text() == "Private feedback"
+        assert "private" in page.locator('#contribute a[href="#feedback"]').inner_text().lower()
         page.locator("#result-feedback").press("Enter")
         assert page.url.endswith("#feedback")
         assert page.locator("#feedback-note").is_visible()
@@ -194,7 +207,11 @@ with sync_playwright() as pw:
                 assert page.inner_text("#first-command") == launcher + " camera.py"
                 assert page.inner_text("#stock-command") == launcher + " camera.py --stock 1"
                 assert page.inner_text("#verify-command") == launcher + " camera.py camera.json"
-                assert page.inner_text("#version-command") == launcher + " --version"
+                # Switching launchers changes the runnable examples, never the starting checks.
+                expected = (["python3", "python3.13", "python3.12"] if python == "python3"
+                            else ["py -3.13", "py -3.12"])
+                checks = page.locator(".local-copy code:visible").all_inner_texts()
+                assert [c for c in checks if c.endswith("--version")] == [c + " --version" for c in expected]
                 fits()
         if width == 1360:
             # Keep the check independent of OS clipboard permissions.
@@ -277,8 +294,8 @@ with sync_playwright() as pw:
                 else:
                     assert "/blob/main/" in link
                 assert (ROOT.parents[1] / "docs/tutorials" / f"{guide}.md").is_file()
-                page.locator("summary").click()
-                assert page.locator("details p").is_visible()
+                page.locator(".answer summary").click()
+                assert page.locator(".answer details p").is_visible()
                 assert page.locator(".steps li").count() == 3
                 fits()
     for width in (1360, 390, 320, 820, 1024):

@@ -224,7 +224,7 @@ winnilab view booking.local.json</code></pre>
 <a href="{GIT}#run-it-locally">See the terminal walkthrough ↗</a></p></section>
 <section id="contribute"><img src="winni.png" alt="Winni, the Cavapoo who gave Winnilab her name">
 <div><h2>Help test Winnilab</h2><p>Tell us where you got stuck. Use fictional examples and leave out private information.</p>
-<div class="actions"><a class="primary" href="#feedback">Give feedback</a><a href="{ISSUE}">Public GitHub report</a><a href="test.html">First-time tester brief</a><a href="{GIT}/blob/main/CONTRIBUTING.md">Contribute code</a></div></div></section>""")
+<div class="actions"><a class="primary" href="#feedback">Give private feedback</a><a href="{ISSUE}">Public GitHub report</a><a href="test.html">First-time tester brief</a><a href="{GIT}/blob/main/CONTRIBUTING.md">Contribute code</a></div></div></section>""")
 
 def lessons():
     # An embedded copy remains downloadable when opening a lesson via file://.
@@ -318,15 +318,34 @@ def lessons():
 
 
 def agent_start():
+    # A local file link can open as text instead of downloading from file://.
+    adapter = b64encode((ROOT / "examples/shopping_adapter.py").read_bytes()).decode("ascii")
     return f"""<section id="your-agent" class="install" aria-labelledby="agent-title">
 <h2 id="agent-title">Test a reservation agent with Python</h2>
-<p>The Python connector expects a reservation agent. A shopping agent needs an adapter to handle reservation requests. Both examples ask what happens when a confirmation goes missing.</p>
+<p>The Python connector expects a reservation agent. A shopping agent needs an adapter to handle reservation requests. <a href="#shopping-adapter">See the camera example</a>.</p>
 <ul class="agent-paths">
 <li><strong>Explore in your browser.</strong> <a href="demos/m11.html" target="_blank" rel="noopener">Open the interactive ferry demo ↗</a> to compare saved runs. Choose <strong>Test your agent</strong> to see how to set up your project.</li>
 <li><strong>Run a sample.</strong> <code>winnilab-bring</code> checks the included hotel example on your computer.</li>
 <li><strong>Test your code.</strong> <code>winnilab-connect</code> runs a fictional reservation through your own Python function.</li>
 </ul>
 <p>Already have a reservation app? <a href="#own-reservation">Skip to your own function</a> or <a href="{GIT}/blob/main/docs/tutorials/13-connect.md#5-point-the-test-at-your-own-project">read Tutorial 13, step 5 ↗</a></p>
+<section id="shopping-adapter" aria-labelledby="shopping-title">
+<h3 id="shopping-title">How one camera becomes one seat</h3>
+<p>Suppose your shopper orders one camera. For this test, the adapter treats that purchase as a ferry booking. It keeps the same order ID when it checks for a receipt.</p>
+<ul class="agent-paths">
+<li><strong>Order ID</strong> <code>order-42</code> becomes the reservation <code>key</code>.</li>
+<li><strong>Product</strong> <code>camera</code> maps to the <code>harbor</code> trip. The quantity of one becomes one seat.</li>
+<li><strong>Buy</strong> calls <code>reserve</code>. If the reply gets lost, <strong>find the order</strong> calls <code>lookup</code> with the same key, trip and seat count.</li>
+</ul>
+<p>The shopper finds receipt <code>R-1</code> and stops. The ledger shows one reservation. This example tests a lost reply with an up-to-date lookup. The camera exercise also shows what can happen when order history is stale.</p>
+<details><summary>Run the shopping adapter in Python</summary>
+<p>Use the <a href="{GIT}/blob/main/docs/tutorials/13-connect.md#5-point-the-test-at-your-own-project">Tutorial 13 setup</a> to install Winnilab and the connector in a Python 3.13 environment. <a href="data:text/plain;base64,{adapter}" download="shopping_adapter.py">Download shopping_adapter.py</a> into a fresh folder. Review the file, then run these commands there. The example uses simulated tools and fictional data.</p>
+<pre tabindex="0"><code>winnilab-connect init shopping_adapter:run --fault lost_reply --out camera-trial.json
+winnilab-connect preview camera-trial.json
+winnilab-connect run camera-trial.json</code></pre>
+<p>Expect <strong>PASS</strong>, one reservation and receipt <code>R-1</code>. To try your own offline shopper, replace <code>checkout</code> and keep its buy and find operations connected to the simulated tools.</p>
+</details>
+</section>
 <h3>Run the hotel sample without an API key</h3>
 <p>Use Git and Python 3.13 in a fresh folder on macOS or Linux. Installation requires internet access. The sample uses fictional reservations.</p>
 <pre tabindex="0"><code>git clone {GIT}.git

@@ -193,6 +193,19 @@ def generate(project, *args, code=0):
     return proc.stderr if code else proc.stdout
 
 
+def test_downloadable_shopping_adapter(project):
+    source = Path(__file__).resolve().parents[3] / "examples/shopping_adapter.py"
+    (project / source.name).write_bytes(source.read_bytes())
+    generate(project, "shopping_adapter:run", "--fault", "lost_reply", "--out", "camera-trial.json")
+    case = json.loads((project / "camera-trial.json").read_text())
+    assert invoke(project, case, preview=True) == case
+    result = invoke(project, case)
+    assert result["fired"] and all(result["checks"].values())
+    assert result["ledger"] == [dict(key="order-42", trip="harbor", seats=1, receipt="R-1")]
+    assert [event["operation"] for event in result["events"] if event["kind"] == "request"] == [
+        "reserve", "lookup"]
+
+
 PILOT = '''
 async def run(service_base_url, *, key, trip, seats, mode="standard"):
     Path("invoked").touch()

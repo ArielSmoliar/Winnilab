@@ -67,6 +67,8 @@
 #python-guide p {padding-bottom:0}
 #python {grid-template-columns:.77fr 1fr;align-items:start;padding:1rem 0 3rem;scroll-margin-top:1rem}
 #python>* {min-width:0}
+.local-copy code {display:inline-block;max-width:100%;overflow-wrap:anywhere}
+.local-copy p + p {margin-top:.75rem}
 #python h2 {font-size:2.15rem}
 #python .primary {margin-top:1.2rem}
 .systems {margin-top:1.1rem;gap:.45rem}
