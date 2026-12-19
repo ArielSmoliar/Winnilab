@@ -23,7 +23,7 @@
 .evidence h2 {font-size:clamp(1.55rem,2.6vw,2.25rem);line-height:1.18;color:var(--signal);margin:0 0 1.1rem}
 .evidence p {color:#d5e6ff;font-size:.95rem}
 .evidence #baseline {color:var(--signal-wait);font-size:.78rem;margin-bottom:.4rem}
-.evidence #back-task {margin-top:1rem;font-weight:600}
+.evidence #back-task {margin-bottom:1rem;font-weight:600}
 .evidence #effect {padding-top:1rem;margin-top:1rem;border-top:1px dashed #557292}
 .evidence #trace > p {margin-bottom:1rem}
 .evidence ol {list-style:none;padding:0}
