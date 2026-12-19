@@ -18,6 +18,11 @@
   const initialMessage = get("finding").textContent;
   const initialTotal = get("store-total").textContent;
   let choice = null;
+  let pending = null;
+
+  function feedbackChoice() {
+    return labels[pending ? pending.choice : choice] || "No choice yet";
+  }
 
   // Keep only a fictional branch ID for this tab. Never persist the free-text note.
   const storageKey = "winnilab.camera.v1";
@@ -27,8 +32,8 @@
       if (choice) sessionStorage.setItem(storageKey, choice);
       else sessionStorage.removeItem(storageKey);
     } catch { /* Same-page navigation works with storage disabled. */ }
-    get("feedback-choice").textContent = labels[choice] || "No choice yet";
-    if (!get("send-note").disabled) get("send-status").textContent = "";
+    get("feedback-choice").textContent = feedbackChoice();
+    if (!pending && !get("send-note").disabled) get("send-status").textContent = "";
     get("notes-status").textContent = "";
     const run = runs[policy];
     for (const button of actions) button.setAttribute("aria-pressed", String(button.dataset.policy === policy));
@@ -105,7 +110,6 @@
   const send = get("send-note");
   const status = get("send-status");
   const endpoint = get("feedback-form").dataset.endpoint;
-  let pending = null;
   const onlinePage = endpoint && location.origin === "https://arielsmoliar.github.io";
   if (onlinePage) {
     send.hidden = send.disabled = false;
@@ -116,6 +120,10 @@
     status.append("You can save notes here. ", link, " to send them.");
   }
   note.addEventListener("input", () => {
+    if (pending && pending.note !== note.value.trim()) {
+      pending = null;
+      get("feedback-choice").textContent = feedbackChoice();
+    }
     if (onlinePage) status.textContent = "";
     get("notes-status").textContent = "";
   });
@@ -128,14 +136,16 @@
       note.focus();
       return;
     }
-    const selected = choice || "none";
+    // A lost response may follow a successful write. Retry the original
+    // report even if the tester has since replayed a different decision.
+    const selected = pending?.choice ?? choice ?? "none";
     send.disabled = true;
     note.readOnly = true;
     status.textContent = "Sending your note…";
     const controller = new AbortController();
     const timer = setTimeout(() => controller.abort(), 12000);
     try {
-      if (!pending || pending.note !== text || pending.choice !== selected) {
+      if (!pending) {
         pending = {id:crypto.randomUUID(), scenario:"camera", choice:selected, note:text};
       }
       const response = await fetch(endpoint, {
@@ -145,7 +155,10 @@
       if (response.status !== 201 || (await response.json()).received !== true) throw new Error();
       note.value = "";
       pending = null;
-      status.textContent = "Feedback received. Thank you for testing Winnilab.";
+      get("feedback-choice").textContent = feedbackChoice();
+      status.textContent = selected === (choice || "none")
+        ? "Feedback received. Thank you for testing Winnilab."
+        : "Feedback received for “" + (labels[selected] || "No choice yet") + "”.";
     } catch {
       status.textContent = "We couldn’t confirm delivery. Your note is still here. Try again or save it on this device.";
     } finally {
@@ -158,7 +171,7 @@
   get("save-notes").addEventListener("click", () => {
     const text = [
       "Winnilab camera test", "Use fictional details only. Leave out names, keys, private links and logs.",
-      "Last browser choice · " + (labels[choice] || "No choice yet"),
+      "Feedback choice · " + feedbackChoice(),
       note.value.trim() || "What I tried\n\nWhat I expected\n\nWhat happened\n", ""
     ].join("\n");
     const link = document.createElement("a");
