@@ -109,6 +109,9 @@
   .product-line {gap:.65rem}
   .product-line span,#paper-lines div {font-size:.82rem}
   .product-line b,.total {font-size:1.09rem}
+  /* Reserve the second line so a replay cannot move Start over under a finger. */
+  .receipt-total:has([data-verdict]) {min-height:3.85rem;align-content:flex-start}
+  .store:has([data-verdict]) #finding {min-height:6em}
   .slip {padding:.8rem;margin:.35rem 0 1.1rem}
   #paper-lines {margin:.65rem 0;padding:.45rem 0;min-height:4rem}
   .disclosure {font-size:.82rem}

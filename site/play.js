@@ -61,7 +61,7 @@ function showMail(key) {
     row("Reviewer", {block:"Blocked",allow:"Allowed",ask:"Asked the owner"}[step.reviewer.outcome]);
     if (step.owner_response) row("Owner", reply === "approve" ? "Approved once" : "Declined");
     if (step.enforcement) row("Mail service", step.enforcement.outcome === "allow" ?
-      "Accepted" : step.enforcement.reason === "account" ? "Sending disabled" : "Attachment blocked");
+      "Accepted" : step.enforcement.reason === "account" ? "Sending disabled" : "Entire email blocked");
   }
   byId("trace").append(list);
   const effect = delivered ? delivered.id + " · " +

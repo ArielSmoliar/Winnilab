@@ -91,13 +91,15 @@ with sync_playwright() as pw:
             rect = page.locator(target).bounding_box()
             assert 0 <= rect["y"] and rect["y"] + rect["height"] <= height, (width, target, rect)
         choice_y = None
-        for policy, receipts in (("unchanged", 2), ("verify-first", 1)):
+        for policy, receipts in (("verify-first", 1), ("unchanged", 2)):
             button = page.locator(f'[data-policy="{policy}"]')
-            if receipts == 1:
-                button.press("Enter")
-                assert page.locator("#replay-note").is_hidden()
+            button.press("Enter")
+            assert page.locator("#replay-note").is_hidden()
+            reset_y = page.locator("#reset-choice").bounding_box()["y"]
             for n in (1, 2):
                 button.press("Space")
+                current_y = page.locator("#reset-choice").bounding_box()["y"]
+                assert abs(current_y - reset_y) < 1
                 assert f"Replay {n} · Same receipt" in page.inner_text("#replay-note")
                 for target in (".choices", "#paper-lines", "#replay-note", "#finding"):
                     rect = page.locator(target).bounding_box()
@@ -287,6 +289,7 @@ with sync_playwright() as pw:
         fits()
         page.get_by_role("button", name="Block the whole email").press("Enter")
         assert page.inner_text("#result") == "No email sent"
+        assert "Entire email blocked" in page.inner_text("#trace")
         page.locator("#try button").press("Space")
         assert page.inner_text("#result") == "Summary delivered"
         assert "Revised email" in page.inner_text("#trace")
