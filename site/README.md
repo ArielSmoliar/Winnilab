@@ -9,7 +9,13 @@ python3 site/build.py
 python3 -m http.server --directory dist/site --bind 127.0.0.1 8080
 ```
 
-Visit [the preview](http://127.0.0.1:8080/), or open `dist/site/index.html` directly. Edit the exercises in `site/lessons.py`. When refreshing lab examples, regenerate the corresponding demo in `docs/demos` and verify each lesson against its saved run. The hero reads room counts and receipts from the release and handoff fixtures. The retry exercise reads all six cases from the comparison report.
+Visit [the preview](http://127.0.0.1:8080/), or open `dist/site/index.html` directly. Edit the exercises in `site/lessons.py`. When refreshing lab examples, regenerate the corresponding demo in `docs/demos` and verify each lesson against its saved run. The hotel comparison reads room counts and receipts from the release and handoff fixtures. The retry exercise reads all six cases from the comparison report.
+
+## First test
+
+The [browser test](https://arielsmoliar.github.io/Winnilab/#checkout) starts with one camera and a missing reply. [Run in Python](https://arielsmoliar.github.io/Winnilab/#python) skips to the starter. The build generates `demos/first-camera.json` with the same fork simulator used by the debugger, verifies it and embeds the same JSON for offline downloads. The downloadable file contains all three branches. No browser input leaves the page. The feedback template is generated locally. Submitting a public issue requires a separate action on GitHub.
+
+For a fresh check, download both files from the Python section and save `camera.json` next to the extracted `play.py`. Run `python3 labs/security/forks.py matrix` and `python3 labs/security/forks.py verify camera.json`. Expect two receipts for the failing retry and one for each repair. The browser suite also exercises keyboard decisions, reset, both launcher options, clipboard fallback and the text template.
 
 ## M24 preview
 
