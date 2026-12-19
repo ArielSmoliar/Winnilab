@@ -70,3 +70,25 @@ def test_delayed_feedback_keeps_its_choice_until_edited(camera, edit):
     requests[1].fulfill(status=201, json={"received": True})
     pw.expect(camera.locator("#feedback-note")).to_have_value("")
     assert camera.inner_text("#feedback-choice") == "Check the order again"
+
+
+# Regression: ISSUE-003 — a pressed toggle announced the opposite protection state.
+# Found by /qa on 2026-12-19
+# Report: .gstack/qa-reports/qa-report-winnilab-2026-12-19.md
+def test_keyboard_replay_announces_the_current_protection_state(camera):
+    camera.locator('[data-policy="verify-first"]').press("Enter")
+    toggle = camera.locator("#store-fix")
+    label = "Replay the purchase with duplicate protection"
+    pw.expect(toggle).to_have_accessible_name(label)
+    toggle.press("Space")
+    pw.expect(toggle).to_have_accessible_name(label)
+    pw.expect(toggle).to_have_attribute("aria-pressed", "true")
+    assert camera.inner_text("#perspective") == "Duplicate protection on"
+    assert camera.inner_text("#store-total") == "1 camera bought"
+    camera.reload()
+    pw.expect(toggle).to_have_accessible_name(label)
+    pw.expect(toggle).to_have_attribute("aria-pressed", "true")
+    toggle.press("Enter")
+    pw.expect(toggle).to_have_attribute("aria-pressed", "false")
+    assert camera.inner_text("#store-total") == "2 cameras bought"
+    assert "protection on" not in camera.inner_text("#perspective")
