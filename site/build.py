@@ -342,6 +342,15 @@ def retry():
     path.write_text(html)
 
 
+def standalone_icons():
+    # Decorate only the hosted copies, after packaging the pinned offline starter.
+    icon = b64encode((ROOT / "src/winnilab/viewer/winni.png").read_bytes()).decode("ascii")
+    link = f'<link rel="icon" type="image/png" href="data:image/png;base64,{icon}">'
+    for name in ("grok-bot.html", "demos/m24-debugger.html", "demos/m24-fork.html"):
+        html = (OUT / name).read_text(encoding="utf-8")
+        write(name, html.replace("<title>", link + "\n<title>", 1))
+
+
 def checkout():
     # A fragment-free entry point lets link previews and direct visits agree.
     title = "Why did Grok Bot order twice? · Winnilab"
@@ -368,5 +377,6 @@ if __name__ == "__main__":
     checkout()
     page("play", "Try your first agent test", walkthrough(OUT),
          "Compare email safeguards and competing purchases in two scripted simulations. Download a Python starter.")
+    standalone_icons()
     lessons()
     retry()
