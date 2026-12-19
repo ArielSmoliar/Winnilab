@@ -1,4 +1,4 @@
-// This is a replay of verified simulations, with no purchase or upload endpoint.
+// This is a replay of verified simulations, with no purchase endpoint. Only the feedback form sends data.
 (() => {
   const get = id => document.getElementById(id);
   const evidence = get("first-runs").textContent;
@@ -14,13 +14,22 @@
     "verify-first": "The next check found the original receipt. The agent stopped before buying a second camera.",
     idempotent: "The agent tried to buy again. The store recognized the same order and returned its first receipt instead of charging twice."
   };
-  const labels = {unchanged:"Buy again", "verify-first":"Check the order again", idempotent:"Repeat with duplicate protection"};
+  const labels = {unchanged:"Buy again", "verify-first":"Check the order again", idempotent:"Replay the purchase with duplicate protection"};
   const initialMessage = get("finding").textContent;
   const initialTotal = get("store-total").textContent;
   let choice = null;
 
-  function show(policy) {
+  // Keep only a fictional branch ID for this tab. Never persist the free-text note.
+  const storageKey = "winnilab.camera.v1";
+  function show(policy, restoring = false) {
     choice = policy;
+    try {
+      if (choice) sessionStorage.setItem(storageKey, choice);
+      else sessionStorage.removeItem(storageKey);
+    } catch { /* Same-page navigation works with storage disabled. */ }
+    get("feedback-choice").textContent = labels[choice] || "No choice yet";
+    if (!get("send-note").disabled) get("send-status").textContent = "";
+    get("notes-status").textContent = "";
     const run = runs[policy];
     for (const button of actions) button.setAttribute("aria-pressed", String(button.dataset.policy === policy));
     get("store-fix").hidden = get("reset-choice").hidden = !run;
@@ -41,8 +50,8 @@
       get("finding").textContent = verdict + explanation[policy];
       get("finding").setAttribute("aria-label", total + ". " + get("finding").textContent);
       get("store-total").dataset.verdict = run.result.verdict;
-      get("store-fix").textContent = policy === "idempotent" ? "Try again without protection" : "Try again with duplicate protection";
-      if (matchMedia("(max-width: 820px)").matches) {
+      get("store-fix").textContent = policy === "idempotent" ? "Replay without duplicate protection" : labels.idempotent;
+      if (!restoring && matchMedia("(max-width: 820px)").matches) {
         get("store-fix").scrollIntoView({block:"nearest"});
       }
     } else {
@@ -60,27 +69,89 @@
   });
   get("reset-choice").addEventListener("click", () => show(null));
 
+  let saved;
+  try { saved = sessionStorage.getItem(storageKey); } catch { /* Optional on local files. */ }
+  if (saved && Object.hasOwn(labels, saved)) show(saved, true);
+
   const systems = document.querySelectorAll("[data-python]");
   for (const button of systems) button.addEventListener("click", () => {
     for (const item of systems) item.setAttribute("aria-pressed", String(item === button));
     const python = button.dataset.python;
-    get("first-command").textContent = python + " labs/security/forks.py matrix";
+    get("first-command").textContent = python + " camera.py";
     get("version-command").textContent = python + " --version";
-    get("verify-command").textContent = python + " labs/security/forks.py verify camera.json";
-    get("copy-status").textContent = "";
+    get("verify-command").textContent = python + " camera.py camera.json";
+    get("launcher-help").textContent = python === "python3"
+      ? "If needed, use python3.13 or python3.12 instead."
+      : "For Python 3.12, replace py -3.13 with py -3.12.";
+    get("copy-status").textContent = get("verify-copy-status").textContent = "";
   });
-  get("copy-first").addEventListener("click", async () => {
-    const command = get("first-command");
+  for (const button of document.querySelectorAll("[data-copy]")) button.addEventListener("click", async () => {
+    const command = get(button.dataset.copy);
+    const status = get(button.id === "copy-first" ? "copy-status" : "verify-copy-status");
     try {
       await navigator.clipboard.writeText(command.textContent);
-      get("copy-status").textContent = "Command copied.";
+      status.textContent = "Command copied.";
     } catch {
       const range = document.createRange();
       range.selectNodeContents(command);
       const selection = window.getSelection();
       selection.removeAllRanges();
       selection.addRange(range);
-      get("copy-status").textContent = "Use your device’s Copy command on the selected text.";
+      status.textContent = "Use your device’s Copy command on the selected text.";
+    }
+  });
+
+  const note = get("feedback-note");
+  const send = get("send-note");
+  const status = get("send-status");
+  const endpoint = get("feedback-form").dataset.endpoint;
+  let pending = null;
+  const onlinePage = endpoint && location.origin === "https://arielsmoliar.github.io";
+  if (onlinePage) {
+    send.hidden = send.disabled = false;
+  } else if (endpoint) {
+    const link = document.createElement("a");
+    link.href = "https://arielsmoliar.github.io/Winnilab/#feedback";
+    link.textContent = "Open the live form";
+    status.append("You can save notes here. ", link, " to send them.");
+  }
+  note.addEventListener("input", () => {
+    if (onlinePage) status.textContent = "";
+    get("notes-status").textContent = "";
+  });
+  get("feedback-form").addEventListener("submit", async event => {
+    event.preventDefault();
+    if (send.disabled) return;
+    const text = note.value.trim();
+    if (!text) {
+      status.textContent = "Enter a short note before sending.";
+      note.focus();
+      return;
+    }
+    const selected = choice || "none";
+    send.disabled = true;
+    note.readOnly = true;
+    status.textContent = "Sending your note…";
+    const controller = new AbortController();
+    const timer = setTimeout(() => controller.abort(), 12000);
+    try {
+      if (!pending || pending.note !== text || pending.choice !== selected) {
+        pending = {id:crypto.randomUUID(), scenario:"camera", choice:selected, note:text};
+      }
+      const response = await fetch(endpoint, {
+        method:"POST", credentials:"omit", referrerPolicy:"no-referrer", redirect:"error",
+        headers:{"Content-Type":"application/json"}, body:JSON.stringify(pending), signal:controller.signal
+      });
+      if (response.status !== 201 || (await response.json()).received !== true) throw new Error();
+      note.value = "";
+      pending = null;
+      status.textContent = "Feedback received. Thank you for testing Winnilab.";
+    } catch {
+      status.textContent = "We couldn’t confirm delivery. Your note is still here. Try again or save it on this device.";
+    } finally {
+      clearTimeout(timer);
+      note.readOnly = false;
+      send.disabled = false;
     }
   });
 
@@ -88,13 +159,13 @@
     const text = [
       "Winnilab camera test", "Use fictional details only. Leave out names, keys, private links and logs.",
       "Last browser choice · " + (labels[choice] || "No choice yet"),
-      "Browser or Python version", "", "What I tried", "", "What I expected", "", "What happened", "", "Where I got stuck", ""
+      note.value.trim() || "What I tried\n\nWhat I expected\n\nWhat happened\n", ""
     ].join("\n");
     const link = document.createElement("a");
     link.href = URL.createObjectURL(new Blob([text], {type:"text/plain"}));
     link.download = "winnilab-feedback.txt";
     link.click();
     setTimeout(() => URL.revokeObjectURL(link.href), 30000);
-    get("notes-status").textContent = "Fill in the text file on your device. Nothing was submitted.";
+    get("notes-status").textContent = "A copy was prepared on this device. Saving does not send feedback.";
   });
 })();
