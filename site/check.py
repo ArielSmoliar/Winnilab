@@ -57,6 +57,8 @@ with sync_playwright() as pw:
         page.set_viewport_size({"width": width, "height": 800})
         visit("test.html")
         fits()
+        launch = page.locator("#launch").bounding_box()
+        assert launch["y"] + launch["height"] <= 568
         assert page.locator("ol > li").count() == 6
         hint = page.locator("details p")
         assert not hint.is_visible()
@@ -68,14 +70,44 @@ with sync_playwright() as pw:
         fits()
         with page.expect_popup() as start:
             page.get_by_role("link", name="Open Winnilab").press("Enter")
-        start.value.wait_for_url("**/index.html")
-        assert start.value.inner_text("#store-total") == "Purchase unconfirmed"
-        start.value.close()
+        trial = start.value
+        trial.set_default_timeout(8000)
+        trial.wait_for_url(urljoin(url, "index.html?brief=1"))
+        assert trial.inner_text("#store-total") == "Purchase unconfirmed"
+        prompt = trial.locator("#task-prompt")
+        assert "Predict" in prompt.inner_text()
+        trial.locator("a.skip").press("Enter")
+        trial.keyboard.press("Tab")
+        assert trial.evaluate("document.activeElement.dataset.policy") == "unchanged"
+        pair = trial.locator("#choices button")
+        first = 0 if width == 320 else 1
+        pair.nth(first).press("Enter")
+        assert "other button" in prompt.inner_text()
+        pair.nth(1 - first).press("Enter")
+        assert "replay" in prompt.inner_text()
+        pair.nth(1 - first).press("Space")
+        assert "Start over" in prompt.inner_text()
+        trial.locator("#reset-choice").press("Enter")
+        assert "reset" in prompt.inner_text()
+        pair.nth(first).press("Enter")
+        assert "another example" in prompt.inner_text()
+        trial.locator("#next-example").press("Enter")
+        trial.wait_for_url(urljoin(url, "play.html?brief=1"))
+        assert trial.locator("#back-task").is_hidden()
+        trial.locator("#try button").press("Enter")
+        assert trial.locator("#back-task").is_visible()
+        trial.go_back()
+        trial.wait_for_function('document.activeElement.id === "next-example"')
+        assert "private note" in prompt.inner_text()
+        assert pair.nth(first).get_attribute("aria-pressed") == "true"
+        trial.close()
 
     for width, height in ((1366, 768), (1440, 900), (1920, 1080)):
         page.set_viewport_size({"width": width, "height": height})
         visit("index.html")
         assert page.locator("#next-example").is_visible()
+        assert page.locator("#task-prompt").is_hidden()
+        assert page.locator('.next-test a[href="connect.html#own-reservation"]').is_visible()
         assert page.locator("#python").is_hidden()
         initial = page.locator("body").aria_snapshot()
         assert "Reproduce the duplicate" not in initial and "delayed order history" not in initial
@@ -266,7 +298,9 @@ with sync_playwright() as pw:
                 # Switching launchers changes the runnable examples, never the starting checks.
                 expected = (["python3", "python3.13", "python3.12"] if python == "python3"
                             else ["py -3.13", "py -3.12"])
-                checks = page.locator(".local-copy code:visible").all_inner_texts()
+                assert page.locator('#python a[href="connect.html#own-reservation"]').is_visible()
+                assert page.locator(".python-setup").bounding_box()["y"] < page.locator("#first-command").bounding_box()["y"]
+                checks = page.locator(".python-setup code:visible").all_inner_texts()
                 assert [c for c in checks if c.endswith("--version")] == [c + " --version" for c in expected]
                 fits()
         if width == 1360:
@@ -364,7 +398,13 @@ with sync_playwright() as pw:
         page.locator('.hero a[href="play.html"]').press("Enter")
         page.locator("#result").get_by_text("Workbook delivered").wait_for()
         fits()
+        assert page.locator("#baseline").is_visible()
+        assert "budget email" in page.inner_text("#local-title")
+        assert page.locator('#local a[href="index.html#python"]').is_visible()
+        assert "email and purchase orders" in page.inner_text('#local a[download]')
         page.get_by_role("button", name="Block the whole email").press("Enter")
+        assert page.locator("#baseline").is_hidden()
+        assert page.locator("#back-task").is_hidden()
         assert page.inner_text("#result") == "No email sent"
         assert "reviewer allowed the email, but the mail service blocked it" in page.inner_text("#trace > p:first-child")
         assert "Approved the proposal" in page.inner_text("#trace ol")
@@ -387,6 +427,8 @@ with sync_playwright() as pw:
         assert "--source chat --reply approve" in page.inner_text("#command")
         assert len(json.loads(page.text_content("#record"))["receipts"]) == 1
         page.locator("#orders").press("Enter")
+        assert "purchase order" in page.inner_text("#local-title")
+        assert page.locator("#mail-note").is_hidden()
         assert page.locator("#source").is_hidden()
         assert "$500" in page.inner_text("#result")
         page.locator("#try button").click()

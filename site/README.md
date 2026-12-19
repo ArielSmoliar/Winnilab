@@ -15,7 +15,7 @@ The final build step in `site/hosted.py` applies shared colors, keyboard focus, 
 
 ## External sessions
 
-Share the [first-time tester brief](https://arielsmoliar.github.io/Winnilab/test.html) before showing any results. It offers a browser exercise and an optional Python task. Print the page to save a one-page handout. Keep tester notes private. The brief contains no tracking or form of its own.
+Share the [first-time tester brief](https://arielsmoliar.github.io/Winnilab/test.html) before showing any results. The launch link opens the browser exercise with short task reminders. The optional Python task follows the camera exercise. A visit without `?brief=1` stays self-guided. Step reminders use the tab’s browser history and send no analytics. Print the page to save a one-page handout. Keep tester notes private. The brief contains no tracking or form of its own.
 
 ## First test
 

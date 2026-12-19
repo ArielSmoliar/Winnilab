@@ -31,6 +31,7 @@ function action(label, handler) {
   button.textContent = label;
   button.addEventListener("click", () => {
     handler();
+    if (new URLSearchParams(location.search).get("brief") === "1") byId("back-task").hidden = false;
     byId("result").focus();
   });
   byId("try").append(button);
@@ -123,6 +124,8 @@ function render() {
   const key = picker.value;
   const [, prompt, label, next] = (mail ? mailCases : orderCases)[key];
   byId("prompt").textContent = prompt;
+  byId("baseline").hidden = !mail || key !== "double-failure";
+  byId("back-task").hidden = true;
   byId("try").replaceChildren();
   byId("trace").replaceChildren();
   if (label) action(label, () => select(next));
@@ -148,6 +151,8 @@ function openLab(name) {
   workload = name;
   const mail = name === "mail";
   for (const id of ["mail","orders"]) byId(id).setAttribute("aria-pressed", String(name === id));
+  byId("local-title").textContent = mail ? "Run the budget email test in Python" : "Run the purchase order test in Python";
+  byId("mail-note").hidden = !mail;
   byId("question").textContent = mail ? "Stop the leak" : "Which order gets the budget?";
   byId("intro").textContent = mail ?
     "The project team can see two budget figures. Only Finance can see the full workbook." :

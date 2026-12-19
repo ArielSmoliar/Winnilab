@@ -64,6 +64,8 @@ def page(name, title, body, desc=SUMMARY, preview="winnilab"):
     extras = '<link rel="stylesheet" href="play.css">' if name == "play" else ""
     skip = ('<a href="#try" class="skip">Skip to exercise</a>' if name == "play"
             else '<a href="#main" class="skip">Skip to content</a>')
+    if name == "index":
+        skip = '<a href="#choices" class="skip">Skip to the camera choices</a>'
     home_path = "" if name == "index" else "index.html"
     if name == "index":
         extras = '<link rel="stylesheet" href="first.css">'
@@ -336,10 +338,11 @@ def agent_start():
 <li><strong>Run a sample.</strong> <code>winnilab-bring</code> checks the included hotel example on your computer.</li>
 <li><strong>Test your code.</strong> <code>winnilab-connect</code> runs a fictional reservation through your own Python function.</li>
 </ul>
-<p>Already have a reservation app? <a href="#own-reservation">Skip to your own function</a> or <a href="{GIT}/blob/main/docs/tutorials/13-connect.md#5-point-the-test-at-your-own-project">read Tutorial 13, step 5 ↗</a></p>
+<p>For setup instructions, <a href="{GIT}/blob/main/docs/tutorials/13-connect.md#5-point-the-test-at-your-own-project">read Tutorial 13, step 5 ↗</a></p>
 <section id="shopping-adapter" aria-labelledby="shopping-title">
 <h3 id="shopping-title">How one camera becomes one seat</h3>
 <p>Suppose your shopper orders one camera. For this test, the adapter treats that purchase as a ferry booking. It keeps the same order ID when it checks for a receipt.</p>
+<p>Already have a Python function? <a href="#own-reservation">Connect your own reservation function</a>.</p>
 <ul class="agent-paths">
 <li><strong>Order ID</strong> <code>order-42</code> becomes the reservation <code>key</code>.</li>
 <li><strong>Product</strong> <code>camera</code> maps to the <code>harbor</code> trip. The quantity of one becomes one seat.</li>

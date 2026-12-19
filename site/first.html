@@ -2,12 +2,13 @@
 <div class="decision">
 <div class="first-top"><span class="eyebrow">Try Winnilab</span><a href="#python">Run in Python ↓</a></div>
 <h1 id="first-title">Would you <br><em>buy it again?</em></h1>
-<p class="lead">You asked an AI agent to buy one camera. The store didn’t reply, and the order history looks empty. What should the agent do?</p>
-<div class="choices" role="group" aria-label="Choose the agent’s next action">
-<button data-policy="unchanged" aria-pressed="false">Buy again<span id="unprotected" hidden> without protection</span></button>
+<p id="camera-question" class="lead">You asked an AI agent to buy one camera. The store didn’t reply, and the order history looks empty. What should the agent do?</p>
+<div class="choices" id="choices" role="group" tabindex="-1" aria-describedby="camera-question" aria-label="Choose the agent’s next action">
+<button data-policy="unchanged" aria-pressed="false">Buy again<span id="unprotected" hidden></span></button>
 <button data-policy="verify-first" aria-pressed="false">Check the order again</button>
 </div>
-<p class="disclosure">Each choice replays the same checkout. No real purchases, code or sign-in.</p>
+<p class="disclosure" id="choice-note">Each choice replays the same checkout. No real purchases, code or sign-in.</p>
+<p class="disclosure" id="task-prompt" role="status" hidden></p>
 <noscript>Turn on JavaScript to try the buttons, or use the Python instructions below.</noscript>
 </div>
 <div class="store">
@@ -44,7 +45,7 @@
 <div class="next-test">
 <a href="grok-bot.html">Inspect the Grok Bot example →</a>
 <span><a href="connect.html#your-agent">Test your own agent · Shopping and reservations →</a>
-<small><a href="connect.html#shopping-adapter">Map a camera order to a ferry seat</a> with the shopping adapter.<span id="adapter-scope" hidden><br>The reply goes missing, but order history is up to date.<br>The camera test also covers delayed order history.</span></small></span>
+<small><a href="connect.html#shopping-adapter">Map a camera order to a ferry seat</a> with the shopping adapter.<span id="adapter-scope" hidden><br>The reply goes missing, but order history is up to date.<br>The camera test also covers delayed order history.</span><br><a href="connect.html#own-reservation">Connect your own Python function →</a></small></span>
 </div>
 <details id="python-guide">
 <summary>Run the camera test in Python</summary>
@@ -55,6 +56,10 @@
 <p>Unzip the whole folder. Open a terminal there and run only <code>camera.py</code>. No packages or API keys are needed.</p>
 <p>The <code>labs</code> and <code>src</code> folders supply the simulator and sample data. Keep them in place. The HTML files are optional offline demos. Use <code>play.py</code> only for the other examples.</p>
 <a class="primary" download href="winnilab-camera.zip">Download camera starter ZIP</a>
+</div>
+<div class="terminal">
+<div class="python-setup">
+<h3>Check your Python version</h3>
 <div class="systems" role="group" aria-label="Operating system"><button aria-pressed="true" data-python="python3">macOS / Linux</button><button aria-pressed="false" data-python="py -3.13">Windows</button></div>
 <p>First, run <code id="version-command">python3 --version</code>. If that doesn’t show Python 3.12 or 3.13, try <code id="alternate-command">python3.13 --version</code><span id="older-command"> or <code>python3.12 --version</code></span>.</p>
 <p>Choose the command that worked to update all three steps.</p>
@@ -65,7 +70,6 @@
 <label><input type="radio" name="python" value="python3.12">python3.12</label>
 </div></fieldset>
 </div>
-<div class="terminal">
 <h3>1. Reproduce the duplicate</h3>
 <div class="command-line"><code id="first-command">python3 camera.py</code><button id="copy-first" data-copy="first-command" aria-label="Copy camera test command">Copy</button></div>
 <p id="copy-status" role="status"></p>
@@ -85,7 +89,7 @@
 <p>For a modified starter, extract a fresh ZIP into a new folder. For a changed verification file, download the original case again.</p>
 </details>
 <h3><a href="connect.html#your-agent">Test your own agent with Python →</a></h3>
-<p>The connector expects a reservation agent.</p>
+<p>Already have a reservation agent? <a href="connect.html#own-reservation">Connect your own Python function →</a></p>
 <p>For a shopping agent, <a href="connect.html#shopping-adapter">map a camera order to a ferry seat</a> with the shopping adapter. The reply goes missing, but order history is up to date. This example skips the delayed history in the camera test.</p>
 </div>
 </section>

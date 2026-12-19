@@ -10,7 +10,7 @@
 .first-top a {font-size:.94rem}
 #first-title {font-size:4.3rem;letter-spacing:-.05em;line-height:1;margin:1.4rem 0}
 .decision .lead {font-size:1.18rem;max-width:40ch}
-.choices {scroll-margin-top:.35rem;margin:1.6rem 0 .85rem;flex-wrap:wrap;gap:.6rem}
+.choices {scroll-margin-top:.75rem;margin:1.6rem 0 .85rem;flex-wrap:wrap;gap:.6rem}
 .choices button,.systems button,#save-notes {
   color:var(--blue);background:oklch(99.8% .001 255);border:1px solid oklch(72% .09 255);
   padding:.72rem 1rem;border-radius:9px;line-height:1.3;
@@ -66,12 +66,13 @@
 .next-test {flex-wrap:wrap;padding:1.2rem 0;gap:.65rem 2rem;border-block:1px solid var(--line);font-size:.95rem}
 .next-test span {margin-left:auto}
 .next-test small {display:block}
+.next-test small a[href$="#own-reservation"] {display:inline-flex;align-items:center;min-height:44px}
 #python-guide {border-top:none}
 #python-guide p {padding-bottom:0}
 #python {grid-template-columns:.77fr 1fr;align-items:start;padding:1rem 0 3rem;scroll-margin-top:1rem}
 #python>* {min-width:0}
-.local-copy code {display:inline-block;max-width:100%;overflow-wrap:anywhere}
-.local-copy p + p {margin-top:.75rem}
+.local-copy code,.python-setup code {display:inline-block;max-width:100%;overflow-wrap:anywhere}
+.local-copy p + p,.python-setup p + p {margin-top:.75rem}
 #python h2 {font-size:2.15rem}
 #python .primary {margin-top:1.2rem}
 .systems {margin-top:1.1rem;gap:.45rem}
@@ -146,7 +147,10 @@
 #reset-choice {flex:none}
 #python h3 {font-size:1.22rem;line-height:1.3;margin:0 0 .7rem}
 #python h3:not(:first-child) {margin-top:1.6rem}
-.systems {margin:1.35rem 0 .7rem}
+.systems {margin:.7rem 0}
+.python-setup {padding-bottom:1.25rem;border-bottom:1px solid var(--line)}
+#task-prompt {min-height:3.1em;color:var(--ink);font-weight:600}
+#choices:focus-visible {outline:3px solid var(--focus);outline-offset:4px}
 #feedback {display:grid;grid-template-columns:.77fr 1fr;align-items:start;gap:7%;scroll-margin-top:1rem}
 #feedback h2 {font-size:1.85rem;margin-top:0}
 #feedback p:not(:empty) {margin:.65rem 0}

@@ -28,6 +28,39 @@
 
   // Keep only a fictional branch ID for this tab. Never persist the free-text note.
   const storageKey = "winnilab.camera.v1";
+  const guided = new URLSearchParams(location.search).get("brief") === "1";
+  const example = get("next-example");
+  const defaultNote = get("choice-note").textContent;
+  // Guidance is local to this history entry. Never infer a result from the task number.
+  const prompts = {
+    start: "1–2 · Predict the result, then try either choice. No real purchases or sign-in.",
+    switch: "3 · Choose the other button in the same pair. Compare the receipts.",
+    repeat: "4 · Press the selected button again to replay. What stays the same?",
+    reset: "5 · Use Start over below the receipt. Then try either choice.",
+    retry: "5 · Try either choice again. What happened after the reset?",
+    explore: "6 · Find another example. Try one action there, then use browser Back.",
+    return: "Can you continue here? Find where you could send a private note."
+  };
+  let step = history.state?.testStep || "start";
+  function guide(event) {
+    if (!guided) return;
+    if (event === "reset") step = "retry";
+    if (event === "choice") {
+      if (step === "retry") step = "explore";
+      else if (step === "start") step = "switch";
+      else if (step === "switch" && !replays) step = "repeat";
+      else if (step === "repeat" && replays) step = "reset";
+    }
+    if (event === "back") step = "return";
+    get("task-prompt").textContent = prompts[step];
+    history.replaceState({...history.state, testStep:step}, "");
+  }
+  if (guided) {
+    example.href = "play.html?brief=1";
+    get("choice-note").hidden = true;
+    get("task-prompt").hidden = false;
+    guide();
+  }
   function show(policy, origin) {
     replays = policy && policy === choice ? replays + 1 : 0;
     choice = policy;
@@ -46,7 +79,12 @@
     get("adapter-scope").hidden = !run;
     for (const button of actions) button.setAttribute("aria-pressed", String(button.dataset.policy === policy));
     retry.hidden = get("reset-choice").hidden = !run;
+    get("unprotected").textContent = policy === "idempotent" ? " without protection" : "";
     get("unprotected").hidden = policy !== "idempotent";
+    get("choice-note").textContent = run && policy !== "idempotent"
+      ? "Press the same button to replay. Switch buttons to compare."
+      : defaultNote;
+    guide(origin);
     retry.textContent = policy === "idempotent" ? "Compare without protection" : "Compare buying with protection";
     get("perspective").textContent = policy === "idempotent" ? "Duplicate protection on"
       : policy === "unchanged" ? "Duplicate protection off"
@@ -100,14 +138,13 @@
   }
   for (const button of actions) button.addEventListener("click", () => show(button.dataset.policy, "choice"));
   retry.addEventListener("click", () => show(choice === "idempotent" ? "unchanged" : "idempotent"));
-  get("reset-choice").addEventListener("click", () => show(null));
+  get("reset-choice").addEventListener("click", () => show(null, "reset"));
 
   let saved;
   try { saved = sessionStorage.getItem(storageKey); } catch { /* Optional on local files. */ }
   if (saved && Object.hasOwn(labels, saved)) show(saved, "restore");
 
   // Restore focus only when returning from this exercise in the same tab.
-  const example = get("next-example");
   example.addEventListener("click", event => {
     if (event.ctrlKey || event.metaKey || event.shiftKey || event.altKey) return;
     history.replaceState({...history.state, returnToExample:true}, "");
@@ -116,6 +153,7 @@
     if (!history.state?.returnToExample) return;
     const {returnToExample, ...state} = history.state;
     history.replaceState(state, "");
+    guide("back");
     if (!example.hidden) example.focus({preventScroll:true});
   });
 
