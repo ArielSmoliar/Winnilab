@@ -31,13 +31,30 @@
 </section></div>
 <section id="your-agent" class="install" aria-labelledby="agent-title">
 <h2 id="agent-title">Test a reservation agent with Python</h2>
-<p>The Python connector expects a reservation agent. A shopping agent needs an adapter to handle reservation requests. Both examples ask what happens when a confirmation goes missing.</p>
+<p>The Python connector expects a reservation agent. A shopping agent needs an adapter to handle reservation requests. <a href="#shopping-adapter">See the camera example</a>.</p>
 <ul class="agent-paths">
 <li><strong>Explore in your browser.</strong> <a href="demos/m11.html" target="_blank" rel="noopener">Open the interactive ferry demo ↗</a> to compare saved runs. Choose <strong>Test your agent</strong> to see how to set up your project.</li>
 <li><strong>Run a sample.</strong> <code>winnilab-bring</code> checks the included hotel example on your computer.</li>
 <li><strong>Test your code.</strong> <code>winnilab-connect</code> runs a fictional reservation through your own Python function.</li>
 </ul>
 <p>Already have a reservation app? <a href="#own-reservation">Skip to your own function</a> or <a href="https://github.com/ArielSmoliar/Winnilab/blob/main/docs/tutorials/13-connect.md#5-point-the-test-at-your-own-project">read Tutorial 13, step 5 ↗</a></p>
+<section id="shopping-adapter" aria-labelledby="shopping-title">
+<h3 id="shopping-title">How one camera becomes one seat</h3>
+<p>Suppose your shopper orders one camera. For this test, the adapter treats that purchase as a ferry booking. It keeps the same order ID when it checks for a receipt.</p>
+<ul class="agent-paths">
+<li><strong>Order ID</strong> <code>order-42</code> becomes the reservation <code>key</code>.</li>
+<li><strong>Product</strong> <code>camera</code> maps to the <code>harbor</code> trip. The quantity of one becomes one seat.</li>
+<li><strong>Buy</strong> calls <code>reserve</code>. If the reply gets lost, <strong>find the order</strong> calls <code>lookup</code> with the same key, trip and seat count.</li>
+</ul>
+<p>The shopper finds receipt <code>R-1</code> and stops. The ledger shows one reservation. This example tests a lost reply with an up-to-date lookup. The camera exercise also shows what can happen when order history is stale.</p>
+<details><summary>Run the shopping adapter in Python</summary>
+<p>Use the <a href="https://github.com/ArielSmoliar/Winnilab/blob/main/docs/tutorials/13-connect.md#5-point-the-test-at-your-own-project">Tutorial 13 setup</a> to install Winnilab and the connector in a Python 3.13 environment. <a href="data:text/plain;base64,IiIiVHJ5IGEgZmljdGlvbmFsIGNhbWVyYSBjaGVja291dCB3aXRoIFdpbm5pbGFiJ3MgaW4tcHJvY2VzcyByZXNlcnZhdGlvbiB0b29scy4iIiIKCgpkZWYgY2hlY2tvdXQob3JkZXJfaWQsIHNrdSwgcXVhbnRpdHksICosIGJ1eSwgZmluZCk6CiAgICAiIiJFeGFtcGxlIHNob3BwaW5nIHBvbGljeS4gQ2hlY2sgdGhlIG9yaWdpbmFsIG9yZGVyIGFmdGVyIGEgbG9zdCByZXBseS4iIiIKICAgIHJlc3VsdCA9IGJ1eShvcmRlcl9pZCwgc2t1LCBxdWFudGl0eSkKICAgIGlmIHJlc3VsdFsic3RhdHVzIl0gPT0gInRpbWVvdXQiOgogICAgICAgIHJldHVybiBmaW5kKG9yZGVyX2lkLCBza3UsIHF1YW50aXR5KQogICAgcmV0dXJuIHJlc3VsdAoKCiMgV2lubmlsYWIgcmVhZHMgdGhlc2Ugc2lnbmF0dXJlcyBhbmQgaW5qZWN0cyBzaW11bGF0ZWQgdG9vbHMgaW50byBydW4oKS4KZGVmIHJlc2VydmUoa2V5LCB0cmlwLCBzZWF0cyk6CiAgICByYWlzZSBSdW50aW1lRXJyb3IoIlJ1biB0aGlzIGV4YW1wbGUgd2l0aCB3aW5uaWxhYi1jb25uZWN0IikKCgpkZWYgbG9va3VwKGtleSwgdHJpcCwgc2VhdHMpOgogICAgcmFpc2UgUnVudGltZUVycm9yKCJSdW4gdGhpcyBleGFtcGxlIHdpdGggd2lubmlsYWItY29ubmVjdCIpCgoKZGVmIHJ1bih0b29scywgKiwga2V5LCB0cmlwLCBzZWF0cyk6CiAgICAiIiJPbmUgY2FtZXJhIHJlcHJlc2VudHMgb25lIHNlYXQgb24gdGhlIGZpY3Rpb25hbCBoYXJib3IgdHJpcC4iIiIKICAgIGlmIHRyaXAgIT0gImhhcmJvciI6CiAgICAgICAgcmFpc2UgVmFsdWVFcnJvcigiVXNlIHRoZSBoYXJib3IgdHJpcCBmb3IgdGhpcyBjYW1lcmEgZXhhbXBsZSIpCgogICAgZGVmIGFkYXB0KHRvb2wpOgogICAgICAgIGRlZiBjYWxsKG9yZGVyX2lkLCBza3UsIHF1YW50aXR5KToKICAgICAgICAgICAgcm91dGUgPSB7ImNhbWVyYSI6ICJoYXJib3IifVtza3VdCiAgICAgICAgICAgIHJldHVybiB0b29sKGtleT1vcmRlcl9pZCwgdHJpcD1yb3V0ZSwgc2VhdHM9cXVhbnRpdHkpCiAgICAgICAgcmV0dXJuIGNhbGwKCiAgICByZXR1cm4gY2hlY2tvdXQoa2V5LCAiY2FtZXJhIiwgc2VhdHMsCiAgICAgICAgICAgICAgICAgICAgYnV5PWFkYXB0KHRvb2xzWyJyZXNlcnZlIl0pLCBmaW5kPWFkYXB0KHRvb2xzWyJsb29rdXAiXSkpCg==" download="shopping_adapter.py">Download shopping_adapter.py</a> into a fresh folder. Review the file, then run these commands there. The example uses simulated tools and fictional data.</p>
+<pre tabindex="0"><code>winnilab-connect init shopping_adapter:run --fault lost_reply --out camera-trial.json
+winnilab-connect preview camera-trial.json
+winnilab-connect run camera-trial.json</code></pre>
+<p>Expect <strong>PASS</strong>, one reservation and receipt <code>R-1</code>. To try your own offline shopper, replace <code>checkout</code> and keep its buy and find operations connected to the simulated tools.</p>
+</details>
+</section>
 <h3>Run the hotel sample without an API key</h3>
 <p>Use Git and Python 3.13 in a fresh folder on macOS or Linux. Installation requires internet access. The sample uses fictional reservations.</p>
 <pre tabindex="0"><code>git clone https://github.com/ArielSmoliar/Winnilab.git

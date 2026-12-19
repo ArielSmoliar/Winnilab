@@ -30,7 +30,7 @@
 <noscript>Turn on JavaScript to try the buttons, or use the Python instructions below.</noscript>
 </div>
 <div class="store">
-<div class="store-heading"><span id="perspective">What the agent sees</span><a id="result-feedback" href="#feedback">Give feedback</a></div>
+<div class="store-heading"><span id="perspective">What the agent sees</span><a id="result-feedback" href="#feedback">Private feedback</a></div>
 <div class="slip">
 <div class="product-line">
 <svg viewBox="0 0 108 80" width="94" height="70" aria-hidden="true" focusable="false">
@@ -63,7 +63,7 @@
 <div class="next-test">
 <a href="play.html">Try an email or a purchase order</a>
 <a href="grok-bot.html">Inspect the Grok Bot example →</a>
-<span><a href="connect.html#your-agent">Test a reservation agent with Python →</a><small>Shopping agents need an adapter.</small></span>
+<span><a href="connect.html#your-agent">Test a reservation agent with Python →</a><small>Shopping agents need an adapter. <a href="connect.html#shopping-adapter">See the camera example</a>.</small></span>
 </div>
 <details id="python-guide">
 <summary>Run the camera test in Python</summary>
@@ -74,7 +74,8 @@
 <p>Download and unzip the camera starter. Open a terminal in the folder containing <code>camera.py</code>. No packages or API keys are needed.</p>
 <a class="primary" download href="winnilab-camera.zip">Download camera starter ZIP</a>
 <div class="systems" role="group" aria-label="Operating system"><button aria-pressed="true" data-python="python3">macOS / Linux</button><button aria-pressed="false" data-python="py -3.13">Windows</button></div>
-<p>Check <code id="version-command">python3 --version</code> first. If the default is missing or unsupported, try <code>python3.13 --version</code> on macOS or Linux, or <code>py -3.12 --version</code> on Windows. Choose a working 3.12 or 3.13 command below to update all three steps.</p>
+<p>First, run <code id="version-command">python3 --version</code>. If that doesn’t show Python 3.12 or 3.13, try <code id="alternate-command">python3.13 --version</code><span id="older-command"> or <code>python3.12 --version</code></span>.</p>
+<p>Choose the command that worked to update all three steps.</p>
 <label class="launcher">Python command <select id="launcher"><option>python3</option><option>python3.13</option><option>python3.12</option></select></label>
 </div>
 <div class="terminal">
@@ -96,7 +97,7 @@
 <p>If Python is missing, install Python 3.12 or 3.13 or continue in the browser. If the file is missing, check that you extracted the ZIP. Use the exact name of the downloaded JSON file, including any number your browser added.</p>
 <p>For a modified starter, extract a fresh ZIP into a new folder. For a changed verification file, download the original case again.</p>
 </details>
-<p><a href="connect.html#your-agent">Test a reservation agent with Python →</a> Shopping agents need an adapter.</p>
+<p><a href="connect.html#your-agent">Test a reservation agent with Python →</a> Shopping agents need an adapter. <a href="connect.html#shopping-adapter">See the camera example</a>.</p>
 </div>
 </section>
 </details>
@@ -108,7 +109,7 @@
 <form id="feedback-form" data-endpoint="https://winnilab-feedback.ariel-smoliar.chatgpt.site/api/feedback">
 <label for="feedback-note">What worked or got in your way?</label>
 <textarea id="feedback-note" rows="4" maxlength="1000" aria-describedby="privacy" autocomplete="off" required></textarea>
-<div class="form-actions"><button id="send-note" type="submit" class="primary" disabled hidden>Send feedback</button>
+<div class="form-actions"><button id="send-note" type="submit" class="primary" disabled hidden>Send private feedback</button>
 <button type="button" id="save-notes">Save notes on this device</button></div>
 <p id="send-status" role="status" aria-live="polite"></p>
 <p id="notes-status" role="status"></p>
@@ -2715,7 +2716,7 @@ winnilab view booking.local.json</code></pre>
 <a href="https://github.com/ArielSmoliar/Winnilab#run-it-locally">See the terminal walkthrough ↗</a></p></section>
 <section id="contribute"><img src="winni.png" alt="Winni, the Cavapoo who gave Winnilab her name">
 <div><h2>Help test Winnilab</h2><p>Tell us where you got stuck. Use fictional examples and leave out private information.</p>
-<div class="actions"><a class="primary" href="#feedback">Give feedback</a><a href="https://github.com/ArielSmoliar/Winnilab/issues/new?template=field-test.yml">Public GitHub report</a><a href="test.html">First-time tester brief</a><a href="https://github.com/ArielSmoliar/Winnilab/blob/main/CONTRIBUTING.md">Contribute code</a></div></div></section></main>
+<div class="actions"><a class="primary" href="#feedback">Give private feedback</a><a href="https://github.com/ArielSmoliar/Winnilab/issues/new?template=field-test.yml">Public GitHub report</a><a href="test.html">First-time tester brief</a><a href="https://github.com/ArielSmoliar/Winnilab/blob/main/CONTRIBUTING.md">Contribute code</a></div></div></section></main>
 <footer><div class="wrap"><span>Winnilab · <a href="https://github.com/ArielSmoliar/Winnilab/blob/main/LICENSE">Apache 2.0</a></span>
 <a href="https://github.com/ArielSmoliar/Winnilab/blob/main/ROADMAP.md">Roadmap</a>
 <a href="https://github.com/ArielSmoliar/Winnilab/blob/main/CONTRIBUTING.md">Contribution guide ↗</a></div></footer>

@@ -133,6 +133,10 @@
     for (const item of systems) item.setAttribute("aria-pressed", String(item === button));
     const commands = button.dataset.python === "python3"
       ? ["python3", "python3.13", "python3.12"] : ["py -3.13", "py -3.12"];
+    // The checks describe the platform defaults, independent of the chosen launcher.
+    get("version-command").textContent = commands[0] + " --version";
+    get("alternate-command").textContent = commands[1] + " --version";
+    get("older-command").hidden = commands.length < 3;
     get("launcher").replaceChildren(...commands.map(command => new Option(command, command)));
     updateCommands();
   });
@@ -140,7 +144,6 @@
   function updateCommands() {
     const python = get("launcher").value;
     get("first-command").textContent = python + " camera.py";
-    get("version-command").textContent = python + " --version";
     get("verify-command").textContent = python + " camera.py camera.json";
     get("stock-command").textContent = python + " camera.py --stock 1";
     for (const status of document.querySelectorAll(".terminal [role=status]")) status.textContent = "";
