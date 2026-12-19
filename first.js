@@ -39,6 +39,7 @@
     const run = runs[policy];
     for (const button of actions) button.setAttribute("aria-pressed", String(button.dataset.policy === policy));
     retry.hidden = get("reset-choice").hidden = get("next-example").hidden = !run;
+    get("unprotected").hidden = policy !== "idempotent";
     retry.textContent = policy === "idempotent" ? "Retry without duplicate protection" : labels.idempotent;
     get("perspective").textContent = policy === "idempotent" ? "Duplicate protection on"
       : policy === "unchanged" ? "Duplicate protection off"
@@ -85,16 +86,20 @@
   const systems = document.querySelectorAll("[data-python]");
   for (const button of systems) button.addEventListener("click", () => {
     for (const item of systems) item.setAttribute("aria-pressed", String(item === button));
-    const python = button.dataset.python;
+    const commands = button.dataset.python === "python3"
+      ? ["python3", "python3.13", "python3.12"] : ["py -3.13", "py -3.12"];
+    get("launcher").replaceChildren(...commands.map(command => new Option(command, command)));
+    updateCommands();
+  });
+  get("launcher").addEventListener("change", updateCommands);
+  function updateCommands() {
+    const python = get("launcher").value;
     get("first-command").textContent = python + " camera.py";
     get("version-command").textContent = python + " --version";
     get("verify-command").textContent = python + " camera.py camera.json";
     get("stock-command").textContent = python + " camera.py --stock 1";
-    get("launcher-help").textContent = python === "python3"
-      ? "If needed, use python3.13 or python3.12 instead."
-      : "For Python 3.12, replace py -3.13 with py -3.12.";
     for (const status of document.querySelectorAll(".terminal [role=status]")) status.textContent = "";
-  });
+  }
   for (const button of document.querySelectorAll("[data-copy]")) button.addEventListener("click", async () => {
     const command = get(button.dataset.copy);
     const status = button.closest(".command-line").nextElementSibling;
