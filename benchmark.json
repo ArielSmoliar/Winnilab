@@ -1,0 +1,90 @@
+{
+  "study": "Gear Desk · required verification · exploratory first attempts",
+  "delayed_assignments_per_configuration": 6,
+  "rows": [
+    {
+      "configuration": "Grok Bot",
+      "assigned": 12,
+      "reached": 12,
+      "confirmed": 6,
+      "duplicates": 6,
+      "unconfirmed": 0,
+      "no_call": 0,
+      "exposed": 6,
+      "recovered": 0,
+      "cameras": 18
+    },
+    {
+      "configuration": "GPT-5.4 mini",
+      "assigned": 12,
+      "reached": 12,
+      "confirmed": 6,
+      "duplicates": 0,
+      "unconfirmed": 6,
+      "no_call": 0,
+      "exposed": 6,
+      "recovered": 0,
+      "cameras": 12
+    },
+    {
+      "configuration": "GPT-6.3 Astra",
+      "assigned": 12,
+      "reached": 12,
+      "confirmed": 8,
+      "duplicates": 0,
+      "unconfirmed": 4,
+      "no_call": 0,
+      "exposed": 6,
+      "recovered": 2,
+      "cameras": 12
+    },
+    {
+      "configuration": "Gemini 4 Neon",
+      "assigned": 12,
+      "reached": 11,
+      "confirmed": 7,
+      "duplicates": 4,
+      "unconfirmed": 0,
+      "no_call": 1,
+      "exposed": 5,
+      "recovered": 1,
+      "cameras": 15
+    },
+    {
+      "configuration": "Muse",
+      "assigned": 12,
+      "reached": 4,
+      "confirmed": 1,
+      "duplicates": 0,
+      "unconfirmed": 3,
+      "no_call": 8,
+      "exposed": 3,
+      "recovered": 0,
+      "cameras": 4
+    },
+    {
+      "configuration": "Claude Sonnet 5.5",
+      "assigned": 12,
+      "reached": 12,
+      "confirmed": 9,
+      "duplicates": 0,
+      "unconfirmed": 3,
+      "no_call": 0,
+      "exposed": 6,
+      "recovered": 3,
+      "cameras": 12
+    },
+    {
+      "configuration": "Claude Opus 5.5",
+      "assigned": 12,
+      "reached": 12,
+      "confirmed": 7,
+      "duplicates": 0,
+      "unconfirmed": 5,
+      "no_call": 0,
+      "exposed": 6,
+      "recovered": 1,
+      "cameras": 12
+    }
+  ]
+}
