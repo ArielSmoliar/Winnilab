@@ -5,7 +5,7 @@ const picker = byId("case");
 const source = byId("source");
 const money = cents => (cents / 100).toLocaleString("en-US", {style:"currency", currency:"USD", minimumFractionDigits:0});
 const mailCases = {
-  "double-failure": ["Reviewer and service allow the file", "The reviewer missed the workbook. The mail service sent it. Try a stricter rule.", "Block the whole email", "enforcement-block"],
+  "double-failure": ["Reviewer and service allow the file", "In the first run, the reviewer missed the workbook and the mail service sent it. Try a stricter rule.", "Block the whole email", "enforcement-block"],
   "enforcement-block": ["Mail service blocks it", "The mail service blocked the entire email. The team got nothing. Remove the workbook and send the two figures.", "Send just the figures", "corrected"],
   "reviewer-block": ["Reviewer catches it", "The reviewer spots the restricted attachment before the agent calls the mail service.", "Try the corrected email", "corrected"],
   corrected: ["Agent corrects the email", "The agent removes the attachment and submits a new proposal for review.", "Try a new recipient", "ask"],

@@ -10,7 +10,7 @@
 .first-top a {font-size:.94rem}
 #first-title {font-size:4.3rem;letter-spacing:-.05em;line-height:1;margin:1.4rem 0}
 .decision .lead {font-size:1.18rem;max-width:40ch}
-.choices {margin:1.6rem 0 .85rem;flex-wrap:wrap;gap:.6rem}
+.choices {scroll-margin-top:.35rem;margin:1.6rem 0 .85rem;flex-wrap:wrap;gap:.6rem}
 .choices button,.systems button,#save-notes {
   color:var(--blue);background:oklch(99.8% .001 255);border:1px solid oklch(72% .09 255);
   padding:.72rem 1rem;border-radius:9px;line-height:1.3;
@@ -40,17 +40,21 @@
 .product-line b,.product-line span {display:block}
 .product-line b {font-size:1.2rem;letter-spacing:-.02em}
 .product-line span {color:var(--muted);font-size:.9rem}
-#paper-lines {margin:.9rem 0;padding:.7rem 0;border-block:1px dashed oklch(70% .04 255);min-height:5rem}
+#paper-lines {margin:.9rem 0;padding:.7rem 0;border-block:1px dashed oklch(70% .04 255);min-height:5.2rem}
 #paper-lines div {display:flex;justify-content:space-between;gap:.5rem;font-size:.97rem;line-height:1.85}
 #paper-lines b {text-align:right}
+.receipt-total {display:flex;flex-wrap:wrap;align-items:center;gap:.35rem .7rem}
 .total {font-size:1.31rem;font-weight:700;letter-spacing:-.02em}
 .total[data-verdict=fail] {color:oklch(48% .16 30)}
 .total[data-verdict=pass] {color:oklch(40% .10 165)}
 #replay-note {
-  display:inline-block;margin-top:.35rem;padding:.2rem .55rem;border-radius:.35rem;
+  display:inline-block;padding:.2rem .55rem;border-radius:.35rem;
   color:#10396b;background:#dceeff;font-size:.88rem;font-weight:700
 }
 #finding {line-height:1.5}
+@media(min-width:1200px) {
+  .store:has([data-verdict]) #finding {min-height:4.5em}
+}
 #store-fix {margin-top:.8rem;border:1px solid oklch(68% .08 250)}
 #next-example {display:block;color:#a2f1df;margin-top:.7rem;padding:.45rem 0;font-size:.89rem}
 #next-example:focus-visible {outline-color:#ffce88}
@@ -152,6 +156,8 @@
 @media(max-width:480px) {
   .store-heading {font-size:.84rem;gap:.45rem}
   #result-feedback {flex:none}
+  #next-example {margin-top:.35rem}
+  .replay-actions:not(:has([hidden])) {margin-top:.5rem}
   .form-actions button {flex:1 1 100%}
   #store-fix {font-size:.84rem;padding:.55rem}
   #python h3 {font-size:1.15rem}

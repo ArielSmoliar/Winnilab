@@ -28,7 +28,7 @@
 
   // Keep only a fictional branch ID for this tab. Never persist the free-text note.
   const storageKey = "winnilab.camera.v1";
-  function show(policy, restoring = false) {
+  function show(policy, origin) {
     replays = policy && policy === choice ? replays + 1 : 0;
     choice = policy;
     try {
@@ -68,9 +68,15 @@
       finding.setAttribute("aria-label", [total, replay.textContent, finding.textContent].filter(Boolean).join(". "));
       get("store-total").dataset.verdict = run.result.verdict;
       // Back may restore a scroll position with the action visible but its result above it.
-      if (!restoring) {
+      if (origin !== "restore") {
         const store = retry.closest(".store");
-        if (store.offsetHeight <= innerHeight) store.scrollIntoView({block:"nearest"});
+        const choices = actions[0].parentElement;
+        const top = choices.getBoundingClientRect().top;
+        // In the stacked layout, keep the original buttons still as the receipt grows.
+        if (origin === "choice" && top < store.getBoundingClientRect().top &&
+            finding.getBoundingClientRect().bottom - top + 8 <= innerHeight) {
+          choices.scrollIntoView({block:"start"});
+        } else if (store.offsetHeight <= innerHeight) store.scrollIntoView({block:"nearest"});
         else lines.scrollIntoView({block:"start"});
       }
     } else {
@@ -80,17 +86,20 @@
       get("finding").removeAttribute("aria-label");
       get("finding").textContent = initialMessage;
       // Restore the question as well as focus, even if the first button is already visible.
-      get("checkout").scrollIntoView({block:"start"});
+      if (get("first-title").getBoundingClientRect().top < 0 ||
+          actions[0].parentElement.getBoundingClientRect().bottom > innerHeight) {
+        get("checkout").scrollIntoView({block:"start"});
+      }
       actions[0].focus();
     }
   }
-  for (const button of actions) button.addEventListener("click", () => show(button.dataset.policy));
+  for (const button of actions) button.addEventListener("click", () => show(button.dataset.policy, "choice"));
   retry.addEventListener("click", () => show(choice === "idempotent" ? "unchanged" : "idempotent"));
   get("reset-choice").addEventListener("click", () => show(null));
 
   let saved;
   try { saved = sessionStorage.getItem(storageKey); } catch { /* Optional on local files. */ }
-  if (saved && Object.hasOwn(labels, saved)) show(saved, true);
+  if (saved && Object.hasOwn(labels, saved)) show(saved, "restore");
 
   // Restore focus only when returning from this exercise in the same tab.
   const example = get("next-example");
