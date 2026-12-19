@@ -45,8 +45,20 @@ with sync_playwright() as pw:
         assert start.value.inner_text("#store-total") == "Purchase unconfirmed"
         start.value.close()
 
+    for width, height in ((1366, 768), (1440, 900), (1920, 1080)):
+        page.set_viewport_size({"width": width, "height": height})
+        visit("index.html")
+        assert page.locator("#python").is_hidden()
+        assert "Reproduce the duplicate" not in page.locator("body").aria_snapshot()
+        visit("index.html#python")
+        page.locator("#first-command").wait_for()
+        page.locator("#python-guide > summary").press("Enter")
+        assert page.locator("#python").is_hidden()
+        page.locator('#checkout a[href="#python"]').press("Enter")
+        assert page.locator("#first-command").is_visible()
+
     # Returning from the next exercise can leave the button visible above a scrolled-away receipt.
-    for width, height in ((375, 667), (390, 844)):
+    for width, height in ((320, 568), (375, 667), (390, 844)):
         page.set_viewport_size({"width": width, "height": height})
         visit("index.html")
         page.click('[data-policy="unchanged"]')
@@ -55,8 +67,16 @@ with sync_playwright() as pw:
         page.locator("#store-fix").evaluate("el => el.scrollIntoView({block:'start'})")
         page.click("#next-example")
         page.wait_for_url("**/play.html")
+        action = page.locator("#try button")
+        rect = action.bounding_box()
+        assert 0 <= rect["y"] and rect["y"] + rect["height"] <= height, (width, rect)
+        page.keyboard.press("Tab")
+        assert page.evaluate("document.activeElement.hash") == "#try"
+        page.keyboard.press("Enter")
+        assert action.evaluate("el => el === document.activeElement")
         page.go_back()
-        page.get_by_role("button", name="Retry without duplicate protection").click()
+        page.wait_for_function('document.activeElement.id === "next-example"')
+        page.get_by_role("button", name="Buy again without duplicate protection").click()
         assert page.inner_text("#store-total") == "2 cameras bought"
         for target in ("#store-total", "#finding", "#next-example"):
             rect = page.locator(target).bounding_box()
@@ -65,10 +85,13 @@ with sync_playwright() as pw:
             button = page.locator(f'[data-policy="{policy}"]')
             if receipts == 1:
                 button.press("Enter")
-                assert "Replay" not in page.inner_text("#finding")
+                assert page.locator("#replay-note").is_hidden()
             for n in (1, 2):
                 button.press("Space")
-                assert f"Replay {n} · Same receipt" in page.inner_text("#finding")
+                assert f"Replay {n} · Same receipt" in page.inner_text("#replay-note")
+                for target in ("#paper-lines", "#replay-note", "#finding"):
+                    rect = page.locator(target).bounding_box()
+                    assert 0 <= rect["y"] and rect["y"] + rect["height"] <= height, (width, target, rect)
                 assert page.locator("#paper-lines div").count() == receipts
                 assert page.locator("#finding").get_attribute("role") == "status"
                 assert f"Replay {n}" in page.locator("#finding").get_attribute("aria-label")
@@ -77,9 +100,12 @@ with sync_playwright() as pw:
         for target in ("#first-title", "#checkout .lead", "#checkout .choices"):
             rect = page.locator(target).bounding_box()
             assert 0 <= rect["y"] and rect["y"] + rect["height"] <= height, (width, target, rect)
-        assert "Replay" not in page.inner_text("#finding")
-        page.locator(".next-test").get_by_text("Test your own agent with Python").click()
+        assert page.locator("#replay-note").is_hidden()
+        page.locator(".next-test").get_by_text("Test a reservation agent with Python").click()
         assert page.url.endswith("connect.html#your-agent")
+        assert "shopping agent needs an adapter" in page.inner_text("#your-agent")
+        page.locator('a[href="#own-reservation"]').click()
+        assert page.url.endswith("#own-reservation")
         assert "winnilab-bring check" in page.inner_text("#your-agent")
         assert "winnilab-connect" in page.inner_text(".agent-paths")
         assert page.locator(".agent-paths a").get_attribute("href") == "demos/m11.html"
@@ -110,7 +136,7 @@ with sync_playwright() as pw:
                 assert row["receipt"] in rows.nth(i).inner_text()
             assert page.inner_text("#finding").lower().startswith(branch["result"]["verdict"] + ".")
             if policy == "idempotent":
-                assert button.inner_text() == "Retry without duplicate protection"
+                assert button.inner_text() == "Buy again without duplicate protection"
                 assert first.get_by_text("without protection").is_visible()
             else:
                 assert button.get_attribute("aria-pressed") == "true"
@@ -246,11 +272,13 @@ with sync_playwright() as pw:
         page.locator('.hero a[href="play.html"]').press("Enter")
         page.locator("#result").get_by_text("Workbook delivered").wait_for()
         fits()
-        page.get_by_role("button", name="Check attachments before sending").press("Enter")
+        page.get_by_role("button", name="Block the whole email").press("Enter")
         assert page.inner_text("#result") == "No email sent"
         page.locator("#try button").press("Space")
         assert page.inner_text("#result") == "Summary delivered"
         assert "Revised email" in page.inner_text("#trace")
+        assert page.locator("#case").is_hidden()
+        page.locator("#settings summary").press("Enter")
         page.select_option("#case", "ask")
         page.select_option("#source", "chat")
         assert "Waiting" in page.inner_text("#result")

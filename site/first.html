@@ -31,9 +31,10 @@
 </div>
 <div id="paper-lines"><div>Checkout <b>No reply</b></div><div>Order history <b>No orders found</b></div></div>
 <div class="total" id="store-total">Purchase unconfirmed</div>
+<div id="replay-note" hidden></div>
 </div>
 <div id="finding" role="status" aria-atomic="true">Choose an action to reveal the store’s receipts.</div>
-<div class="replay-actions"><button id="store-fix" hidden>Retry with duplicate protection</button>
+<div class="replay-actions"><button id="store-fix" hidden>Buy again with duplicate protection</button>
 <button id="reset-choice" hidden>Start over</button></div>
 <a id="next-example" href="play.html" hidden>Try another example · Email or purchase order →</a>
 </div>
@@ -41,9 +42,11 @@
 <div class="next-test">
 <a href="play.html">Try an email or a purchase order</a>
 <a href="grok-bot.html">Inspect the Grok Bot example →</a>
-<a href="connect.html#your-agent">Test your own agent with Python →</a>
+<span><a href="connect.html#your-agent">Test a reservation agent with Python →</a><small>Shopping agents need an adapter.</small></span>
 </div>
-<section id="python" aria-labelledby="local-title">
+<details id="python-guide">
+<summary>Run the camera test in Python</summary>
+<section id="python" tabindex="-1" aria-labelledby="local-title">
 <div class="local-copy">
 <div class="eyebrow">Python 3.12 or 3.13</div>
 <h2 id="local-title">Run the camera test locally</h2>
@@ -72,9 +75,10 @@
 <p>If Python is missing, install Python 3.12 or 3.13 or continue in the browser. If the file is missing, check that you extracted the ZIP. Use the exact name of the downloaded JSON file, including any number your browser added.</p>
 <p>For a modified starter, extract a fresh ZIP into a new folder. For a changed verification file, download the original case again.</p>
 </details>
-<p><a href="connect.html#your-agent">Next, test your own agent with Python →</a></p>
+<p><a href="connect.html#your-agent">Test a reservation agent with Python →</a> Shopping agents need an adapter.</p>
 </div>
 </section>
+</details>
 <section id="feedback" tabindex="-1" aria-labelledby="feedback-title">
 <div><h2 id="feedback-title">How did your first test go?</h2>
 <p>{{feedback-intro}}</p>

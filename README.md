@@ -33,7 +33,7 @@ Winnilab is an open-source simulator and visual debugger for AI agents. Run week
 
 You ask an agent to buy one camera. The store never replies. Your order history looks empty.
 
-**[Try it in your browser](https://arielsmoliar.github.io/Winnilab/#checkout)** · Choose **Buy again**, then **Check the order again**. Compare the receipts. **Retry with duplicate protection** repeats the checkout with a store that recognizes the order. **Retry without duplicate protection** shows the duplicate again. Each choice starts from the same moment in a saved simulation. No sign-in, coding or payment needed.
+**[Try it in your browser](https://arielsmoliar.github.io/Winnilab/#checkout)** · Choose **Buy again**, then **Check the order again**. Compare the receipts. **Buy again with duplicate protection** repeats the checkout with a store that recognizes the order. **Buy again without duplicate protection** shows the duplicate again. Each choice starts from the same moment in a saved simulation. No sign-in, coding or payment needed.
 
 ### Run the same test in Python
 
@@ -69,7 +69,7 @@ Run `python3 camera.py --stock 1`, then `python3 camera.py --stock 4`. This sepa
 
 If the starter itself changed, extract a fresh ZIP into a new folder. For a modified verification file, download the original case again.
 
-[Test your own agent with Python](https://arielsmoliar.github.io/Winnilab/connect.html#your-agent) · Try the lost hotel confirmation locally without API keys or connect an existing reservation app.
+[Test a reservation agent with Python](https://arielsmoliar.github.io/Winnilab/connect.html#your-agent) · Try the lost hotel confirmation locally without API keys or connect an existing reservation app. Shopping agents need an adapter.
 
 ### Keep testing
 

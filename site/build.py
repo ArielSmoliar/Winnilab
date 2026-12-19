@@ -59,6 +59,7 @@ def assets():
 
 def page(name, title, body, desc=SUMMARY, preview="winnilab"):
     extras = '<link rel="stylesheet" href="play.css">' if name == "play" else ""
+    exercise = '<a href="#try" class="skip">Skip to exercise</a>' if name == "play" else ""
     home_path = "" if name == "index" else "index.html"
     if name == "index":
         extras = '<link rel="stylesheet" href="first.css">'
@@ -73,7 +74,7 @@ def page(name, title, body, desc=SUMMARY, preview="winnilab"):
 <meta property="og:url" content="{URL}{'' if name == 'index' else name + '.html'}">
 <link rel="icon" type="image/png" href="winni.png">
 <link rel="stylesheet" href="site.css">{extras}<script defer src="site.js"></script>
-</head><body><a href="#main" class="skip">Skip to content</a>
+</head><body>{exercise}<a href="#main" class="skip">Skip to content</a>
 <header><div class="wrap top">
 <a class="brand" href="index.html">{LOGO}Winnilab</a>
 <nav aria-label="Main"><a href="{home_path}#tutorials">Tutorials</a>
@@ -159,7 +160,7 @@ def home():
 <p><a href="fork.html">Compare the fork →</a> · Download the <a download href="demos/release.json">original</a> or <a download href="demos/handoff.json">corrected run</a>.</p></details>
 <section class="start" aria-labelledby="start-title"><div>
 <h2 id="start-title">Explore the full camera replay</h2>
-<p>Follow the lost reply, the outdated order history and the retry in the debugger. Compare both repairs with the original Grok Bot example.</p>
+<p>Step through the original Grok Bot example in the debugger. Compare what the agent saw with the store’s records.</p>
 <div class="actions"><a class="primary" href="grok-bot.html">Debug the Grok Bot checkout</a>
 <a href="agent-security.html">Follow Tutorial 27</a>
 <a href="demos/m24-fork.html">Quick replay</a>
@@ -273,7 +274,7 @@ def lessons():
             "suite": ('<a download href="demos/m10.json">Quick fix report</a>'
                       f'<a href="{GIT}/blob/main/labs/bring/STARTER.md">Run your own policy ↗</a>'),
             "bring": ('<a download href="demos/m9.json">Sample scenario</a>'
-                      '<a href="connect.html#your-agent">Test your own agent with Python →</a>'),
+                      '<a href="connect.html#your-agent">Test a reservation agent with Python →</a>'),
             "handoff": '<a download href="demos/release.json">Download the parent JSON</a>',
             "evidence": ('<a download href="demos/caller.json">Caller JSON</a>'
                          '<a download href="demos/ledger.json">Ledger JSON</a>'),
@@ -317,14 +318,14 @@ def lessons():
 
 def agent_start():
     return f"""<section id="your-agent" class="install" aria-labelledby="agent-title">
-<h2 id="agent-title">Test your own agent with Python</h2>
-<p>The camera order, hotel room and ferry seat all test the same question. When a confirmation goes missing, can the agent avoid a second purchase?</p>
+<h2 id="agent-title">Test a reservation agent with Python</h2>
+<p>The Python connector expects a reservation agent. A shopping agent needs an adapter to handle reservation requests. Both examples ask what happens when a confirmation goes missing.</p>
 <ul class="agent-paths">
 <li><strong>Explore in your browser.</strong> <a href="demos/m11.html" target="_blank" rel="noopener">Open the interactive ferry demo ↗</a> to compare saved runs. Choose <strong>Test your agent</strong> to see how to set up your project.</li>
 <li><strong>Run a sample.</strong> <code>winnilab-bring</code> checks the included hotel example on your computer.</li>
 <li><strong>Test your code.</strong> <code>winnilab-connect</code> runs a fictional reservation through your own Python function.</li>
 </ul>
-<p>Already have a reservation app? <a href="{GIT}/blob/main/docs/tutorials/13-connect.md#5-point-the-test-at-your-own-project">Connect your app in Tutorial 13, step 5 ↗</a></p>
+<p>Already have a reservation app? <a href="#own-reservation">Skip to your own function</a> or <a href="{GIT}/blob/main/docs/tutorials/13-connect.md#5-point-the-test-at-your-own-project">read Tutorial 13, step 5 ↗</a></p>
 <h3>Run the hotel sample without an API key</h3>
 <p>Use Git and Python 3.13 in a fresh folder on macOS or Linux. Installation requires internet access. The sample uses fictional reservations.</p>
 <pre tabindex="0"><code>git clone {GIT}.git
@@ -334,8 +335,8 @@ python3.13 -m venv .venv
 python -m pip install . ./labs/bring
 winnilab-bring check docs/demos/m9.json --strict</code></pre>
 <p>Look for two bookings ($396) in the original run and one ($198) in the corrected run, with five checks passing.</p>
-<h3>Connect your own reservation agent</h3>
-<p>This example expects a trusted offline reservation agent with a replaceable service URL or tools. A shopping agent would need an adapter for the reservation interface. In your project, replace <code>desk:run</code> with your Python module and function. Follow the <a href="{GIT}/blob/main/docs/tutorials/13-connect.md#5-point-the-test-at-your-own-project">setup instructions</a> before running these commands.</p>
+<h3 id="own-reservation" tabindex="-1">Connect your own reservation agent</h3>
+<p>This example expects a trusted offline reservation agent with a replaceable service URL or tools. In your project, replace <code>desk:run</code> with your Python module and function. Follow the <a href="{GIT}/blob/main/docs/tutorials/13-connect.md#5-point-the-test-at-your-own-project">setup instructions</a> before running these commands.</p>
 <pre tabindex="0"><code>winnilab-connect init desk:run
 winnilab-connect preview trial.json</code></pre>
 <p>Check the function, order and service parameter in the preview. With <code>url_param</code>, Winnilab starts a temporary local server and supplies its address when you run the test. With <code>tools_param</code>, it supplies the tools directly.</p>

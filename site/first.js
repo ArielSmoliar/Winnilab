@@ -15,7 +15,7 @@
     "verify-first": "The next check found the original receipt. The agent stopped before buying a second camera.",
     idempotent: "The agent tried to buy twice. The store recognized the retry and returned the first receipt."
   };
-  const labels = {unchanged:"Buy again", "verify-first":"Check the order again", idempotent:"Retry with duplicate protection"};
+  const labels = {unchanged:"Buy again", "verify-first":"Check the order again", idempotent:"Buy again with duplicate protection"};
   const initialMessage = get("finding").textContent;
   const initialTotal = get("store-total").textContent;
   let choice = null;
@@ -38,11 +38,14 @@
     get("feedback-choice").textContent = feedbackChoice();
     if (!pending && !get("send-note").disabled) get("send-status").textContent = "";
     get("notes-status").textContent = "";
+    const replay = get("replay-note");
+    replay.hidden = !replays;
+    replay.textContent = "";
     const run = runs[policy];
     for (const button of actions) button.setAttribute("aria-pressed", String(button.dataset.policy === policy));
     retry.hidden = get("reset-choice").hidden = get("next-example").hidden = !run;
     get("unprotected").hidden = policy !== "idempotent";
-    retry.textContent = policy === "idempotent" ? "Retry without duplicate protection" : labels.idempotent;
+    retry.textContent = policy === "idempotent" ? "Buy again without duplicate protection" : labels.idempotent;
     get("perspective").textContent = policy === "idempotent" ? "Duplicate protection on"
       : policy === "unchanged" ? "Duplicate protection off"
       : run ? "Order checked again" : "What the agent sees";
@@ -59,15 +62,16 @@
       const total = count === 1 ? "1 camera bought" : count + " cameras bought";
       get("store-total").textContent = total;
       const verdict = run.result.verdict === "pass" ? "Pass. " : "Fail. ";
-      const again = replays ? "Replay " + replays + (run.ledger.length === 1 ? " · Same receipt. " : " · Same receipts. ") : "";
-      get("finding").textContent = verdict + again + explanation[policy];
-      get("finding").setAttribute("aria-label", total + ". " + get("finding").textContent);
+      if (replays) replay.textContent = "Replay " + replays + (run.ledger.length === 1 ? " · Same receipt" : " · Same receipts");
+      const finding = get("finding");
+      finding.textContent = verdict + explanation[policy];
+      finding.setAttribute("aria-label", [total, replay.textContent, finding.textContent].filter(Boolean).join(". "));
       get("store-total").dataset.verdict = run.result.verdict;
       // Back may restore a scroll position with the action visible but its result above it.
       if (!restoring) {
         const store = retry.closest(".store");
         if (store.offsetHeight <= innerHeight) store.scrollIntoView({block:"nearest"});
-        else get("store-total").scrollIntoView({block:"start"});
+        else lines.scrollIntoView({block:"start"});
       }
     } else {
       lines.replaceChildren(...initial.cloneNode(true).childNodes);
@@ -87,6 +91,33 @@
   let saved;
   try { saved = sessionStorage.getItem(storageKey); } catch { /* Optional on local files. */ }
   if (saved && Object.hasOwn(labels, saved)) show(saved, true);
+
+  // Restore focus only when returning from this exercise in the same tab.
+  const example = get("next-example");
+  example.addEventListener("click", event => {
+    if (event.ctrlKey || event.metaKey || event.shiftKey || event.altKey) return;
+    history.replaceState({...history.state, returnToExample:true}, "");
+  });
+  window.addEventListener("pageshow", () => {
+    if (!history.state?.returnToExample) return;
+    const {returnToExample, ...state} = history.state;
+    history.replaceState(state, "");
+    if (!example.hidden) example.focus({preventScroll:true});
+  });
+
+  // Keep the expected results out of the first decision, including for screen readers.
+  function openPython() {
+    get("python-guide").open = true;
+    get("python").focus();
+    get("python").scrollIntoView({block:"start"});
+  }
+  document.querySelector('#checkout a[href="#python"]').addEventListener("click", event => {
+    if (!event.ctrlKey && !event.metaKey && !event.shiftKey && !event.altKey) openPython();
+  });
+  window.addEventListener("hashchange", () => {
+    if (location.hash === "#python") openPython();
+  });
+  if (location.hash === "#python") openPython();
 
   const systems = document.querySelectorAll("[data-python]");
   for (const button of systems) button.addEventListener("click", () => {
