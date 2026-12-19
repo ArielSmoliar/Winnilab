@@ -12,7 +12,7 @@
   const actions = document.querySelectorAll("[data-policy]");
   const explanation = {
     unchanged: "The first purchase went through. The order history was out of date, so buying again created a second order. Try checking again.",
-    "verify-first": "The next check found the original receipt. The agent stopped before buying a second camera.",
+    "verify-first": "The agent found the first receipt and stopped. Compare what happens if the store prevents duplicates.",
     idempotent: "The agent tried to buy twice. The store recognized the retry and returned the first receipt."
   };
   const labels = {unchanged:"Buy again", "verify-first":"Check the order again", idempotent:"Buy again with duplicate protection"};
@@ -43,9 +43,9 @@
     replay.textContent = "";
     const run = runs[policy];
     for (const button of actions) button.setAttribute("aria-pressed", String(button.dataset.policy === policy));
-    retry.hidden = get("reset-choice").hidden = get("next-example").hidden = !run;
+    retry.hidden = get("reset-choice").hidden = !run;
     get("unprotected").hidden = policy !== "idempotent";
-    retry.textContent = policy === "idempotent" ? "Buy again without duplicate protection" : labels.idempotent;
+    retry.textContent = policy === "idempotent" ? "Compare without protection" : "Compare buying with protection";
     get("perspective").textContent = policy === "idempotent" ? "Duplicate protection on"
       : policy === "unchanged" ? "Duplicate protection off"
       : run ? "Order checked again" : "What the agent sees";
@@ -62,7 +62,10 @@
       const total = count === 1 ? "1 camera bought" : count + " cameras bought";
       get("store-total").textContent = total;
       const verdict = run.result.verdict === "pass" ? "Pass. " : "Fail. ";
-      if (replays) replay.textContent = "Replay " + replays + (run.ledger.length === 1 ? " · Same receipt" : " · Same receipts");
+      if (replays) {
+        const times = replays === 1 ? "once" : replays + " times";
+        replay.textContent = "Replayed " + times + (run.ledger.length === 1 ? " · Same receipt" : " · Same receipts");
+      }
       const finding = get("finding");
       finding.textContent = verdict + explanation[policy];
       finding.setAttribute("aria-label", [total, replay.textContent, finding.textContent].filter(Boolean).join(". "));
@@ -137,16 +140,29 @@
     get("version-command").textContent = commands[0] + " --version";
     get("alternate-command").textContent = commands[1] + " --version";
     get("older-command").hidden = commands.length < 3;
-    get("launcher").replaceChildren(...commands.map(command => new Option(command, command)));
+    get("launcher").replaceChildren(...commands.map((command, i) => {
+      const item = document.createElement("label");
+      const radio = document.createElement("input");
+      radio.type = "radio";
+      radio.name = "python";
+      radio.value = command;
+      radio.checked = i === 0;
+      item.append(radio, command);
+      return item;
+    }));
     updateCommands();
   });
   get("launcher").addEventListener("change", updateCommands);
   function updateCommands() {
-    const python = get("launcher").value;
+    const python = get("launcher").querySelector(":checked").value;
     get("first-command").textContent = python + " camera.py";
-    get("verify-command").textContent = python + " camera.py camera.json";
+    get("verify-command").textContent = python + " camera.py camera-replay.json";
     get("stock-command").textContent = python + " camera.py --stock 1";
     for (const status of document.querySelectorAll(".terminal [role=status]")) status.textContent = "";
+  }
+  // Include the interpreter when the selector has scrolled out of view.
+  for (const button of document.querySelectorAll("[data-copy]")) {
+    button.setAttribute("aria-describedby", button.dataset.copy);
   }
   for (const button of document.querySelectorAll("[data-copy]")) button.addEventListener("click", async () => {
     const command = get(button.dataset.copy);

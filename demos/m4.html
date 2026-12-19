@@ -220,6 +220,41 @@ dd { overflow-wrap:anywhere }
   #previous,#next,#close { min-width:38px; min-height:38px }
   .layout { margin-top:13px; gap:8px }
 }
+
+:root {
+  --focus:oklch(49% .15 43);
+  --focus-dark:oklch(86% .11 73);
+  --selected-bg:oklch(95% .027 252);
+  --selected-ink:oklch(40% .14 257);
+  --muted-ink:oklch(45% .045 254);
+  --failure-ink:oklch(46% .16 28);
+  --signal-good:oklch(87% .12 174);
+  --signal-warn:oklch(84% .09 32);
+  --signal-wait:oklch(90% .095 83);
+}
+/* Map the palette names used by the standalone lab templates. */
+:root {
+  --tint:var(--selected-bg);--sky:var(--selected-bg);
+  --rust:var(--failure-ink);--red:var(--failure-ink)
+}
+.lab-heading {
+  position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%);white-space:nowrap
+}
+:focus-visible {outline:3px solid var(--focus);outline-offset:2px}
+button[aria-pressed=true]:not(:disabled) {text-decoration:underline;text-underline-offset:.18em}
+@media (max-width:820px), (pointer:coarse) {
+  /* Keep native toggles small. Their containing label takes the tap. */
+  :is(button,select,summary,[role=button],input:not([type=checkbox],[type=radio],[type=hidden])) {
+    min-height:44px !important;
+    min-width:min(44px,100%) !important;
+  }
+  label:has(input:is([type=checkbox],[type=radio])) {min-height:44px}
+  summary {align-content:center}
+}
+@media(max-width:575px) {
+      .switch {flex-wrap:wrap}
+      .switch button {flex:1 1 auto;white-space:normal}
+    }
 </style>
 </head>
 <body>
@@ -296,7 +331,7 @@ dd { overflow-wrap:anywhere }
     <section class="map" aria-label="From agent to service">
       <div class="node">
         <div class="tile"><svg aria-hidden="true"><use href="#agent-icon"/></svg></div>
-        <div><small id="framework"></small><h3 id="agent"></h3><p>Unchanged · Scripted model</p></div>
+        <div><h2 class="lab-heading">Agent and environment</h2><small id="framework"></small><h3 id="agent"></h3><p>Unchanged · Scripted model</p></div>
       </div>
       <div class="link"><span>calls</span></div>
       <div class="node tool">

@@ -66,6 +66,38 @@ pre{white-space:pre-wrap;overflow-wrap:anywhere;padding:12px 18px;font-size:12px
 @media(max-width:1000px){.bottom{grid-template-columns:1fr}#chain{padding:14px;grid-template-columns:1fr 20px 1fr}.grant{padding:10px}.grant b{font-size:14px}}
 @media(max-width:820px){.layout{display:block}aside{min-height:auto;border-right:0;border-bottom:1px solid var(--line);padding:14px 4%}nav{display:flex;flex-wrap:wrap;gap:4px;margin-bottom:10px;padding-bottom:8px}aside button{width:auto;display:inline-block;margin:0;padding:6px}aside h2{margin:0 0 5px}aside small,.foot{display:none}header{flex-wrap:wrap;padding:10px 4%}main{padding-top:20px}.brand{font-size:14px;gap:7px}}
 @media(max-width:570px){#chain{grid-template-columns:1fr}.arrow{display:none}.brand{width:100%}input{flex-basis:65%}.bar,.scrub{padding:10px 12px;gap:7px}.bar span{font-size:12px}.bottom{gap:12px;margin-top:12px}}
+
+:root {
+  --focus:oklch(49% .15 43);
+  --focus-dark:oklch(86% .11 73);
+  --selected-bg:oklch(95% .027 252);
+  --selected-ink:oklch(40% .14 257);
+  --muted-ink:oklch(45% .045 254);
+  --failure-ink:oklch(46% .16 28);
+  --signal-good:oklch(87% .12 174);
+  --signal-warn:oklch(84% .09 32);
+  --signal-wait:oklch(90% .095 83);
+}
+/* Map the palette names used by the standalone lab templates. */
+:root {
+  --tint:var(--selected-bg);--sky:var(--selected-bg);
+  --rust:var(--failure-ink);--red:var(--failure-ink)
+}
+.lab-heading {
+  position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%);white-space:nowrap
+}
+:focus-visible {outline:3px solid var(--focus);outline-offset:2px}
+button[aria-pressed=true]:not(:disabled) {text-decoration:underline;text-underline-offset:.18em}
+@media (max-width:820px), (pointer:coarse) {
+  /* Keep native toggles small. Their containing label takes the tap. */
+  :is(button,select,summary,[role=button],input:not([type=checkbox],[type=radio],[type=hidden])) {
+    min-height:44px !important;
+    min-width:min(44px,100%) !important;
+  }
+  label:has(input:is([type=checkbox],[type=radio])) {min-height:44px}
+  summary {align-content:center}
+}
+
 </style>
 </head>
 <body>
