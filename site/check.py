@@ -57,8 +57,15 @@ with sync_playwright() as pw:
         page.set_viewport_size({"width": width, "height": 800})
         visit("test.html")
         fits()
-        assert page.locator("ol > li").count() == 4
-        assert page.locator("ol > li").nth(2).locator("br").count() == 2
+        assert page.locator("ol > li").count() == 6
+        hint = page.locator("details p")
+        assert not hint.is_visible()
+        assert "Buy again" not in page.locator("body").aria_snapshot()
+        page.locator("summary").press("Enter")
+        assert "Buy again" in hint.inner_text() and "Check the order again" in hint.inner_text()
+        page.locator("summary").press("Space")
+        assert not hint.is_visible()
+        fits()
         with page.expect_popup() as start:
             page.get_by_role("link", name="Open Winnilab").press("Enter")
         start.value.wait_for_url("**/index.html")
@@ -143,7 +150,7 @@ with sync_playwright() as pw:
             rect = page.locator(target).bounding_box()
             assert 0 <= rect["y"] and rect["y"] + rect["height"] <= height, (width, target, rect)
         assert page.locator("#replay-note").is_hidden()
-        page.locator(".next-test").get_by_text("Test a reservation agent with Python").click()
+        page.locator(".next-test").get_by_text("Test your own agent · Shopping and reservations").click()
         assert page.url.endswith("connect.html#your-agent")
         assert "shopping agent needs an adapter" in page.inner_text("#your-agent")
         assert "camera order becomes a ferry reservation" in page.inner_text("#your-agent")
@@ -231,6 +238,10 @@ with sync_playwright() as pw:
             note = page.inner_text(selector).lower()
             assert "camera order to a ferry seat" in note and "order history is up to date" in note
         assert "optional offline demos" in page.inner_text(".local-copy")
+        page.locator("#python details summary").focus()
+        page.keyboard.press("Tab")
+        agent_guide = page.locator('#python h3 a[href="connect.html#your-agent"]')
+        assert agent_guide.evaluate("el => el === document.activeElement"), width
         page.locator("#python summary").press("Enter")
         for python in ("py -3.13", "python3"):
             page.locator(f'[data-python="{python}"]').press("Enter")
