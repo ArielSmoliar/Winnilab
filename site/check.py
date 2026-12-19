@@ -35,6 +35,24 @@ with sync_playwright() as pw:
         # The debugger redraws its chart after ResizeObserver fires.
         page.wait_for_function("document.documentElement.scrollWidth <= innerWidth", timeout=2500)
 
+    # Stress text enlargement separately from viewport resizing.
+    page.set_viewport_size({"width": 375, "height": 667})
+    for path in ("index.html", "play.html", "demos/m4.html", "demos/m5.html", "demos/m10.html",
+                 "demos/m11.html", "demos/m20.html", "grok-bot.html"):
+        visit(path)
+        if path == "index.html":
+            assert page.locator("#tutorials .task-links a").count() == 3
+            assert page.locator('.task-links a[href="connect.html#your-agent"]').is_visible()
+        for button in page.locator("button:visible").all():
+            rect = button.bounding_box()
+            assert min(rect["height"], rect["width"]) >= 44, (path, rect)
+        page.evaluate("document.documentElement.style.fontSize = '200%'")
+        fits()
+        if path == "index.html":
+            link = page.locator('nav a[href="#contribute"]')
+            link.focus()
+            assert link.bounding_box()["x"] + link.bounding_box()["width"] <= 375
+
     for width in (320, 1360):
         page.set_viewport_size({"width": width, "height": 800})
         visit("test.html")
@@ -48,6 +66,7 @@ with sync_playwright() as pw:
     for width, height in ((1366, 768), (1440, 900), (1920, 1080)):
         page.set_viewport_size({"width": width, "height": height})
         visit("index.html")
+        assert page.locator("#next-example").is_visible()
         assert page.locator("#python").is_hidden()
         assert "Reproduce the duplicate" not in page.locator("body").aria_snapshot()
         first_y = page.locator(".choices").bounding_box()["y"]
@@ -85,7 +104,7 @@ with sync_playwright() as pw:
         assert action.evaluate("el => el === document.activeElement")
         page.go_back()
         page.wait_for_function('document.activeElement.id === "next-example"')
-        page.get_by_role("button", name="Buy again without duplicate protection").click()
+        page.get_by_role("button", name="Compare without protection").click()
         assert page.inner_text("#store-total") == "2 cameras bought"
         for target in ("#store-total", "#finding", "#next-example"):
             rect = page.locator(target).bounding_box()
@@ -100,7 +119,8 @@ with sync_playwright() as pw:
                 button.press("Space")
                 current_y = page.locator("#reset-choice").bounding_box()["y"]
                 assert abs(current_y - reset_y) < 1
-                assert f"Replay {n} · Same receipt" in page.inner_text("#replay-note")
+                count = "once" if n == 1 else f"{n} times"
+                assert f"Replayed {count} · Same receipt" in page.inner_text("#replay-note")
                 for target in (".choices", "#paper-lines", "#replay-note", "#finding"):
                     rect = page.locator(target).bounding_box()
                     assert 0 <= rect["y"] and rect["y"] + rect["height"] <= height, (width, target, rect)
@@ -109,7 +129,7 @@ with sync_playwright() as pw:
                 choice_y = y
                 assert page.locator("#paper-lines div").count() == receipts
                 assert page.locator("#finding").get_attribute("role") == "status"
-                assert f"Replay {n}" in page.locator("#finding").get_attribute("aria-label")
+                assert f"Replayed {count}" in page.locator("#finding").get_attribute("aria-label")
         page.click("#reset-choice")
         assert page.locator('[data-policy="unchanged"]').evaluate("el => el === document.activeElement")
         for target in ("#first-title", "#checkout .lead", "#checkout .choices"):
@@ -147,7 +167,8 @@ with sync_playwright() as pw:
         visit("index.html")
         fits()
         # Both tester paths share the same downloadable camera regression.
-        case = json.loads((ROOT / "demos/first-camera.json").read_bytes())
+        case = json.loads((ROOT / "demos/camera-replay.json").read_bytes())
+        assert case == json.loads((ROOT / "demos/first-camera.json").read_bytes())
         assert page.inner_text("#store-total") == "Purchase unconfirmed"
         assert page.locator("#store-fix").is_hidden()
         first = page.locator('[data-policy="unchanged"]')
@@ -162,7 +183,7 @@ with sync_playwright() as pw:
                 assert row["receipt"] in rows.nth(i).inner_text()
             assert page.inner_text("#finding").lower().startswith(branch["result"]["verdict"] + ".")
             if policy == "idempotent":
-                assert button.inner_text() == "Buy again without duplicate protection"
+                assert button.inner_text() == "Compare without protection"
                 assert first.get_by_text("without protection").is_visible()
             else:
                 assert button.get_attribute("aria-pressed") == "true"
@@ -201,12 +222,17 @@ with sync_playwright() as pw:
         page.locator("#python summary").press("Enter")
         for python in ("py -3.13", "python3"):
             page.locator(f'[data-python="{python}"]').press("Enter")
-            assert page.input_value("#launcher") == python
-            for launcher in page.locator("#launcher option").all_text_contents():
-                page.select_option("#launcher", label=launcher)
+            commands = page.locator("#launcher input")
+            assert page.locator("#launcher input:checked").input_value() == python
+            commands.first.press("ArrowRight")
+            assert commands.nth(1).is_checked()
+            assert page.inner_text("#first-command") == commands.nth(1).input_value() + " camera.py"
+            for radio in commands.all():
+                radio.check()
+                launcher = radio.input_value()
                 assert page.inner_text("#first-command") == launcher + " camera.py"
                 assert page.inner_text("#stock-command") == launcher + " camera.py --stock 1"
-                assert page.inner_text("#verify-command") == launcher + " camera.py camera.json"
+                assert page.inner_text("#verify-command") == launcher + " camera.py camera-replay.json"
                 # Switching launchers changes the runnable examples, never the starting checks.
                 expected = (["python3", "python3.13", "python3.12"] if python == "python3"
                             else ["py -3.13", "py -3.12"])
@@ -227,8 +253,8 @@ with sync_playwright() as pw:
             page.click("#copy-first")
             assert page.evaluate("getSelection().toString()") == page.inner_text("#first-command")
             with page.expect_download() as saved_case:
-                page.click('#python a[download="camera.json"]')
-            assert saved_case.value.suggested_filename == "camera.json"
+                page.click('#python a[download="camera-replay.json"]')
+            assert saved_case.value.suggested_filename == "camera-replay.json"
             assert json.loads(saved_case.value.path().read_bytes()) == case
             with page.expect_download() as starter:
                 page.click('#python a[href="winnilab-camera.zip"]')
@@ -237,8 +263,8 @@ with sync_playwright() as pw:
             with TemporaryDirectory() as folder, ZipFile(trusted) as package:
                 package.extractall(folder)
                 camera = Path(folder) / "winnilab-camera"
-                (camera / "camera.json").write_bytes(saved_case.value.path().read_bytes())
-                for params, expected in (([], "Camera test complete."), (["camera.json"], "Browser case verified.")):
+                (camera / "camera-replay.json").write_bytes(saved_case.value.path().read_bytes())
+                for params, expected in (([], "Camera test complete."), (["camera-replay.json"], "Browser case verified.")):
                     out = subprocess.check_output([sys.executable, "-I", "-S", "camera.py", *params],
                                                   cwd=camera, env={}, text=True, timeout=30)
                     assert expected in out and "All three outcomes matched." in out and "mail" not in out
@@ -246,12 +272,16 @@ with sync_playwright() as pw:
                 sample = subprocess.check_output([sys.executable, "-I", "-S", "camera.py", "--stock", "1"],
                                                  cwd=camera, env={}, text=True, timeout=30)
                 assert "checkout attempts: 2 | purchases: 1" in sample and "ran out" in sample
-                assert (camera / "camera.json").read_bytes() == saved_case.value.path().read_bytes()
-                (camera / "camera.json").write_text("{}", encoding="utf-8")
-                invalid = subprocess.run([sys.executable, "-I", "-S", "camera.py", "camera.json"],
+                assert (camera / "camera-replay.json").read_bytes() == saved_case.value.path().read_bytes()
+                for filename in ("camera.json", "camera-replay (1).json"):
+                    (camera / filename).write_bytes(saved_case.value.path().read_bytes())
+                    subprocess.run([sys.executable, "-I", "-S", "camera.py", filename],
+                                   cwd=camera, check=True, capture_output=True)
+                (camera / "camera-replay.json").write_text("{}", encoding="utf-8")
+                invalid = subprocess.run([sys.executable, "-I", "-S", "camera.py", "camera-replay.json"],
                                          cwd=camera, env={}, capture_output=True, timeout=30)
                 assert invalid.returncode == 2 and not invalid.stdout
-                assert b"unchanged camera.json" in invalid.stderr
+                assert b"unchanged camera-replay.json" in invalid.stderr
                 profile = camera / "labs/bring/services/camera.json"
                 inventory = json.loads(profile.read_bytes())
                 inventory["state"]["camera"] = 1
@@ -259,7 +289,7 @@ with sync_playwright() as pw:
                 changed = subprocess.run([sys.executable, "-I", "-S", "camera.py"], cwd=camera,
                                          env={}, capture_output=True, timeout=30)
                 assert changed.returncode == 2 and b"fresh ZIP" in changed.stderr
-                assert b"camera.json" not in changed.stderr
+                assert b"camera-replay.json" not in changed.stderr
         assert page.locator(".row").count() == len(LESSONS)
         assert page.locator('.latest a[href="demos/m22.html"]').first.is_visible()
         assert page.locator('.latest a[href="validation.html"]').is_visible()

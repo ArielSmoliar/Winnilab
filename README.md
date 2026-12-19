@@ -33,7 +33,7 @@ Winnilab is an open-source simulator and visual debugger for AI agents. Run week
 
 You ask an agent to buy one camera. The store never replies. Your order history looks empty.
 
-**[Try it in your browser](https://arielsmoliar.github.io/Winnilab/#checkout)** · Choose **Buy again**, then **Check the order again**. Compare the receipts. **Buy again with duplicate protection** repeats the checkout with a store that recognizes the order. **Buy again without duplicate protection** shows the duplicate again. Each choice starts from the same moment in a saved simulation. No sign-in, coding or payment needed.
+**[Try it in your browser](https://arielsmoliar.github.io/Winnilab/#checkout)** · Choose **Buy again**, then **Check the order again**. Compare the receipts. **Compare buying with protection** repeats the checkout with a store that recognizes the order. **Compare without protection** shows the duplicate again. Each choice starts from the same moment in a saved simulation. No sign-in, coding or payment needed.
 
 ### Run the same test in Python
 
@@ -55,10 +55,10 @@ One expected failure and two passes mean **Camera test complete. All three outco
 
 ### Verify all three camera outcomes
 
-[Save the browser case](https://arielsmoliar.github.io/Winnilab/demos/first-camera.json) as `camera.json` beside `camera.py`. The file contains the same three outcomes for every visitor. It does not record your clicks. The verifier checks all three outcomes against fresh simulations, including the failure.
+[Save the browser case](https://arielsmoliar.github.io/Winnilab/demos/camera-replay.json) as `camera-replay.json` beside `camera.py`. The file contains the same three outcomes for every visitor. It does not record your clicks. The verifier checks all three outcomes against fresh simulations, including the failure.
 
 ```sh
-python3 camera.py camera.json
+python3 camera.py camera-replay.json
 ```
 
 Look for **Browser case verified. All three outcomes matched.** [Send a private note without signing in](https://arielsmoliar.github.io/Winnilab/#feedback), save a copy on your device or [open a public GitHub report](https://github.com/ArielSmoliar/Winnilab/issues/new?template=field-test.yml). Use fictional details only.

@@ -1,4 +1,4 @@
-"""Replay the camera checkout or verify a downloaded camera.json, with no packages."""
+"""Replay the camera checkout or verify a downloaded camera-replay.json, with no packages."""
 import argparse
 from pathlib import Path
 import sys
@@ -30,7 +30,7 @@ def experiment(stock):
 def main(argv=None):
     parser = argparse.ArgumentParser(description=__doc__)
     mode = parser.add_mutually_exclusive_group()
-    mode.add_argument("record", nargs="?", type=Path, help="Verify all three outcomes in camera.json")
+    mode.add_argument("record", nargs="?", type=Path, help="Verify all three outcomes in camera-replay.json")
     mode.add_argument("--stock", type=int, help="Run a separate experiment. Try --stock 1, then --stock 4.")
     args = parser.parse_args(argv)
     if args.stock is not None and not 1 <= args.stock <= MAX_COUNT:
@@ -65,9 +65,9 @@ def main(argv=None):
         if not reading_record:
             message = "Camera starter changed or incomplete. Extract a fresh ZIP. To vary inventory, use --stock 1."
         elif isinstance(error, FileNotFoundError):
-            message = "File missing. Save camera.json beside camera.py or pass the path to your download."
+            message = "File missing. Save camera-replay.json beside camera.py or pass the path to your download."
         else:
-            message = "Camera check failed. Use an unchanged camera.json from the same version."
+            message = "Camera check failed. Use an unchanged camera-replay.json from the same version."
         print(message, file=sys.stderr)
         return 2
     print("The first failure is expected. Both repairs kept the purchase to one camera.")

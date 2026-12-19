@@ -1,0 +1,11 @@
+:root {
+  --focus:oklch(49% .15 43);
+  --focus-dark:oklch(86% .11 73);
+  --selected-bg:oklch(95% .027 252);
+  --selected-ink:oklch(40% .14 257);
+  --muted-ink:oklch(45% .045 254);
+  --failure-ink:oklch(46% .16 28);
+  --signal-good:oklch(87% .12 174);
+  --signal-warn:oklch(84% .09 32);
+  --signal-wait:oklch(90% .095 83);
+}

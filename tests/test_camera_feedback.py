@@ -78,16 +78,16 @@ def test_delayed_feedback_keeps_its_choice_until_edited(camera, edit):
 def test_keyboard_replay_announces_the_next_action_and_current_state(camera):
     camera.locator('[data-policy="verify-first"]').press("Enter")
     retry = camera.locator("#store-fix")
-    pw.expect(retry).to_have_accessible_name("Buy again with duplicate protection")
+    pw.expect(retry).to_have_accessible_name("Compare buying with protection")
     assert retry.get_attribute("aria-pressed") is None
     retry.press("Space")
-    pw.expect(retry).to_have_accessible_name("Buy again without duplicate protection")
+    pw.expect(retry).to_have_accessible_name("Compare without protection")
     assert camera.inner_text("#perspective") == "Duplicate protection on"
     assert camera.inner_text("#store-total") == "1 camera bought"
     camera.reload()
-    pw.expect(retry).to_have_accessible_name("Buy again without duplicate protection")
+    pw.expect(retry).to_have_accessible_name("Compare without protection")
     retry.press("Enter")
-    pw.expect(retry).to_have_accessible_name("Buy again with duplicate protection")
+    pw.expect(retry).to_have_accessible_name("Compare buying with protection")
     assert camera.inner_text("#store-total") == "2 cameras bought"
     assert camera.inner_text("#perspective") == "Duplicate protection off"
     assert camera.inner_text("#feedback-choice") == "Buy again"

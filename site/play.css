@@ -1,9 +1,9 @@
 .play {margin:2.3rem auto 4rem;max-width:1040px}
 .play .switchboard,.play .under,.play .switchboard>div {display:flex;align-items:center;gap:.35rem;flex-wrap:wrap}
 .play .switchboard,.play .under {justify-content:space-between;gap:.7rem;font-size:.92rem}
-.play .switchboard>div {background:#e5edf8;padding:.25rem;border-radius:10px}
-.play button {color:var(--blue);min-height:42px}
-.play button:focus-visible {outline-color:#993c08}
+.play .switchboard>div {background:var(--selected-bg);padding:.25rem;border-radius:10px}
+.play button {color:var(--blue);min-height:44px}
+.play button:focus-visible {outline-color:var(--focus)}
 .play .switchboard button[aria-pressed=true] {background:var(--ink);color:white}
 .play h1 {font-size:clamp(2.2rem,4vw,3.45rem);margin:1.7rem 0 .7rem}
 .play #intro {font-size:1.12rem;max-width:78ch}
@@ -17,9 +17,9 @@
 .settings button {background:var(--blue);color:white;padding:.65rem .92rem}
 .settings button:hover {background:#014cb7}
 .settings #try {display:flex;flex-wrap:wrap;gap:.6rem}
-.evidence {background:#0c2040;color:white;--signal:#69ead3}
-.evidence[data-tone="warn"] {--signal:#ffb5a7}
-.evidence[data-tone="wait"] {--signal:#ffdb8d}
+.evidence {background:#0c2040;color:white;--signal:var(--signal-good)}
+.evidence[data-tone="warn"] {--signal:var(--signal-warn)}
+.evidence[data-tone="wait"] {--signal:var(--signal-wait)}
 .evidence h2 {font-size:clamp(1.55rem,2.6vw,2.25rem);line-height:1.18;color:var(--signal);margin:0 0 1.1rem}
 .evidence p {color:#d5e6ff;font-size:.95rem}
 .evidence #effect {padding-top:1rem;margin-top:1rem;border-top:1px dashed #557292}
@@ -33,7 +33,7 @@
 .evidence table {border-collapse:collapse;width:100%;font-size:.96rem;font-variant-numeric:tabular-nums}
 .evidence th,.evidence td {padding:.44rem 0 .44rem .5rem;text-align:right}
 .evidence th:first-child {padding-left:0;text-align:left;font-weight:400;color:#c2d7f5}
-.evidence td:last-child {color:#69ead3;font-weight:600}
+.evidence td:last-child {color:var(--signal-good);font-weight:600}
 .evidence tr+tr {border-top:1px solid #284369}
 .play .under {margin:1rem 0;font-size:.88rem}
 .play #local {padding-top:1.7rem}
@@ -55,7 +55,7 @@
 }
 
 .play [hidden] {display:none}
-.play .switchboard button {flex:auto;white-space:nowrap}
+.play .switchboard button {flex:auto;white-space:normal;overflow-wrap:anywhere}
 .play .switchboard button {scroll-margin-top:12rem}
 @media(max-width:480px) {
   .play .switchboard>div {width:100%}

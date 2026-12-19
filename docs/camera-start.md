@@ -14,10 +14,10 @@ The first row fails because retrying creates a duplicate. Checking again finds t
 
 ## Verify all three camera outcomes
 
-[Download the case](https://arielsmoliar.github.io/Winnilab/demos/first-camera.json) and save it beside `camera.py` as `camera.json`. The file contains all three outcomes regardless of your browser choice. You can also pass the downloaded file’s actual name or path instead.
+[Download the case](https://arielsmoliar.github.io/Winnilab/demos/camera-replay.json) and save it beside `camera.py` as `camera-replay.json`. Leave the store configuration in `labs/bring/services/camera.json` unchanged. Older downloads named `camera.json` also work when you pass their path. The replay file contains all three outcomes regardless of your browser choice. You can also pass the downloaded file’s actual name or path instead.
 
 ```sh
-python3 camera.py camera.json
+python3 camera.py camera-replay.json
 ```
 
 Look for **Browser case verified. All three outcomes matched.** This confirms that the file matches the simulation, including the original failure. A missing or edited file exits with code 2.

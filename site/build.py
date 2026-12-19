@@ -6,6 +6,7 @@ import struct
 from html import escape
 from pathlib import Path
 
+from hosted import style_site
 from lessons import LESSONS
 from quickstart import walkthrough
 from labs.security import debugger, forks
@@ -34,7 +35,9 @@ def assets():
     write(".nojekyll", "")
     for name in ("site.css", "site.js", "play.css", "play.js", "first.css", "first.js", "test.html"):
         shutil.copy(HERE / name, OUT)
-    for name in ("winni", "winnilab", "studio", "worlds", "replay", "m7-regression", "m8-evidence", "m9-agents", "m10-studio", "m11-connect", "m12-services", "m121-runner", "m122-living", "m13-incident", "m14-forks", "m141-team",
+    shutil.copy(ROOT / "src/winnilab/viewer/winni.png", OUT / "winni.png")
+    shutil.copy(ROOT / "docs/images/winni.png", OUT / "winni-large.png")
+    for name in ("winnilab", "studio", "worlds", "replay", "m7-regression", "m8-evidence", "m9-agents", "m10-studio", "m11-connect", "m12-services", "m121-runner", "m122-living", "m13-incident", "m14-forks", "m141-team",
                  "m15-pilot", "m16-workspace", "m18-interop", "m19-governance", "m20-enterprise", "m21-reliability", "m22-validation", "m24-checkout"):
         shutil.copy(ROOT / f"docs/images/{name}.png", OUT)
     for name in ("release.json", "handoff.json", "m1.html", "m2.html", "m3.html",
@@ -79,7 +82,7 @@ def page(name, title, body, desc=SUMMARY, preview="winnilab"):
 <header><div class="wrap top">
 <a class="brand" href="index.html">{LOGO}Winnilab</a>
 <nav aria-label="Main"><a href="{home_path}#tutorials">Tutorials</a>
-<a href="demos/m6-matrix.html">Test matrix</a>
+<a href="demos/m6-matrix.html">Test coverage</a>
 <a href="{home_path}#contribute">Contribute</a></nav>
 <a class="git" href="{GIT}">GitHub ↗</a></div></header>
 <main id="main" class="wrap">{body}</main>
@@ -128,7 +131,8 @@ def first_test():
     forks.verify(case)
     # The embedded text doubles as an offline download for file:// browsers.
     data = json.dumps(case, indent=2, allow_nan=False).replace("<", r"\u003c") + "\n"
-    write("demos/first-camera.json", data)
+    write("demos/first-camera.json", data)  # Existing shared links.
+    write("demos/camera-replay.json", data)
     intro = ("Send the Winnilab owner a private note. No sign-in required." if FEEDBACK_API else
              "Save notes without signing in. Direct guest delivery is not available yet.")
     privacy = ("Your note and the choice shown above go to the private feedback inbox." if FEEDBACK_API else
@@ -204,6 +208,10 @@ def home():
 <a href="demos/m15.html"><img loading="lazy" {screenshot_size("m15-pilot")} src="m15-pilot.png" alt="Practice worksheet showing a fictional setup that took 17 minutes"></a></section>
 <section id="tutorials"><h2>Choose a tutorial</h2>
 <p>Start anywhere. Each exercise uses saved runs or fictional records. No account or API key required.</p>
+<div class="task-links" role="group" aria-label="Shortcuts by task">
+<a href="replay.html">Replay a failure</a><a href="suite.html">Test a policy</a>
+<a href="connect.html#your-agent">Connect a Python agent</a>
+</div>
 <div class="directory">{links}</div></section>
 <section class="matrix"><div><h2>What do 292 tests cover?</h2>
 <p>Inspect 48 local SDK cases, 216 Muse-style personal agent simulations and 28 selected Poppy Operations checks. The personal agents are fictional. Protocol coverage is partial.</p>
@@ -222,7 +230,7 @@ winnilab sample -o booking.local.json
 winnilab view booking.local.json</code></pre>
 <p>Open the local URL. Select <strong>Rewind to day 4</strong>, <strong>Shared</strong>, then <strong>Fork &amp; compare</strong>.
 <a href="{GIT}#run-it-locally">See the terminal walkthrough ↗</a></p></section>
-<section id="contribute"><img src="winni.png" alt="Winni, the Cavapoo who gave Winnilab her name">
+<section id="contribute"><img loading="lazy" src="winni-large.png" width="480" height="480" alt="Winni, the Cavapoo who gave Winnilab her name">
 <div><h2>Help test Winnilab</h2><p>Tell us where you got stuck. Use fictional examples and leave out private information.</p>
 <div class="actions"><a class="primary" href="#feedback">Give private feedback</a><a href="{ISSUE}">Public GitHub report</a><a href="test.html">First-time tester brief</a><a href="{GIT}/blob/main/CONTRIBUTING.md">Contribute code</a></div></div></section>""")
 
@@ -322,7 +330,7 @@ def agent_start():
     adapter = b64encode((ROOT / "examples/shopping_adapter.py").read_bytes()).decode("ascii")
     return f"""<section id="your-agent" class="install" aria-labelledby="agent-title">
 <h2 id="agent-title">Test a reservation agent with Python</h2>
-<p>The Python connector expects a reservation agent. A shopping agent needs an adapter to handle reservation requests. <a href="#shopping-adapter">See the camera example</a>.</p>
+<p>The Python connector expects a reservation agent. A shopping agent needs an adapter to handle reservation requests. <a href="#shopping-adapter">Try a lost camera reply</a> with up-to-date order history.</p>
 <ul class="agent-paths">
 <li><strong>Explore in your browser.</strong> <a href="demos/m11.html" target="_blank" rel="noopener">Open the interactive ferry demo ↗</a> to compare saved runs. Choose <strong>Test your agent</strong> to see how to set up your project.</li>
 <li><strong>Run a sample.</strong> <code>winnilab-bring</code> checks the included hotel example on your computer.</li>
@@ -434,3 +442,4 @@ if __name__ == "__main__":
     standalone_icons()
     lessons()
     retry()
+    style_site(OUT)
