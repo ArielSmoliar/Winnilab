@@ -1,4 +1,4 @@
-"""Match a sanitized OTLP JSON refund trace to local service credits."""
+"""Match sanitized local traces to independent service records."""
 import argparse
 from pathlib import Path
 import sys
@@ -8,6 +8,7 @@ from winnilab.cli import _publish
 
 from .handoff import build
 from .incident import read, reconstruct
+from .studio import import_incident
 
 
 def to_evidence(report):
@@ -36,10 +37,18 @@ def to_evidence(report):
     return result
 
 
+class _IncidentParser(argparse.ArgumentParser):
+    def error(self, message):
+        # argparse normally includes rejected paths and unknown flags verbatim.
+        self.print_usage(sys.stderr)
+        self.exit(2, "Invalid incident arguments. See winnilab-incident --help.\n")
+
+
 def main(argv=None):
-    parser = argparse.ArgumentParser(prog="winnilab-incident", description=__doc__)
+    parser = _IncidentParser(prog="winnilab-incident", description=__doc__)
     commands = parser.add_subparsers(dest="command", required=True)
     for name, desc in (
+        ("import", "import a Studio incident from local trace and service evidence"),
         ("analyze", "emit a minimized reconstruction as JSON"),
         ("check", "exit 0 for single, 1 for duplicate, 2 for invalid or 3 for inconclusive"),
         ("verify", "compare a report with a fresh analysis of its source records"),
@@ -48,14 +57,20 @@ def main(argv=None):
         cmd = commands.add_parser(name, help=desc)
         if name == "verify":
             cmd.add_argument("report", type=Path)
-        cmd.add_argument("trace", type=Path, help="sanitized OTLP JSON")
-        cmd.add_argument("ledger", type=Path, nargs="?", help="service JSON for the same operation")
-        if name in ("analyze", "handoff"):
+        if name == "import":
+            cmd.add_argument("--m13", action="store_true", help="read the original M13 refund profile")
+        cmd.add_argument("trace", type=Path, help="sanitized trace JSON")
+        cmd.add_argument("ledger", type=Path, nargs="?", help="service JSON for the same application")
+        if name in ("import", "analyze", "handoff"):
             cmd.add_argument("-o", "--output", type=Path, required=name == "handoff",
                              help="write to a new file")
     args = parser.parse_args(argv)
     try:
-        report = reconstruct(read(args.trace), read(args.ledger) if args.ledger else None)
+        trace, ledger = read(args.trace), read(args.ledger) if args.ledger else None
+        if args.command == "import":
+            report = import_incident(trace, ledger, m13=args.m13)
+        else:
+            report = reconstruct(trace, ledger)
         if args.command == "verify":
             saved = read(args.report)
             # Canonical bytes distinguish booleans from integers. Never print

@@ -1,0 +1,88 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "title": "Winnilab Studio v1 local trace or independent service ledger",
+  "type": "object",
+  "required": ["format", "application_id", "operations"],
+  "additionalProperties": false,
+  "properties": {
+    "format": {"enum": ["winnilab-studio-trace/1", "winnilab-studio-ledger/1"]},
+    "application_id": {"$ref": "#/$defs/id"},
+    "operations": {"type": "array", "maxItems": 16},
+    "metadata": {"type": "object"}
+  },
+  "if": {"properties": {"format": {"const": "winnilab-studio-trace/1"}}},
+  "then": {"properties": {"operations": {"minItems": 1, "items": {"$ref": "#/$defs/request"}}}},
+  "else": {"properties": {"operations": {"items": {"$ref": "#/$defs/service"}}}},
+  "$defs": {
+    "id": {"type": "string", "minLength": 1, "maxLength": 256, "pattern": "\\S"},
+    "link": {"anyOf": [{"$ref": "#/$defs/id"}, {"enum": [null, ""]}]},
+    "ms": {"type": "integer", "minimum": 0, "maximum": 1000000},
+    "value": {"type": "integer", "minimum": 1, "maximum": 1000000},
+    "unit": {"enum": ["cents", "seats"]},
+    "interval": {
+      "type": "object",
+      "required": ["start_ms", "end_ms"],
+      "additionalProperties": false,
+      "properties": {
+        "start_ms": {"$ref": "#/$defs/ms"},
+        "end_ms": {"$ref": "#/$defs/ms"},
+        "metadata": {"type": "object"}
+      }
+    },
+    "request": {
+      "type": "object",
+      "required": ["operation_id", "window", "unit", "value", "attempts"],
+      "additionalProperties": false,
+      "properties": {
+        "operation_id": {"$ref": "#/$defs/id"},
+        "window": {"$ref": "#/$defs/interval"},
+        "unit": {"$ref": "#/$defs/unit"},
+        "value": {"$ref": "#/$defs/value"},
+        "attempts": {"type": "array", "minItems": 1, "maxItems": 32, "items": {"$ref": "#/$defs/attempt"}},
+        "metadata": {"type": "object"}
+      }
+    },
+    "attempt": {
+      "type": "object",
+      "required": ["attempt_id", "start_ms", "end_ms", "outcome"],
+      "additionalProperties": false,
+      "properties": {
+        "attempt_id": {"$ref": "#/$defs/id"},
+        "start_ms": {"$ref": "#/$defs/ms"},
+        "end_ms": {"$ref": "#/$defs/ms"},
+        "outcome": {"enum": ["timeout", "success"]},
+        "receipt": {"$ref": "#/$defs/link"},
+        "instruction_id": {"$ref": "#/$defs/id"},
+        "policy_id": {"$ref": "#/$defs/id"},
+        "review_id": {"$ref": "#/$defs/id"},
+        "approval_id": {"$ref": "#/$defs/id"},
+        "metadata": {"type": "object"}
+      }
+    },
+    "service": {
+      "type": "object",
+      "required": ["operation_id", "commits"],
+      "additionalProperties": false,
+      "properties": {
+        "operation_id": {"$ref": "#/$defs/id"},
+        "coverage": {"$ref": "#/$defs/interval"},
+        "complete": {"type": "boolean"},
+        "commits": {"type": "array", "maxItems": 32, "items": {"$ref": "#/$defs/commit"}},
+        "metadata": {"type": "object"}
+      }
+    },
+    "commit": {
+      "type": "object",
+      "required": ["at_ms", "unit", "value"],
+      "additionalProperties": false,
+      "properties": {
+        "attempt_id": {"$ref": "#/$defs/link"},
+        "at_ms": {"$ref": "#/$defs/ms"},
+        "receipt": {"$ref": "#/$defs/link"},
+        "unit": {"$ref": "#/$defs/unit"},
+        "value": {"$ref": "#/$defs/value"},
+        "metadata": {"type": "object"}
+      }
+    }
+  }
+}

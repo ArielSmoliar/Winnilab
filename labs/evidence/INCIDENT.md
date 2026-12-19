@@ -4,6 +4,8 @@ Did the first request still post a refund after the caller timed out? A successf
 
 [Open the inspector](https://arielsmoliar.github.io/Winnilab/demos/m13.html) · [Sample trace](examples/incident/trace.json) · [Sample ledger](examples/incident/ledger.json)
 
+For multiple operations, authority links or a Studio export of this refund, see [Import a local incident for Studio](STUDIO.md).
+
 ## Try the fictional case
 
 From a Winnilab checkout in a Python 3.12 or 3.13 virtual environment, run the following commands.
