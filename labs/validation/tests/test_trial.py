@@ -126,6 +126,7 @@ def test_keep_errors_late_attempts_and_unfired_faults(clock):
     summary = trial.report([folder])["trials"][0]
     assert summary["seconds"] == 901 and summary["blocked"] == 1
     assert not summary["setup"] and not summary["fault_coverage"]
+    assert "first_fault_seconds" not in summary
     with pytest.raises(ValueError):
         trial.matrix(folder, path, 1)
 
@@ -161,3 +162,153 @@ def test_practice_agents_and_partial_failures(clock, monkeypatch):
     summary = trial.summarize(folder)[-1]
     assert summary["incomplete_matrices"] == 1
     assert not summary["setup"] and not summary["fault_coverage"]
+    assert "first_fault_seconds" not in summary
+
+
+def test_first_fired_verified_case_stops_clock_even_on_interruption(clock, monkeypatch):
+    folder = Path("timed")
+    path = config("existing")
+    trial.start(folder, "adk")
+    clock(90)
+    trial.record(folder, path)
+    original = trial.faults._execute
+
+    def slow(config_path, directory, cases, attempt):
+        for case, evidence in original(config_path, directory, cases, attempt):
+            clock(5)
+            if case == "lost_reply":
+                raise ValueError("Interrupted")
+            yield case, evidence
+
+    with monkeypatch.context() as patch:
+        patch.setattr(trial.faults, "_execute", slow)
+        with pytest.raises(ValueError, match="Interrupted"):
+            trial.matrix(folder, path, 1)
+    clock(40)
+    trial.matrix(folder, path, 1)
+    summary = trial.summarize(folder)[-1]
+    assert summary["seconds"] == 90
+    assert summary["first_fault_seconds"] == 100
+    assert summary["cases"][1]["at_ms"] == 10
+    assert summary["incomplete_matrices"] == 1
+    marker = next(folder.glob("partial-*/first-fault.local.json"))
+    replace(marker, seconds=89)
+    with pytest.raises(ValueError, match="timing"):
+        trial.summarize(folder)
+    replace(marker, seconds=100, digest="a" * 64)
+    with pytest.raises(ValueError, match="evidence differs"):
+        trial.summarize(folder)
+
+
+def setup_sheet(name, blocks, follow_up=False):
+    folder = Path(name)
+    note = dict(reproduction="Sanitized example of a dependency conflict", reference="#123")
+    trial.write(folder / "setup.local.json",
+                dict(application="secret-app-" + name.split("-")[0], revision="private-revision",
+                     sdk="private-sdk-version", environment="secret-env-" + name,
+                     blocks=blocks, follow_up=note if follow_up else None))
+
+
+def test_private_setup_review_keeps_retests_and_omits_provenance(clock, capsys):
+    from labs.validation import setup_review
+    app = config("adk_client")
+    adk = Path("adk")
+    trial.start(adk, "adk", True)
+    clock(901)
+    trial.record(adk, None, help_seconds=10, adapter=2, production=1)
+    setup_sheet("adk", ["install"], True)
+
+    other = Path("openai")
+    trial.start(other, "openai", True)
+    clock(40)
+    trial.record(other, None, help_seconds=5)
+    setup_sheet("openai", ["unsupported"], True)
+
+    retest = Path("adk-2")
+    trial.start(retest, "adk", True)
+    clock(10)
+    trial.record(retest, None)
+    clock(890)
+    trial.record(retest, app)
+    clock(60)
+    trial.matrix(retest, app, 1)
+    setup_sheet("adk-2", ["configure"])
+    preview = setup_review.review(Path.cwd())
+    assert preview["status"] == "pending review"
+    assert (preview["denominator"], preview["met"], preview["attempts"]) == (3, 1, 4)
+    assert preview["runs"][0] == dict(framework="adk", retest=False, outcome="missed",
+                                     verdict_seconds=None, first_fault_seconds=None, fault_status="blocked",
+                                     elapsed=901, attempts=1, blocked=["install"],
+                                     help=10, adapter=2, production=1)
+    assert preview["runs"][1]["retest"]
+    assert preview["runs"][1]["verdict_seconds"] == 900
+    assert preview["runs"][1]["first_fault_seconds"] == 960
+    assert preview["runs"][1]["fault_status"] == "observed"
+    assert preview["runs"][2]["outcome"] == "inconclusive"
+    decisions = dict(adk="missed", openai="inconclusive")
+    approval = dict(review_digest=preview["review_digest"], independent=True, existing_non_sample_apps=True,
+                    clean_environments=True, timing_and_diffs=True, follow_ups_checked=True,
+                    consent=True, decisions=decisions)
+    trial.write(Path("approved.local.json"), approval)
+    assert setup_review.main([".", "--approval", "approved.local.json"]) == 0
+    report = json.loads(capsys.readouterr().out)
+    assert report["status"] == "reviewed" and report["decisions"] == decisions
+    for hidden in ("secret", "private", "Sanitized", "#123", "digest", "confidential", "adk_client",
+                   "proposed", "published", "score"):
+        assert hidden not in json.dumps(report)
+    for bad in (dict(consent=False), dict(existing_non_sample_apps=False),
+                dict(decisions=dict(decisions, adk="met"))):
+        with pytest.raises(ValueError, match="Review"):
+            setup_review.review(Path.cwd(), dict(approval, **bad))
+    replace(adk / "setup.local.json", revision="another")
+    with pytest.raises(ValueError, match="stale"):
+        setup_review.review(Path.cwd(), approval)
+    replace(adk / "setup.local.json", follow_up=None)
+    with pytest.raises(ValueError, match="reproduction"):
+        setup_review.review(Path.cwd())
+    adk.rename("removed")
+    (Path("removed") / "start.local.json").rename("saved.local.json")
+    with pytest.raises(ValueError, match="original"):
+        setup_review.review(Path.cwd())
+
+
+def test_private_setup_requires_independent_pair_and_complete_records(clock):
+    from labs.validation import setup_review
+    for sdk in ("adk", "other"):
+        trial.start(Path(sdk), sdk, True)
+        clock(30)
+        trial.record(Path(sdk), config(sdk + "_client"))
+        setup_sheet(sdk, [])
+    sheet = Path("other/setup.local.json")
+    preview = setup_review.review(Path.cwd())
+    assert preview["met"] == 2
+    assert all(row["fault_status"] == "not_run" for row in preview["runs"])
+    with pytest.raises(ValueError, match="Attempt the fault matrix"):
+        setup_review.review(Path.cwd(), {})
+    trial.matrix(Path("adk"), Path("adk_client.json"), 2)
+    row = setup_review.review(Path.cwd())["runs"][0]
+    assert row["fault_status"] == "untriggered" and row["first_fault_seconds"] is None
+    for changes, message in [(dict(environment="secret-env-adk"), "separate"),
+                             (dict(application="secret-app-adk"), "distinct"),
+                             (dict(blocks=["install"]), "blocked"),
+                             (dict(sdk=""), "provenance")]:
+        original = sheet.read_bytes()
+        replace(sheet, **changes)
+        with pytest.raises(ValueError, match=message):
+            setup_review.review(Path.cwd())
+        sheet.write_bytes(original)
+    replace(Path("adk/start.local.json"), practice=True)
+    with pytest.raises(ValueError, match="Practice"):
+        setup_review.review(Path.cwd())
+
+
+def test_setup_review_does_not_print_private_parse_errors(tmp_path, monkeypatch, capsys):
+    from labs.validation import setup_review
+
+    def fail(*_):
+        raise ValueError("Unexpected private-app-name in /private/path")
+
+    monkeypatch.setattr(setup_review, "review", fail)
+    assert setup_review.main([str(tmp_path)]) == 2
+    captured = capsys.readouterr()
+    assert not captured.out and "private" not in captured.err and "Review stopped" in captured.err
