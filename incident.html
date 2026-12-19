@@ -29,7 +29,13 @@
 <h2>Try it</h2><ol class="steps"><li>Select R-1 and R-2 under Service ledger. The retry posted first. How long after the timeout did the original request post?</li><li>Select No ledger, then compare Partial ledger with One credit. Both of the latter show one posting. Which one can establish the final count?</li><li>Return to Two credits and select Test a fix. Change the simulated deadline from 400 to 401 ms. Export the report or open the full guide to reconstruct it locally.</li></ol>
 <div class="answer"><h3>Why does a single millisecond change the result?</h3><details><summary>Check your answer</summary><p>With a 400 ms deadline, the retry posts at 410 ms. Its 150 ms key expires at 560 ms, just as the original arrives. Waiting one millisecond longer keeps the key active for this arrival. A later original could still defeat this setting.</p></details></div>
 </section></div>
-<a class="screen" href="m13-incident.png"><img width="1300" height="855" src="m13-incident.png" alt="Enlarge the Incident Lab example" loading="lazy"></a>
+<figure class="demo-preview">
+<figcaption><strong>Preview · Incident Lab</strong>
+<a href="demos/m13.html" target="_blank" rel="noopener">Open interactive demo ↗</a>
+<a href="m13-incident.png">View full-size image</a></figcaption>
+<a class="screen" href="demos/m13.html" target="_blank" rel="noopener">
+<img width="1300" height="855" src="m13-incident.png" alt="Open the interactive Incident Lab demo in a new tab" loading="lazy"></a>
+</figure>
 <div class="guide-links"><a href="https://github.com/ArielSmoliar/Winnilab/blob/main/docs/tutorials/17-incident.md">Read the full guide ↗</a><a href="https://github.com/ArielSmoliar/Winnilab/issues/new?template=field-test.yml">Report a lesson issue ↗</a></div>
 <a class="next" href="forks.html">Next · Which retry took the extra camera? →</a></article></main>
 <footer><div class="wrap"><span>Winnilab · <a href="https://github.com/ArielSmoliar/Winnilab/blob/main/LICENSE">Apache 2.0</a></span>

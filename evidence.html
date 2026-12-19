@@ -29,7 +29,13 @@
 <h2>Try it</h2><ol class="steps"><li>In the sample, choose First failure under Reconcile. At 560 ms the ledger shows $96. Step back one millisecond. How much was posted?</li><li>Set the deadline to 450 ms. All 241 timings pass. Try 430 ms and then 431 ms. Compare the failure count and latest return.</li><li>Reset. Set Key lifetime to 181 ms. Export the evidence, then reopen it with Open records. You can also select the caller and ledger files together to start fresh.</li></ol>
 <div class="answer"><h3>Which change covers the window with less waiting?</h3><details><summary>Check your answer</summary><p>Keeping the key for 181 ms lets the caller return by 410 ms. A 431 ms deadline can take until 441 ms. Both cover this window, but only the service owner may be able to change retention. Counts describe possible timings, with no estimate of how likely they are.</p></details></div>
 </section></div>
-<a class="screen" href="m8-evidence.png"><img width="1380" height="931" src="m8-evidence.png" alt="Enlarge the Evidence Lab example" loading="lazy"></a>
+<figure class="demo-preview">
+<figcaption><strong>Preview · Evidence Lab</strong>
+<a href="demos/m8.html" target="_blank" rel="noopener">Open interactive demo ↗</a>
+<a href="m8-evidence.png">View full-size image</a></figcaption>
+<a class="screen" href="demos/m8.html" target="_blank" rel="noopener">
+<img width="1380" height="931" src="m8-evidence.png" alt="Open the interactive Evidence Lab demo in a new tab" loading="lazy"></a>
+</figure>
 <div class="guide-links"><a href="https://github.com/ArielSmoliar/Winnilab/blob/main/docs/tutorials/10-evidence.md">Read the full guide ↗</a><a href="https://github.com/ArielSmoliar/Winnilab/issues/new?template=field-test.yml">Report a lesson issue ↗</a></div>
 <a class="next" href="bring.html">Next · Test your own agent →</a></article></main>
 <footer><div class="wrap"><span>Winnilab · <a href="https://github.com/ArielSmoliar/Winnilab/blob/main/LICENSE">Apache 2.0</a></span>

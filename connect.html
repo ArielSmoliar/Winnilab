@@ -31,9 +31,14 @@
 </section></div>
 <section id="your-agent" class="install" aria-labelledby="agent-title">
 <h2 id="agent-title">Test your own agent with Python</h2>
-<p>The browser replays fictional cases. To run code locally, try a hotel booking first. Like the camera store, the hotel accepts a request but loses the reply. Can the agent avoid booking twice?</p>
+<p>The camera order, hotel room and ferry seat all test the same question. When a confirmation goes missing, can the agent avoid a second purchase?</p>
+<ul class="agent-paths">
+<li><strong>Explore in your browser.</strong> <a href="demos/m11.html" target="_blank" rel="noopener">Open the interactive ferry demo ↗</a> to compare saved runs. Choose <strong>Test your agent</strong> to see how to set up your project.</li>
+<li><strong>Run a sample.</strong> <code>winnilab-bring</code> checks the included hotel example on your computer.</li>
+<li><strong>Test your code.</strong> <code>winnilab-connect</code> runs a fictional reservation through your own Python function.</li>
+</ul>
 <p>Already have a reservation app? <a href="https://github.com/ArielSmoliar/Winnilab/blob/main/docs/tutorials/13-connect.md#5-point-the-test-at-your-own-project">Connect your app in Tutorial 13, step 5 ↗</a></p>
-<h3>Try the sample without an API key</h3>
+<h3>Run the hotel sample without an API key</h3>
 <p>Use Git and Python 3.13 in a fresh folder on macOS or Linux. Installation requires internet access. The sample uses fictional reservations.</p>
 <pre tabindex="0"><code>git clone https://github.com/ArielSmoliar/Winnilab.git
 cd Winnilab
@@ -42,13 +47,19 @@ python3.13 -m venv .venv
 python -m pip install . ./labs/bring
 winnilab-bring check docs/demos/m9.json --strict</code></pre>
 <p>Look for two bookings ($396) in the original run and one ($198) in the corrected run, with five checks passing.</p>
-<h3>Switch to your code</h3>
+<h3>Connect your own reservation agent</h3>
 <p>This example expects a trusted offline reservation agent with a replaceable service URL or tools. A shopping agent would need an adapter for the reservation interface. In your project, replace <code>desk:run</code> with your Python module and function. Follow the <a href="https://github.com/ArielSmoliar/Winnilab/blob/main/docs/tutorials/13-connect.md#5-point-the-test-at-your-own-project">setup instructions</a> before running these commands.</p>
 <pre tabindex="0"><code>winnilab-connect init desk:run
 winnilab-connect preview trial.json</code></pre>
 <p>Check the function, order and service parameter in the preview. With <code>url_param</code>, Winnilab starts a temporary local server and supplies its address when you run the test. With <code>tools_param</code>, it supplies the tools directly.</p>
 <p>Run <code>winnilab-connect run trial.json</code> to check one reservation under normal delivery before adding a lost reply.</p>
-</section><a class="screen" href="m11-connect.png"><img width="1300" height="850" src="m11-connect.png" alt="Enlarge the Agent Connect example" loading="lazy"></a>
+</section><figure class="demo-preview">
+<figcaption><strong>Preview · Agent Connect</strong>
+<a href="demos/m11.html" target="_blank" rel="noopener">Open interactive demo ↗</a>
+<a href="m11-connect.png">View full-size image</a></figcaption>
+<a class="screen" href="demos/m11.html" target="_blank" rel="noopener">
+<img width="1300" height="850" src="m11-connect.png" alt="Open the interactive Agent Connect demo in a new tab" loading="lazy"></a>
+</figure>
 <div class="guide-links"><a href="https://github.com/ArielSmoliar/Winnilab/blob/main/docs/tutorials/13-connect.md">Read the full guide ↗</a><a href="https://github.com/ArielSmoliar/Winnilab/issues/new?template=field-test.yml">Report a lesson issue ↗</a></div>
 <a class="next" href="services.html">Next · Build a simulated inventory →</a></article></main>
 <footer><div class="wrap"><span>Winnilab · <a href="https://github.com/ArielSmoliar/Winnilab/blob/main/LICENSE">Apache 2.0</a></span>

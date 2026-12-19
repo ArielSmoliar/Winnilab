@@ -29,7 +29,13 @@
 <h2>Try it</h2><ol class="steps"><li>Start with Interleaved and choose Inspect decisions. At steps 3 and 4, which receipt could either agent see? Compare their refund keys.</li><li>Close the details and choose Fork at handoff. Compare ledgers. Check whether the retry or the other agent created the extra credit in the original.</li><li>Choose Original, then Sequential. Switch back to Interleaved and select No lost reply. Open All orderings to see whether removing the lost reply fixes every case.</li></ol>
 <div class="answer"><h3>Would fixing the lost reply prevent the duplicate?</h3><details><summary>Check your answer</summary><p>Even with reliable replies, both agents can decide before either publishes a receipt. Separate keys produced duplicates in 60 of 70 such orderings. The simulated service remembers a shared request key for the full run, so every later attempt gets the first receipt.</p></details></div>
 </section></div>
-<a class="screen" href="m141-team.png"><img width="1300" height="850" src="m141-team.png" alt="Enlarge the Team Lab example" loading="lazy"></a>
+<figure class="demo-preview">
+<figcaption><strong>Preview · Team Lab</strong>
+<a href="demos/m141.html" target="_blank" rel="noopener">Open interactive demo ↗</a>
+<a href="m141-team.png">View full-size image</a></figcaption>
+<a class="screen" href="demos/m141.html" target="_blank" rel="noopener">
+<img width="1300" height="850" src="m141-team.png" alt="Open the interactive Team Lab demo in a new tab" loading="lazy"></a>
+</figure>
 <div class="guide-links"><a href="https://github.com/ArielSmoliar/Winnilab/blob/main/docs/tutorials/19-team.md">Read the full guide ↗</a><a href="https://github.com/ArielSmoliar/Winnilab/issues/new?template=field-test.yml">Report a lesson issue ↗</a></div>
 <a class="next" href="pilot.html">Next · Can your team reuse a regression? →</a></article></main>
 <footer><div class="wrap"><span>Winnilab · <a href="https://github.com/ArielSmoliar/Winnilab/blob/main/LICENSE">Apache 2.0</a></span>

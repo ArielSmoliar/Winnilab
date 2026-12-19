@@ -29,7 +29,13 @@
 <h2>Try it</h2><ol class="steps"><li>Keep Camera rental and the first order’s After lookup checkpoint. Choose Retry, then Inspect saved state. Which receipt did the service already have?</li><li>Choose Recover and filter by Unmatched. Open the missing retry, then compare ledgers. What changed for the second order?</li><li>Move to the second order’s checkpoint and try Recover again. Then select Recorded summary to see which inputs prevent playback.</li></ol>
 <div class="answer"><h3>Why does recovery work only at the first order?</h3><details><summary>Check your answer</summary><p>The first lookup found R-1. Reusing it avoids a second debit. By the next checkpoint the duplicate has already committed. In Recorded summary, the repair changes both receipt numbers, so Winnilab stops before using a response recorded for different inputs.</p></details></div>
 </section></div>
-<a class="screen" href="m14-forks.png"><img width="1300" height="1000" src="m14-forks.png" alt="Enlarge the Fork Lab example" loading="lazy"></a>
+<figure class="demo-preview">
+<figcaption><strong>Preview · Fork Lab</strong>
+<a href="demos/m14.html" target="_blank" rel="noopener">Open interactive demo ↗</a>
+<a href="m14-forks.png">View full-size image</a></figcaption>
+<a class="screen" href="demos/m14.html" target="_blank" rel="noopener">
+<img width="1300" height="1000" src="m14-forks.png" alt="Open the interactive Fork Lab demo in a new tab" loading="lazy"></a>
+</figure>
 <div class="guide-links"><a href="https://github.com/ArielSmoliar/Winnilab/blob/main/docs/tutorials/18-forks.md">Read the full guide ↗</a><a href="https://github.com/ArielSmoliar/Winnilab/issues/new?template=field-test.yml">Report a lesson issue ↗</a></div>
 <a class="next" href="team.html">Next · How did two passing agents refund twice? →</a></article></main>
 <footer><div class="wrap"><span>Winnilab · <a href="https://github.com/ArielSmoliar/Winnilab/blob/main/LICENSE">Apache 2.0</a></span>
