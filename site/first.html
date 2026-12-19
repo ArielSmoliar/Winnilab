@@ -1,0 +1,87 @@
+<section id="checkout" aria-labelledby="first-title">
+<div class="decision">
+<div class="first-top"><span class="eyebrow">Try Winnilab</span><a href="#python">Run in Python ↓</a></div>
+<h1 id="first-title">Would you <br><em>buy it again?</em></h1>
+<p class="lead">You asked an AI agent to buy one camera. The store didn’t reply, and the order history looks empty. What should the agent do?</p>
+<div class="choices" role="group" aria-label="Choose the agent’s next action">
+<button data-policy="unchanged" aria-pressed="false">Buy again</button>
+<button data-policy="verify-first" aria-pressed="false">Check the order again</button>
+</div>
+<p class="disclosure">Each choice replays the same moment. No real purchases, code or sign-in.</p>
+<noscript>Turn on JavaScript to try the buttons, or use the Python instructions below.</noscript>
+</div>
+<div class="store">
+<div class="store-heading"><span id="perspective">What the agent sees</span><a id="result-feedback" href="#feedback">Give feedback</a></div>
+<div class="slip">
+<div class="product-line">
+<svg viewBox="0 0 108 80" width="94" height="70" aria-hidden="true" focusable="false">
+<rect x="12" y="14" width="16" height="8" rx="2" fill="#416184"/>
+<path d="M9 19H34L41 8H68L75 19H99Q105 19 105 26V65Q105 72 98 72H10Q3 72 3 65V26Q3 19 9 19Z" fill="#294568"/>
+<path d="M3 33H105V64Q105 72 98 72H10Q3 72 3 65Z" fill="#142b48"/>
+<rect x="82" y="23" width="14" height="6" rx="1.5" fill="#c5e2fa"/>
+<circle cx="53" cy="45" r="29" fill="#0c2040"/>
+<circle cx="53" cy="45" r="25" fill="#7897bf"/>
+<circle cx="53" cy="45" r="22" fill="#102849"/>
+<circle cx="53" cy="45" r="16" fill="#1664bc"/>
+<circle cx="53" cy="45" r="10" fill="#143568"/>
+<circle cx="46" cy="37" r="5" fill="#bfe5fd"/>
+<circle cx="91" cy="41" r="3" fill="#6ae7c8"/>
+</svg>
+<div><b>Digital camera</b><span>Requested quantity · 1</span></div>
+</div>
+<div id="paper-lines"><div>Checkout <b>No reply</b></div><div>Order history <b>No orders found</b></div></div>
+<div class="total" id="store-total">Purchase unconfirmed</div>
+</div>
+<div id="finding" role="status" aria-atomic="true">Choose an action to reveal the store’s receipts.</div>
+<div class="replay-actions"><button id="store-fix" data-policy="idempotent" aria-pressed="false" hidden>Replay the purchase with duplicate protection</button>
+<button id="reset-choice" hidden>Start over</button></div>
+</div>
+</section>
+<div class="next-test">
+<a href="grok-bot.html">Inspect the Grok Bot example →</a>
+<a href="play.html">Try an email or a purchase order</a>
+<a href="#python">Run the camera test locally</a>
+</div>
+<section id="python" aria-labelledby="local-title">
+<div class="local-copy">
+<div class="eyebrow">Python 3.12 or 3.13</div>
+<h2 id="local-title">Run the camera test locally</h2>
+<p>Download and unzip the camera starter. Open a terminal in the folder containing <code>camera.py</code>. No packages or API keys are needed.</p>
+<a class="primary" download href="winnilab-camera.zip">Download camera starter ZIP</a>
+<div class="systems" role="group" aria-label="Operating system"><button aria-pressed="true" data-python="python3">macOS / Linux</button><button aria-pressed="false" data-python="py -3.13">Windows</button></div>
+<p>Check <code id="version-command">python3 --version</code> first. <span id="launcher-help">If needed, use <code>python3.13</code> or <code>python3.12</code> instead.</span></p>
+</div>
+<div class="terminal">
+<h3>1. Reproduce the duplicate</h3>
+<div class="command-line"><code id="first-command">python3 camera.py</code><button id="copy-first" data-copy="first-command" aria-label="Copy camera test command">Copy</button></div>
+<p id="copy-status" role="status"></p>
+<p>Expect one <strong>FAIL</strong> for the duplicate, then two <strong>PASS</strong> results. The last line should say “Camera test complete. All three outcomes matched.”</p>
+<h3>2. Verify this browser run</h3>
+<p><a id="save-case" href="demos/first-camera.json" download="camera.json">Download camera.json</a> beside <code>camera.py</code>. Compare the saved receipts with a fresh simulation.</p>
+<div class="command-line"><code id="verify-command">python3 camera.py camera.json</code><button id="copy-verify" data-copy="verify-command" aria-label="Copy verification command">Copy</button></div>
+<p id="verify-copy-status" role="status"></p>
+<p>Look for “Browser case verified. All three outcomes matched.”</p>
+<details><summary>Troubleshoot a missing command or file</summary>
+<p>If Python is missing, install Python 3.12 or 3.13 or continue in the browser. If the file is missing, check that you extracted the ZIP. Use the exact name of the downloaded JSON file, including any number your browser added.</p>
+<p><a href="connect.html">Connect your own agent</a></p>
+</details>
+</div>
+</section>
+<section id="feedback" tabindex="-1" aria-labelledby="feedback-title">
+<div><h2 id="feedback-title">How did your first test go?</h2>
+<p>{{feedback-intro}}</p>
+<p class="context">Camera checkout · <strong id="feedback-choice">No choice yet</strong></p>
+<p class="disclosure" id="privacy">{{feedback-privacy}} Leave out names, keys, private links and logs.</p></div>
+<form id="feedback-form" data-endpoint="{{feedback-api}}">
+<label for="feedback-note">What worked or got in your way?</label>
+<textarea id="feedback-note" rows="4" maxlength="1000" aria-describedby="privacy" autocomplete="off" required></textarea>
+<div class="form-actions"><button id="send-note" type="submit" class="primary" disabled hidden>Send feedback</button>
+<button type="button" id="save-notes">Save notes on this device</button></div>
+<p id="send-status" role="status" aria-live="polite"></p>
+<p id="notes-status" role="status"></p>
+<p class="disclosure">For a public report, <a id="report-first" href="https://github.com/ArielSmoliar/Winnilab/issues/new?template=field-test.yml">Report on GitHub</a> (sign-in required).</p>
+<noscript>Enable JavaScript to send feedback.</noscript>
+</form>
+</section>
+<script id="first-runs" type="application/json">{{first-runs}}</script>
+<script defer src="first.js"></script>

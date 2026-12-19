@@ -12,6 +12,8 @@ body:
     attributes:
       label: Which area did you try?
       options:
+        - First camera test in the browser
+        - First camera test in Python
         - Booking replay or fork
         - Offline handoff
         - Agent Connect setup
@@ -28,16 +30,16 @@ body:
   - type: textarea
     id: reproduce
     attributes:
-      label: How can someone repeat the test?
-      description: Include the tutorial number, settings or command and the order of events. Browser or Python version helps.
-      placeholder: "Tutorial 7. I chose Reconcile and Find failure, then selected a 250 ms key lifetime."
+      label: What did you try?
+      description: Which buttons did you choose or which command did you run? If you stopped early, tell us where.
+      placeholder: "I chose Buy again, then Check the order again on my phone."
     validations:
       required: true
   - type: textarea
     id: outcome
     attributes:
       label: What did you expect and what happened?
-      description: Include the agent's answer and what the service actually recorded, if you can see both.
-      placeholder: "I expected one seat. The ledger shows 2A, and the receipt matches. I had trouble finding the second timing control."
+      description: A short description is enough. Include any confusing steps.
+      placeholder: "I expected one camera and saw two receipts. I could not find how to start over."
     validations:
       required: true

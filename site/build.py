@@ -8,13 +8,14 @@ from pathlib import Path
 
 from lessons import LESSONS
 from quickstart import walkthrough
-from labs.security import debugger
+from labs.security import debugger, forks
 
 HERE = Path(__file__).resolve().parent
 ROOT = HERE.parent
 OUT = ROOT / "dist/site"
 GIT = "https://github.com/ArielSmoliar/Winnilab"
 URL = "https://arielsmoliar.github.io/Winnilab/"
+FEEDBACK_API = "https://winnilab-feedback.ariel-smoliar.chatgpt.site/api/feedback"
 ISSUE = GIT + "/issues/new?template=field-test.yml"
 SUMMARY = "Simulate weeks of AI agent activity, replay a failure and compare a fix. Try twenty-seven hands-on browser tutorials with fictional data."
 LOGO = '<img src="winni.png" width="48" height="48" alt="">'
@@ -31,7 +32,7 @@ def assets():
     demos = OUT / "demos"
     demos.mkdir(parents=True, exist_ok=True)
     write(".nojekyll", "")
-    for name in ("site.css", "site.js", "play.css", "play.js"):
+    for name in ("site.css", "site.js", "play.css", "play.js", "first.css", "first.js"):
         shutil.copy(HERE / name, OUT)
     for name in ("winni", "winnilab", "studio", "worlds", "replay", "m7-regression", "m8-evidence", "m9-agents", "m10-studio", "m11-connect", "m12-services", "m121-runner", "m122-living", "m13-incident", "m14-forks", "m141-team",
                  "m15-pilot", "m16-workspace", "m18-interop", "m19-governance", "m20-enterprise", "m21-reliability", "m22-validation", "m24-checkout"):
@@ -58,6 +59,9 @@ def assets():
 
 def page(name, title, body, desc=SUMMARY, preview="winnilab"):
     extras = '<link rel="stylesheet" href="play.css">' if name == "play" else ""
+    home_path = "" if name == "index" else "index.html"
+    if name == "index":
+        extras = '<link rel="stylesheet" href="first.css">'
     write(name + ".html", f"""<!doctype html>
 <html lang="en"><head>
 <meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
@@ -72,9 +76,9 @@ def page(name, title, body, desc=SUMMARY, preview="winnilab"):
 </head><body><a href="#main" class="skip">Skip to content</a>
 <header><div class="wrap top">
 <a class="brand" href="index.html">{LOGO}Winnilab</a>
-<nav aria-label="Main"><a href="index.html#tutorials">Tutorials</a>
+<nav aria-label="Main"><a href="{home_path}#tutorials">Tutorials</a>
 <a href="demos/m6-matrix.html">Test matrix</a>
-<a href="index.html#contribute">Contribute</a></nav>
+<a href="{home_path}#contribute">Contribute</a></nav>
 <a class="git" href="{GIT}">GitHub ↗</a></div></header>
 <main id="main" class="wrap">{body}</main>
 <footer><div class="wrap"><span>Winnilab · <a href="{GIT}/blob/main/LICENSE">Apache 2.0</a></span>
@@ -117,17 +121,35 @@ def screenshot_size(name):
     return f'width="{width}" height="{height}"'
 
 
+def first_test():
+    case = forks.regression("camera")
+    forks.verify(case)
+    # The embedded text doubles as an offline download for file:// browsers.
+    data = json.dumps(case, indent=2, allow_nan=False).replace("<", r"\u003c") + "\n"
+    write("demos/first-camera.json", data)
+    intro = ("Send the Winnilab owner a private note. No sign-in required." if FEEDBACK_API else
+             "Save notes without signing in. Direct guest delivery is not available yet.")
+    privacy = ("Your note and the choice shown above go to the private feedback inbox." if FEEDBACK_API else
+               "If someone invited you to test, return the saved file to them privately.")
+    return ((HERE / "first.html").read_text(encoding="utf-8")
+            .replace("{{feedback-api}}", escape(FEEDBACK_API))
+            .replace("{{feedback-intro}}", intro)
+            .replace("{{feedback-privacy}}", privacy)
+            .replace("{{first-runs}}", data))
+
+
 def home():
     links = "".join(f"""<a class="row" href="{slug}.html"><span class="num">{n:02}</span>
 <strong>{title}</strong><span class="topic">{GROUPS[n-1]}</span><span>{time}</span>
 <span aria-hidden="true">→</span></a>""" for n, (slug, title, time, *_) in enumerate(LESSONS, 1))
     page("index", "AI agent simulation and replay", f"""
+{first_test()}
 <section class="hero"><div>
 <div class="eyebrow">AI agent simulation &amp; replay</div>
-<h1>One receipt.<br><em id="room-count">Two rooms.</em></h1>
+<h2>One receipt.<br><em id="room-count">Two rooms.</em></h2>
 <p>Why did an AI agent book twice? Rewind 21 simulated days, find the missing booking key and test a fix in your browser.</p>
 <div class="actions"><a class="primary" href="investigate.html">Start the investigation →</a>
-<a href="play.html">Try two tests without setup</a></div>
+<a href="play.html">Test an email or order</a></div>
 </div>{comparison()}</section>
 <details class="trace"><summary>What happened between day 4 and day 21?</summary>
 <ol><li><b>Day 4 · Handoff</b>The planner provides <code>trip-482</code>. The rate monitor drops the booking key.</li>
@@ -136,13 +158,12 @@ def home():
 <li><b>Replay · Shared key</b>Preserve <code>trip-482</code> at the handoff. Both workers now get HH-831, even with the same crash.</li></ol>
 <p><a href="fork.html">Compare the fork →</a> · Download the <a download href="demos/release.json">original</a> or <a download href="demos/handoff.json">corrected run</a>.</p></details>
 <section class="start" aria-labelledby="start-title"><div>
-<h2 id="start-title">One order. Two cameras.</h2>
-<p>Replay a Grok Bot checkout failure in a simulated store. Try another lookup or let the service recognize a duplicate. Compare the receipts.</p>
+<h2 id="start-title">Explore the full camera replay</h2>
+<p>Follow the lost reply, the outdated order history and the retry in the debugger. Compare both repairs with the original Grok Bot example.</p>
 <div class="actions"><a class="primary" href="grok-bot.html">Debug the Grok Bot checkout</a>
 <a href="agent-security.html">Follow Tutorial 27</a>
 <a href="demos/m24-fork.html">Quick replay</a>
-<a href="play.html">Test the email</a>
-<a href="play.html#orders">Compare orders</a><a href="play.html#local">Get the Python starter</a></div></div>
+</div></div>
 </section>
 <section class="matrix latest" aria-labelledby="validation-title">
 <div><div class="eyebrow">Milestone 22 · Validation Lab</div>
@@ -200,8 +221,8 @@ winnilab view booking.local.json</code></pre>
 <p>Open the local URL. Select <strong>Rewind to day 4</strong>, <strong>Shared</strong>, then <strong>Fork &amp; compare</strong>.
 <a href="{GIT}#run-it-locally">See the terminal walkthrough ↗</a></p></section>
 <section id="contribute"><img src="winni.png" alt="Winni, the Cavapoo who gave Winnilab her name">
-<div><h2>Help test Winnilab</h2><p>Try one lesson and tell us where you got stuck. Or propose a case where the agent reported success but the service did something else. GitHub reports are public. Use fictional data only.</p>
-<div class="actions"><a class="primary" href="{ISSUE}">Share a test report ↗</a><a href="{GIT}/blob/main/CONTRIBUTING.md">Contribute code ↗</a></div></div></section>""")
+<div><h2>Help test Winnilab</h2><p>Tell us where you got stuck. Use fictional examples and leave out private information.</p>
+<div class="actions"><a class="primary" href="#feedback">Give feedback</a><a href="{ISSUE}">Public GitHub report</a><a href="{GIT}/blob/main/CONTRIBUTING.md">Contribute code</a></div></div></section>""")
 
 def lessons():
     # An embedded copy remains downloadable when opening a lesson via file://.

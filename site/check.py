@@ -4,6 +4,7 @@ import json
 import os
 import subprocess
 from zipfile import ZipFile
+from tempfile import TemporaryDirectory
 import sys
 from pathlib import Path
 from urllib.parse import urljoin
@@ -38,6 +39,90 @@ with sync_playwright() as pw:
         page.set_viewport_size({"width": width, "height": 920})
         visit("index.html")
         fits()
+        # Both tester paths share the same downloadable camera regression.
+        case = json.loads((ROOT / "demos/first-camera.json").read_bytes())
+        assert page.inner_text("#store-total") == "Purchase unconfirmed"
+        assert page.locator("#store-fix").is_hidden()
+        first = page.locator('[data-policy="unchanged"]')
+        top = first.evaluate("el => el.getBoundingClientRect().top + scrollY")
+        for policy in ("unchanged", "verify-first", "idempotent"):
+            button = page.locator(f'[data-policy="{policy}"]')
+            button.press("Space" if policy == "verify-first" else "Enter")
+            branch = case["branches"][policy]
+            rows = page.locator("#paper-lines div")
+            assert rows.count() == len(branch["ledger"])
+            for i, row in enumerate(branch["ledger"]):
+                assert row["receipt"] in rows.nth(i).inner_text()
+            assert page.inner_text("#finding").lower().startswith(branch["result"]["verdict"] + ".")
+            assert button.get_attribute("aria-pressed") == "true"
+            assert abs(first.evaluate("el => el.getBoundingClientRect().top + scrollY") - top) < 1
+            fits()
+        page.locator("#store-fix").press("Enter")
+        assert page.inner_text("#store-total") == "2 cameras bought"
+        assert page.inner_text("#feedback-choice") == "Buy again"
+        page.locator("#result-feedback").press("Enter")
+        assert page.url.endswith("#feedback")
+        assert page.locator("#feedback-note").is_visible()
+        page.locator('nav a[href="#contribute"]').press("Enter")
+        assert page.url.endswith("#contribute")
+        page.locator('#contribute a[href="#feedback"]').press("Enter")
+        assert page.inner_text("#store-total") == "2 cameras bought"
+        assert page.inner_text("#feedback-choice") == "Buy again"
+        if width == 390:
+            page.locator("#feedback-note").fill("Test copy only")
+            with page.expect_download() as notes:
+                page.click("#save-notes")
+            assert notes.value.suggested_filename == "winnilab-feedback.txt"
+            body = notes.value.path().read_text(encoding="utf-8")
+            assert "Buy again" in body and "Test copy only" in body
+            page.locator("#feedback-note").fill("")
+            assert page.locator("#report-first").get_attribute("href").endswith("/issues/new?template=field-test.yml")
+        page.locator("#reset-choice").press("Enter")
+        assert page.inner_text("#store-total") == "Purchase unconfirmed"
+        assert page.locator("#checkout [aria-pressed=true]").count() == 0
+        assert first.evaluate("el => el === document.activeElement")
+        assert page.inner_text("#feedback-choice") == "No choice yet"
+        page.locator('#checkout a[href="#python"]').press("Enter")
+        assert page.url.endswith("#python")
+        assert page.locator("#save-case").is_visible() and page.locator("#verify-command").is_visible()
+        page.locator("#python summary").press("Enter")
+        for python in ("py -3.13", "python3"):
+            page.locator(f'[data-python="{python}"]').press("Enter")
+            assert page.inner_text("#first-command") == python + " camera.py"
+            assert page.inner_text("#verify-command") == python + " camera.py camera.json"
+            fits()
+        if width == 1360:
+            # Keep the check independent of OS clipboard permissions.
+            page.evaluate("""Object.defineProperty(navigator, "clipboard", {configurable:true,
+                          value:{writeText: async text => {window.copied = text}}})""")
+            page.click("#copy-first")
+            assert page.evaluate("window.copied") == page.inner_text("#first-command")
+            page.click("#copy-verify")
+            assert page.evaluate("window.copied") == page.inner_text("#verify-command")
+            page.evaluate('Object.defineProperty(navigator, "clipboard", {value:null})')
+            page.click("#copy-first")
+            assert page.evaluate("getSelection().toString()") == page.inner_text("#first-command")
+            with page.expect_download() as saved_case:
+                page.click('#python a[download="camera.json"]')
+            assert saved_case.value.suggested_filename == "camera.json"
+            assert json.loads(saved_case.value.path().read_bytes()) == case
+            with page.expect_download() as starter:
+                page.click('#python a[href="winnilab-camera.zip"]')
+            trusted = ROOT / "winnilab-camera.zip"
+            assert starter.value.path().read_bytes() == trusted.read_bytes()
+            with TemporaryDirectory() as folder, ZipFile(trusted) as package:
+                package.extractall(folder)
+                camera = Path(folder) / "winnilab-camera"
+                (camera / "camera.json").write_bytes(saved_case.value.path().read_bytes())
+                for params, expected in (([], "Camera test complete."), (["camera.json"], "Browser case verified.")):
+                    out = subprocess.check_output([sys.executable, "-I", "-S", "camera.py", *params],
+                                                  cwd=camera, env={}, text=True, timeout=30)
+                    assert expected in out and "All three outcomes matched." in out and "mail" not in out
+                    assert out.count("PASS") == 2 and out.count("FAIL") == 1
+                (camera / "camera.json").write_text("{}", encoding="utf-8")
+                invalid = subprocess.run([sys.executable, "-I", "-S", "camera.py", "camera.json"],
+                                         cwd=camera, env={}, capture_output=True, timeout=30)
+                assert invalid.returncode == 2 and not invalid.stdout
         assert page.locator(".row").count() == len(LESSONS)
         assert page.locator('.latest a[href="demos/m22.html"]').first.is_visible()
         assert page.locator('.latest a[href="validation.html"]').is_visible()
@@ -484,4 +569,4 @@ with sync_playwright() as pw:
             page.get_by_text("Could not open this report", exact=False).wait_for()
     browser.close()
 assert not errors, errors
-print("Passed: 5 viewport sizes, 27 tutorials, 12 retry checks, 28 standalone demo pages, M24 preview, forks and downloads")
+print("Passed: camera decisions and Python shortcuts, 5 viewport sizes, 27 tutorials, 12 retry checks, 28 standalone demo pages, M24 preview, forks and downloads")
