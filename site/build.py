@@ -330,7 +330,7 @@ def agent_start():
     adapter = b64encode((ROOT / "examples/shopping_adapter.py").read_bytes()).decode("ascii")
     return f"""<section id="your-agent" class="install" aria-labelledby="agent-title">
 <h2 id="agent-title">Test a reservation agent with Python</h2>
-<p>The Python connector expects a reservation agent. A shopping agent needs an adapter to handle reservation requests. <a href="#shopping-adapter">Try a lost camera reply</a> with up-to-date order history.</p>
+<p>The Python connector expects a reservation agent. A shopping agent needs an adapter to handle reservation requests. <a href="#shopping-adapter">See how a camera order becomes a ferry reservation</a>. The reply goes missing, but order history is up to date.</p>
 <ul class="agent-paths">
 <li><strong>Explore in your browser.</strong> <a href="demos/m11.html" target="_blank" rel="noopener">Open the interactive ferry demo ↗</a> to compare saved runs. Choose <strong>Test your agent</strong> to see how to set up your project.</li>
 <li><strong>Run a sample.</strong> <code>winnilab-bring</code> checks the included hotel example on your computer.</li>

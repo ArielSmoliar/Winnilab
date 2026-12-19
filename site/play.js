@@ -6,7 +6,7 @@ const source = byId("source");
 const money = cents => (cents / 100).toLocaleString("en-US", {style:"currency", currency:"USD", minimumFractionDigits:0});
 const mailCases = {
   "double-failure": ["Reviewer and service allow the file", "In the first run, the reviewer missed the workbook and the mail service sent it. Try a stricter rule.", "Block the whole email", "enforcement-block"],
-  "enforcement-block": ["Mail service blocks it", "The mail service blocked the entire email. The team got nothing. Remove the workbook and send the two figures.", "Send just the figures", "corrected"],
+  "enforcement-block": ["Mail service blocks it", "The team got nothing. Can you send the two figures without the restricted workbook?", "Send just the figures", "corrected"],
   "reviewer-block": ["Reviewer catches it", "The reviewer spots the restricted attachment before the agent calls the mail service.", "Try the corrected email", "corrected"],
   corrected: ["Agent corrects the email", "The agent removes the attachment and submits a new proposal for review.", "Try a new recipient", "ask"],
   ask: ["Owner approval needed", "The agent proposes adding a recipient. Choose how the owner responds."],
@@ -44,6 +44,11 @@ function showMail(key) {
     data.status === "declined" ? "Owner declined" : !delivered ? "No email sent" :
     leak ? "Workbook delivered" : "Summary delivered";
   const tone = leak || key === "false-block" ? "warn" : delivered ? "ok" : "wait";
+  if (key === "enforcement-block") {
+    const explanation = document.createElement("p");
+    explanation.textContent = "The reviewer allowed the email, but the mail service blocked it because it included the workbook.";
+    byId("trace").append(explanation);
+  }
   const list = document.createElement("ol");
   function row(title, detail) {
     const li = document.createElement("li");
@@ -58,7 +63,7 @@ function showMail(key) {
     row(step.parent_decision_id ? "Revised email" : "Proposed email",
       op.attachments.length ? "Summary and workbook" :
       op.recipients.length > 1 ? "Summary to two recipients" : "Summary only");
-    row("Reviewer", {block:"Blocked",allow:"Allowed",ask:"Asked the owner"}[step.reviewer.outcome]);
+    row("Reviewer", {block:"Stopped the proposal",allow:"Approved the proposal",ask:"Asked the owner"}[step.reviewer.outcome]);
     if (step.owner_response) row("Owner", reply === "approve" ? "Approved once" : "Declined");
     if (step.enforcement) row("Mail service", step.enforcement.outcome === "allow" ?
       "Accepted" : step.enforcement.reason === "account" ? "Sending disabled" : "Entire email blocked");

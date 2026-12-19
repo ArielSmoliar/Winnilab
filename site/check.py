@@ -57,6 +57,8 @@ with sync_playwright() as pw:
         page.set_viewport_size({"width": width, "height": 800})
         visit("test.html")
         fits()
+        assert page.locator("ol > li").count() == 4
+        assert page.locator("ol > li").nth(2).locator("br").count() == 2
         with page.expect_popup() as start:
             page.get_by_role("link", name="Open Winnilab").press("Enter")
         start.value.wait_for_url("**/index.html")
@@ -88,6 +90,11 @@ with sync_playwright() as pw:
     for width, height in ((320, 568), (375, 667), (390, 844)):
         page.set_viewport_size({"width": width, "height": height})
         visit("index.html")
+        other = page.get_by_role("link", name="Other examples · Email and orders")
+        assert other.is_visible()
+        if height >= 844:
+            rect = other.bounding_box()
+            assert rect["y"] + rect["height"] <= height, rect
         page.click('[data-policy="unchanged"]')
         page.click("#store-fix")
         assert page.inner_text("#store-total") == "1 camera bought"
@@ -139,6 +146,7 @@ with sync_playwright() as pw:
         page.locator(".next-test").get_by_text("Test a reservation agent with Python").click()
         assert page.url.endswith("connect.html#your-agent")
         assert "shopping agent needs an adapter" in page.inner_text("#your-agent")
+        assert "camera order becomes a ferry reservation" in page.inner_text("#your-agent")
         page.locator('a[href="#shopping-adapter"]').press("Enter")
         assert page.url.endswith("#shopping-adapter")
         page.locator("#shopping-adapter summary").press("Enter")
@@ -219,6 +227,10 @@ with sync_playwright() as pw:
         page.locator('#checkout a[href="#python"]').press("Enter")
         assert page.url.endswith("#python")
         assert page.locator("#save-case").is_visible() and page.locator("#verify-command").is_visible()
+        for selector in (".next-test", "#python"):
+            note = page.inner_text(selector).lower()
+            assert "camera order to a ferry seat" in note and "order history is up to date" in note
+        assert "optional offline demos" in page.inner_text(".local-copy")
         page.locator("#python summary").press("Enter")
         for python in ("py -3.13", "python3"):
             page.locator(f'[data-python="{python}"]').press("Enter")
@@ -336,10 +348,14 @@ with sync_playwright() as pw:
         fits()
         page.get_by_role("button", name="Block the whole email").press("Enter")
         assert page.inner_text("#result") == "No email sent"
-        assert "Entire email blocked" in page.inner_text("#trace")
+        assert "reviewer allowed the email, but the mail service blocked it" in page.inner_text("#trace > p:first-child")
+        assert "Approved the proposal" in page.inner_text("#trace ol")
+        assert "Entire email blocked" in page.inner_text("#trace ol")
+        assert not json.loads(page.text_content("#record"))["receipts"]
         page.locator("#try button").press("Space")
         assert page.inner_text("#result") == "Summary delivered"
         assert "Revised email" in page.inner_text("#trace")
+        assert "mail service blocked it" not in page.inner_text("#trace")
         assert page.locator("#case").is_hidden()
         page.locator("#settings summary").press("Enter")
         page.select_option("#case", "ask")

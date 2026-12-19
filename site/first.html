@@ -35,15 +35,16 @@
 <div id="replay-note" hidden></div>
 </div>
 </div>
-<div id="finding" role="status" aria-atomic="true">Choose an action to reveal the store’s receipts.</div>
+<div id="finding" role="status" aria-atomic="true">Choose an action to see the receipts.</div>
 <div class="replay-actions"><button id="store-fix" hidden>Compare buying with protection</button>
 <button id="reset-choice" hidden>Start over</button></div>
-<a id="next-example" href="play.html">Try email or purchase orders →</a>
+<a id="next-example" href="play.html">Other examples · Email and orders →</a>
 </div>
 </section>
 <div class="next-test">
 <a href="grok-bot.html">Inspect the Grok Bot example →</a>
-<span><a href="connect.html#your-agent">Test a reservation agent with Python →</a><small><a href="connect.html#shopping-adapter">Camera adapter for a lost reply</a> · Uses up-to-date order history.</small></span>
+<span><a href="connect.html#your-agent">Test a reservation agent with Python →</a>
+<small><a href="connect.html#shopping-adapter">Map a camera order to a ferry seat</a> with the shopping adapter.<br>The reply goes missing, but order history is up to date.</small></span>
 </div>
 <details id="python-guide">
 <summary>Run the camera test in Python</summary>
@@ -51,7 +52,8 @@
 <div class="local-copy">
 <div class="eyebrow">Python 3.12 or 3.13</div>
 <h2 id="local-title">Run the camera test locally</h2>
-<p>Download and unzip the camera starter. Open a terminal in the folder containing <code>camera.py</code>. No packages or API keys are needed.</p>
+<p>Unzip the whole folder. Open a terminal there and run only <code>camera.py</code>. No packages or API keys are needed.</p>
+<p>The <code>labs</code> and <code>src</code> folders supply the simulator and sample data. Keep them in place. The HTML files are optional offline demos.</p>
 <a class="primary" download href="winnilab-camera.zip">Download camera starter ZIP</a>
 <div class="systems" role="group" aria-label="Operating system"><button aria-pressed="true" data-python="python3">macOS / Linux</button><button aria-pressed="false" data-python="py -3.13">Windows</button></div>
 <p>First, run <code id="version-command">python3 --version</code>. If that doesn’t show Python 3.12 or 3.13, try <code id="alternate-command">python3.13 --version</code><span id="older-command"> or <code>python3.12 --version</code></span>.</p>
@@ -82,7 +84,9 @@
 <p>If Python is missing, install Python 3.12 or 3.13 or continue in the browser. If the file is missing, check that you extracted the ZIP. Use the exact name of the downloaded JSON file, including any number your browser added.</p>
 <p>For a modified starter, extract a fresh ZIP into a new folder. For a changed verification file, download the original case again.</p>
 </details>
-<p><a href="connect.html#your-agent">Test a reservation agent with Python →</a> <a href="connect.html#shopping-adapter">Camera adapter for a lost reply</a> · Uses up-to-date order history.</p>
+<h3>Can I test my own agent?</h3>
+<p><a href="connect.html#your-agent">Test a reservation agent with Python →</a></p>
+<p>For a shopping agent, <a href="connect.html#shopping-adapter">map a camera order to a ferry seat</a> with the shopping adapter. The reply goes missing, but order history is up to date. This example skips the delayed history in the camera test.</p>
 </div>
 </section>
 </details>

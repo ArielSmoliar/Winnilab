@@ -37,7 +37,7 @@ You ask an agent to buy one camera. The store never replies. Your order history 
 
 ### Run the same test in Python
 
-[Download the camera starter ZIP](https://arielsmoliar.github.io/Winnilab/winnilab-camera.zip) and unzip it. Open a terminal in the folder containing `camera.py`, or use this draft checkout. No packages or API keys are needed.
+[Download the camera starter ZIP](https://arielsmoliar.github.io/Winnilab/winnilab-camera.zip) and unzip the whole folder. Run only `camera.py` for this test. Keep `labs/` and `src/` in place for the simulator and sample data. The HTML files are optional offline demos. Open a terminal beside `camera.py`, or use this draft checkout. No packages or API keys are needed.
 
 Check `python3 --version` first. Use Python 3.12 or 3.13. If necessary, replace `python3` with `python3.13` or `python3.12` on macOS or Linux. On Windows, use `py -3.13` or `py -3.12`. [Copy the commands for your system](https://arielsmoliar.github.io/Winnilab/#python).
 
@@ -69,7 +69,7 @@ Run `python3 camera.py --stock 1`, then `python3 camera.py --stock 4`. This sepa
 
 If the starter itself changed, extract a fresh ZIP into a new folder. For a modified verification file, download the original case again.
 
-[Test a reservation agent with Python](https://arielsmoliar.github.io/Winnilab/connect.html#your-agent) · Try the lost hotel confirmation locally without API keys or connect an existing reservation app. [Try the shopping adapter](https://arielsmoliar.github.io/Winnilab/connect.html#shopping-adapter) to see how one camera maps to a ferry seat and how the shopper finds the original receipt after a lost reply.
+[Test a reservation agent with Python](https://arielsmoliar.github.io/Winnilab/connect.html#your-agent) · Try the lost hotel confirmation locally without API keys or connect an existing reservation app. [Try the shopping adapter](https://arielsmoliar.github.io/Winnilab/connect.html#shopping-adapter) to see how one camera maps to a ferry seat and how the shopper finds the original receipt after a lost reply. This example assumes order history is up to date.
 
 ### Keep testing
 
