@@ -32,7 +32,12 @@ function action(label, handler) {
   button.addEventListener("click", () => {
     handler();
     if (new URLSearchParams(location.search).get("brief") === "1") byId("back-task").hidden = false;
-    byId("result").focus();
+    const result = byId("result");
+    result.focus();
+    const cue = byId("back-task");
+    if (!cue.hidden && cue.getBoundingClientRect().bottom > innerHeight) {
+      result.scrollIntoView({block:"start"});
+    }
   });
   byId("try").append(button);
 }

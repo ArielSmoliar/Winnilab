@@ -11,7 +11,7 @@
   const retry = get("store-fix");
   const actions = document.querySelectorAll("[data-policy]");
   const explanation = {
-    unchanged: "The first purchase went through. The order history was out of date, so buying again created a second order. Try checking again.",
+    unchanged: "The first purchase went through. The order history was out of date, so buying again created a second order.",
     "verify-first": "The agent found the first receipt and stopped. The store can also prevent duplicate purchases.",
     idempotent: "The agent tried to buy twice. The store recognized the retry and returned the first receipt."
   };
@@ -31,7 +31,8 @@
   const guided = new URLSearchParams(location.search).get("brief") === "1";
   const example = get("next-example");
   const defaultNote = get("choice-note").textContent;
-  // Guidance is local to this history entry. Never infer a result from the task number.
+  // Keep the prompt with the saved choice when a fragment link creates a new history entry.
+  const taskKey = storageKey + ".task";
   const prompts = {
     start: "1–2 · Predict the result, then try either choice. No real purchases or sign-in.",
     switch: "3 · Choose the other button in the same pair. Compare the receipts.",
@@ -41,7 +42,10 @@
     explore: "6 · Find another example. Try one action there, then use browser Back.",
     return: "Can you continue here? Find where you could send a private note."
   };
-  let step = history.state?.testStep || "start";
+  let step = "start";
+  if (guided) {
+    try { step = sessionStorage.getItem(taskKey) || "start"; } catch { /* Same-page guidance still works. */ }
+  }
   function guide(event) {
     if (!guided) return;
     if (event === "reset") step = "retry";
@@ -53,7 +57,7 @@
     }
     if (event === "back") step = "return";
     get("task-prompt").textContent = prompts[step];
-    history.replaceState({...history.state, testStep:step}, "");
+    try { sessionStorage.setItem(taskKey, step); } catch { /* Storage is optional. */ }
   }
   if (guided) {
     example.href = "play.html?brief=1";
