@@ -1,0 +1,53 @@
+{
+  "format": "winnilab-operator-review/1",
+  "kind": "rehearsal",
+  "terms": {
+    "scope": true,
+    "reviewers": true,
+    "minimization": true,
+    "retention": true
+  },
+  "operator": {
+    "dispute": "timeout-1",
+    "checkpoint": "timeout-1",
+    "effects": [
+      {
+        "at_ms": 110,
+        "attempt": 3,
+        "receipt": "R-1",
+        "unit": "seats",
+        "value": 2
+      },
+      {
+        "at_ms": 560,
+        "attempt": 1,
+        "receipt": "R-2",
+        "unit": "seats",
+        "value": 2
+      }
+    ]
+  },
+  "jobs": [
+    {
+      "job": "job-1",
+      "revision": "1111111111111111111111111111111111111111",
+      "regression_sha256": "9830ae0570cbae2966f6ebd668a6f10372c56234994724a4d34f1ae5dc08e2d4"
+    },
+    {
+      "job": "job-2",
+      "revision": "2222222222222222222222222222222222222222",
+      "regression_sha256": "9830ae0570cbae2966f6ebd668a6f10372c56234994724a4d34f1ae5dc08e2d4"
+    }
+  ],
+  "effort": {
+    "setup_seconds": 120,
+    "diagnosis_seconds": 180,
+    "verification_seconds": 90,
+    "help_seconds": 0,
+    "adapter_lines": 0,
+    "production_lines": 0
+  },
+  "limits": [
+    "timing"
+  ]
+}

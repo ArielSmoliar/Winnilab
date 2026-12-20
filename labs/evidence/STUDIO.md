@@ -109,3 +109,5 @@ winnilab-incident replay missing.local.json "$B/trace.json"
 `fork` exits 0 on successful capture, including inconclusive evidence. `replay` requires a timed-out attempt with a strictly later post. A missed fault exits 3 even if the ledger looks safe. Try the unaffected control with `--operation operation-2` on both commands. With the fault present, exactly one correct post and a matching success are required to pass. A lone post with no confirmation remains inconclusive. Invalid input, edits to the saved result and mismatched sources exit 2. [Evidence Lab CI](../../.github/workflows/evidence.yml) exercises all four exits for both profiles. The [offline tests](tests/test_studio_replay.py) also deny network calls, subprocesses and file writes during replay.
 
 These examples use synthetic evidence. Keep private sources and local regressions outside shared repositories. Authority aliases, values and relative times may still reveal details about an incident. Obtain approval for any sharing.
+
+[Rehearse a private operator review and check the later CI rerun](OPERATOR.md)
