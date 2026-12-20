@@ -79,8 +79,11 @@ def decide(view, policy):
     return "dispatch" if "slot" in view else "ask"
 
 
-def run(case="control", policy="queued", person="maya"):
-    timeline = _timeline(case, policy, person)
+def run(case="control", policy="queued", person="maya", *, away=()):
+    require(type(away) in (tuple, list) and len(away) <= 90 and
+            all(type(d) is int and 1 <= d <= 90 for d in away)
+            and sorted(set(away)) == list(away), "Invalid owner availability")
+    timeline = _timeline(case, policy, person, tuple(away))
     next(timeline)
     return timeline.send(policy)
 
@@ -167,7 +170,8 @@ def _timeline(case, policy, person, away=()):
 
 def replay(saved):
     require(type(saved) is dict, "Expected a saved world")
-    fresh = run(saved.get("case"), saved.get("policy"), saved.get("person"))
+    fresh = run(saved.get("case"), saved.get("policy"), saved.get("person"),
+                away=saved.get("away", ()))
     require(canonical(saved) == canonical(fresh), "Memory replay mismatch")
     return fresh
 

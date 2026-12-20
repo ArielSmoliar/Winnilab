@@ -45,6 +45,9 @@ jobs:
           PYTHONPATH=labs/bring python -m pytest -q labs/living/tests labs/bring/tests/test_world.py
           python -I -S labs/living/memory.py
           python -I -S labs/living/paired.py --save "$RUNNER_TEMP/paired"
+          for name in normal handoff retention; do
+            python -I -S labs/living/paired.py --verify "$RUNNER_TEMP/paired/$name.json"
+          done
       - name: Archive fictional paired worlds
         uses: actions/upload-artifact@bbbca2ddaa5d8feaa63e36b76fdaad77386f024f
         with:
