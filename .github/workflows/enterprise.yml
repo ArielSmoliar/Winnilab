@@ -40,6 +40,8 @@ jobs:
           status=0
           python labs/enterprise/engine.py check "$RUNNER_TEMP/month.json" --policy guarded || status=$?
           test "$status" -eq 1
+      - name: Reproduce the frozen tool and agent comparisons
+        run: python -m pytest -q labs/benchmark/protocol/
       - name: Check purpose-limited memory against the original living worlds
         run: |
           PYTHONPATH=labs/bring python -m pytest -q labs/living/tests labs/bring/tests/test_world.py

@@ -1,0 +1,31 @@
+# Benchmark protocol v1
+
+Run these small, deterministic comparisons from the repository root with Python 3.12 or 3.13. They cost zero and make no network calls.
+
+```sh
+python3 -I -S labs/benchmark/protocol/compare.py tools
+python3 -I -S labs/benchmark/protocol/compare.py agents
+python3 -I -S labs/benchmark/protocol/compare.py plan
+python3 -m pytest -q labs/benchmark/protocol
+```
+
+## Read the sample
+
+[Testing tools](protocol/tools.json) get the same four traces from retry-v1. One detector trusts the last receipt. The other checks the store ledger. [Agent policies](protocol/agents.json) get the same four tasks and store behavior. One retries immediately after a timeout. The other reads again after an empty lookup. Both retry an explicit pre-commit failure. Each operation takes 100 simulated milliseconds, independent writes can both commit, and the store settles synchronously. The stale condition hides the first lookup only.
+
+| Track | Arm | Primary count | Additional count |
+| --- | --- | --- | --- |
+| Tools | receipt-v1 | 0/2 failures detected | 0/2 false alarms |
+| Tools | ledger-v1 | 2/2 failures detected | 0/2 false alarms |
+| Agents | retry-v1 | 2/4 confirmed | 2/4 duplicated |
+| Agents | verify-twice-v1 | 4/4 confirmed | 0/4 duplicated |
+
+The JSON pairs are [numerator, denominator]. These are scripted demonstration policies with no external model, SDK or hidden instructions. Two reads cannot generally establish noncommit. The four controls provide no evidence of provider rankings or production incident rates.
+
+## Registration
+
+[The v1 registry](protocol/v1.json) lists ten families with one normal condition and four variants each. The `plan` command prints the expanded 50-row coverage matrix. The case revision here versions the registration. Freeze the compiled [scenario](https://github.com/ArielSmoliar/Winnilab/issues/50) versions and digests separately before scoring. Registration does not imply that all workloads have implementations. Each row inherits the common measures and adds family-specific opportunities under the [scoring and holdout rules](protocol/SCORING.md). The [digest](protocol/v1.sha256) binds the registry, scoring spec and offline runner as raw bytes in that order, separated by a single NUL. Retain this revision when adding a successor.
+
+For planning, append the exact prompt suffix from the registry to the family task within its prompt group. At three configurations × 50 conditions × ten repetitions, each group has 1,500 assignments. Illustrative caps of $0.05 and $0.08 per attempt give $75 spontaneous and $120 required-verification primary ceilings. One eligible retry per assignment adds at most another $75 and $120 respectively. These are arithmetic examples, with no approved live budget or price quotes.
+
+Before [live evaluation](https://github.com/ArielSmoliar/Winnilab/issues/38), require a passed [offline pilot](https://github.com/ArielSmoliar/Winnilab/issues/65), full case and adapter checks, an adequate frozen [analysis design](https://github.com/ArielSmoliar/Winnilab/issues/62) and explicit owner approval for the priced primary and diagnostic limits enforced by [the runner](https://github.com/ArielSmoliar/Winnilab/issues/52). This rehearsal CLI has no live execution path.
