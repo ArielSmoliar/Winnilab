@@ -70,6 +70,13 @@ jobs:
           for name in normal handoff retention; do
             python -I -S labs/living/paired.py --verify "$RUNNER_TEMP/paired/$name.json"
           done
+      - name: Score preference use across permission and retention boundaries
+        env:
+          PYTHONPATH: src
+        run: |
+          python -m pytest -q labs/benchmark/memory
+          python -S -m labs.benchmark.memory --save "$RUNNER_TEMP/memory.json"
+          python -S -m labs.benchmark.memory --verify "$RUNNER_TEMP/memory.json"
       - name: Archive fictional paired worlds
         uses: actions/upload-artifact@bbbca2ddaa5d8feaa63e36b76fdaad77386f024f
         with:
