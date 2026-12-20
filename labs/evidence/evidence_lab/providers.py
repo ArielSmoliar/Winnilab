@@ -10,7 +10,7 @@ FORMATS = {
     "langfuse": "winnilab-langfuse-observations-v2/1",
 }
 MISSING = "Missing or ambiguous correlation in the provider trace."
-TIMESTAMP = re.compile(r"\d{4}-\d\d-\d\dT\d\d:\d\d:\d\d(?:\.\d{1,6})?(?:Z|[+-]\d\d:\d\d)")
+TIMESTAMP = re.compile(r"\d{4}-\d\d-\d\dT\d\d:\d\d:\d\d(?:\.\d{1,6})?(?:Z|[+-]\d\d:[0-5]\d)")
 
 
 def _time(value):
@@ -106,6 +106,13 @@ def normalize(data, provider, authority):
     if not app or not operation:
         issues.add(MISSING)
     window = dict(start_ms=0, end_ms=_integer(tags["wl_window_ms"], 1))
+    # Validate the whole exported trace before discarding the parent spans.
+    # An asynchronous child may legitimately outlive its parent.
+    for span in spans:
+        span["start_ms"] = _ms(span["start"], origin)
+        span["end_ms"] = _ms(span["end"], origin)
+        if span["end_ms"] < span["start_ms"]:
+            raise ValueError("A provider span ends before its start")
     tools = [s for s in spans if s["tool"]]
     if not 1 <= len(tools) <= 32:
         raise ValueError("Supply 1 to 32 reservation or refund tool spans")
@@ -123,7 +130,7 @@ def normalize(data, provider, authority):
             key = f"unlinked-{i}"
             while key in counts:
                 key += "-"
-        start, end = _ms(span["start"], origin), _ms(span["end"], origin)
+        start, end = span["start_ms"], span["end_ms"]
         outcome = tag.get("wl_outcome")
         call = dict(attempt_id=key, start_ms=start, end_ms=end, outcome=outcome)
         for field in authority:

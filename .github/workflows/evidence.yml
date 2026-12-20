@@ -117,3 +117,12 @@ jobs:
         run: |
           python -m pip install opentelemetry-sdk==1.38.0 opentelemetry-exporter-otlp-proto-common==1.38.0
           python labs/evidence/otel_example.py
+      - name: Check both provider SDKs and repeated LangSmith feedback offline
+        if: matrix.python == '3.13'
+        run: |
+          python -m venv "$RUNNER_TEMP/evidence-sdk"
+          sdk="$RUNNER_TEMP/evidence-sdk/bin/python"
+          "$sdk" -m pip install . ./labs/regression ./labs/evidence langsmith==0.18.0 langfuse==5.3.0
+          "$sdk" -m pip check
+          "$sdk" labs/evidence/verify_providers.py
+          "$sdk" labs/evidence/verify_feedback.py
