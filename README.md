@@ -28,7 +28,7 @@
 
 Winnilab is an open-source simulator and visual debugger for AI agents. Run weeks of activity on a virtual clock, trace a failure back to an earlier decision, then test a change against the same events.
 
-**Public preview.** [Agent Security Lab](https://arielsmoliar.github.io/Winnilab/agent-security.html) and the [camera walkthrough](https://arielsmoliar.github.io/Winnilab/#checkout) are live. Main includes [Agent Security Lab #26](https://github.com/ArielSmoliar/Winnilab/pull/26) and [tester onboarding #45](https://github.com/ArielSmoliar/Winnilab/pull/45). [Release review](https://github.com/ArielSmoliar/Winnilab/issues/27) and [independent validation](https://github.com/ArielSmoliar/Winnilab/issues/28) remain open.
+**[M24 · Agent Security Lab](https://github.com/ArielSmoliar/Winnilab/releases/tag/m24) is available.** [Download the offline starter](https://github.com/ArielSmoliar/Winnilab/releases/download/m24/winnilab-starter.zip) or follow the [Finance walkthrough](https://arielsmoliar.github.io/Winnilab/agent-security.html). [Independent validation](https://github.com/ArielSmoliar/Winnilab/issues/28) remains open.
 
 **[Try the camera in your browser](https://arielsmoliar.github.io/Winnilab/#checkout)** or [download the Python starter](https://arielsmoliar.github.io/Winnilab/#python). Unzip the whole folder and run `python3 camera.py` there with Python 3.12 or 3.13. The starter includes the preview files. No sign-in, packages or model key needed.
 
@@ -93,7 +93,7 @@ New to Winnilab? [Take a short first-use test](https://arielsmoliar.github.io/Wi
 - [Debug the Grok Bot checkout](https://arielsmoliar.github.io/Winnilab/grok-bot.html) or [open the offline debugger](labs/security/DEBUGGER.md). The repairs are scripted simulations.
 - [Try a budget email](https://arielsmoliar.github.io/Winnilab/play.html#mail) or [reverse two orders](https://arielsmoliar.github.io/Winnilab/play.html#orders). Run `python3 play.py` for five checks. [Change the budget](docs/quickstart.md).
 - [Follow Tutorial 27](docs/tutorials/27-agent-security.md), [check a regression offline](labs/security/CLI.md), [connect your own agent](docs/tutorials/13-connect.md) or [set up a Grok Bot trial](docs/grok-bot.md).
-- [M24 candidate notes and checks](docs/m24-release.md) · [M24 implementation](https://github.com/ArielSmoliar/Winnilab/pull/26) · [Quick replay](https://arielsmoliar.github.io/Winnilab/demos/m24-fork.html) · [Email decisions](labs/security/REVIEW.md) · [Procurement](labs/enterprise/CONCURRENT.md)
+- [M24 release notes and checks](docs/m24-release.md) · [M24 implementation](https://github.com/ArielSmoliar/Winnilab/pull/26) · [Quick replay](https://arielsmoliar.github.io/Winnilab/demos/m24-fork.html) · [Email decisions](labs/security/REVIEW.md) · [Procurement](labs/enterprise/CONCURRENT.md)
 
 ### Test the same month under three policies
 

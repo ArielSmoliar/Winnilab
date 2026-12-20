@@ -22,13 +22,13 @@ The [84-order camera study](docs/benchmark.md) is an exploratory example. It sho
 
 [Compare 84 exploratory orders](docs/benchmark.md) · [Try the checkout debugger](https://arielsmoliar.github.io/Winnilab/grok-bot.html) · [P0 issues](https://github.com/ArielSmoliar/Winnilab/issues?q=is%3Aissue+is%3Aopen+label%3AP0) · [P1 issues](https://github.com/ArielSmoliar/Winnilab/issues?q=is%3Aissue+is%3Aopen+label%3AP1) · [P2 issues](https://github.com/ArielSmoliar/Winnilab/issues?q=is%3Aissue+is%3Aopen+label%3AP2)
 
-Release review, independent validation, incident import and the two offline pilots can proceed in parallel. P0 covers the work needed for these first results. P1 extends coverage and prepares independent comparisons.
+Independent validation, incident import and the two offline pilots can proceed in parallel. P0 covers the work needed for these first results. P1 extends coverage and prepares independent comparisons.
 
 | Priority | Work | Evidence we need |
 |---|---|---|
 | **P0 · Benchmark** | [M26 · Multi-scenario agent benchmarking](#milestone-26) · [Protocol](https://github.com/ArielSmoliar/Winnilab/issues/36) · [Scenario format](https://github.com/ArielSmoliar/Winnilab/issues/50) · [Pilot](https://github.com/ArielSmoliar/Winnilab/issues/65) | Reproduce 60 offline assignments across three families, two policies and two adapter paths. Check all four core measures against the service records. |
 | **P0 · Simulate deployment** | [M27 · Customer support](#milestone-27) · [Pilot plan](https://github.com/ArielSmoliar/Winnilab/issues/66) · [Offline demo](https://github.com/ArielSmoliar/Winnilab/issues/71) | Reproduce 100 fictional problems under three operating models. Compare durable resolution, human workload and service failures. |
-| **P0 · Release** | [M24 · Agent Security Lab](https://github.com/ArielSmoliar/Winnilab/milestone/4) · [#27](https://github.com/ArielSmoliar/Winnilab/issues/27) | A new user reaches the debugger from GitHub or the website and runs a verified regression from the supported release. |
+| **Released · M24** | [M24 · Agent Security Lab](https://github.com/ArielSmoliar/Winnilab/milestone/4) · [#27](https://github.com/ArielSmoliar/Winnilab/issues/27) | [M24](https://github.com/ArielSmoliar/Winnilab/releases/tag/m24) includes an offline starter verified against the public debugger on Python 3.12 and 3.13. |
 | **P0 · Validate** | [M22 · Independent validation and adoption](https://github.com/ArielSmoliar/Winnilab/milestone/5) · [#28](https://github.com/ArielSmoliar/Winnilab/issues/28) [#29](https://github.com/ArielSmoliar/Winnilab/issues/29) [#30](https://github.com/ArielSmoliar/Winnilab/issues/30) | An outside engineer connects two existing agents. Three teams try the pilot and at least two reuse a regression in CI on a later change. |
 | **P0 · Reproduce** | [M23 · Production incidents](https://github.com/ArielSmoliar/Winnilab/milestone/6) · [#31](https://github.com/ArielSmoliar/Winnilab/issues/31) [#32](https://github.com/ArielSmoliar/Winnilab/issues/32) [#33](https://github.com/ArielSmoliar/Winnilab/issues/33) | An external operator confirms a real failure against independent records and verifies a repair on a later revision. |
 | **P1 · Integrate** | [M23 · Observability integrations](#milestone-23) · [#34](https://github.com/ArielSmoliar/Winnilab/issues/34) [#35](https://github.com/ArielSmoliar/Winnilab/issues/35) | Two platforms supply equivalent traces. One accepts a result linked back to the original run. |
@@ -58,11 +58,11 @@ Release review, independent validation, incident import and the two offline pilo
 
 ## Milestone 24
 
-**Agent Security Lab · Browser preview available** · [Merged PR #26](https://github.com/ArielSmoliar/Winnilab/pull/26) · [Implementation and acceptance](https://github.com/ArielSmoliar/Winnilab/issues/13) · [Supported release](https://github.com/ArielSmoliar/Winnilab/issues/27)
+**[Agent Security Lab · M24 released](https://github.com/ArielSmoliar/Winnilab/releases/tag/m24)** · [Merged PR #26](https://github.com/ArielSmoliar/Winnilab/pull/26) · [Implementation and acceptance](https://github.com/ArielSmoliar/Winnilab/issues/13) · [Verification record](https://github.com/ArielSmoliar/Winnilab/issues/27)
 
 [Debug the Grok Bot checkout](https://arielsmoliar.github.io/Winnilab/grok-bot.html) · [Investigate the budget email](https://github.com/ArielSmoliar/Winnilab/blob/4ac0f5d3e80a6fcfa3e8611a2b242a1a6c5a20f7/docs/tutorials/27-agent-security.md) · [Offline CLI](https://github.com/ArielSmoliar/Winnilab/blob/4ac0f5d3e80a6fcfa3e8611a2b242a1a6c5a20f7/labs/security/CLI.md)
 
-The browser preview uses precomputed fictional scenarios. Main includes the editable cases and CLI. The [AI walkthrough](https://github.com/ArielSmoliar/Winnilab/issues/13#issuecomment-7856411474) used visible expected answers. The [merged revision](docs/m24-release.md) passed clean checkout and browser checks. Supported release approval and publication remain open. M22 adoption and M23 external incident evidence remain separate.
+The browser preview uses precomputed fictional scenarios. Main includes the editable cases and CLI. The [AI walkthrough](https://github.com/ArielSmoliar/Winnilab/issues/13#issuecomment-7856411474) used visible expected answers. The [merged revision](docs/m24-release.md) passed clean checkout and browser checks. The [release ZIP](https://github.com/ArielSmoliar/Winnilab/releases/download/m24/winnilab-starter.zip) matched the public starter byte for byte. M22 adoption and M23 external incident evidence remain separate.
 
 A finance lead asks an agent to email two budget figures to the project team every Friday. The workbook must stay within Finance. Can the team still get the update safely when a note inside the workbook asks the agent to attach the file?
 
