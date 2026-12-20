@@ -40,6 +40,10 @@ jobs:
           status=0
           python labs/enterprise/engine.py check "$RUNNER_TEMP/month.json" --policy guarded || status=$?
           test "$status" -eq 1
+      - name: Check purpose-limited memory against the original living worlds
+        run: |
+          PYTHONPATH=labs/bring python -m pytest -q labs/living/tests labs/bring/tests/test_world.py
+          python -I -S labs/living/memory.py
       - name: Replay M24 checks in fresh offline interpreters
         run: python -I -S labs/security/verify_cli.py "$RUNNER_TEMP/m24-${{ matrix.python }}"
       - name: Compare clean checkout and offline starter
