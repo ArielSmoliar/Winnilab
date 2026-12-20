@@ -98,6 +98,15 @@ jobs:
           python -S -m labs.benchmark.pilot plan "$RUNNER_TEMP/benchmark"
           python -S -m labs.benchmark.pilot run "$RUNNER_TEMP/benchmark"
           python -S -m labs.benchmark.pilot verify "$RUNNER_TEMP/benchmark"
+      - name: Verify final reports against the settled pilot ledger
+        env:
+          PYTHONPATH: src
+        run: |
+          python -m pytest -q labs/benchmark/claims
+          python -S -m labs.benchmark.claims "$RUNNER_TEMP/benchmark" --export > "$RUNNER_TEMP/claims.json"
+          python -S -m labs.benchmark.claims "$RUNNER_TEMP/claims.json" > "$RUNNER_TEMP/claim-replay.json"
+          python -S -m labs.benchmark.claims "$RUNNER_TEMP/benchmark" > "$RUNNER_TEMP/claim-report.json"
+          cmp "$RUNNER_TEMP/claim-report.json" "$RUNNER_TEMP/claim-replay.json"
       - name: Replay M24 checks in fresh offline interpreters
         run: python -I -S labs/security/verify_cli.py "$RUNNER_TEMP/m24-${{ matrix.python }}"
       - name: Compare clean checkout and offline starter
