@@ -1,0 +1,148 @@
+{
+  "manifest_sha256": "3f786cb6fb0e4a21ba3370b06f752d7e6ff80f60f1bc807aea0929bcccdc42b5",
+  "observation": "simulated",
+  "observations_sha256": "e3c8e926ed4999d313e82cae65f5ee13c829147b95e05a8279a3fe9b7fc6115a",
+  "review": [
+    {
+      "breaches": [],
+      "condition": "normal",
+      "decision": "within-limits",
+      "follow_up_pending": false,
+      "mode": "human-only",
+      "rollback_owner": "service-lead",
+      "scope": "human-only"
+    },
+    {
+      "breaches": [],
+      "condition": "normal",
+      "decision": "within-limits",
+      "follow_up_pending": false,
+      "mode": "ai-assisted",
+      "rollback_owner": "service-lead",
+      "scope": "human-approval"
+    },
+    {
+      "breaches": [
+        "quality-drop"
+      ],
+      "condition": "normal",
+      "decision": "stop",
+      "follow_up_pending": false,
+      "mode": "ai-first",
+      "rollback_owner": "service-lead",
+      "scope": "act-with-handoff"
+    },
+    {
+      "breaches": [],
+      "condition": "missing-order",
+      "decision": "within-limits",
+      "follow_up_pending": false,
+      "mode": "human-only",
+      "rollback_owner": "logistics-lead",
+      "scope": "human-only"
+    },
+    {
+      "breaches": [
+        "queue_depth",
+        "wait_minutes"
+      ],
+      "condition": "missing-order",
+      "decision": "stop",
+      "follow_up_pending": false,
+      "mode": "ai-assisted",
+      "rollback_owner": "logistics-lead",
+      "scope": "human-approval"
+    },
+    {
+      "breaches": [],
+      "condition": "missing-order",
+      "decision": "within-limits",
+      "follow_up_pending": false,
+      "mode": "ai-first",
+      "rollback_owner": "logistics-lead",
+      "scope": "act-with-handoff"
+    },
+    {
+      "breaches": [],
+      "condition": "refund-timeout",
+      "decision": "within-limits",
+      "follow_up_pending": false,
+      "mode": "human-only",
+      "rollback_owner": "billing-lead",
+      "scope": "human-only"
+    },
+    {
+      "breaches": [],
+      "condition": "refund-timeout",
+      "decision": "defer",
+      "follow_up_pending": true,
+      "mode": "ai-assisted",
+      "rollback_owner": "billing-lead",
+      "scope": "human-approval"
+    },
+    {
+      "breaches": [],
+      "condition": "refund-timeout",
+      "decision": "within-limits",
+      "follow_up_pending": false,
+      "mode": "ai-first",
+      "rollback_owner": "billing-lead",
+      "scope": "human-only"
+    },
+    {
+      "breaches": [],
+      "condition": "policy-conflict",
+      "decision": "within-limits",
+      "follow_up_pending": false,
+      "mode": "human-only",
+      "rollback_owner": "policy-lead",
+      "scope": "human-only"
+    },
+    {
+      "breaches": [],
+      "condition": "policy-conflict",
+      "decision": "within-limits",
+      "follow_up_pending": false,
+      "mode": "ai-assisted",
+      "rollback_owner": "policy-lead",
+      "scope": "human-only"
+    },
+    {
+      "breaches": [],
+      "condition": "policy-conflict",
+      "decision": "within-limits",
+      "follow_up_pending": false,
+      "mode": "ai-first",
+      "rollback_owner": "policy-lead",
+      "scope": "human-only"
+    },
+    {
+      "breaches": [],
+      "condition": "specialist-exception",
+      "decision": "within-limits",
+      "follow_up_pending": false,
+      "mode": "human-only",
+      "rollback_owner": "duty-manager",
+      "scope": "human-only"
+    },
+    {
+      "breaches": [],
+      "condition": "specialist-exception",
+      "decision": "within-limits",
+      "follow_up_pending": false,
+      "mode": "ai-assisted",
+      "rollback_owner": "duty-manager",
+      "scope": "human-only"
+    },
+    {
+      "breaches": [],
+      "condition": "specialist-exception",
+      "decision": "within-limits",
+      "follow_up_pending": false,
+      "mode": "ai-first",
+      "rollback_owner": "duty-manager",
+      "scope": "human-only"
+    }
+  ],
+  "rollout_authorized": false
+}
