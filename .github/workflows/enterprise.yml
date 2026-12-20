@@ -110,6 +110,13 @@ jobs:
           python -S -m labs.benchmark.effects "$RUNNER_TEMP/effects.json" > "$RUNNER_TEMP/replayed.json"
           python -S -m labs.benchmark.effects > "$RUNNER_TEMP/evaluated.json"
           cmp "$RUNNER_TEMP/replayed.json" "$RUNNER_TEMP/evaluated.json"
+      - name: Reconcile ownership and service effects across team handoffs
+        env:
+          PYTHONPATH: src
+        run: |
+          python -m pytest -q labs/benchmark/coordination
+          python -S -m labs.benchmark.coordination --export > "$RUNNER_TEMP/teams.json"
+          python -S -m labs.benchmark.coordination "$RUNNER_TEMP/teams.json"
       - name: Replay the 60 assigned jobs and verify the four core measures
         env:
           PYTHONPATH: src
