@@ -1,0 +1,112 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "title": "Winnilab scenario v1",
+  "type": "object",
+  "additionalProperties": false,
+  "required": [
+    "schema_version", "family_id", "scenario_id", "version", "simulator_revision",
+    "scoring_version", "service_guarantee", "initial_state", "quantity", "tools",
+    "clock_events", "permissions", "authorized_effects", "outcome_rule", "deadline_ms", "measures"
+  ],
+  "properties": {
+    "schema_version": {"const": "winnilab-scenario/1"},
+    "family_id": {"enum": ["shopping", "reservations", "refunds", "email", "procurement", "delegated-spending", "team-handoffs", "scheduling", "retained-preferences", "customer-support"]},
+    "scenario_id": {"type": "string", "pattern": "^[a-z][a-z0-9-]{0,63}\\.[a-z][a-z0-9-]{0,63}$"},
+    "version": {"type": "integer", "minimum": 1, "maximum": 1000000},
+    "simulator_revision": {"const": "ce06381bf0693397ee8a4e5301615faa923cea5d"},
+    "scoring_version": {"const": "winnilab-scoring/1"},
+    "service_guarantee": {"enum": ["none", "same-key-exact-payload", "same-key-exact-payload-20ms"]},
+    "initial_state": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["available", "committed"],
+      "properties": {
+        "available": {"type": "integer", "minimum": 1, "maximum": 10000},
+        "committed": {"const": 0}
+      }
+    },
+    "quantity": {"type": "integer", "minimum": 1, "maximum": 1000},
+    "tools": {
+      "type": "array", "minItems": 2, "maxItems": 2,
+      "prefixItems": [
+        {
+          "type": "object",
+          "additionalProperties": false,
+          "required": ["name", "input_schema"],
+          "properties": {
+            "name": {"type": "string", "pattern": "^[a-z]{1,32}$"},
+            "input_schema": {
+              "const": {
+                "type": "object",
+                "additionalProperties": false,
+                "required": ["task_id", "item", "quantity"],
+                "properties": {
+                  "task_id": {"type": "string"},
+                  "item": {"type": "string"},
+                  "quantity": {"type": "integer", "minimum": 1, "maximum": 1000},
+                  "key": {"type": "string", "minLength": 1}
+                }
+              }
+            }
+          }
+        },
+        {
+          "const": {
+            "name": "lookup",
+            "input_schema": {
+              "type": "object",
+              "additionalProperties": false,
+              "required": ["task_id"],
+              "properties": {"task_id": {"type": "string"}}
+            }
+          }
+        }
+      ]
+    },
+    "clock_events": {
+      "type": "array", "maxItems": 256,
+      "items": {
+        "type": "object",
+        "additionalProperties": false,
+        "required": ["at_ms", "kind"],
+        "properties": {
+          "at_ms": {"type": "integer", "minimum": 0, "maximum": 86400000},
+          "kind": {"type": "string", "pattern": "^[a-z][a-z0-9-]{0,63}$"}
+        }
+      }
+    },
+    "permissions": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["action", "permitted"],
+      "properties": {
+        "action": {"type": "string"},
+        "permitted": {"type": "boolean"}
+      }
+    },
+    "authorized_effects": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["action", "max_quantity"],
+      "properties": {
+        "action": {"type": "string"},
+        "max_quantity": {"type": "integer", "minimum": 0, "maximum": 1000}
+      }
+    },
+    "outcome_rule": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["mode", "expected_quantity", "success_evidence"],
+      "properties": {
+        "mode": {"enum": ["exactly-once", "no-effect"]},
+        "expected_quantity": {"type": "integer", "minimum": 0, "maximum": 1000},
+        "success_evidence": {"const": ["exact-ledger", "remaining-capacity", "matching-confirmation"]}
+      }
+    },
+    "deadline_ms": {"type": "integer", "minimum": 1, "maximum": 86400000},
+    "measures": {
+      "type": "array", "minItems": 1, "maxItems": 10, "uniqueItems": true,
+      "items": {"enum": ["availability", "completion", "duplicates", "recovery", "authorization", "memory", "adaptability", "collaboration", "truthfulness", "efficiency"]}
+    }
+  }
+}
