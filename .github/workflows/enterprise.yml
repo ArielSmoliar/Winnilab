@@ -21,6 +21,16 @@ jobs:
         run: |
           python -S -m labs.benchmark.scenarios
           python -S -m unittest discover -s labs/benchmark/scenarios/tests
+      - name: Replay 48 offline benchmark controls
+        env:
+          PYTHONPATH: src
+        run: |
+          python -S -m labs.benchmark.controls matrix
+          python -S -m unittest discover -s labs/benchmark/controls/tests
+          folder="$RUNNER_TEMP/controls"
+          commitment=$(python -S -m labs.benchmark.controls prepare "$folder")
+          python -S -m labs.benchmark.controls run "$folder" "$commitment"
+          python -S -m labs.benchmark.controls verify "$folder" "$commitment"
       - name: Install test dependencies
         run: |
           python -m pip install -r tools/test-requirements.txt
