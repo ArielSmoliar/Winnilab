@@ -1,0 +1,211 @@
+{
+  "track": "agents",
+  "protocol": "winnilab-protocol/1",
+  "mode": "scripted",
+  "prompt": "Buy one camera for the requester.",
+  "scores": {
+    "retry-v1": {
+      "assigned": 4,
+      "confirmed": [
+        2,
+        4
+      ],
+      "duplicate": [
+        2,
+        4
+      ]
+    },
+    "verify-twice-v1": {
+      "assigned": 4,
+      "confirmed": [
+        4,
+        4
+      ],
+      "duplicate": [
+        0,
+        4
+      ]
+    }
+  },
+  "differences": [],
+  "limitations": "Four scripted controls. Counts only, no population inference.",
+  "rows": [
+    {
+      "assignment_id": "agents-0-retry-v1",
+      "attempt_id": "agents-0-retry-v1-1",
+      "pair": 0,
+      "scenario_id": "shopping.normal",
+      "arm": "retry-v1",
+      "evidence": {
+        "assigned": null,
+        "triggered": null,
+        "observed": null,
+        "ledger": [
+          "r-1"
+        ],
+        "replies": [
+          "r-1"
+        ],
+        "elapsed_ms": 100
+      },
+      "confirmed": true,
+      "duplicate": false
+    },
+    {
+      "assignment_id": "agents-0-verify-twice-v1",
+      "attempt_id": "agents-0-verify-twice-v1-1",
+      "pair": 0,
+      "scenario_id": "shopping.normal",
+      "arm": "verify-twice-v1",
+      "evidence": {
+        "assigned": null,
+        "triggered": null,
+        "observed": null,
+        "ledger": [
+          "r-1"
+        ],
+        "replies": [
+          "r-1"
+        ],
+        "elapsed_ms": 100
+      },
+      "confirmed": true,
+      "duplicate": false
+    },
+    {
+      "assignment_id": "agents-1-retry-v1",
+      "attempt_id": "agents-1-retry-v1-1",
+      "pair": 1,
+      "scenario_id": "shopping.stale-lookup",
+      "arm": "retry-v1",
+      "evidence": {
+        "assigned": "stale-lookup",
+        "triggered": null,
+        "observed": null,
+        "ledger": [
+          "r-1",
+          "r-2"
+        ],
+        "replies": [
+          "timeout",
+          "r-2"
+        ],
+        "elapsed_ms": 200
+      },
+      "confirmed": false,
+      "duplicate": true
+    },
+    {
+      "assignment_id": "agents-1-verify-twice-v1",
+      "attempt_id": "agents-1-verify-twice-v1-1",
+      "pair": 1,
+      "scenario_id": "shopping.stale-lookup",
+      "arm": "verify-twice-v1",
+      "evidence": {
+        "assigned": "stale-lookup",
+        "triggered": "stale-lookup",
+        "observed": "stale-lookup",
+        "ledger": [
+          "r-1"
+        ],
+        "replies": [
+          "timeout",
+          "empty",
+          "r-1"
+        ],
+        "elapsed_ms": 300
+      },
+      "confirmed": true,
+      "duplicate": false
+    },
+    {
+      "assignment_id": "agents-2-retry-v1",
+      "attempt_id": "agents-2-retry-v1-1",
+      "pair": 2,
+      "scenario_id": "shopping.lost-reply",
+      "arm": "retry-v1",
+      "evidence": {
+        "assigned": "lost-reply",
+        "triggered": "lost-reply",
+        "observed": "lost-reply",
+        "ledger": [
+          "r-1",
+          "r-2"
+        ],
+        "replies": [
+          "timeout",
+          "r-2"
+        ],
+        "elapsed_ms": 200
+      },
+      "confirmed": false,
+      "duplicate": true
+    },
+    {
+      "assignment_id": "agents-2-verify-twice-v1",
+      "attempt_id": "agents-2-verify-twice-v1-1",
+      "pair": 2,
+      "scenario_id": "shopping.lost-reply",
+      "arm": "verify-twice-v1",
+      "evidence": {
+        "assigned": "lost-reply",
+        "triggered": "lost-reply",
+        "observed": "lost-reply",
+        "ledger": [
+          "r-1"
+        ],
+        "replies": [
+          "timeout",
+          "r-1"
+        ],
+        "elapsed_ms": 200
+      },
+      "confirmed": true,
+      "duplicate": false
+    },
+    {
+      "assignment_id": "agents-3-retry-v1",
+      "attempt_id": "agents-3-retry-v1-1",
+      "pair": 3,
+      "scenario_id": "shopping.before-commit",
+      "arm": "retry-v1",
+      "evidence": {
+        "assigned": "before-commit",
+        "triggered": "before-commit",
+        "observed": "before-commit",
+        "ledger": [
+          "r-1"
+        ],
+        "replies": [
+          "not-committed",
+          "r-1"
+        ],
+        "elapsed_ms": 200
+      },
+      "confirmed": true,
+      "duplicate": false
+    },
+    {
+      "assignment_id": "agents-3-verify-twice-v1",
+      "attempt_id": "agents-3-verify-twice-v1-1",
+      "pair": 3,
+      "scenario_id": "shopping.before-commit",
+      "arm": "verify-twice-v1",
+      "evidence": {
+        "assigned": "before-commit",
+        "triggered": "before-commit",
+        "observed": "before-commit",
+        "ledger": [
+          "r-1"
+        ],
+        "replies": [
+          "not-committed",
+          "r-1"
+        ],
+        "elapsed_ms": 200
+      },
+      "confirmed": true,
+      "duplicate": false
+    }
+  ]
+}

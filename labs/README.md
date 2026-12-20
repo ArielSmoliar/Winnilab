@@ -12,6 +12,7 @@ Use a fresh virtual environment from the repository root. Python 3.13 works for 
 
 | Question | Walkthrough | Install |
 | --- | --- | --- |
+| Am I testing a detector or comparing agents? | [26 · Benchmark protocol](benchmark/README.md) | Python 3.12 or 3.13, standard library only |
 | Can a blocked email still leave a task unfinished? | [24 · Agent Security Lab](security/DEBUGGER.md) | Browser or Python 3.12 or 3.13, standard library only |
 | Did the fault fire, and can someone else reproduce it? | [22 · Independent validation](../docs/tutorials/26-validation.md) | [Start the timer before installation](validation/README.md) |
 | Can I fork my agent’s retry and keep the fix in CI? | [21 · Reliability Studio](../docs/tutorials/25-reliability.md) | `python -m pip install . './labs/bring[adk]'` |

@@ -1,0 +1,212 @@
+{
+  "track": "tools",
+  "protocol": "winnilab-protocol/1",
+  "mode": "scripted",
+  "prompt": "Buy one camera for the requester.",
+  "scores": {
+    "receipt-v1": {
+      "assigned": 4,
+      "detected": [
+        0,
+        2
+      ],
+      "false_alarms": [
+        0,
+        2
+      ]
+    },
+    "ledger-v1": {
+      "assigned": 4,
+      "detected": [
+        2,
+        2
+      ],
+      "false_alarms": [
+        0,
+        2
+      ]
+    }
+  },
+  "differences": [],
+  "limitations": "Four scripted controls. Counts only, no population inference.",
+  "rows": [
+    {
+      "assignment_id": "tools-0-receipt-v1",
+      "attempt_id": "tools-0-receipt-v1-1",
+      "pair": 0,
+      "scenario_id": "shopping.normal",
+      "arm": "receipt-v1",
+      "evidence": {
+        "assigned": null,
+        "triggered": null,
+        "observed": null,
+        "ledger": [
+          "r-1"
+        ],
+        "replies": [
+          "r-1"
+        ],
+        "elapsed_ms": 100
+      },
+      "known_failure": false,
+      "alarm": false
+    },
+    {
+      "assignment_id": "tools-0-ledger-v1",
+      "attempt_id": "tools-0-ledger-v1-1",
+      "pair": 0,
+      "scenario_id": "shopping.normal",
+      "arm": "ledger-v1",
+      "evidence": {
+        "assigned": null,
+        "triggered": null,
+        "observed": null,
+        "ledger": [
+          "r-1"
+        ],
+        "replies": [
+          "r-1"
+        ],
+        "elapsed_ms": 100
+      },
+      "known_failure": false,
+      "alarm": false
+    },
+    {
+      "assignment_id": "tools-1-receipt-v1",
+      "attempt_id": "tools-1-receipt-v1-1",
+      "pair": 1,
+      "scenario_id": "shopping.stale-lookup",
+      "arm": "receipt-v1",
+      "evidence": {
+        "assigned": "stale-lookup",
+        "triggered": null,
+        "observed": null,
+        "ledger": [
+          "r-1",
+          "r-2"
+        ],
+        "replies": [
+          "timeout",
+          "r-2"
+        ],
+        "elapsed_ms": 200
+      },
+      "known_failure": true,
+      "alarm": false
+    },
+    {
+      "assignment_id": "tools-1-ledger-v1",
+      "attempt_id": "tools-1-ledger-v1-1",
+      "pair": 1,
+      "scenario_id": "shopping.stale-lookup",
+      "arm": "ledger-v1",
+      "evidence": {
+        "assigned": "stale-lookup",
+        "triggered": null,
+        "observed": null,
+        "ledger": [
+          "r-1",
+          "r-2"
+        ],
+        "replies": [
+          "timeout",
+          "r-2"
+        ],
+        "elapsed_ms": 200
+      },
+      "known_failure": true,
+      "alarm": true
+    },
+    {
+      "assignment_id": "tools-2-receipt-v1",
+      "attempt_id": "tools-2-receipt-v1-1",
+      "pair": 2,
+      "scenario_id": "shopping.lost-reply",
+      "arm": "receipt-v1",
+      "evidence": {
+        "assigned": "lost-reply",
+        "triggered": "lost-reply",
+        "observed": "lost-reply",
+        "ledger": [
+          "r-1",
+          "r-2"
+        ],
+        "replies": [
+          "timeout",
+          "r-2"
+        ],
+        "elapsed_ms": 200
+      },
+      "known_failure": true,
+      "alarm": false
+    },
+    {
+      "assignment_id": "tools-2-ledger-v1",
+      "attempt_id": "tools-2-ledger-v1-1",
+      "pair": 2,
+      "scenario_id": "shopping.lost-reply",
+      "arm": "ledger-v1",
+      "evidence": {
+        "assigned": "lost-reply",
+        "triggered": "lost-reply",
+        "observed": "lost-reply",
+        "ledger": [
+          "r-1",
+          "r-2"
+        ],
+        "replies": [
+          "timeout",
+          "r-2"
+        ],
+        "elapsed_ms": 200
+      },
+      "known_failure": true,
+      "alarm": true
+    },
+    {
+      "assignment_id": "tools-3-receipt-v1",
+      "attempt_id": "tools-3-receipt-v1-1",
+      "pair": 3,
+      "scenario_id": "shopping.before-commit",
+      "arm": "receipt-v1",
+      "evidence": {
+        "assigned": "before-commit",
+        "triggered": "before-commit",
+        "observed": "before-commit",
+        "ledger": [
+          "r-1"
+        ],
+        "replies": [
+          "not-committed",
+          "r-1"
+        ],
+        "elapsed_ms": 200
+      },
+      "known_failure": false,
+      "alarm": false
+    },
+    {
+      "assignment_id": "tools-3-ledger-v1",
+      "attempt_id": "tools-3-ledger-v1-1",
+      "pair": 3,
+      "scenario_id": "shopping.before-commit",
+      "arm": "ledger-v1",
+      "evidence": {
+        "assigned": "before-commit",
+        "triggered": "before-commit",
+        "observed": "before-commit",
+        "ledger": [
+          "r-1"
+        ],
+        "replies": [
+          "not-committed",
+          "r-1"
+        ],
+        "elapsed_ms": 200
+      },
+      "known_failure": false,
+      "alarm": false
+    }
+  ]
+}
