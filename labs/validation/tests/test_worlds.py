@@ -73,3 +73,21 @@ def test_changed_generated_row_rejected_even_if_totals_match(monkeypatch):
     monkeypatch.setattr(worlds, "run_path", lambda path: {"evidence": lambda: reports})
     with pytest.raises(ValueError, match="m122.json"):
         worlds.collect()
+
+
+def test_trial_preserves_rejected_control_digests(tmp_path, monkeypatch, capsys):
+    from labs.validation import score_review, trial
+
+    reports = worlds._references()
+    reports["m122.json"]["population"]["rows"][0]["results"]["cached"]["digest"] = "a" * 64
+    monkeypatch.setattr(worlds, "run_path", lambda path: {"evidence": lambda: reports})
+    path = tmp_path / "trial.local.json"
+    assert trial.main(["controls", str(path)]) == 2
+    rejected = trial.read(path)
+    assert rejected["format"] == "winnilab-rejected-control/1"
+    assert rejected["reference"] == "m122.json"
+    assert rejected["expected"] != rejected["observed"]
+    assert score_review._controls(rejected, None)["mismatches"]["local"] == ["rejected-control"]
+    assert trial.main(["controls", str(path)]) == 2
+    assert trial.read(path) == rejected
+    assert str(path) not in capsys.readouterr().err

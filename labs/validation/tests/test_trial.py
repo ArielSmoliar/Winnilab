@@ -79,7 +79,8 @@ def test_review_binds_attempts_and_controls(clock):
     assert before["published"] == 14
     review = approval(before)
     after = trial.report([b,a], control, review)
-    assert after["proposed"] == 18 and after["published"] == 14
+    assert after["proposed"] is None and after["published"] == 14
+    assert "score_review.py" in after["next_step"]
     assert after["trials"][0]["blocked"] == 1 and after["trials"][0]["help"] == 5
     assert all(s not in json.dumps(after) for s in ("digest","confidential","private-destination","adk_client"))
     for field in review.keys() - {"review_digest"}:
@@ -94,7 +95,7 @@ def test_review_binds_attempts_and_controls(clock):
         trial.report([a,b], control, review)
     revised = trial.report([a,b], control)
     assert not revised["reproduced"]["integration"]
-    assert trial.report([a,b], control, approval(revised))["proposed"] == 16
+    assert trial.report([a,b], control, approval(revised))["proposed"] is None
     replace(a / "matrix/lost_reply.local.json", ledger=[])
     with pytest.raises(ValueError):
         trial.report([a,b], control)
@@ -312,3 +313,142 @@ def test_setup_review_does_not_print_private_parse_errors(tmp_path, monkeypatch,
     assert setup_review.main([str(tmp_path)]) == 2
     captured = capsys.readouterr()
     assert not captured.out and "private" not in captured.err and "Review stopped" in captured.err
+
+
+def paired_study(clock, *, trigger=1, late=False):
+    from labs.validation import setup_review
+
+    for sdk in ("adk", "openai"):
+        folder = Path(sdk)
+        path = config(sdk + "_client")
+        trial.start(folder, sdk, True)
+        clock(901 if late and sdk == "adk" else 50)
+        trial.record(folder, path, help_seconds=7)
+        clock(11)
+        trial.matrix(folder, path, trigger if sdk == "adk" else 2)
+        setup_sheet(sdk, [], late and sdk == "adk")
+    preview = setup_review.review(Path.cwd())
+    return dict(review_digest=preview["review_digest"], independent=True, existing_non_sample_apps=True,
+                clean_environments=True, timing_and_diffs=True, follow_ups_checked=True, consent=True,
+                decisions=dict(adk="missed" if late else "met", openai="met"))
+
+
+def score_decisions(report):
+    return dict(review_digest=report["review_digest"], independent=True,
+                clean_ci_verified=True, ledger_and_receipts_checked=True, consent_to_aggregate=True,
+                decisions=dict(integration="advance", faults="advance", business_outcomes="retain",
+                               worlds="advance", replay="retain", ci="retain"))
+
+
+def test_score_review_requires_direct_decisions_and_compares_originals(clock, capsys):
+    from labs.validation import score_review
+
+    setup = paired_study(clock)
+    study = Path.cwd()
+    inputs = (study, setup, checks(), checks())
+    pending = score_review.review(*inputs)
+    assert pending["status"] == "pending review" and "proposed" not in pending
+    assert pending["counts"]["applications"] == pending["counts"]["complete_matrices"] == 2
+    assert pending["counts"]["help_seconds"] == 14
+    assert pending["counts"]["covered_applications"] == 1
+    first, second = pending["applications"]
+    assert first["triggered"] == 4 and first["outcomes"]["lost_reply"] == "fail"
+    assert second["triggered"] == 0 and second["outcomes"]["lost_reply"] == "inconclusive"
+    decision = score_decisions(pending)
+    after = score_review.review(*inputs, decision)
+    assert after["published"] == 14 and after["proposed"] == 18
+    assert after["after"] == dict.fromkeys(score_review.BEFORE, 3)
+    for hidden in ("review_digest", "secret", "private", "adk_client", "confidential", "private-destination"):
+        assert hidden not in json.dumps(after)
+
+    for field in ("independent", "clean_ci_verified", "ledger_and_receipts_checked", "consent_to_aggregate"):
+        for invalid in (False, 1):
+            with pytest.raises(ValueError):
+                score_review.review(*inputs, dict(decision, **{field: invalid}))
+    for dimension in decision["decisions"]:
+        missing = decision["decisions"].copy()
+        del missing[dimension]
+        with pytest.raises(ValueError):
+            score_review.review(*inputs, dict(decision, decisions=missing))
+        missing[dimension] = "unconfirmed"
+        partial = score_review.review(*inputs, dict(decision, decisions=missing))
+        assert partial["proposed"] is None and partial["after"][dimension] is None
+        assert partial["status"] == "incomplete"
+    with pytest.raises(ValueError):
+        score_review.review(*inputs, dict(decision, decisions=dict(decision["decisions"], ci="advance")))
+    trial.write(Path("setup.json"), setup)
+    trial.write(Path("decision.json"), decision)
+    trial.write(Path("local.json"), checks())
+    trial.write(Path("ci.json"), checks())
+    flags = [".", "--setup-approval", "setup.json", "--approval", "decision.json", "--local-controls",
+             "local.json", "--ci-controls"]
+    assert score_review.main(flags + ["ci.json"]) == 0
+    assert json.loads(capsys.readouterr().out) == after
+    for path in ("local.json", "customer-secret-path"):
+        assert score_review.main(flags + [path]) == 2
+        out = capsys.readouterr()
+        assert not out.out and "secret" not in out.err
+    replace(Path("adk/setup.local.json"), revision="substituted")
+    with pytest.raises(ValueError, match="stale"):
+        score_review.review(*inputs, decision)
+
+
+def test_score_review_refuses_missing_or_changed_clean_ci(clock):
+    from labs.validation import score_review
+
+    study = Path.cwd()
+    setup = paired_study(clock)
+    original = score_review.review(study, setup, checks(), checks())
+    approved = score_decisions(original)
+    for field in ("population_digest", "ninety_days", "after_day_8", "fresh", "channels", "ci",
+                  "extra-private-field", "regression", "missing"):
+        ci = checks()
+        if field == "missing":
+            ci = None
+        elif field == "regression":
+            ci[field] = "0"*64
+        else:
+            ci["worlds"][field] = "sensitive-mismatch"
+        saved = trial.canonical(ci)
+        pending = score_review.review(study, setup, checks(), ci)
+        assert not pending["reproduced"]["worlds"] and pending["controls"]["mismatches"]["ci"]
+        assert "sensitive" not in json.dumps(pending) and "private-field" not in json.dumps(pending)
+        assert "proposed" not in pending
+        for decision in (approved, score_decisions(pending)):
+            with pytest.raises(ValueError):
+                score_review.review(study, setup, checks(), ci, decision)
+        assert saved == trial.canonical(ci)
+
+
+def test_misses_and_retests_cannot_earn_missing_points(clock):
+    from labs.validation import score_review, setup_review
+    setup = paired_study(clock, trigger=2, late=True)
+    study = Path.cwd()
+    original = score_review.review(study, setup, checks(), checks())
+    retest = Path("adk-2")
+    path = config("retest_client")
+    trial.start(retest, "adk", True)
+    clock(10)
+    trial.record(retest, path)
+    clock(20)
+    trial.matrix(retest, path, 1)
+    setup_sheet("adk-2", [])
+    with pytest.raises(ValueError, match="stale"):
+        score_review.review(study, setup, checks(), checks())
+    setup["review_digest"] = setup_review.review(study)["review_digest"]
+    inputs = (study, setup, checks(), checks())
+    preview = score_review.review(*inputs)
+    assert preview["counts"]["retests"] == 1 and preview["counts"]["runs"] == 3
+    assert preview["applications"] == original["applications"]
+    assert preview["counts"]["covered_applications"] == 0
+    assert not preview["reproduced"]["integration"] and not preview["reproduced"]["faults"]
+    decision = score_decisions(preview)
+    with pytest.raises(ValueError, match="increase"):
+        score_review.review(*inputs, decision)
+    decision["decisions"]["integration"] = "retain"
+    with pytest.raises(ValueError, match="increase"):
+        score_review.review(*inputs, decision)
+    decision["decisions"]["faults"] = "retain"
+    result = score_review.review(*inputs, decision)
+    assert result["proposed"] == 15 and result["after"]["integration"] == 1
+    assert result["after"]["faults"] == 2

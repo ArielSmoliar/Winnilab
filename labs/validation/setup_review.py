@@ -53,7 +53,7 @@ def _fault_status(summary):
     return "not_run" if summary["seconds"] is not None else "blocked"
 
 
-def review(study, approval=None):
+def _review(study, approval=None):
     """Read the entire study. A later success cannot replace an original measurement."""
     evidence = []
     for path in study.glob("*/start.local.json"):
@@ -67,6 +67,7 @@ def review(study, approval=None):
     evidence.sort(key=lambda t: (t[1]["framework"], t[1]["started_ns"]))
 
     originals = {}
+    original_summaries = {}
     starts = set()
     environments = set()
     applications = {}
@@ -91,6 +92,7 @@ def review(study, approval=None):
                 "Keep original trials and numbered retests in chronological order.")
         outcome = _outcome(summary)
         originals.setdefault(sdk, outcome)
+        original_summaries.setdefault(sdk, summary)
         # Never copy provenance, reproductions, issue links or application data to the aggregate.
         runs.append(dict(framework=sdk, retest=bool(count), outcome=outcome,
                          verdict_seconds=summary["seconds"],
@@ -106,7 +108,7 @@ def review(study, approval=None):
                   met=sum(r["outcome"] == "met" for r in runs))
     fingerprint = trial.digest(evidence)
     if approval is None:
-        return dict(result, status="pending review", review_digest=fingerprint)
+        return dict(result, status="pending review", review_digest=fingerprint), original_summaries
     require(all(run["fault_status"] != "not_run" for run in runs),
             "Attempt the fault matrix for each setup that reached a service verdict.")
     expected = dict(review_digest=fingerprint, independent=True, existing_non_sample_apps=True,
@@ -114,7 +116,11 @@ def review(study, approval=None):
                     consent=True, decisions=originals)
     require(trial.canonical(approval) == trial.canonical(expected),
             "Review missing, stale or inconsistent with the original outcomes.")
-    return dict(result, status="reviewed", decisions=originals)
+    return dict(result, status="reviewed", decisions=originals), original_summaries
+
+
+def review(study, approval=None):
+    return _review(study, approval)[0]
 
 
 def main(argv=None):

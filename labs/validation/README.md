@@ -66,26 +66,7 @@ To review partial results, omit the unavailable folder or `--controls`. The repo
 
 ## Private reviewer procedure
 
-1. Verify this is one independent engineer, using two pre-existing applications and distinct SDKs. Inspect revisions, test-only diffs, versions, setup clocks, assistance, interruptions and unsuccessful attempts. Include misses. Confirm that the controls and job logs were reproduced independently. Record a private review rationale and date.
-2. Get explicit consent for the exact aggregate fields to be shared. Check small groups for identifying combinations. Keep the participant's raw files separate from the reviewer-held register.
-3. Only after these checks, put the report's `review_digest` in a private approval file with the five confirmations below. Practice is the default when starting a trial. A practice record cannot be approved. The digest binds the summarized evidence to the review. It cannot authenticate an operator, consent, time or CI execution.
-
-```json
-{
-  "review_digest": "replace-with-the-reviewed-digest",
-  "independent": true,
-  "consent": true,
-  "existing_apps": true,
-  "timing_and_diffs": true,
-  "evidence_checked": true
-}
-```
-
-```sh
-python "$TRIAL" report "$STUDY/adk" "$STUDY/openai" --controls "$STUDY/controls.local.json" --approval /private/reviewer/approval.local.json
-```
-
-Reviewers must inspect the actual applications and evidence. The program cannot distinguish a renamed sample from an outside project. It rejects stale approvals and provides a proposed score only with accepted controls. The integration gate requires both timed trials. Fault coverage requires a passing control and all four triggered faults on the same application. Keep the breakdown for both. The worlds gate requires the reference checks. A reviewer must confirm the retained outcome, replay and CI ratings. A maintained public score changes only after aggregate review. Never upload the private report. If permission is withdrawn, remove approval, follow the retention agreement and revisit any affected publication.
+Use the [setup review](SETUP.md) for original timings, blockers and numbered retests. Then use the [six-dimension score review](SCORE.md) to compare both applications and independently captured local and CI controls. Review every retained rating and proposed increase. A selected-trial report alone cannot propose a score. Keep all evidence private and release only the explicitly approved aggregate.
 
 ## Rehearse and test
 
