@@ -6,7 +6,7 @@ import sys
 from winnilab import bundle
 from winnilab.cli import _publish
 
-from . import providers, studio_replay
+from . import feedback, providers, studio_replay
 from .handoff import build
 from .incident import read, reconstruct
 from .studio import import_incident
@@ -49,6 +49,7 @@ def main(argv=None):
     parser = _IncidentParser(prog="winnilab-incident", description=__doc__)
     commands = parser.add_subparsers(dest="command", required=True)
     for name, desc in (
+        ("feedback", "verify and write offline JSON and JUnit to a new directory"),
         ("fork", "display the Studio timeline and export a first-write-wins repair"),
         ("replay", "check a Studio fork against local source evidence"),
         ("import", "import a Studio incident from local trace and service evidence"),
@@ -58,14 +59,16 @@ def main(argv=None):
         ("handoff", "reproduce an eligible duplicate in Evidence Lab"),
     ):
         cmd = commands.add_parser(name, help=desc)
-        if name in ("verify", "replay"):
+        if name in ("verify", "replay", "feedback"):
             cmd.add_argument("report", type=Path)
-        if name in ("fork", "replay"):
+        if name in ("fork", "replay", "feedback"):
             cmd.add_argument("--operation", default="operation-1", help="imported operation alias")
             cmd.add_argument("--after", help="last inherited event ID (default first timeout or send-1)")
-        if name == "replay":
-            cmd.add_argument("--branch", choices=("baseline", "repair"), default="repair")
-        if name in ("import", "fork", "replay"):
+        if name in ("replay", "feedback"):
+            cmd.add_argument("--branch", choices=feedback.BRANCHES, default="repair")
+        if name == "feedback":
+            cmd.add_argument("--out-dir", required=True, type=Path)
+        if name in ("import", "fork", "replay", "feedback"):
             source = cmd.add_mutually_exclusive_group()
             source.add_argument("--m13", action="store_true", help="read the M13 refund profile")
             source.add_argument("--provider", choices=tuple(providers.FORMATS),
@@ -77,10 +80,15 @@ def main(argv=None):
                              help="write to a new file")
     args = parser.parse_args(argv)
     try:
-        trace, ledger = read(args.trace), read(args.ledger) if args.ledger else None
-        if args.command in ("fork", "replay"):
+        if args.command in ("fork", "replay", "feedback"):
             options = dict(m13=args.m13, provider=args.provider,
                            operation=args.operation, after=args.after)
+            if args.command == "feedback":
+                row = feedback.export(args.out_dir, args.report, args.trace, args.ledger,
+                                      branch=args.branch, **options)
+                print(bundle.canonical(row).decode())
+                return row["exit_code"]
+            trace, ledger = read(args.trace), read(args.ledger) if args.ledger else None
             if args.command == "fork":
                 result = studio_replay.regression(trace, ledger, **options)
                 if args.output:
@@ -92,6 +100,7 @@ def main(argv=None):
             print("Replay", result["fidelity"], args.branch,
                   {0: "pass", 1: "fail", 3: "inconclusive"}[code])
             return code
+        trace, ledger = read(args.trace), read(args.ledger) if args.ledger else None
         if args.command == "import":
             report = import_incident(trace, ledger, m13=args.m13, provider=args.provider)
         else:

@@ -106,6 +106,13 @@ jobs:
           done
           cmp "$RUNNER_TEMP/langsmith.json" "$RUNNER_TEMP/langfuse.json"
           cmp "$RUNNER_TEMP/langsmith-only.json" "$RUNNER_TEMP/langfuse-only.json"
+      - name: Check offline JSON and JUnit for five Studio outcomes
+        run: |
+          out="$RUNNER_TEMP/studio-feedback"
+          python labs/evidence/verify_feedback_ci.py "$out"
+          for file in result.json junit.xml evidence.json; do
+            cmp "$out/baseline/$file" "labs/evidence/examples/feedback/$file"
+          done
       - name: Match real in-memory OpenTelemetry SDK spans against the synthetic report
         run: |
           python -m pip install opentelemetry-sdk==1.38.0 opentelemetry-exporter-otlp-proto-common==1.38.0
