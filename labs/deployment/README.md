@@ -11,6 +11,8 @@ the plan. The planning commands below use hand-written example observations
 to exercise the decision rules independently. No real customers or services
 are involved.
 
+[Try a support agent in a fictional help desk](sandbox/README.md) using Python or local HTTP. Check what happens when a confirmation is lost or a person takes over.
+
 ## Try the plan offline
 
 From the repository root with Python 3.12 or 3.13, run these commands.
