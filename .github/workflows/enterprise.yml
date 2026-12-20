@@ -56,6 +56,12 @@ jobs:
           test "$status" -eq 1
       - name: Reproduce the frozen tool and agent comparisons
         run: python -m pytest -q labs/benchmark/protocol/
+      - name: Reconcile measured and estimated costs per confirmed outcome
+        env:
+          PYTHONPATH: src
+        run: |
+          python -m pytest -q labs/benchmark/efficiency
+          python -S -m labs.benchmark.efficiency labs/benchmark/efficiency/example.json
       - name: Check purpose-limited memory against the original living worlds
         run: |
           PYTHONPATH=labs/bring python -m pytest -q labs/living/tests labs/bring/tests/test_world.py

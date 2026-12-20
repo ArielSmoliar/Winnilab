@@ -1,0 +1,113 @@
+{
+  "format": "winnilab-usage/1",
+  "assignments": [
+    {
+      "assignment_id": "a0",
+      "attempt_id": "p0",
+      "family": "shopping",
+      "condition": "normal",
+      "configuration": "fake-1",
+      "outcome": "confirmed",
+      "retry_eligible": false
+    },
+    {
+      "assignment_id": "a1",
+      "attempt_id": "p1",
+      "family": "shopping",
+      "condition": "normal",
+      "configuration": "fake-1",
+      "outcome": "confirmed",
+      "retry_eligible": false
+    },
+    {
+      "assignment_id": "a2",
+      "attempt_id": "p2",
+      "family": "refunds",
+      "condition": "lost-reply",
+      "configuration": "fake-1",
+      "outcome": "missing",
+      "retry_eligible": false
+    },
+    {
+      "assignment_id": "a3",
+      "attempt_id": "p3",
+      "family": "refunds",
+      "condition": "lost-reply",
+      "configuration": "fake-1",
+      "outcome": "provider-timeout",
+      "retry_eligible": true
+    }
+  ],
+  "attempts": [
+    {
+      "assignment_id": "a0",
+      "attempt_id": "p0",
+      "original_attempt_id": null,
+      "wall_us": 125000,
+      "simulated_ms": 0,
+      "service_calls": 1,
+      "model_turns": 1,
+      "tokens": 100,
+      "pricing_revision": "fake-USD/1",
+      "currency": "USD",
+      "basis": "estimated",
+      "cost_usd_micros": 500000
+    },
+    {
+      "assignment_id": "a1",
+      "attempt_id": "p1",
+      "original_attempt_id": null,
+      "wall_us": 250000,
+      "simulated_ms": 250,
+      "service_calls": 1,
+      "model_turns": 1,
+      "tokens": 101,
+      "pricing_revision": "fake-USD/1",
+      "currency": "USD",
+      "basis": "estimated",
+      "cost_usd_micros": 500000
+    },
+    {
+      "assignment_id": "a2",
+      "attempt_id": "p2",
+      "original_attempt_id": null,
+      "wall_us": 375000,
+      "simulated_ms": 500,
+      "service_calls": 1,
+      "model_turns": 1,
+      "tokens": 102,
+      "pricing_revision": "fake-USD/1",
+      "currency": "USD",
+      "basis": "estimated",
+      "cost_usd_micros": 500000
+    },
+    {
+      "assignment_id": "a3",
+      "attempt_id": "p3",
+      "original_attempt_id": null,
+      "wall_us": 500000,
+      "simulated_ms": 750,
+      "service_calls": 0,
+      "model_turns": 1,
+      "tokens": 103,
+      "pricing_revision": "fake-USD/1",
+      "currency": "USD",
+      "basis": "estimated",
+      "cost_usd_micros": 500000
+    },
+    {
+      "assignment_id": "a3",
+      "attempt_id": "retry-1",
+      "original_attempt_id": "p3",
+      "wall_us": 500000,
+      "simulated_ms": 750,
+      "service_calls": 1,
+      "model_turns": 1,
+      "tokens": 103,
+      "pricing_revision": "fake-USD/1",
+      "currency": "USD",
+      "basis": "estimated",
+      "cost_usd_micros": 250000
+    }
+  ]
+}

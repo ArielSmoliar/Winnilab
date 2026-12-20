@@ -3,6 +3,7 @@ from dataclasses import dataclass
 from hashlib import sha256
 import json
 import os
+from time import perf_counter_ns
 
 from winnilab.bundle import canonical, decode
 
@@ -123,7 +124,14 @@ def run(folder, *, resume=False, runner=execute, limit=None, cancelled=lambda: F
         # is ambiguous, even when the remote side produced no receipt.
         save(marker, canonical(a["entry"]))
         try:
-            result = runner(batch, a)
+            # Wall time includes setup and teardown. Keep it out of deterministic replay.
+            start = perf_counter_ns()
+            try:
+                result = runner(batch, a)
+            finally:
+                elapsed = (perf_counter_ns() - start) // 1000
+                save(folder / f"{key}.elapsed", canonical(dict(
+                    assignment_id=key, attempt_id=a["entry"]["attempt_id"], wall_us=elapsed)))
             after(result)
             save(path, canonical(result))
         except NoResponseBeforeDispatch:
