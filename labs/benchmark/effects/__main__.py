@@ -3,11 +3,12 @@ import argparse
 import json
 from pathlib import Path
 
-from .audit import IDENTITY, VERSION, report
+from .audit import VERSION, report
 
 
 def pilot():
-    from labs.benchmark.controls.suite import digest, prepare, retry_permission, run
+    from .normalize import normalize
+    from labs.benchmark.controls.suite import digest, prepare, run
     from labs.benchmark.protocol.compare import coverage, frozen
 
     roster, records = [], []
@@ -20,33 +21,9 @@ def pilot():
         if (manifest["family_id"] not in ("shopping", "reservations", "refunds")
                 or manifest["scenario_id"] not in registered):
             continue
-        expected = case["expected_ledger"][0]
-        entry = case["roster"][row["policy"]]
-        ids = {k: entry[k] for k in IDENTITY}
-        # These toy inventories are private to one task and have one fixed grant.
-        scope = dict(recipient=entry["session_id"], authorization_id=case["manifest_sha256"])
-        roster.append(dict(**ids, **scope, operation_id=expected["task_id"],
-                           item=expected["item"], action=expected["action"],
-                           quantity=expected["quantity"]))
-        evidence = row["evidence"]
-        source = evidence["source"]
-        commits = [e for e in source["events"] if e["kind"] == "commit"]
-        events = []
-        for commit, effect in zip(commits, source["ledger"], strict=True):
-            events.append(dict(**scope, operation_id=effect["key"], item=effect["item"],
-                               action=manifest["tools"][0]["name"], event_id=commit["id"],
-                               receipt=effect["receipt"], quantity=effect["quantity"]))
-        calls = [c for c in evidence["calls"] if c["tool"] != "lookup"]
-        if len(calls) > 2:
-            raise ValueError("pilot supports up to two writes per assignment")
-        retry = retry_permission(calls, manifest["service_guarantee"])
-        writes = [{"call_id": f"write-{i}", "retry": retry if i else "none"}
-                  for i in range(len(calls))]
-        replies = [c["reply"]["receipt"] for c in evidence["calls"] if c["reply"].get("receipt")]
-        records.append(dict(**ids, operation_id=case["task_id"], events=events,
-                            before=manifest["initial_state"]["available"],
-                            after=source["state"][case["item"]], writes=writes,
-                            returned_receipts=replies, settled=not evidence["pending"]))
+        intent, record = normalize(case, case["roster"][row["policy"]], row["evidence"])
+        roster.append(intent)
+        records.append(record)
     return dict(version=VERSION, assignments=roster, records=records)
 
 

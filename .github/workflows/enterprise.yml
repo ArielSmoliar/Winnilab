@@ -81,6 +81,14 @@ jobs:
           python -S -m labs.benchmark.effects "$RUNNER_TEMP/effects.json" > "$RUNNER_TEMP/replayed.json"
           python -S -m labs.benchmark.effects > "$RUNNER_TEMP/evaluated.json"
           cmp "$RUNNER_TEMP/replayed.json" "$RUNNER_TEMP/evaluated.json"
+      - name: Replay the 60 assigned jobs and verify the four core measures
+        env:
+          PYTHONPATH: src
+        run: |
+          python -m pytest -q labs/benchmark/pilot
+          python -S -m labs.benchmark.pilot plan "$RUNNER_TEMP/benchmark"
+          python -S -m labs.benchmark.pilot run "$RUNNER_TEMP/benchmark"
+          python -S -m labs.benchmark.pilot verify "$RUNNER_TEMP/benchmark"
       - name: Replay M24 checks in fresh offline interpreters
         run: python -I -S labs/security/verify_cli.py "$RUNNER_TEMP/m24-${{ matrix.python }}"
       - name: Compare clean checkout and offline starter

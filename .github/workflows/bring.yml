@@ -37,6 +37,7 @@ jobs:
           python labs/bring/verify_demo.py
           python labs/bring/verify_studio.py
           python labs/bring/sdk_example.py
+          python -m pytest -q labs/benchmark/pilot/test_batch.py::test_sdk_dispatch
       - name: Verify Agent Connect exports and test unchanged SDK apps in fresh directories
         run: |
           python labs/bring/verify_connect.py

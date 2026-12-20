@@ -1,0 +1,27 @@
+{
+  "version": "winnilab-availability/1",
+  "assignments": [
+    {
+      "assignment_id": "a-example",
+      "attempt_id": "t-example",
+      "session_id": "s-example",
+      "configuration_id": "app-revision-unknown",
+      "tool_contract": "store-v1",
+      "required_tools": [
+        "checkout",
+        "lookup"
+      ]
+    }
+  ],
+  "sessions": [
+    {
+      "assignment_id": "a-example",
+      "attempt_id": "t-example",
+      "session_id": "s-example",
+      "configuration_id": "app-revision-unknown",
+      "tool_contract": "store-v1",
+      "claim": "missing-tools",
+      "events": []
+    }
+  ]
+}
