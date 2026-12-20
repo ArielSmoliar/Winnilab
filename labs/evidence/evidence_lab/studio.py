@@ -1,4 +1,5 @@
 """Local, versioned Studio input. Only constructed fields leave this module."""
+from . import providers
 from .incident import _integer, _label, _objects, reconstruct
 
 TRACE = "winnilab-studio-trace/1"
@@ -75,14 +76,14 @@ def _alias(mapping, key, prefix):
     return mapping.setdefault(key, f"{prefix}-{len(mapping) + 1}")
 
 
-def _reconcile(row, service, authority):
+def _reconcile(row, service, authority, late, gaps):
     _fields(row, ("operation_id", "unit", "value", "window", "attempts"))
     if row["unit"] not in UNITS:
         raise ValueError("Unsupported operation unit")
     value = _integer(row["value"], 1)
     window = _window(row["window"])
     start, end = window["start_ms"], window["end_ms"]
-    issues = set()
+    issues = set(gaps)
     coverage, complete, posts = service or (None, False, [])
     if coverage is None or not complete or coverage["start_ms"] > start or coverage["end_ms"] < end:
         issues.add("Missing or incomplete service coverage.")
@@ -148,6 +149,15 @@ def _reconcile(row, service, authority):
         issues.add("No service commits were supplied.")
     if any(a["outcome"] == "success" and a["attempt"] not in matched for a in attempts.values()):
         issues.add("A successful reply lacks a matching commit.")
+    for key in sorted(late, key=lambda k: attempts[k]["attempt"]):
+        reply = late[key]
+        call = attempts[key]
+        alias = _alias(receipts, reply["receipt"], "R")
+        call["late_reply"] = dict(at_ms=reply["at_ms"], receipt=alias)
+        if reply["at_ms"] > end or not alias or not any(
+                c["attempt"] == call["attempt"] and c["receipt"] == alias
+                and c["at_ms"] <= reply["at_ms"] for c in commits):
+            issues.add("A late acknowledgement lacks a matching in-window service post.")
     verdict = "inconclusive" if issues else ("single" if len(commits) == 1 else "duplicate")
     return dict(window=window, coverage=coverage, completeness=completeness,
                 unit=row["unit"], value=value, attempts=list(attempts.values()),
@@ -166,12 +176,18 @@ def _refund(trace, ledger):
                 issues=report["issues"], verdict=report["verdict"])
 
 
-def import_incident(trace, ledger=None, *, m13=False):
+def import_incident(trace, ledger=None, *, m13=False, provider=None):
     """Return a minimized report, scoped to one application and one import."""
+    if m13 and provider is not None:
+        raise ValueError("Select either the refund profile or a provider")
     if m13:
         operations = [_refund(trace, ledger)]
         profile = "m13"
     else:
+        late, gaps = {}, set()
+        if provider is not None:
+            app, request, late, gaps = providers.normalize(trace, provider, AUTHORITY)
+            trace = dict(format=TRACE, application_id=app, operations=[request])
         requests = _operations(trace, TRACE)
         services = {}
         if ledger is not None:
@@ -179,12 +195,12 @@ def import_incident(trace, ledger=None, *, m13=False):
             # Validate even unjoined records. They cannot supply evidence for
             # another application or an absent operation.
             services = {key: _service(row) for key, row in rows.items()}
-            if trace["application_id"] != ledger["application_id"]:
+            if gaps or trace["application_id"] != ledger["application_id"]:
                 services = {}
         authority = {field: {} for field in AUTHORITY}
         operations = [
             dict(operation_id=f"operation-{number}",
-                 **_reconcile(requests[key], services.get(key), authority))
+                 **_reconcile(requests[key], services.get(key), authority, late, gaps))
             for number, key in enumerate(sorted(requests), 1)
         ]
         profile = "studio"

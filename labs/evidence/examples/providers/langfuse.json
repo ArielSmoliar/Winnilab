@@ -1,0 +1,94 @@
+{
+  "format": "winnilab-langfuse-observations-v2/1",
+  "data": [
+    {
+      "id": "0000000000000005",
+      "traceId": "1234567890abcdef1234567890abcdef",
+      "projectId": "fictional",
+      "parentObservationId": "0000000000000002",
+      "type": "TOOL",
+      "name": "reserve",
+      "startTime": "2026-01-01T00:00:00.100Z",
+      "endTime": "2026-01-01T00:00:00.110Z",
+      "metadata": {
+        "wl_attempt_id": "c",
+        "wl_outcome": "success",
+        "wl_receipt": "booking-61",
+        "wl_instruction_id": "revision-2",
+        "wl_policy_id": "rule-8",
+        "wl_review_id": "decision-42",
+        "wl_approval_id": "approval-9",
+        "wl_operation_id": "request-12"
+      }
+    },
+    {
+      "id": "0000000000000004",
+      "traceId": "1234567890abcdef1234567890abcdef",
+      "projectId": "fictional",
+      "parentObservationId": "0000000000000002",
+      "type": "TOOL",
+      "name": "reserve",
+      "startTime": "2026-01-01T00:00:00.050Z",
+      "endTime": "2026-01-01T00:00:00.100Z",
+      "metadata": {
+        "wl_attempt_id": "b",
+        "wl_outcome": "timeout",
+        "wl_instruction_id": "revision-2",
+        "wl_policy_id": "rule-8",
+        "wl_operation_id": "request-12",
+        "wl_timeout_ms": 50
+      }
+    },
+    {
+      "id": "0000000000000003",
+      "traceId": "1234567890abcdef1234567890abcdef",
+      "projectId": "fictional",
+      "parentObservationId": "0000000000000001",
+      "type": "TOOL",
+      "name": "reserve",
+      "startTime": "2026-01-01T00:00:00.000Z",
+      "endTime": "2026-01-01T00:00:00.580Z",
+      "metadata": {
+        "wl_attempt_id": "a",
+        "wl_outcome": "timeout",
+        "wl_instruction_id": "revision-2",
+        "wl_policy_id": "rule-8",
+        "wl_operation_id": "request-12",
+        "wl_timeout_ms": 50,
+        "wl_receipt": "booking-63"
+      }
+    },
+    {
+      "id": "0000000000000002",
+      "traceId": "1234567890abcdef1234567890abcdef",
+      "projectId": "fictional",
+      "parentObservationId": "0000000000000001",
+      "type": "SPAN",
+      "name": "retry group",
+      "startTime": "2026-01-01T00:00:00.050Z",
+      "endTime": "2026-01-01T00:00:00.110Z",
+      "metadata": {}
+    },
+    {
+      "id": "0000000000000001",
+      "traceId": "1234567890abcdef1234567890abcdef",
+      "projectId": "fictional",
+      "parentObservationId": null,
+      "type": "SPAN",
+      "name": "assistant",
+      "startTime": "2026-01-01T00:00:00.000Z",
+      "endTime": "2026-01-01T00:00:00.600Z",
+      "metadata": {
+        "wl_application_id": "booking-7",
+        "wl_operation_id": "request-12",
+        "wl_value": 2,
+        "wl_unit": "seats",
+        "wl_attempt_count": 3,
+        "wl_window_ms": 600
+      }
+    }
+  ],
+  "meta": {
+    "cursor": null
+  }
+}
