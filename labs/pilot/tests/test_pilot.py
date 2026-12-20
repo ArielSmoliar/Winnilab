@@ -26,7 +26,8 @@ def test_private_identifiers_do_not_escape():
     records = [sample(1), sample(2), sample(3, 0)]
     records[-1]["attempts"] = []
     result = audit.aggregate(records, review(*records))
-    assert result["adoption_target_met"]
+    assert not result["worksheet_threshold_met"]
+    assert not result["adoption_target_met"]
     assert result["reviewed_teams"] == 3
     assert result["repeat_teams"] == 2
     assert result["no_attempt"] == result["teams_without_result"] == 1

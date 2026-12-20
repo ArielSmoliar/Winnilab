@@ -2,6 +2,8 @@
 
 [Open the worksheet](https://arielsmoliar.github.io/Winnilab/demos/m15.html) · [Participant tutorial](../../docs/tutorials/20-pilot.md) · [Volunteer](https://github.com/ArielSmoliar/Winnilab/issues/new?template=adoption.yml) · [Example CI workflow](github-actions.yml)
 
+[Review the M22 adoption funnel and later CI evidence](ADOPTION.md)
+
 **Study open.** No independent team outcomes are bundled here. The browser starts with fictional records. It works offline and sends no form data. The first exercise intentionally misses the 15-minute setup target.
 
 ## Recruit and follow up
@@ -31,7 +33,7 @@ Keep a private JSON object mapping each reviewed team code to that digest. Start
 python labs/pilot/audit.py --reviewed /private/path/review.local.json /private/path/teams/*.local.json
 ```
 
-The tool rejects practice input, duplicate team codes, copied run references and stale or missing reviews. It excludes records with no permission or no existing agent. Output includes totals, time to first result, late or incomplete setups, incremental code changes, help and repeat use. A valid report exits 0 even if `adoption_target_met` is false. Invalid input exits 2. A digest binds a review to one worksheet version. It cannot prove identity, consent or CI execution. Those checks require the organizer.
+The tool rejects practice input, duplicate team codes, copied run references and stale or missing reviews. It excludes records with no permission or no existing agent. Output includes totals, time to first result, late or incomplete setups, incremental code changes, help and repeat use. A valid report exits 0. The preliminary `worksheet_threshold_met` requires three teams with attempts and two recorded returns. The worksheet alone leaves `adoption_target_met` false. Use [the separate review](ADOPTION.md) to establish it. Invalid input exits 2. A digest binds a review to one worksheet version. It cannot prove identity, consent or CI execution. Those checks require the organizer.
 
 Before publishing, assess whether small counts or combinations could identify participants. Release only authorized aggregate results with the cohort definition and limitations. Avoid inferring outcomes for anyone who withheld consent. The adoption target requires three reviewed independent teams and repeat CI use by at least two. A simulated exercise never fulfills it.
 

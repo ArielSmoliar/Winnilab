@@ -119,7 +119,8 @@ def aggregate(records, approved):
                 attempts_with_help=sum(a["help"] > 0 for a in attempts),
                 assistance_minutes=sum(a["help"] for a in attempts),
                 ci_teams=sum(bool(r["ci"]) for r in cohort), repeat_teams=repeat,
-                adoption_target_met=len(cohort) >= 3 and repeat >= 2)
+                worksheet_threshold_met=sum(bool(r["attempts"]) for r in cohort) >= 3 and repeat >= 2,
+                adoption_target_met=False)
 
 
 def main():
