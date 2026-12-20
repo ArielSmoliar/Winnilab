@@ -147,6 +147,13 @@ jobs:
             ${{ runner.temp }}/m24-${{ matrix.python }}/m24-cli.txt
             ${{ runner.temp }}/m24-${{ matrix.python }}/m24-matrix.json
           if-no-files-found: error
+      - name: Reproduce a benchmark failure and verify the repair
+        env:
+          PYTHONPATH: src
+        run: |
+          python -m pytest -q labs/benchmark/replay
+          python -S -m labs.benchmark.replay export shopping -o "$RUNNER_TEMP/replay.json" --html "$RUNNER_TEMP/replay.html"
+          python -S -m labs.benchmark.replay check "$RUNNER_TEMP/replay.json" --branch verify
       - name: Verify browser behavior against saved traces
         run: |
           python labs/interop/verify_ui.py --browser

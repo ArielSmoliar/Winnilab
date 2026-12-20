@@ -2,6 +2,8 @@
 
 [Run the 60-assignment offline pilot](pilot/README.md) with two adapter paths and all four core measures.
 
+[Replay a failed assignment](replay/README.md) in the visual debugger, compare a repair and check it in CI.
+
 [Check execution-time permission](authorization/README.md) against six scripted controls, including a revoked send and an over-limit delegated purchase.
 
 [Measure adaptation](adaptation/README.md) when a plan changes and another task must still finish.
