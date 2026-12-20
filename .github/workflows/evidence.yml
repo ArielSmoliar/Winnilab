@@ -63,6 +63,12 @@ jobs:
           winnilab-evidence check "$handoff" --deadline-ms 400 || status=$?
           test "$status" -eq 1
           winnilab-evidence check "$handoff" --deadline-ms 401
+      - name: Import the refund and concurrent reservation incidents
+        run: |
+          case_dir=labs/evidence/examples
+          winnilab-incident import --m13 "$case_dir/incident/trace.json" "$case_dir/incident/ledger.json"
+          winnilab-incident import "$case_dir/studio/trace.json" "$case_dir/studio/ledger.json" -o "$RUNNER_TEMP/studio.json"
+          cmp "$RUNNER_TEMP/studio.json" "$case_dir/studio/report.json"
       - name: Match real in-memory OpenTelemetry SDK spans against the synthetic report
         run: |
           python -m pip install opentelemetry-sdk==1.38.0 opentelemetry-exporter-otlp-proto-common==1.38.0

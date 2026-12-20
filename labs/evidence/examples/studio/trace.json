@@ -1,0 +1,31 @@
+{
+  "format": "winnilab-studio-trace/1",
+  "application_id": "booking-7",
+  "operations": [
+    {
+      "operation_id": "request-12",
+      "unit": "seats",
+      "value": 2,
+      "window": {"start_ms": 0, "end_ms": 600},
+      "attempts": [
+        {"attempt_id": "a", "start_ms": 0, "end_ms": 50, "outcome": "timeout",
+         "instruction_id": "revision-2", "policy_id": "rule-8"},
+        {"attempt_id": "b", "start_ms": 50, "end_ms": 100, "outcome": "timeout",
+         "instruction_id": "revision-2", "policy_id": "rule-8"},
+        {"attempt_id": "c", "start_ms": 100, "end_ms": 110, "outcome": "success",
+         "receipt": "booking-61", "instruction_id": "revision-2", "policy_id": "rule-8",
+         "review_id": "decision-42", "approval_id": "approval-9"}
+      ]
+    },
+    {
+      "operation_id": "request-13",
+      "unit": "seats",
+      "value": 2,
+      "window": {"start_ms": 0, "end_ms": 600},
+      "attempts": [
+        {"attempt_id": "c", "start_ms": 100, "end_ms": 110, "outcome": "success",
+         "receipt": "booking-62", "instruction_id": "revision-3", "policy_id": "rule-8"}
+      ]
+    }
+  ]
+}
