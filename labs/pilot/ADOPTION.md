@@ -8,7 +8,7 @@ The worksheet records the first result and two CI references. Use this second re
 
 Agree on a private channel, consent for these aggregates, a retention date and how to withdraw. Keep all files outside the repository. Assign one code per independent team. Verify the agent predates enrollment. Use the original attempt history, including help, blocked attempts and abandoned trials. Never change practice records into real records.
 
-Wrap each exported worksheet in one private JSON object. Replace the empty `worksheet` object below with the complete worksheet. This example shows the shape for a team with two reviewed jobs. Elapsed minutes run continuously from the first pre-install start and include waiting. Round up to whole minutes. For two jobs in the same minute keep the later review pending until the order can be established at the supported resolution.
+Wrap each exported worksheet in one private JSON object. Replace the empty `worksheet` object below with the complete worksheet. This example shows the shape for a team with two reviewed jobs. Elapsed minutes run continuously from the first pre-install start and include waiting. Round up to whole minutes. Record each active setup attempt separately, rounded up. A first failure cannot predate the earliest possible ledger result. For jobs in the same minute, confirm order from the original timestamps and commit ancestry before recording a return.
 
 ```json
 {
@@ -30,13 +30,19 @@ Wrap each exported worksheet in one private JSON object. Replace the empty `work
 
 Ask a person independent of the implementation and participating team to check both jobs privately. Compare commit ancestry, the relevant diff, separate job IDs and timestamps, the regression bytes and digest, and actual execution against the same existing agent. Check the later job was triggered by that change. Decline review if evidence is missing. Keep disputes and limitations in private notes. Do not replace original failures with later successes.
 
-Each reviewer runs this command on the exact entry they inspected.
+The organizer runs this command on each exact entry they inspected.
 
 ```sh
 python3 labs/pilot/adoption.py --fingerprint /private/path/entries/team.json
 ```
 
-Maintain separate private JSON objects mapping team codes to the printed hashes, following the [worksheet register format](README.md). The organizer covers every eligible, consenting entry. The second reviewer covers only confirmed returns. Keep the records of who reviewed what and when separately. Never copy the organizer's register to simulate an independent review. Digests detect edited entries. They cannot authenticate the reviewer, prove consent or verify a real deployment.
+Only after inspecting both executions, the independent reviewer records a separate decision on each confirmed return.
+
+```sh
+python3 labs/pilot/adoption.py --confirm-return /private/path/entries/team.json
+```
+
+Maintain separate private JSON objects mapping team codes to the printed hashes, following the [worksheet register format](README.md). The organizer covers every eligible, consenting entry. The second reviewer covers only confirmed returns. Keep the records of who reviewed what and when separately. The two commands produce different digests. A copied organizer register cannot confirm a return. If you used the earlier preview, recheck each return before creating the independent register. Digests detect edited entries. They cannot authenticate the reviewer, prove consent or verify a real deployment.
 
 ```sh
 python3 labs/pilot/adoption.py --reviewed /private/path/organizer.json \

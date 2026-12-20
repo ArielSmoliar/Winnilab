@@ -32,12 +32,20 @@ def validate(entry):
         elapsed = times[step]
         if elapsed is not None:
             audit.require(type(elapsed) is int and prev is not None and
-                          prev + int(step == "later_ci") <= elapsed <= 525600,
-                          "Expected ordered, consecutive milestones within a year")
+                          prev <= elapsed,
+                          "Expected ordered, consecutive milestones")
         prev = elapsed
     if times["failure"] is not None:
-        audit.require(any(a["result"] in ("pass", "fail") for a in row["attempts"]),
-                      "A reproduced fault requires a ledger result")
+        # Each active duration was rounded up separately. For n attempts the
+        # first possible end minute is 1 + sum(minutes - 1), even with no pauses.
+        earliest = 1
+        for attempt in row["attempts"]:
+            earliest += attempt["minutes"] - 1
+            if attempt["result"] in ("pass", "fail"):
+                break
+        else:
+            raise ValueError("A reproduced fault requires a ledger result")
+        audit.require(times["failure"] >= earliest, "Failure predates the first ledger result")
     audit.require(len(row["ci"]) == sum(times[s] is not None for s in STEPS[2:]),
                   "Reconcile CI dates and jobs")
     status = entry["status"]
@@ -52,6 +60,12 @@ def validate(entry):
     return row
 
 
+def confirmation(entry):
+    """Bind a separate reviewer decision to this exact pair of CI records."""
+    audit.require(entry["status"] == "returned", "Only a return can be confirmed")
+    return audit.fingerprint({"decision": "independently-reviewed-return/1", "entry": entry})
+
+
 def report(entries, reviews, second):
     rows = [validate(e) for e in entries]
     audit.require(type(reviews) is dict and type(second) is dict, "Expected a private review register")
@@ -64,7 +78,7 @@ def report(entries, reviews, second):
         digest = audit.fingerprint(entry)
         audit.require(reviews.get(team) == digest, "Missing or stale organizer review")
         if team in second:
-            audit.require(entry["status"] == "returned" and second[team] == digest,
+            audit.require(second[team] == confirmation(entry),
                           "Unexpected or stale independent CI review")
             independent.add(team)
         approved[team] = audit.fingerprint(row)
@@ -103,16 +117,19 @@ def main():
     mode = parser.add_mutually_exclusive_group(required=True)
     mode.add_argument("--fingerprint", action="store_true")
     mode.add_argument("--reviewed", type=Path)
+    mode.add_argument("--confirm-return", action="store_true",
+                      help="Confirm the later change and the matching regression after private review.")
     parser.add_argument("--independent", type=Path)
     args = parser.parse_args()
     try:
         entries = [audit.read(path) for path in args.entries]
-        if args.fingerprint:
+        if args.fingerprint or args.confirm_return:
+            audit.require(args.independent is None, "Use independent reviews with --reviewed")
             audit.require(len(entries) == 1, "Review one entry at a time")
             row = validate(entries[0])
             audit.require(not row["practice"] and row["existing"] and row["consent"],
                           "Review eligible, consenting teams only")
-            print(audit.fingerprint(entries[0]))
+            print(confirmation(entries[0]) if args.confirm_return else audit.fingerprint(entries[0]))
         else:
             second = audit.read(args.independent) if args.independent else {}
             print(json.dumps(report(entries, audit.read(args.reviewed), second), indent=2))
