@@ -6,6 +6,7 @@ import sys
 from winnilab import bundle
 from winnilab.cli import _publish
 
+from . import studio_replay
 from .handoff import build
 from .incident import read, reconstruct
 from .studio import import_incident
@@ -48,6 +49,8 @@ def main(argv=None):
     parser = _IncidentParser(prog="winnilab-incident", description=__doc__)
     commands = parser.add_subparsers(dest="command", required=True)
     for name, desc in (
+        ("fork", "display the Studio timeline and export a first-write-wins repair"),
+        ("replay", "check a Studio fork against local source evidence"),
         ("import", "import a Studio incident from local trace and service evidence"),
         ("analyze", "emit a minimized reconstruction as JSON"),
         ("check", "exit 0 for single, 1 for duplicate, 2 for invalid or 3 for inconclusive"),
@@ -55,18 +58,36 @@ def main(argv=None):
         ("handoff", "reproduce an eligible duplicate in Evidence Lab"),
     ):
         cmd = commands.add_parser(name, help=desc)
-        if name == "verify":
+        if name in ("verify", "replay"):
             cmd.add_argument("report", type=Path)
-        if name == "import":
+        if name in ("fork", "replay"):
+            cmd.add_argument("--operation", default="operation-1", help="imported operation alias")
+            cmd.add_argument("--after", help="last inherited event ID (default first timeout or send-1)")
+        if name == "replay":
+            cmd.add_argument("--branch", choices=("baseline", "repair"), default="repair")
+        if name in ("import", "fork", "replay"):
             cmd.add_argument("--m13", action="store_true", help="read the original M13 refund profile")
         cmd.add_argument("trace", type=Path, help="sanitized trace JSON")
         cmd.add_argument("ledger", type=Path, nargs="?", help="service JSON for the same application")
-        if name in ("import", "analyze", "handoff"):
+        if name in ("import", "analyze", "handoff", "fork"):
             cmd.add_argument("-o", "--output", type=Path, required=name == "handoff",
                              help="write to a new file")
     args = parser.parse_args(argv)
     try:
         trace, ledger = read(args.trace), read(args.ledger) if args.ledger else None
+        if args.command in ("fork", "replay"):
+            options = dict(m13=args.m13, operation=args.operation, after=args.after)
+            if args.command == "fork":
+                result = studio_replay.regression(trace, ledger, **options)
+                if args.output:
+                    _publish(args.output, bundle.canonical(result))
+                print(*studio_replay.walkthrough(result), sep="\n")
+                return 0
+            result = studio_replay.verify(read(args.report), trace, ledger, **options)
+            code = studio_replay.status(result, args.branch)
+            print("Replay", result["fidelity"], args.branch,
+                  {0: "pass", 1: "fail", 3: "inconclusive"}[code])
+            return code
         if args.command == "import":
             report = import_incident(trace, ledger, m13=args.m13)
         else:

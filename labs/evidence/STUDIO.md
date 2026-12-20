@@ -65,4 +65,47 @@ A replayed receipt from an idempotent service needs a different profile to disti
 
 Keep existing [refund commands and files](INCIDENT.md) unchanged. Use `import --m13` with the original OTLP trace and optional service ledger to produce the Studio report. This explicitly selects the existing refund reconstructor, including its checks, issue descriptions and receipt aliases. The report uses `profile: m13`, `unit: cents` and the observed interval from first send to last reply or commit. The legacy ledger has a completeness flag only, so coverage bounds remain null. Migrating to the native pair requires independently established bounds.
 
-The new report is a local input for later Studio work. Existing M13 verification, handoff and browser tools still consume their original formats.
+## Debug the first disputed event
+
+After installation, run these commands from the repository root. They use the same checkpoint and fresh-run checks as [Reliability Studio](../../docs/tutorials/25-reliability.md) with a fixed schedule from imported evidence. No agent, network client or production tool runs.
+
+```sh
+CASE=labs/evidence/examples
+B="$CASE/studio"
+R="$CASE/incident"
+winnilab-incident fork "$B/trace.json" "$B/ledger.json" --after timeout-1 -o booking-fork.local.json
+winnilab-incident fork --m13 "$R/trace.json" "$R/ledger.json" --after timeout-1 -o refund-fork.local.json
+```
+
+1. Find `timeout-1` in each timeline. The caller has no confirmation. Follow the attempt number to `commit-2` at 560 ms. The service eventually posted that write. A timeout alone leaves the result unknown.
+2. Compare the successful retry at 110 ms with the late write. Both booking attempts refer to `instruction-1` and `policy-1`. Only attempt 3 has review and approval links. The links establish association only.
+3. Read `observed.issues` to see gaps. Try omitting the ledger. Unresolved or contradictory evidence leaves the affected operation inconclusive and the branches empty.
+4. Inspect `checkpoint.queue` and `checkpoint.state`. The branch inherits the events through `timeout-1`, including any earlier posts. An unchanged restoration must match the complete original replay.
+5. Inspect `repair.events`. One rule changes after the checkpoint. Each posting opportunity now consults an atomic key for this operation. Once a receipt exists, the service reuses it through the observation window. Look for `source=simulation` on the reuse and any changed reply. Try `--after commit-2` to see why enabling the rule after both writes fails.
+
+| Fictional case | First timeout | Baseline ledger in posting order | Simulated repair ledger |
+|---|---|---|---|
+| [Refund](examples/incident/regression.json) | 100 ms | R-1 · attempt 2 · 4,800 cents, R-2 · attempt 1 · 4,800 cents | R-1 · attempt 2 · 4,800 cents |
+| [Booking](examples/studio/regression.json) | 50 ms | R-1 · attempt 3 · 2 seats, R-2 · attempt 1 · 2 seats | R-1 · attempt 3 · 2 seats |
+
+The trace supplies attempts and outcomes. The ledger supplies posting opportunities, receipt aliases and timing. Simulation fixes their schedule, including delivery outcomes, even if the new receipt could change a real agent's next action. Equal timestamps use timeout, send, commit, success, with ties within a kind retaining importer order. This convention can affect which receipt survives. A fresh execution starts with an empty service and the same schedule. Its checkpoint, events, replies and ledger must match the restored repair. This tests an explicit service assumption. It cannot predict production behavior or establish the cause of a timeout.
+
+## Carry the regression into CI
+
+Keep the sanitized trace, independent ledger, regression JSON and selected options together under review. The two fictional directories above are complete portable examples. Run the commands below on a fresh checkout with the same package versions. Use a new output path for each export. The checker always rebuilds from the supplied sources. It never executes a saved checkpoint. A changed artifact, checkpoint selection or normalized source record fails comparison. A coordinated replacement of all trusted files is outside this check.
+
+```sh
+winnilab-incident replay --branch baseline booking-fork.local.json "$B/trace.json" "$B/ledger.json"
+# Replay verified baseline fail    (exit 1)
+winnilab-incident replay booking-fork.local.json "$B/trace.json" "$B/ledger.json"
+# Replay verified repair pass      (exit 0)
+winnilab-incident replay --m13 refund-fork.local.json "$R/trace.json" "$R/ledger.json"
+# Replay verified repair pass      (exit 0)
+winnilab-incident fork "$B/trace.json" -o missing.local.json
+winnilab-incident replay missing.local.json "$B/trace.json"
+# Replay inconclusive repair inconclusive    (exit 3)
+```
+
+`fork` exits 0 on successful capture, including inconclusive evidence. `replay` requires a timed-out attempt with a strictly later post. A missed fault exits 3 even if the ledger looks safe. Try the unaffected control with `--operation operation-2` on both commands. With the fault present, exactly one correct post and a matching success are required to pass. A lone post with no confirmation remains inconclusive. Invalid input, edits to the saved result and mismatched sources exit 2. [Evidence Lab CI](../../.github/workflows/evidence.yml) exercises all four exits for both profiles. The [offline tests](tests/test_studio_replay.py) also deny network calls, subprocesses and file writes during replay.
+
+These examples use synthetic evidence. Keep private sources and local regressions outside shared repositories. Authority aliases, values and relative times may still reveal details about an incident. Obtain approval for any sharing.
