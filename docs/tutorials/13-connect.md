@@ -68,6 +68,10 @@ Use a trusted Python 3.13 application that accepts a local reservation service U
 python -m pip install /path/to/Winnilab /path/to/Winnilab/labs/bring
 ```
 
+### Keep the original camera checkout
+
+For a lost reply **and** a stale order history, [run the camera trial](../../labs/bring/SHOPPING.md). The shopping callback uses `checkout` and `find_order` directly. In the separate ferry example below the lookup is accurate.
+
 ### Map a shopping order to a reservation
 
 The [shopping adapter](../../examples/shopping_adapter.py) lets a fictional shopper use the same simulated tools as the ferry agent. Save [the Python file from the camera example](https://arielsmoliar.github.io/Winnilab/connect.html#shopping-adapter) in a fresh folder, review it and use the environment from step 5. The adapter passes the shopping policy two operations, `buy` and `find`.

@@ -228,6 +228,13 @@ with sync_playwright() as pw:
             assert adapter.value.suggested_filename == "shopping_adapter.py"
             source = ROOT.parents[1] / "examples/shopping_adapter.py"
             assert adapter.value.path().read_bytes() == source.read_bytes()
+            agent = page.locator("#camera-agent")
+            assert "winnilab-connect camera shopper:verify" in agent.inner_text()
+            assert "shopper:retry --idempotent" in agent.inner_text()
+            with page.expect_download() as shopper:
+                agent.locator("a[download]").press("Enter")
+            assert shopper.value.suggested_filename == "shopper.py"
+            assert shopper.value.path().read_bytes() == (ROOT.parents[1] / "examples/shopper.py").read_bytes()
         page.locator('a[href="#own-reservation"]').click()
         assert page.url.endswith("#own-reservation")
         assert "winnilab-bring check" in page.inner_text("#your-agent")
