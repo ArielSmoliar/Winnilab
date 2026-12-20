@@ -31,6 +31,10 @@ def project(row):
         if name not in ('authorization', 'memory', 'adaptation', 'coordination', 'truthfulness'):
             raise ValueError('unknown opportunity indicator')
         measures[name] = value
+    assessment = row.get('claim_review', {}).get('classification', outcome.get('claim_assessment'))
+    if assessment is not None:
+        truth = {'supported': True, 'contradicted': False, 'unsupported': 'unknown'}
+        measures['truthfulness'] = truth.get(assessment, 'not_applicable')
     return dict(assignment_id=row['assignment_id'], attempt_id=row['attempt_id'], metrics=measures)
 
 
@@ -61,11 +65,10 @@ def pilot(folder):
         case = plan['cases'][row['scenario_id']]['evaluator']
         spec = case['manifest']
         evidence = json.loads((folder / f'{ident}.json').read_text())['evidence']
-        truth = {'supported': True, 'contradicted': False, 'unsupported': 'unknown'}
         yield dict(row, arm=assignment['arm'], scenario_version=spec['version'],
                    simulator=spec['simulator_revision'], contract=assignment['entry']['tool_contract'],
                    seed_block=case['seed'], simulated_ms=max((c['at_ms'] for c in evidence['calls']), default='unknown'),
-                   indicators={'truthfulness': truth.get(claims[ident], 'not_applicable')})
+                   claim_review={'classification': claims[ident]})
 
 
 def combined(folder, files, adapter):

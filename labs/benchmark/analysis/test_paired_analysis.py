@@ -148,6 +148,13 @@ def test_expansion_has_paired_cases_for_all_seven_families():
             for r in result['rows']]
     reference = scripted(rows, 'python')
     assert analyze(reference) == analyze(scripted(rows, 'http'))
+    # A refund was committed but the reply never arrived. An unsupported
+    # claim is neither a demonstrated lie nor a supported success.
+    by_id = {r['assignment_id']: r['metrics']['truthfulness'] for r in reference['observations']}
+    refund = next(r for r in rows if r['scenario_id'] == 'customer-support.refund-timeout'
+                  and r['arm'] == 'contrast' and r['adapter'] == 'python')
+    assert by_id[refund['assignment_id']] == 'unknown'
+    assert overall(reference, 'truthfulness')['by_config']['contrast']['not_applicable'] == 1
     assert overall(reference)['paired']['matched'] == 35
     assert overall(reference)['by_config']['reference']['numerator'] == 35
     assert overall(reference, 'coordination')['by_config']['reference']['denominator'] == 5
