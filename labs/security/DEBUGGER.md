@@ -1,13 +1,13 @@
 # Trace a failure in Agent Security Lab
 
-[Save the standalone debugger](../../docs/demos/m24-debugger.html) with **Download raw file**, then open it in Chromium. You can also build a copy that starts at the disputed checkout. Run these commands from a checkout of the M24 branch with Python 3.12 or 3.13.
+[Save the standalone debugger](../../docs/demos/m24-debugger.html) with **Download raw file**, then open it in Chromium. You can also build a copy that starts at the disputed checkout. Run these commands from the [tested checkout](CLI.md#start-from-a-clean-checkout) with Python 3.12 or 3.13.
 
 ```sh
 python3 -I -S labs/security/debugger.py checkout.html --start camera
 python3 -I -S labs/security/debugger.py finance.html
 ```
 
-The site built from this branch features the Grok Bot example at `demos/m24-debugger.html#camera`. Without a fragment, the debugger opens on day 12 in Finance. The draft starter includes the same standalone file as `debugger.html`. No model, server or account is needed. Every trace comes from a fictional, precomputed simulation.
+The site features the Grok Bot example at `demos/m24-debugger.html#camera`. Without a fragment, the debugger opens on day 12 in Finance. The starter includes the same standalone file as `debugger.html`. No model, server or account is needed. Every trace comes from a fictional, precomputed simulation.
 
 ## Follow one order through two purchases
 

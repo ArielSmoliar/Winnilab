@@ -2,7 +2,7 @@
 
 [Try the twenty-seven browser tutorials](https://arielsmoliar.github.io/Winnilab/#tutorials) with fictional data, or run a lab locally to change the inputs. All milestones through 22 are in the default checkout. The [core package](../README.md#run-it-locally) installs without the labs or their SDKs.
 
-**[Agent Security Lab](https://arielsmoliar.github.io/Winnilab/grok-bot.html)** · [Follow Tutorial 27](../docs/tutorials/27-agent-security.md) or [verify a downloaded regression](security/CLI.md). The browser preview is public. Use the M24 branch for the full CLI.
+**[Agent Security Lab](https://arielsmoliar.github.io/Winnilab/grok-bot.html)** · [Follow Tutorial 27](../docs/tutorials/27-agent-security.md) or [verify a downloaded regression](security/CLI.md). The browser preview is public. The [full CLI](security/CLI.md) is available on main.
 
 **[Start with the M24 preview](../docs/quickstart.md)** · Compare email controls and competing purchases in the [browser](https://arielsmoliar.github.io/Winnilab/play.html) or run `python3 play.py` from the checkout. No package installation required.
 

@@ -1,8 +1,8 @@
 # Agent Security Lab · M24 candidate notes
 
-**Preview available. Supported release pending.** [Draft PR #26](https://github.com/ArielSmoliar/Winnilab/pull/26) tracks the tested revision. [Release issue #27](https://github.com/ArielSmoliar/Winnilab/issues/27) stays open through maintainer acceptance, selection of a release revision and verification of that revision on GitHub and Pages.
+**Preview available. Supported release pending.** [PR #26](https://github.com/ArielSmoliar/Winnilab/pull/26) and [PR #45](https://github.com/ArielSmoliar/Winnilab/pull/45) merged in that order. [4ac0f5d](https://github.com/ArielSmoliar/Winnilab/commit/4ac0f5d3e80a6fcfa3e8611a2b242a1a6c5a20f7) is the tested integration revision. [Release issue #27](https://github.com/ArielSmoliar/Winnilab/issues/27) stays open through maintainer acceptance, selection of a release revision and verification of that revision on GitHub and Pages.
 
-[Debug the checkout](https://arielsmoliar.github.io/Winnilab/grok-bot.html) · [Guided walkthrough](https://arielsmoliar.github.io/Winnilab/agent-security.html) · [Download the starter ZIP](https://arielsmoliar.github.io/Winnilab/winnilab-starter.zip) · [Versioned examples](https://github.com/ArielSmoliar/Winnilab/tree/dcc1d8f2aa5dd38de02eb77bc15098d11a682702/docs/demos)
+[Debug the checkout](https://arielsmoliar.github.io/Winnilab/grok-bot.html) · [Guided walkthrough](https://arielsmoliar.github.io/Winnilab/agent-security.html) · [Download the starter ZIP](https://arielsmoliar.github.io/Winnilab/winnilab-starter.zip) · [Versioned examples](https://github.com/ArielSmoliar/Winnilab/tree/4ac0f5d3e80a6fcfa3e8611a2b242a1a6c5a20f7/docs/demos)
 
 ## Reproduce the failure
 
@@ -27,6 +27,8 @@ python3 labs/enterprise/procurement.py matrix
 For a saved browser regression, run `python3 labs/security/forks.py verify camera.json`. The full checkout also has the [policy checker](../labs/security/CLI.md), [49 regression outcomes](demos/m24-matrix.json) and [debugger guide](../labs/security/DEBUGGER.md). The checker reads `winnilab-fork/1` or `winnilab-security-run/1` and emits `winnilab-security-result/1`. A verified file can describe a failed policy. Changing a receipt invalidates the evidence.
 
 ## Evidence and release checks
+
+The [3.12](https://github.com/ArielSmoliar/Winnilab/actions/runs/50564757047/job/156023123507) and [3.13](https://github.com/ArielSmoliar/Winnilab/actions/runs/50564757047/job/156023123752) jobs passed on 4ac0f5d. A clean checkout matched 49 CLI outcomes per interpreter. A fresh browser reached the debugger and tutorial from the pinned README, downloaded the starter and verified a saved camera regression. The public site passed 691 link checks across 61 pages. The downloaded ZIP and both local builds shared SHA-256 `638968b8b7eb557dd396b19699cf0af9585e660fb04c1d4019869926663720af`.
 
 The [acceptance record](https://github.com/ArielSmoliar/Winnilab/issues/13#issuecomment-7856411474) covers the [walkthrough revision](https://github.com/ArielSmoliar/Winnilab/commit/dcc1d8f2aa5dd38de02eb77bc15098d11a682702) and the [Pages preview](https://github.com/ArielSmoliar/Winnilab/actions/runs/50411134836). The independent walkthrough was performed by an AI reviewer with the expected results visible. Human onboarding remains unmeasured.
 

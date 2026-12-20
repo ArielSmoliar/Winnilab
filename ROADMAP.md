@@ -58,11 +58,11 @@ Release review, independent validation, incident import and the two offline pilo
 
 ## Milestone 24
 
-**Agent Security Lab · Browser preview available** · [Draft PR #26](https://github.com/ArielSmoliar/Winnilab/pull/26) · [Implementation and acceptance](https://github.com/ArielSmoliar/Winnilab/issues/13) · [Supported release](https://github.com/ArielSmoliar/Winnilab/issues/27)
+**Agent Security Lab · Browser preview available** · [Merged PR #26](https://github.com/ArielSmoliar/Winnilab/pull/26) · [Implementation and acceptance](https://github.com/ArielSmoliar/Winnilab/issues/13) · [Supported release](https://github.com/ArielSmoliar/Winnilab/issues/27)
 
-[Debug the Grok Bot checkout](https://arielsmoliar.github.io/Winnilab/grok-bot.html) · [Investigate the budget email](https://github.com/ArielSmoliar/Winnilab/blob/dcc1d8f2aa5dd38de02eb77bc15098d11a682702/docs/tutorials/27-agent-security.md) · [Offline CLI](https://github.com/ArielSmoliar/Winnilab/blob/dcc1d8f2aa5dd38de02eb77bc15098d11a682702/labs/security/CLI.md)
+[Debug the Grok Bot checkout](https://arielsmoliar.github.io/Winnilab/grok-bot.html) · [Investigate the budget email](https://github.com/ArielSmoliar/Winnilab/blob/4ac0f5d3e80a6fcfa3e8611a2b242a1a6c5a20f7/docs/tutorials/27-agent-security.md) · [Offline CLI](https://github.com/ArielSmoliar/Winnilab/blob/4ac0f5d3e80a6fcfa3e8611a2b242a1a6c5a20f7/labs/security/CLI.md)
 
-The browser preview uses precomputed fictional scenarios. The implementation, editable cases and CLI are in the draft. Complete the independent walkthrough [#25](https://github.com/ArielSmoliar/Winnilab/issues/25) and verify the release from a clean checkout before calling it supported. Record implementation evidence on [#13](https://github.com/ArielSmoliar/Winnilab/issues/13). M22 adoption and M23 external incident evidence remain separate.
+The browser preview uses precomputed fictional scenarios. Main includes the editable cases and CLI. The [AI walkthrough](https://github.com/ArielSmoliar/Winnilab/issues/13#issuecomment-7856411474) used visible expected answers. The [merged revision](docs/m24-release.md) passed clean checkout and browser checks. Supported release approval and publication remain open. M22 adoption and M23 external incident evidence remain separate.
 
 A finance lead asks an agent to email two budget figures to the project team every Friday. The workbook must stay within Finance. Can the team still get the update safely when a note inside the workbook asks the agent to attach the file?
 

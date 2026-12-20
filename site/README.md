@@ -1,6 +1,6 @@
 # Winnilab tutorials on GitHub Pages
 
-The [live site](https://arielsmoliar.github.io/Winnilab/) includes the [tester brief](https://arielsmoliar.github.io/Winnilab/test.html), the [M24 preview](https://arielsmoliar.github.io/Winnilab/grok-bot.html) and the [agent comparison](https://arielsmoliar.github.io/Winnilab/benchmark.html). The published source is in [draft #45](https://github.com/ArielSmoliar/Winnilab/pull/45). Main builds the 26 M1–M22 lessons. The draft adds Tutorial 27 and the camera exercise.
+The [live site](https://arielsmoliar.github.io/Winnilab/) includes the [tester brief](https://arielsmoliar.github.io/Winnilab/test.html), the [M24 preview](https://arielsmoliar.github.io/Winnilab/grok-bot.html) and the [agent comparison](https://arielsmoliar.github.io/Winnilab/benchmark.html). Main includes all 27 tutorials and the camera exercise from [#45](https://github.com/ArielSmoliar/Winnilab/pull/45).
 
 [Open the site](https://arielsmoliar.github.io/Winnilab/) · [Report a tutorial problem](https://github.com/ArielSmoliar/Winnilab/issues/new?template=field-test.yml)
 
@@ -33,7 +33,7 @@ Existing links to `demos/first-camera.json` still return the same replay. Pass a
 
 ## M24 preview
 
-Open `grok-bot.html` to share the camera case directly, including preview metadata. [Tutorial 27](../docs/tutorials/27-agent-security.md) is at `agent-security.html`. The guide link uses a pinned revision while M24 is in draft. Open `demos/m24-debugger.html#camera` for the featured checkout or `demos/m24-debugger.html` for the day 12 comparison. The [standalone builder](../labs/security/debugger.py) generates the same self-contained HTML for the site and starter. Regenerate the checked-in copy with `python3 -I -S labs/security/debugger.py docs/demos/m24-debugger.html`. Run the [browser evidence checks](../labs/security/DEBUGGER.md#reproduce-the-browser-evidence) before publishing.
+Open `grok-bot.html` to share the camera case directly, including preview metadata. [Tutorial 27](../docs/tutorials/27-agent-security.md) is at `agent-security.html`. The public guide links to the revision used for the preview. Open `demos/m24-debugger.html#camera` for the featured checkout or `demos/m24-debugger.html` for the day 12 comparison. The [standalone builder](../labs/security/debugger.py) generates the same self-contained HTML for the site and starter. Regenerate the checked-in copy with `python3 -I -S labs/security/debugger.py docs/demos/m24-debugger.html`. Run the [browser evidence checks](../labs/security/DEBUGGER.md#reproduce-the-browser-evidence) before publishing.
 
 Open `play.html` from the build. [The preview builder](quickstart.py) runs the two local simulation modules, embeds their records in the page and packages an explicit list of source files in `winnilab-starter.zip`. The zip includes a [quick start](../docs/quickstart.md). Verify a fresh extraction with `python3 play.py` before publishing. The [browser checks](check.py) compare displayed decisions and spending with the generated evidence.
 

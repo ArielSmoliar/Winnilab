@@ -6,7 +6,7 @@ Two mail runs each record two deliveries. In one, the service sends the first su
 
 ## Try the comparison
 
-Run locally in Python 3.12 or 3.13 without installing packages. Use a checkout of the M24 branch or its rebuilt starter.
+Run locally in Python 3.12 or 3.13 without installing packages. Use the [tested checkout](CLI.md#start-from-a-clean-checkout) or its rebuilt starter.
 
 ```sh
 python3 labs/security/reconcile.py matrix
