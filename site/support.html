@@ -1,0 +1,64 @@
+<div class="experiment">
+<div class="eyebrow">Customer support simulator</div>
+<h1>Can your team handle a rush?</h1>
+<p class="intro">Add a generalist and compare three ways to handle 100 fictional requests.</p>
+<noscript>Turn on JavaScript to change the settings and compare results.</noscript>
+<div id="desk" hidden>
+<div class="workspace">
+<form id="settings" autocomplete="off">
+<div class="setup"><h2>Set up your team</h2><button type="reset">Reset</button></div>
+<div id="quick" aria-hidden="true"></div>
+<fieldset aria-describedby="load-note">
+<legend>What’s happening?</legend>
+<div class="loads">
+<label><input type="radio" name="load" value="ordinary"><span>Normal</span></label>
+<label><input type="radio" name="load" value="peak" checked><span>Rush</span></label>
+<label><input type="radio" name="load" value="outage"><span>Late start</span></label>
+</div>
+<p id="load-note"></p>
+</fieldset>
+<div class="staff">
+<label>Generalists<select name="general"><option>1</option><option>2</option><option>3</option></select></label>
+<label>Specialists<select name="specialist"><option>1</option><option>2</option></select></label>
+</div>
+<label>How often should AI ask for help?
+<select name="threshold" aria-describedby="rule">
+<option value="95">Often</option><option value="80" selected>Sometimes</option><option value="60">Rarely</option>
+</select></label>
+<p id="rule">People handle refunds and exceptions. This example doesn’t model extra mistakes AI might make when it asks for help less often.</p>
+</form>
+<section class="outcomes" aria-labelledby="resolution">
+<h2 id="resolution">Resolved out of 100</h2>
+<p>We count a fix only when it’s correct, on time and the customer doesn’t come back about it for seven days.</p>
+<div id="bars"></div>
+<p role="status" aria-atomic="true" id="finding"></p>
+</section>
+</div>
+
+<section class="breakdown" aria-labelledby="closer">
+<div class="setup"><h2 id="closer">Where do customers get stuck?</h2>
+<label>Show results for<select id="group"><option value="all">All 100 requests</option></select></label></div>
+<p id="description"></p>
+<table>
+<thead><tr><th scope="col">Outcome</th><th scope="col">People only</th><th scope="col">AI drafts</th><th scope="col">AI first</th></tr></thead>
+<tbody id="details"></tbody>
+</table>
+<p class="caution">Less staff time can mean more people left the queue. Check both numbers before comparing teams.</p>
+<details><summary>Which service targets did each team miss?</summary>
+<div id="checks"></div></details>
+</section>
+<div class="tools"><button type="button" id="copy">Copy link to this setup</button>
+<button type="button" id="download">Download results (CSV)</button>
+<span id="notice" role="status"></span></div>
+<label id="fallback" hidden>Copy this link<input readonly></label>
+</div>
+<details class="method"><summary>How the simulation works</summary>
+<p>Winnilab runs the same 100 fictional problems through three workflows. People handle everything in the first. In the second, AI drafts routine answers and a person checks each one. In the third, AI can send order updates or open shipment investigations on its own. Customers can always ask for a person.</p>
+<p>Generalists handle routine service and refunds. Specialists handle policy conflicts and exceptions. Each team works weekdays from 8 am to 6 pm over the same fictional week. Staff time includes reviews, corrections and repeat work. Wait time includes customers who left.</p>
+<p>The AI uses a simulated confidence score. It asks for help below 95 for Often, 80 for Sometimes and 60 for Rarely. These scores are scripted. Lowering the threshold gives AI more work without modeling additional mistakes.</p>
+<p>Every ninth case has a repeat contact by design. The same request can miss multiple targets. Opening a shipment investigation counts as the intended action even if delivery is unknown. Customer satisfaction isn’t measured.</p>
+<p>The browser switches between 54 results computed by Winnilab’s Python simulator. No live AI or customer data is involved. Check your own service history and run a supervised trial before making staffing decisions.</p>
+<p><a href="https://github.com/ArielSmoliar/Winnilab/blob/7251fc04ff275f373111942d29fd0d563f1b917e/labs/deployment/SIMULATION.md">See the assumptions and reproduce the example on GitHub ↗</a></p>
+</details>
+</div>
+<script id="support-data" type="application/json">{{support_data}}</script>

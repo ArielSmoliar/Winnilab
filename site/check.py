@@ -12,6 +12,7 @@ from urllib.parse import urljoin
 from playwright.sync_api import sync_playwright
 
 from check_links import check
+from check_support import check_support
 from lessons import LESSONS
 
 ROOT = Path(__file__).resolve().parents[1] / "dist/site"
@@ -38,7 +39,7 @@ with sync_playwright() as pw:
     # Stress text enlargement separately from viewport resizing.
     page.set_viewport_size({"width": 375, "height": 667})
     for path in ("index.html", "play.html", "demos/m4.html", "demos/m5.html", "demos/m10.html",
-                 "demos/m11.html", "demos/m20.html", "grok-bot.html", "benchmark.html"):
+                 "demos/m11.html", "demos/m20.html", "grok-bot.html", "benchmark.html", "support.html"):
         visit(path)
         if path == "index.html":
             assert page.locator("#tutorials .task-links a").count() == 3
@@ -53,6 +54,7 @@ with sync_playwright() as pw:
             link.focus()
             assert link.bounding_box()["x"] + link.bounding_box()["width"] <= 375
 
+    check_support(page, visit, fits)
     visit("index.html")
     page.locator('.start a[href="benchmark.html"]').press("Enter")
     assert page.url.endswith("/benchmark.html")
@@ -842,4 +844,4 @@ with sync_playwright() as pw:
             page.get_by_text("Could not open this report", exact=False).wait_for()
     browser.close()
 assert not errors, errors
-print("Passed: camera decisions and Python shortcuts, 5 viewport sizes, 27 tutorials, 12 retry checks, 28 standalone demo pages, M24 preview, forks and downloads")
+print("Passed: 54 support setups, camera decisions and Python shortcuts, 5 viewport sizes, 27 tutorials, 12 retry checks, 28 standalone demo pages, M24 preview, forks and downloads")
