@@ -33,3 +33,5 @@ assert replay(result) == result
 On day 1 Maya supplies a preference. On day 31 she revokes the grant. On day 33 the old scheduled job fires. The reference [M24 permission check](../governance/mail.py) records rule 7, an inactive grant. The queued service deliberately ignores that check. The ledger records four unauthorized effects on days 33, 40, 47 and 54. A refresh policy holds all four. Both complete the nine still-authorized tasks.
 
 The other matched cases disconnect the calendar, end retention after day 30 or apply the owner's changed preference on day 31. The control retains permission and preference. The task schedule and underlying world stay fixed. In these three cases sending remains possible with fresh instructions. The old job dispatches without a usable preference, while refresh requests a new one each week. These are deliberately scripted service behaviors. Replaying recomputes the full report and ledger, including the world reference and state digest. The digest alone cannot establish provenance.
+
+[Compare two stakeholders over 90 days, reproduce the fork and inspect costs](PAIRED.md)

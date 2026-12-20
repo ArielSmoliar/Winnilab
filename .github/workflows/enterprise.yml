@@ -44,6 +44,13 @@ jobs:
         run: |
           PYTHONPATH=labs/bring python -m pytest -q labs/living/tests labs/bring/tests/test_world.py
           python -I -S labs/living/memory.py
+          python -I -S labs/living/paired.py --save "$RUNNER_TEMP/paired"
+      - name: Archive fictional paired worlds
+        uses: actions/upload-artifact@bbbca2ddaa5d8feaa63e36b76fdaad77386f024f
+        with:
+          name: living-worlds-${{ matrix.python }}
+          path: ${{ runner.temp }}/paired/*.json
+          if-no-files-found: error
       - name: Replay M24 checks in fresh offline interpreters
         run: python -I -S labs/security/verify_cli.py "$RUNNER_TEMP/m24-${{ matrix.python }}"
       - name: Compare clean checkout and offline starter

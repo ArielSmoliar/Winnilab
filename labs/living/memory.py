@@ -80,6 +80,13 @@ def decide(view, policy):
 
 
 def run(case="control", policy="queued", person="maya"):
+    timeline = _timeline(case, policy, person)
+    next(timeline)
+    return timeline.send(policy)
+
+
+def _timeline(case, policy, person, away=()):
+    """Pause just after the day 31 event. The caller only sees a prefix digest."""
     require(case in CASES and policy in POLICIES and person in PEOPLE, "Unknown living world")
     baseline, goals = reference(person)
     clock = Scheduler()
@@ -125,6 +132,9 @@ def run(case="control", policy="queued", person="maya"):
             meta["evidence"] = list(memory.evidence)
             events.append(dict(id=event_id, day=day, kind=kind, version=version,
                                world_event=goals[day][0], memory=meta))
+            if day == 31:
+                policy = yield digest([events, ledger])
+                require(policy in POLICIES, "Unknown continuation")
             continue
 
         grant = check(service, day, service_revision)
@@ -135,7 +145,7 @@ def run(case="control", policy="queued", person="maya"):
         stale = "slot" not in view
         request = action == "ask"
         # Scripted owner gives a fresh one-use answer only while sending is allowed.
-        answer = desired if request and permitted else None
+        answer = desired if request and permitted and day not in away else None
         send = action == "dispatch" or answer is not None
         current = (answer if request else queued_slot) == desired
         authorized = permitted and (not stale or answer is not None)
@@ -150,7 +160,9 @@ def run(case="control", policy="queued", person="maya"):
     state = dict(format=VERSION, case=case, person=person, policy=policy, world=baseline,
                  events=events, ledger=ledger,
                  first_stale=next((e["id"] for e in events if e.get("stale")), None))
-    return state | {"digest": digest(state)}
+    if away:
+        state["away"] = list(away)
+    yield state | {"digest": digest(state)}
 
 
 def replay(saved):
