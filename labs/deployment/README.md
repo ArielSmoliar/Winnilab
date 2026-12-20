@@ -34,6 +34,8 @@ and produce no decision.
 
 [Calibrate human service](calibration/README.md) against a separate week of fictional support history. Compare predicted and observed outcomes before relying on staffing estimates.
 
+[Compare costs and staffing](economics/README.md) across operating models. Check peak specialist coverage, cost per durable resolution and assumptions that change the decision.
+
 ## Read the decision
 
 The first row below explains why a percentage target alone can be misleading.

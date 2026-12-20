@@ -1,0 +1,15 @@
+{
+  "currency": "USD",
+  "revision": "harbor-example-1",
+  "as_of": "2027-01-04",
+  "cents": {
+    "general_hour": 3600,
+    "specialist_hour": 5400,
+    "supervision_hour": 5400,
+    "qa_per_case": 50,
+    "tool_call": 1,
+    "model_call": 3,
+    "setup": 50000,
+    "operating": 20000
+  }
+}
