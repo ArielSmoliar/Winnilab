@@ -1,0 +1,48 @@
+name: Camera quickstart
+on:
+  push:
+    branches: [main]
+  pull_request:
+  workflow_dispatch:
+permissions:
+  contents: read
+
+jobs:
+  launchers:
+    runs-on: ${{ matrix.os }}
+    timeout-minutes: 5
+    strategy:
+      fail-fast: false
+      matrix:
+        os: [windows-2025, ubuntu-24.04, macos-15]
+        python: ["3.12", "3.13"]
+    env:
+      PYTHONUTF8: "1"
+    steps:
+      - uses: actions/checkout@de0fac2e4500dabe0009e67214ff5f5447ce83dd
+        with:
+          persist-credentials: false
+      - uses: actions/setup-python@a309ff8b426b58ec0e2a45f0f869d46889d02405
+        with:
+          python-version: ${{ matrix.python }}
+      - run: python site/build.py
+      - name: Run the three README commands outside the checkout
+        shell: python
+        run: |
+          import pathlib, shutil, subprocess, sys, tempfile, zipfile
+          sys.path.insert(0, "site")
+          from camera_guide import COMMANDS, COMPLETE, OUTPUT, SITE, VERIFIED, sync
+          sync()
+          version = "${{ matrix.python }}"
+          launchers = [["py", "-" + version]] if sys.platform == "win32" else [["python3"], ["python" + version]]
+          for launcher in launchers:
+              with tempfile.TemporaryDirectory() as folder:
+                  with zipfile.ZipFile(SITE / "winnilab-camera.zip") as archive:
+                      archive.extractall(folder)
+                  root = pathlib.Path(folder) / "winnilab-camera"
+                  shutil.copy(SITE / "demos/camera-replay.json", root)
+                  assert subprocess.check_output([*launcher, "--version"], cwd=root, text=True).startswith("Python " + version + ".")
+                  for command, expected in zip(COMMANDS, (COMPLETE, VERIFIED, "ran out"), strict=True):
+                      print(*launcher, command, flush=True)
+                      text = subprocess.check_output([*launcher, *command.split()], cwd=root, text=True)
+                      assert expected in text and ("--stock" in command or OUTPUT in text), text

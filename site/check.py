@@ -132,6 +132,8 @@ with sync_playwright() as pw:
         page.set_viewport_size({"width": width, "height": 800})
         for label in ("Run in Python", "Test my agent"):
             visit("index.html")
+            if page.locator("#reset-choice").is_visible():
+                page.locator("#reset-choice").press("Enter")
             page.evaluate("zoom => document.documentElement.style.zoom = zoom", zoom)
             routes = page.locator("#camera-next")
             assert routes.is_hidden()
@@ -153,6 +155,9 @@ with sync_playwright() as pw:
                 assert page.locator("#camera-agent").is_visible()
                 assert page.locator("#camera-agent a[download]").get_attribute("download") == "shopper.py"
             fits()
+
+    visit("index.html")
+    page.locator("#reset-choice").press("Enter")
 
     for width, height in ((1366, 768), (1440, 900), (1920, 1080)):
         page.set_viewport_size({"width": width, "height": height})
