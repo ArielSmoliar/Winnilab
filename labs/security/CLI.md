@@ -4,11 +4,12 @@
 
 ## Start from a clean checkout
 
-Use Python 3.12 or 3.13. While M24 is in draft, clone the branch into a new folder. Only the clone needs network access. The optional commands use the standard library, local simulators and synthetic data. They require no credentials, package installation or changes to the core `winnilab` command.
+Use Python 3.12 or 3.13. Clone into a new folder and select the tested revision. Only the clone needs network access. The optional commands use the standard library, local simulators and synthetic data. They require no credentials, package installation or changes to the core `winnilab` command.
 
 ```sh
-git clone --depth 1 --branch codex/m24-security-foundations https://github.com/ArielSmoliar/Winnilab.git winnilab-m24
+git clone https://github.com/ArielSmoliar/Winnilab.git winnilab-m24
 cd winnilab-m24
+git switch --detach 4ac0f5d3e80a6fcfa3e8611a2b242a1a6c5a20f7
 ```
 
 From the checkout root, run both workloads and compare the policies. The examples use a new temporary folder so prior evidence stays intact.

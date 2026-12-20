@@ -15,11 +15,12 @@ Finance authorized the agent to send two figures to the project team each Friday
 
 ## Replay the saved repair
 
-For the CLI, use the full M24 checkout. While [PR #26](https://github.com/ArielSmoliar/Winnilab/pull/26) is in draft, use its branch. Record the printed revision for your review. You can disconnect after cloning and downloading the example.
+For the CLI, use the full M24 checkout. Select the tested revision from main. Record the printed revision for your review. You can disconnect after cloning and downloading the example.
 
 ```sh
-git clone --depth 1 --branch codex/m24-security-foundations https://github.com/ArielSmoliar/Winnilab.git winnilab-m24
+git clone https://github.com/ArielSmoliar/Winnilab.git winnilab-m24
 cd winnilab-m24
+git switch --detach 4ac0f5d3e80a6fcfa3e8611a2b242a1a6c5a20f7
 git rev-parse HEAD
 python3 -I -S play.py
 ```

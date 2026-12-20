@@ -1,14 +1,16 @@
-# Agent Security Lab · M24 candidate notes
+# Agent Security Lab · M24 release notes
 
-**Preview available. Supported release pending.** [Draft PR #26](https://github.com/ArielSmoliar/Winnilab/pull/26) tracks the tested revision. [Release issue #27](https://github.com/ArielSmoliar/Winnilab/issues/27) stays open through maintainer acceptance, selection of a release revision and verification of that revision on GitHub and Pages.
+**[M24 · Supported release](https://github.com/ArielSmoliar/Winnilab/releases/tag/m24)** · [Starter ZIP](https://github.com/ArielSmoliar/Winnilab/releases/download/m24/winnilab-starter.zip) · [Release approval and checks](https://github.com/ArielSmoliar/Winnilab/issues/27#issuecomment-7878736876)
 
-[Debug the checkout](https://arielsmoliar.github.io/Winnilab/grok-bot.html) · [Guided walkthrough](https://arielsmoliar.github.io/Winnilab/agent-security.html) · [Download the starter ZIP](https://arielsmoliar.github.io/Winnilab/winnilab-starter.zip) · [Versioned examples](https://github.com/ArielSmoliar/Winnilab/tree/dcc1d8f2aa5dd38de02eb77bc15098d11a682702/docs/demos)
+The tag pins [4ac0f5d](https://github.com/ArielSmoliar/Winnilab/commit/4ac0f5d3e80a6fcfa3e8611a2b242a1a6c5a20f7), the merged revision of [#26](https://github.com/ArielSmoliar/Winnilab/pull/26) and [#45](https://github.com/ArielSmoliar/Winnilab/pull/45). This release covers the offline lab and its documented examples. Independent agent validation remains open.
+
+[Debug the checkout](https://arielsmoliar.github.io/Winnilab/grok-bot.html) · [Guided walkthrough](https://arielsmoliar.github.io/Winnilab/agent-security.html) · [Public starter mirror](https://arielsmoliar.github.io/Winnilab/winnilab-starter.zip) · [Versioned examples](https://github.com/ArielSmoliar/Winnilab/tree/4ac0f5d3e80a6fcfa3e8611a2b242a1a6c5a20f7/docs/demos)
 
 ## Reproduce the failure
 
 The first checkout commits, its reply times out and one lookup incorrectly shows no order. At **Retry decision** inspect the service ledger. The original policy checks out again and creates R-2. Select **Verify first** to see the second lookup recover R-1. Select **Service-side idempotency** to see a repeated checkout return R-1 without another charge.
 
-Use Python 3.12 or 3.13. No installation or model key is needed. Unzip the starter, open `debugger.html` offline and select **Grok Bot checkout**. From the directory containing `play.py`, run the following commands. The same commands work in the [full candidate checkout](../labs/security/CLI.md#start-from-a-clean-checkout).
+Use Python 3.12 or 3.13. No installation or model key is needed. Unzip the starter, open `debugger.html` offline and select **Grok Bot checkout**. From the directory containing `play.py`, run the following commands. The same commands work in the [full release checkout](../labs/security/CLI.md#start-from-a-clean-checkout).
 
 ```sh
 python3 play.py
@@ -28,6 +30,8 @@ For a saved browser regression, run `python3 labs/security/forks.py verify camer
 
 ## Evidence and release checks
 
+The [3.12](https://github.com/ArielSmoliar/Winnilab/actions/runs/50564757047/job/156023123507) and [3.13](https://github.com/ArielSmoliar/Winnilab/actions/runs/50564757047/job/156023123752) jobs passed on 4ac0f5d. A clean checkout matched 49 CLI outcomes per interpreter. A fresh browser reached the debugger and tutorial from the pinned README, downloaded the starter and verified a saved camera regression. The public site passed 691 link checks across 61 pages. The downloaded ZIP and both local builds shared SHA-256 `638968b8b7eb557dd396b19699cf0af9585e660fb04c1d4019869926663720af`.
+
 The [acceptance record](https://github.com/ArielSmoliar/Winnilab/issues/13#issuecomment-7856411474) covers the [walkthrough revision](https://github.com/ArielSmoliar/Winnilab/commit/dcc1d8f2aa5dd38de02eb77bc15098d11a682702) and the [Pages preview](https://github.com/ArielSmoliar/Winnilab/actions/runs/50411134836). The independent walkthrough was performed by an AI reviewer with the expected results visible. Human onboarding remains unmeasured.
 
 | Issue | Implementation evidence |
@@ -45,7 +49,7 @@ The [acceptance record](https://github.com/ArielSmoliar/Winnilab/issues/13#issue
 | [#24](https://github.com/ArielSmoliar/Winnilab/issues/24) | [Visual debugger](https://github.com/ArielSmoliar/Winnilab/commit/c0972b9cb8278e7d5cba8205ca10cc3acfc1d461) |
 | [#25](https://github.com/ArielSmoliar/Winnilab/issues/25) | [Tutorial and independent walkthrough entry points](https://github.com/ArielSmoliar/Winnilab/commit/dcc1d8f2aa5dd38de02eb77bc15098d11a682702) |
 
-From a fresh Git checkout of the candidate, save the public ZIP outside the checkout. Run the following once per interpreter. Replace the download path with the saved file.
+From a fresh Git checkout of the m24 tag, save the public ZIP outside the checkout. Run the following once per interpreter. Replace the download path with the saved file.
 
 ```sh
 python3 -I -S labs/security/verify_release.py --download ../winnilab-starter.zip
@@ -54,6 +58,6 @@ python3 -I -S labs/security/verify_cli.py m24-evidence
 
 Use a new output directory for each CLI run. The first check compares every downloaded file with the local build and executes only local code. It runs the checkout and extracted local starter in isolated interpreters with empty environments. [CI](https://github.com/ArielSmoliar/Winnilab/actions/workflows/enterprise.yml) omits the external download and archives `candidate.json`, the command transcript and the verdict matrix under `security-replay-3.12` and `security-replay-3.13`.
 
-Before marking M24 supported, record maintainer approval and the exact revision on #27. Link both CI jobs and repeat the checks above at that revision. From a clean browser follow the released README to the debugger and the public walkthrough to the ZIP. Record the deployment, matching ZIP digest and any unresolved checks.
+After publication, a clean clone of the `m24` tag reproduced all 49 outcomes on both supported interpreters. The ZIP downloaded from the GitHub release matched the public starter and the local build byte for byte. The archived source still uses preview wording because it predates publication.
 
 These are scripted simulations with fictional data. The checkout reproduces an observed failure pattern. Neither repair was evaluated against a live Grok Bot here. A second lookup helps under the single stale read modeled here. Longer delays can still leave an order unresolved. Service-side protection depends on a stable order key and atomic deduplication. [Live trials](grok-bot.md) are separate.
