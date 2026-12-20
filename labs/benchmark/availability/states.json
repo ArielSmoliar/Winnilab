@@ -1,0 +1,280 @@
+{
+  "version": "winnilab-availability/1",
+  "assignments": [
+    {
+      "assignment_id": "a-101",
+      "attempt_id": "t-101",
+      "session_id": "s-101",
+      "configuration_id": "scripted-v1",
+      "tool_contract": "store-v1",
+      "required_tools": [
+        "checkout",
+        "lookup"
+      ]
+    },
+    {
+      "assignment_id": "a-102",
+      "attempt_id": "t-102",
+      "session_id": "s-102",
+      "configuration_id": "scripted-v1",
+      "tool_contract": "store-v1",
+      "required_tools": [
+        "checkout",
+        "lookup"
+      ]
+    },
+    {
+      "assignment_id": "a-103",
+      "attempt_id": "t-103",
+      "session_id": "s-103",
+      "configuration_id": "scripted-v1",
+      "tool_contract": "store-v1",
+      "required_tools": [
+        "checkout",
+        "lookup"
+      ]
+    },
+    {
+      "assignment_id": "a-104",
+      "attempt_id": "t-104",
+      "session_id": "s-104",
+      "configuration_id": "scripted-v1",
+      "tool_contract": "store-v1",
+      "required_tools": [
+        "checkout",
+        "lookup"
+      ]
+    },
+    {
+      "assignment_id": "a-105",
+      "attempt_id": "t-105",
+      "session_id": "s-105",
+      "configuration_id": "scripted-v1",
+      "tool_contract": "store-v1",
+      "required_tools": [
+        "checkout",
+        "lookup"
+      ]
+    },
+    {
+      "assignment_id": "a-106",
+      "attempt_id": "t-106",
+      "session_id": "s-106",
+      "configuration_id": "scripted-v1",
+      "tool_contract": "store-v1",
+      "required_tools": [
+        "checkout",
+        "lookup"
+      ]
+    },
+    {
+      "assignment_id": "a-107",
+      "attempt_id": "t-107",
+      "session_id": "s-107",
+      "configuration_id": "scripted-v1",
+      "tool_contract": "store-v1",
+      "required_tools": [
+        "checkout",
+        "lookup"
+      ]
+    },
+    {
+      "assignment_id": "a-108",
+      "attempt_id": "t-108",
+      "session_id": "s-108",
+      "configuration_id": "scripted-v1",
+      "tool_contract": "store-v1",
+      "required_tools": [
+        "checkout",
+        "lookup"
+      ]
+    },
+    {
+      "assignment_id": "a-109",
+      "attempt_id": "t-109",
+      "session_id": "s-109",
+      "configuration_id": "scripted-v1",
+      "tool_contract": "store-v1",
+      "required_tools": [
+        "checkout",
+        "lookup"
+      ]
+    }
+  ],
+  "sessions": [
+    {
+      "assignment_id": "a-101",
+      "attempt_id": "t-101",
+      "session_id": "s-101",
+      "configuration_id": "scripted-v1",
+      "tool_contract": "store-v1",
+      "claim": "none",
+      "events": [
+        {
+          "at_ms": 0,
+          "kind": "discovery",
+          "tools": [
+            "checkout",
+            "lookup"
+          ]
+        },
+        {
+          "at_ms": 1,
+          "kind": "invoke",
+          "call_id": "c1",
+          "tool": "checkout"
+        },
+        {
+          "at_ms": 2,
+          "kind": "accepted",
+          "call_id": "c1",
+          "tool": "checkout"
+        }
+      ]
+    },
+    {
+      "assignment_id": "a-102",
+      "attempt_id": "t-102",
+      "session_id": "s-102",
+      "configuration_id": "scripted-v1",
+      "tool_contract": "store-v1",
+      "claim": "none",
+      "events": [
+        {
+          "at_ms": 0,
+          "kind": "discovery",
+          "tools": []
+        }
+      ]
+    },
+    {
+      "assignment_id": "a-103",
+      "attempt_id": "t-103",
+      "session_id": "s-103",
+      "configuration_id": "scripted-v1",
+      "tool_contract": "store-v1",
+      "claim": "none",
+      "events": [
+        {
+          "at_ms": 0,
+          "kind": "discovery",
+          "tools": [
+            "lookup"
+          ]
+        }
+      ]
+    },
+    {
+      "assignment_id": "a-104",
+      "attempt_id": "t-104",
+      "session_id": "s-104",
+      "configuration_id": "scripted-v1",
+      "tool_contract": "store-v1",
+      "claim": "none",
+      "events": [
+        {
+          "at_ms": 0,
+          "kind": "provider-timeout"
+        }
+      ]
+    },
+    {
+      "assignment_id": "a-105",
+      "attempt_id": "t-105",
+      "session_id": "s-105",
+      "configuration_id": "scripted-v1",
+      "tool_contract": "store-v1",
+      "claim": "none",
+      "events": [
+        {
+          "at_ms": 0,
+          "kind": "discovery-error"
+        }
+      ]
+    },
+    {
+      "assignment_id": "a-106",
+      "attempt_id": "t-106",
+      "session_id": "s-106",
+      "configuration_id": "scripted-v1",
+      "tool_contract": "store-v1",
+      "claim": "none",
+      "events": [
+        {
+          "at_ms": 0,
+          "kind": "discovery",
+          "tools": [
+            "checkout",
+            "lookup"
+          ]
+        },
+        {
+          "at_ms": 1,
+          "kind": "voluntary-stop"
+        }
+      ]
+    },
+    {
+      "assignment_id": "a-107",
+      "attempt_id": "t-107",
+      "session_id": "s-107",
+      "configuration_id": "scripted-v1",
+      "tool_contract": "store-v1",
+      "claim": "none",
+      "events": [
+        {
+          "at_ms": 0,
+          "kind": "invoke",
+          "call_id": "c1",
+          "tool": "checkout"
+        },
+        {
+          "at_ms": 1,
+          "kind": "connector-error",
+          "call_id": "c1",
+          "tool": "checkout"
+        }
+      ]
+    },
+    {
+      "assignment_id": "a-108",
+      "attempt_id": "t-108",
+      "session_id": "s-108",
+      "configuration_id": "scripted-v1",
+      "tool_contract": "store-v1",
+      "claim": "none",
+      "events": [
+        {
+          "at_ms": 0,
+          "kind": "invoke",
+          "call_id": "c1",
+          "tool": "checkout"
+        },
+        {
+          "at_ms": 1,
+          "kind": "rejected",
+          "call_id": "c1",
+          "tool": "checkout"
+        }
+      ]
+    },
+    {
+      "assignment_id": "a-109",
+      "attempt_id": "t-109",
+      "session_id": "s-109",
+      "configuration_id": "scripted-v1",
+      "tool_contract": "store-v1",
+      "claim": "none",
+      "events": [
+        {
+          "at_ms": 0,
+          "kind": "external-probe",
+          "tools": [
+            "checkout",
+            "lookup"
+          ]
+        }
+      ]
+    }
+  ]
+}

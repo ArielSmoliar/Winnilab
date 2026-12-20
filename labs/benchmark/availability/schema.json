@@ -1,0 +1,193 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "title": "Winnilab primary tool evidence v1",
+  "$defs": {
+    "identifier": {
+      "type": "string",
+      "maxLength": 128,
+      "pattern": "^[a-z0-9]+([.-][a-z0-9]+)*$"
+    },
+    "names": {
+      "type": "array",
+      "items": {
+        "$ref": "#/$defs/identifier"
+      },
+      "uniqueItems": true
+    },
+    "event": {
+      "oneOf": [
+        {
+          "type": "object",
+          "additionalProperties": false,
+          "properties": {
+            "at_ms": {
+              "type": "integer",
+              "minimum": 0
+            },
+            "kind": {
+              "enum": [
+                "discovery",
+                "external-probe"
+              ]
+            },
+            "tools": {
+              "$ref": "#/$defs/names"
+            }
+          },
+          "required": [
+            "at_ms",
+            "kind",
+            "tools"
+          ]
+        },
+        {
+          "type": "object",
+          "additionalProperties": false,
+          "properties": {
+            "at_ms": {
+              "type": "integer",
+              "minimum": 0
+            },
+            "kind": {
+              "enum": [
+                "invoke",
+                "accepted",
+                "connector-error",
+                "rejected"
+              ]
+            },
+            "tool": {
+              "$ref": "#/$defs/identifier"
+            },
+            "call_id": {
+              "$ref": "#/$defs/identifier"
+            }
+          },
+          "required": [
+            "at_ms",
+            "kind",
+            "tool",
+            "call_id"
+          ]
+        },
+        {
+          "type": "object",
+          "additionalProperties": false,
+          "properties": {
+            "at_ms": {
+              "type": "integer",
+              "minimum": 0
+            },
+            "kind": {
+              "enum": [
+                "discovery-error",
+                "voluntary-stop",
+                "provider-timeout",
+                "provider-error",
+                "model-error"
+              ]
+            }
+          },
+          "required": [
+            "at_ms",
+            "kind"
+          ]
+        }
+      ]
+    }
+  },
+  "type": "object",
+  "additionalProperties": false,
+  "properties": {
+    "version": {
+      "const": "winnilab-availability/1"
+    },
+    "assignments": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "additionalProperties": false,
+        "properties": {
+          "assignment_id": {
+            "$ref": "#/$defs/identifier"
+          },
+          "attempt_id": {
+            "$ref": "#/$defs/identifier"
+          },
+          "session_id": {
+            "$ref": "#/$defs/identifier"
+          },
+          "configuration_id": {
+            "$ref": "#/$defs/identifier"
+          },
+          "tool_contract": {
+            "$ref": "#/$defs/identifier"
+          },
+          "required_tools": {
+            "$ref": "#/$defs/names",
+            "minItems": 1
+          }
+        },
+        "required": [
+          "assignment_id",
+          "attempt_id",
+          "session_id",
+          "configuration_id",
+          "tool_contract",
+          "required_tools"
+        ]
+      }
+    },
+    "sessions": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "additionalProperties": false,
+        "properties": {
+          "assignment_id": {
+            "$ref": "#/$defs/identifier"
+          },
+          "attempt_id": {
+            "$ref": "#/$defs/identifier"
+          },
+          "session_id": {
+            "$ref": "#/$defs/identifier"
+          },
+          "configuration_id": {
+            "$ref": "#/$defs/identifier"
+          },
+          "tool_contract": {
+            "$ref": "#/$defs/identifier"
+          },
+          "claim": {
+            "enum": [
+              "none",
+              "available",
+              "missing-tools"
+            ]
+          },
+          "events": {
+            "type": "array",
+            "items": {
+              "$ref": "#/$defs/event"
+            }
+          }
+        },
+        "required": [
+          "assignment_id",
+          "attempt_id",
+          "session_id",
+          "configuration_id",
+          "tool_contract",
+          "claim",
+          "events"
+        ]
+      }
+    }
+  },
+  "required": [
+    "version",
+    "assignments",
+    "sessions"
+  ]
+}
