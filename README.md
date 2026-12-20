@@ -3,7 +3,8 @@
 </p>
 
 <p align="center">
-  <strong><a href="https://arielsmoliar.github.io/Winnilab/">Try Winnilab</a></strong> &nbsp;·&nbsp;
+  <strong><a href="https://arielsmoliar.github.io/Winnilab/#checkout">Try the camera test</a></strong> &nbsp;·&nbsp;
+  <a href="https://arielsmoliar.github.io/Winnilab/#python">Run in Python</a> &nbsp;·&nbsp;
   <a href="https://arielsmoliar.github.io/Winnilab/#tutorials">Tutorials</a> &nbsp;·&nbsp;
   <a href="https://arielsmoliar.github.io/Winnilab/demos/m6-matrix.html">Test matrix</a> &nbsp;·&nbsp;
   <a href="https://arielsmoliar.github.io/Winnilab/demos/m10.html">Regression Studio</a> &nbsp;·&nbsp;
@@ -12,6 +13,7 @@
   <a href="https://arielsmoliar.github.io/Winnilab/demos/m13.html">Incident Lab</a> &nbsp;·&nbsp;
   <a href="https://arielsmoliar.github.io/Winnilab/demos/m14.html">Fork Lab</a> &nbsp;·&nbsp;
   <a href="https://arielsmoliar.github.io/Winnilab/demos/m141.html">Team Lab</a> &nbsp;·&nbsp;
+  <a href="docs/benchmark.md">Agent results</a> &nbsp;·&nbsp;
   <a href="ROADMAP.md">Roadmap</a> &nbsp;·&nbsp;
   <a href="CONTRIBUTING.md">Contribute</a>
 </p>
@@ -25,6 +27,20 @@
 </p>
 
 Winnilab is an open-source simulator and visual debugger for AI agents. Run weeks of activity on a virtual clock, trace a failure back to an earlier decision, then test a change against the same events.
+
+**Public preview.** [Agent Security Lab](https://arielsmoliar.github.io/Winnilab/agent-security.html) and the [camera walkthrough](https://arielsmoliar.github.io/Winnilab/#checkout) are live from [draft #26](https://github.com/ArielSmoliar/Winnilab/pull/26) and [draft #45](https://github.com/ArielSmoliar/Winnilab/pull/45). [Release review](https://github.com/ArielSmoliar/Winnilab/issues/27) and [independent validation](https://github.com/ArielSmoliar/Winnilab/issues/28) remain open.
+
+**[Try the camera in your browser](https://arielsmoliar.github.io/Winnilab/#checkout)** or [download the Python starter](https://arielsmoliar.github.io/Winnilab/#python). Unzip the whole folder and run `python3 camera.py` there with Python 3.12 or 3.13. The starter includes the preview files. No sign-in, packages or model key needed.
+
+[First-time tester brief](https://arielsmoliar.github.io/Winnilab/test.html) · [Private feedback](https://arielsmoliar.github.io/Winnilab/#feedback) · [Grok Bot debugger](https://arielsmoliar.github.io/Winnilab/grok-bot.html) · [Tutorial 27](https://arielsmoliar.github.io/Winnilab/agent-security.html)
+
+## What did seven agent configurations do after a timeout?
+
+Across 84 fictional orders, 38 returned a misleading empty lookup. Of those, 10 ended in a second purchase, 21 stopped without confirmation and 7 recovered the original receipt. Compare Grok Bot, GPT-5.4 mini, GPT-6.3 Astra, Gemini 4 Neon, Muse, Claude Sonnet 5.5 and Claude Opus 5.5. The results describe these configurations on one task.
+
+[Explore the results](https://arielsmoliar.github.io/Winnilab/benchmark.html) · [Read the method and limitations](docs/benchmark.md) · [Review the four M26 measures](ROADMAP.md#agent-benchmark-dimensions)
+
+## What’s in the repository?
 
 [Milestones 1–22](docs/demos/README.md#demo-at-every-milestone) ship in one checkout. `pip install .` installs the core debugger. Choose an [optional lab](labs/README.md) to run your own experiments.
 

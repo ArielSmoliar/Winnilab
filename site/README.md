@@ -1,5 +1,7 @@
 # Winnilab tutorials on GitHub Pages
 
+The [live site](https://arielsmoliar.github.io/Winnilab/) includes the [tester brief](https://arielsmoliar.github.io/Winnilab/test.html), the [M24 preview](https://arielsmoliar.github.io/Winnilab/grok-bot.html) and the [agent comparison](https://arielsmoliar.github.io/Winnilab/benchmark.html). The published source is in [draft #45](https://github.com/ArielSmoliar/Winnilab/pull/45). Main builds the 26 M1–M22 lessons. The draft adds Tutorial 27 and the camera exercise.
+
 [Open the site](https://arielsmoliar.github.io/Winnilab/) · [Report a tutorial problem](https://github.com/ArielSmoliar/Winnilab/issues/new?template=field-test.yml)
 
 Use Python 3.12 or 3.13 from the repository root. The builder reads all twenty-seven lessons, demos and fictional records from the current checkout. A shallow clone or extracted source archive works offline with the Python standard library. The labs are optional.

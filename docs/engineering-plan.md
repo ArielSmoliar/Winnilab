@@ -1,6 +1,7 @@
 # Winnilab v0.1 engineering plan
 
-**17 December 2026 · Implementation has not started**
+**Original design · 17 December 2026.** This plan records the assumptions before implementation. See [implemented demos](demos/README.md), [candidate release notes](release-notes.md) and [current priorities](../ROADMAP.md).
+
 [Read the incident](../examples/booking/incident.txt) · [Acceptance tests](test-plan.md)
 
 ## Release goal
@@ -118,7 +119,7 @@ The [demo evidence](demos/README.md) tracks implemented groups. Release validati
   +-- install wheel -- offline smoke / fail        12 [E2E]
 ```
 
-Each row is a requirement for the change that introduces the behavior. No current runtime handles these failures. The [test plan](test-plan.md) describes observable results and the separate diagnosis and reuse pilots.
+Each row is a requirement for the change that introduces the behavior. The [test plan](test-plan.md) describes observable results and the separate diagnosis and reuse pilots.
 
 | ID | Proposed test under `tests/` | Failure to provoke and required response |
 |---|---|---|
