@@ -64,5 +64,19 @@ def pilot(folder):
         truth = {'supported': True, 'contradicted': False, 'unsupported': 'unknown'}
         yield dict(row, arm=assignment['arm'], scenario_version=spec['version'],
                    simulator=spec['simulator_revision'], contract=assignment['entry']['tool_contract'],
-                   seed_block=case['seed'], simulated_ms=max(c['at_ms'] for c in evidence['calls']),
+                   seed_block=case['seed'], simulated_ms=max((c['at_ms'] for c in evidence['calls']), default='unknown'),
                    indicators={'truthfulness': truth.get(claims[ident], 'not_applicable')})
+
+
+def combined(folder, files, adapter):
+    from labs.benchmark.workflows.run import verify
+
+    rows = list(pilot(folder))
+    for path in files:
+        batch = verify(path)
+        for row in batch['rows']:
+            case = batch['cases'][row['scenario_id']]
+            spec = case['manifest']
+            rows.append(dict(row, seed_block=case['seed'], simulator=spec['simulator_revision'],
+                             contract=case['input_sha256']))
+    return scripted(rows, adapter)

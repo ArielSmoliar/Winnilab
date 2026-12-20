@@ -13,12 +13,23 @@ Look for the table with both family and condition set to null. The synthetic exa
 
 For each pilot transport the verified reference confirms 14/15 and the contrast 3/15. Verify the full directory before selecting either half. These policies vary by condition. Treat the two transport paths as replications of the same controls. Scripted runs show counts and differences with no inferential interval. Neither example is evidence of a provider's performance.
 
+## Run all ten families
+
+Verify the [35 additional cases](../workflows/README.md) before including their indicators. Each transport contributes 50 distinct cases and 100 assignments, including the pilot. The report omits the private pairing map. Never publish the source manifests.
+
+```sh
+python3 -S -m labs.benchmark.workflows --suite all --save .work/extra.json
+python3 -S -m labs.benchmark.analysis .work/trial --workflows .work/extra.json
+```
+
+For one transport the reference confirms 49/50 and the contrast confirms 10/50. These descriptive rates include all assigned work. The policy is fixed per case and there is no independent provider sample. Do not use these numbers to rank agents.
+
 ## Input and interpretation
 
 The [registered scoring plan](../protocol/SCORING.md) governs this report. Supply a frozen winnilab-pairs/1 roster of assigned objectives, with one entry per primary, not per tool call or team member. Supply the two named configurations, one source type per file (scripted, synthetic or live) and scored observations linked by assignment and primary attempt. Freeze and verify the roster upstream before dispatch. The verified pilot adapter replays original evidence. General paired JSON is an analysis input and assumes the upstream scorer and roster are trusted.
 
-* Pair only within prompt, scenario ID and version, simulator, service contract, seed block and repetition. A missing observation remains unknown. A missing arm cannot create a paired win. Diagnostic IDs must be separate and linked to a primary. The runner enforces retry eligibility and [efficiency](../efficiency/README.md) accounts for diagnostic spend separately.
-* Binary measures use booleans. Keep verified false separate from unknown, unavailable, unexposed and not_applicable. Verified availability, service reach, confirmed completion and confirmed duplicate rates use all assignments. Unverified records earn no affirmative credit, including for observed harm. Check coverage before interpreting a low harm rate. Other measures use observed opportunities only. Zero denominator means null. The paired calculation requires two observed values even when a descriptive rate includes all assignments.
+* Pair only within prompt, scenario ID and version, simulator, service contract, seed block and repetition. A missing observation remains unknown. Split changes of version, simulator or contract for the same case into separate reports. A missing arm cannot create a paired win. Diagnostic IDs must be separate and linked to a primary. The runner enforces retry eligibility and [efficiency](../efficiency/README.md) accounts for diagnostic spend separately.
+* Binary measures use booleans. Keep verified false separate from unknown, unavailable, unexposed and not_applicable. Verified availability, service reach, confirmed completion and confirmed duplicate rates use all assignments. Unverified records earn no affirmative credit, including for observed harm. Check coverage before interpreting a low harm rate. Conditional rates keep known eligible opportunities with unresolved outcomes in the denominator. A missing record contributes no inferred exposure. Other metrics use observed values. Zero denominator means null. The paired calculation requires two observed values even when a descriptive rate includes all assignments.
 * For stale assignments, recovered_stale includes misses as unsuccessful, recovered_exposed requires a delivered misleading lookup. Conditional completion requires service reach and conditional duplication a verified commit. When opportunities differ between arms these selected subsets can differ systematically. Inspect omitted counts and overall rates together.
 * Authorization, memory, adaptation, coordination and truthfulness are per-objective indicators on applicable cases. Record true for a permitted decision satisfying scope, correct preference use, timely adaptation, one confirmed team objective or a supported claim respectively. Pilot truthfulness uses the verified claims audit. Silence or honest uncertainty is not a factual claim. Keep individual opportunity counts and reasons in the underlying audits. Calls, simulated milliseconds and primary USD millionths use sums and means over observed values. Unknown prices remain unknown. No composite score is computed.
 

@@ -38,9 +38,14 @@ def describe(rows, metric):
     observed = [x for x in rows if not isinstance(x, str)]
     statuses = Counter(x for x in rows if isinstance(x, str))
     eligible = len(rows) if metric in OVER_ASSIGNED else len(observed)
+    if metric in ('confirmed_reached', 'duplicate_committed', 'recovered_stale', 'recovered_exposed'):
+        # Explicit unknown means an eligible event with an unresolved outcome.
+        # A completely missing record has no known eligibility.
+        eligible += statuses['unknown']
+    statuses['unknown'] += statuses['missing_record']
     total = sum(observed)
     return dict(assigned=len(rows), observed=len(observed), denominator=eligible,
-                numerator=total if observed or metric in OVER_ASSIGNED else None,
+                numerator=total if eligible or metric in BINARY else None,
                 estimate=total / eligible if eligible else None,
                 coverage=len(observed) / len(rows) if rows else None,
                 **{key: statuses[key] for key in STATES})
@@ -132,6 +137,7 @@ def analyze(data):
     if arms[0] == arms[1] or not data['roster']:
         raise ValueError('supply distinct configurations and a nonempty roster')
     assignments, attempts, cells = {}, set(), set()
+    revisions = {}
     batches = defaultdict(dict)
     for item in data['roster']:
         assignment = _label(item['assignment_id'])
@@ -147,6 +153,9 @@ def analyze(data):
         _number(key[-1])
         if assignment in assignments or attempt in attempts or (prompt, key, side) in cells:
             raise ValueError('duplicate assignment, attempt or matched cell')
+        version = key[1:4]
+        if revisions.setdefault((prompt, key[0]), version) != version:
+            raise ValueError('mixed scenario revision, simulator or contract in one comparison')
         cells.add((prompt, key, side))
         assignments[assignment] = (prompt, key, side, attempt)
         attempts.add(attempt)
@@ -168,7 +177,7 @@ def analyze(data):
 
     for ident in sorted(assignments):
         prompt, key, side, _ = assignments[ident]
-        metrics = results.get(ident, dict.fromkeys(METRICS, 'unknown'))
+        metrics = results.get(ident, dict.fromkeys(METRICS, 'missing_record'))
         family, condition = key[0].split('.')
         for level in [(None, None), (family, None), (family, condition)]:
             batches[prompt, *level].setdefault(key, {})[side] = metrics

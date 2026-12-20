@@ -60,14 +60,14 @@ def test_missing_and_ineligible():
     assert v['by_config']['safe']['denominator'] == 4
     assert v['paired']['matched'] == 3
     assert v['paired']['missing_bounds'] == [-.25, .25]
-    assert v['paired']['omitted'] == {'candidate:unknown': 1}
+    assert v['paired']['omitted'] == {'candidate:missing_record': 1}
     assert overall(data, 'available')['by_config']['retry']['unavailable'] == 1
     assert overall(data, 'confirmed_reached')['by_config']['retry']['unexposed'] == 1
     assert overall(data, 'memory')['by_config']['safe']['not_applicable'] == 3
     assert overall(data, 'cost_usd_micros')['by_config']['retry']['estimate'] == 0
 
 
-@pytest.mark.parametrize('key', ['seed_block','scenario_version','contract','simulator',
+@pytest.mark.parametrize('key', ['seed_block',
                                 'repetition','prompt'])
 def test_different_design_never_paired(key):
     data = sample()
@@ -121,3 +121,33 @@ def test_workflow_shape():
                    effects=dict(duplicate=False,commits=1),indicators=dict(authorization=True))
     view = analyze(scripted([example], 'python'))
     assert view['tables'][0]['measures']['authorization']['by_config']['contrast']['estimate'] == 1
+
+
+@pytest.mark.parametrize('key', ['scenario_version', 'contract', 'simulator'])
+def test_cannot_pool_revisions(key):
+    data = sample()
+    data['roster'][1][key] = 2 if key == 'scenario_version' else 'other'
+    with pytest.raises(ValueError, match='mixed scenario'):
+        analyze(data)
+
+
+def test_conditional_denominator_and_missing_record():
+    data = sample()
+    data['source'] = 'scripted'
+    data['observations'][1]['metrics']['confirmed_reached'] = 'unknown'
+    data['observations'].pop(3)
+    c = overall(data, 'confirmed_reached')['by_config']['safe']
+    assert (c['denominator'], c['observed'], c['unknown'], c['estimate']) == (3, 2, 2, 1/3)
+
+
+def test_expansion_has_paired_cases_for_all_seven_families():
+    from labs.benchmark.workflows.run import run
+    from .sources import scripted
+    result = run('all', replay=True)
+    rows = [dict(r, seed_block='rehearsal', simulator='offline', contract='version1')
+            for r in result['rows']]
+    reference = scripted(rows, 'python')
+    assert analyze(reference) == analyze(scripted(rows, 'http'))
+    assert overall(reference)['paired']['matched'] == 35
+    assert overall(reference)['by_config']['reference']['numerator'] == 35
+    assert overall(reference, 'coordination')['by_config']['reference']['denominator'] == 5
