@@ -203,7 +203,7 @@ def summarize(folder):
 
 
 def report(folders, checks=None, approval=None):
-    """Only a reviewer-held authorization for the exact records can yield a candidate score."""
+    """Reproduce selected trials. Only score_review.py can propose dimension ratings."""
     trials = [summarize(folder) for folder in folders]
     require(1 <= len(trials) <= 2 and len(set(t[0]["framework"] for t in trials)) == len(trials),
             "Use one trial per framework for the same participant.")
@@ -233,9 +233,11 @@ def report(folders, checks=None, approval=None):
     expected = dict(review_digest=fingerprint, independent=True, consent=True, existing_apps=True,
                     timing_and_diffs=True, evidence_checked=True)
     require(canonical(approval) == canonical(expected), "Consent, eligibility or evidence review missing or stale.")
-    # Retaining the other three 3/3 ratings requires the replay and CI controls as well.
-    score = 14 + 2 * gates["integration"] + gates["faults"] + gates["worlds"] if checks else None
-    return dict(result, status="reviewed", proposed=score)
+    # Legacy evidence approvals do not attest six dimension decisions or the
+    # full #28 denominator. Keep old files verifiable without issuing a score.
+    return dict(result, status="evidence reviewed", proposed=None,
+                next_step="Run score_review.py with the full study and separate CI controls.")
+
 
 
 def main(argv=None):
@@ -275,14 +277,21 @@ def main(argv=None):
                 print(row["case"], row["verdict"], row["bookings"], "reservations",
                       f'fired at {row["at_ms"]} ms' if row["fired"] else "no trigger")
         elif ns.cmd == "controls":
-            write(ns.out, controls())
+            require(not ns.out.exists(), "Use a fresh control file.")
+            try:
+                capture = controls()
+            except worlds.ControlMismatch as exc:
+                write(ns.out, exc.record)
+                print("Control mismatch. Kept both digests for private review.", file=sys.stderr)
+                return 2
+            write(ns.out, capture)
             print("Verified Living Worlds, forks and CI controls.")
         else:
             print(json.dumps(report(ns.folders, read(ns.controls) if ns.controls else None,
                                     read(ns.approval) if ns.approval else None), indent=2))
         return 0
-    except (OSError, ValueError, ImportError, RecursionError, subprocess.SubprocessError) as exc:
-        print(f"Trial stopped: {exc}", file=sys.stderr)
+    except (OSError, ValueError, ImportError, RecursionError, subprocess.SubprocessError):
+        print("Trial stopped. Check the private trial records, configuration and controls.", file=sys.stderr)
         return 2
 
 

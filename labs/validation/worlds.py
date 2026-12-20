@@ -29,6 +29,16 @@ def _canonical(value):
     return json.dumps(value, allow_nan=False, sort_keys=True, separators=(",", ":"))
 
 
+class ControlMismatch(ValueError):
+    """Bind a rejected synthetic control to the expected and observed content."""
+
+    def __init__(self, name, expected, observed):
+        super().__init__(f"Living Worlds run differs from {name}.")
+        self.record = dict(format="winnilab-rejected-control/1", reference=name,
+                           expected=sha256(_canonical(expected).encode()).hexdigest(),
+                           observed=sha256(_canonical(observed).encode()).hexdigest())
+
+
 def _references():
     fixtures = {}
     for name, digest in REFERENCES.items():
@@ -156,7 +166,7 @@ def collect():
         raise ValueError("M12.2 population, replay, fork or SDK control failed.") from exc
     for name, expected in references.items():
         if _canonical(generated.get(name)) != _canonical(expected):
-            raise ValueError(f"Living Worlds run differs from {name}.")
+            raise ControlMismatch(name, expected, generated.get(name))
     data = generated["m122.json"]
     channels = asyncio.run(_transports(data["offline_sdk"]["adk"]))
     result = _summary(data, channels, _check_ci(generated["m122-regression.json"]))
