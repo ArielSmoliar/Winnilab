@@ -6,6 +6,8 @@ The question is whether an engineer outside the implementation team can take **t
 
 One participant can supply the engineering reproduction. The [separate adoption study](../pilot/README.md) needs three teams and a later CI rerun by two teams. The browser exercise and all project examples are practice.
 
+For [the independent setup measurement in #28](SETUP.md), use these same timers and add one private worksheet per run. The paired setup review tracks first verdict and first observed fault separately and retains retests.
+
 ## Prepare a private trial
 
 Agree on who can review the results, what can be published and how long to keep the files. Use fictional orders. Keep the checkout, logs, diffs, full JSON and register private. The public issue is for interest only. Participation does not give permission to publish.

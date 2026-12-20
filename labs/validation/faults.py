@@ -113,17 +113,26 @@ def verify_case(directory, case="normal"):
     return _verified(_paths(directory)[case], case)[1]
 
 
-def verify(directory):
-    """Replay each run against a fresh service without importing the recorded agent."""
-    rows = []
+def _rows(paths):
     shared = None
-    for case, path in _paths(directory).items():
+    for case, path in paths:
         identity, row = _verified(path, case)
         if shared is None:
             shared = identity
         _require(shared == identity, "Use the same agent, tool map and order for all five runs.")
-        rows.append(row)
-    return validate(rows)
+        yield row
+
+
+def verify(directory):
+    """Replay each run against a fresh service without importing the recorded agent."""
+    return validate(list(_rows(_paths(directory).items())))
+
+
+def first_trigger(directory, normal_digest):
+    """Replay only through the first observed fault, even if a later case failed."""
+    rows = _rows(_paths(directory).items())
+    _require(next(rows)["digest"] == normal_digest, "Different normal evidence.")
+    return next((row for row in rows if row["fired"]), None)
 
 
 def _execute(config_path, directory, cases, attempt):
@@ -144,19 +153,23 @@ def _execute(config_path, directory, cases, attempt):
                            timeout=90, check=True)
         except (subprocess.CalledProcessError, subprocess.TimeoutExpired) as exc:
             raise ValueError(f"Could not run {case}. Keep the partial attempt for review.") from exc
+        yield case, paths[case]
 
 
 def run_case(config_path, directory, case="normal", attempt=1):
     """Record a single trial, typically the first timed verdict."""
     _require(case in CASES, "Unknown case.")
-    _execute(config_path, directory, (case,), attempt)
-    return verify_case(directory, case)
+    return next(_rows(_execute(config_path, directory, (case,), attempt)))
 
 
-def collect(config_path, directory, attempt=1):
+def collect(config_path, directory, attempt=1, on_case=None):
     """Run only a trusted local Agent Connect application, in a new interpreter per case."""
-    _execute(config_path, directory, CASES, attempt)
-    return verify(directory)
+    rows = []
+    for row in _rows(_execute(config_path, directory, CASES, attempt)):
+        if on_case is not None:
+            on_case(row)
+        rows.append(row)
+    return validate(rows)
 
 
 if __name__ == "__main__":

@@ -17,6 +17,7 @@ HERE = Path(__file__).resolve().parent
 ROOT = HERE.parents[1]
 FRAMEWORKS = ("adk", "openai", "anthropic", "other")
 LIMIT = 2 * 1024 * 1024
+SETUP_SECONDS = 900
 
 
 def require(ok, message):
@@ -100,15 +101,16 @@ def history(folder):
     return meta, attempts
 
 
+def elapsed(meta):
+    return (time.time_ns() - meta["started_ns"] + 999_999_999) // 1_000_000_000
+
+
 def record(folder, config, help_seconds=0, adapter=0, production=0):
     meta, attempts = history(folder)
     require(not attempts or attempts[-1]["result"] == "blocked", "First result is already recorded.")
     previous = attempts[-1]["elapsed"] if attempts else 0
 
-    def elapsed():
-        return (time.time_ns() - meta["started_ns"] + 999_999_999) // 1_000_000_000
-
-    require(number(help_seconds) <= elapsed() - previous, "Assistance exceeds time since last attempt.")
+    require(number(help_seconds) <= elapsed(meta) - previous, "Assistance exceeds time since last attempt.")
     item = dict(help=help_seconds, adapter=number(adapter), production=number(production),
                 result="blocked", digest=None, config=None)
     directory = folder / f"try-{len(attempts) + 1:04}"
@@ -125,22 +127,45 @@ def record(folder, config, help_seconds=0, adapter=0, production=0):
             require(row["bookings"] > 0, "No committed reservation. Kept as blocked.")
             item.update(result=row["verdict"], digest=row["digest"], config=fingerprint)
     finally:
-        item["elapsed"] = elapsed()
+        item["elapsed"] = elapsed(meta)
         write(directory / "attempt.local.json", item)
     return item
 
 
 def matrix(folder, config, attempt):
-    _, attempts = history(folder)
+    meta, attempts = history(folder)
     require(attempts and attempts[-1]["config"] == digest(read(config)),
             "Use the same reviewed configuration that produced the first verdict.")
     require(not (folder / "matrix").exists(), "Preserve the existing matrix.")
     pending = folder / f"partial-{time.time_ns()}"
     pending.mkdir(mode=0o700)
-    rows = faults.collect(config, pending, attempt)
-    require(rows[0]["digest"] == attempts[-1]["digest"], "Normal result changed since setup.")
+    marker = pending / "first-fault.local.json"
+
+    def observe(row):
+        if row["case"] == "normal":
+            require(row["digest"] == attempts[-1]["digest"], "Normal result changed since setup.")
+        elif row["fired"] and not marker.exists():
+            write(marker, dict(seconds=elapsed(meta), digest=row["digest"]))
+
+    rows = faults.collect(config, pending, attempt, observe)
     pending.rename(folder / "matrix")
     return rows
+
+
+def first_fault_seconds(folder, meta, attempts):
+    observations = []
+    for path in [*folder.glob("partial-*/first-fault.local.json"), folder / "matrix/first-fault.local.json"]:
+        if not path.exists():
+            continue
+        marker = read(path)
+        require(attempts and attempts[-1]["digest"] and type(marker) is dict
+                and marker.keys() == {"seconds", "digest"}
+                and attempts[-1]["elapsed"] <= number(marker["seconds"]) <= elapsed(meta),
+                "Invalid first fault timing.")
+        first = faults.first_trigger(path.parent, attempts[-1]["digest"])
+        require(first and first["digest"] == marker["digest"], "First fault evidence differs.")
+        observations.append(marker["seconds"])
+    return min(observations, default=None)
 
 
 def controls():
@@ -167,10 +192,13 @@ def summarize(folder):
                    incomplete_matrices=len(list(folder.glob("partial-*"))),
                    attempts=len(attempts), blocked=sum(a["result"] == "blocked" for a in attempts),
                    first=attempts[-1]["result"] if attempts else "pending",
-                   setup=completed and seconds <= 900 and not totals["adapter"] and not totals["production"],
+                   setup=completed and seconds <= SETUP_SECONDS and not totals["adapter"] and not totals["production"],
                    fault_coverage=bool(rows and faults.covered(rows)),
                    cases=[{k: v for k, v in row.items() if k != "digest"} for row in rows or []],
                    **totals)
+    first_fault = first_fault_seconds(folder, meta, attempts)
+    if first_fault is not None:  # Keep existing M22 review digests valid for untimed matrices.
+        summary["first_fault_seconds"] = first_fault
     return meta, attempts, rows, summary
 
 
