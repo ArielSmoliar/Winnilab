@@ -364,6 +364,7 @@ python -m pip install ./Winnilab ./Winnilab/labs/bring</code></pre>
 winnilab-connect camera shopper:retry --idempotent</code></pre>
 <p>Both should <strong>PASS</strong> with R-1. Compare the checkout attempts. The first repair avoids the second write. The second lets the store reuse the original receipt.</p>
 <p>Replace the decision in <code>shopper.py</code> with your own and rerun it. Check normal delivery with <code>--normal</code> too. <a href="{GIT}/blob/main/labs/bring/SHOPPING.md">See the callback, tool replies and evidence checks ↗</a></p>
+<p>Keep the test for your next change. <a href="{GIT}/blob/main/labs/bring/CAMERA_CI.md">Save the failure and catch a duplicate in CI ↗</a></p>
 </section>
 <h3>Try a separate ferry reservation</h3>
 <p>In this example a shopping agent needs an adapter to handle reservation requests. <a href="#shopping-adapter">See how a camera order becomes a ferry reservation</a>. The reply goes missing, but order history is up to date.</p>
