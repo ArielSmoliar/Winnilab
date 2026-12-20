@@ -4,25 +4,29 @@
 
 ## Run locally
 
-Extract the entire ZIP. Run only `camera.py` for this exercise. Keep `labs/` and `src/` in place for the simulator and sample data. The HTML demos and `play.py` are optional.
+<!-- camera:start -->
+**[Run in Python](https://arielsmoliar.github.io/Winnilab/#python)** · **[Test my agent](https://arielsmoliar.github.io/Winnilab/connect.html#camera-agent)**
 
-Open a terminal in the extracted folder containing `camera.py`. Check `python3 --version`. Use Python 3.12 or 3.13, with no packages or API keys. If needed, replace `python3` with `python3.13` or `python3.12` on macOS or Linux. On Windows use `py -3.13` or `py -3.12`.
+The demo needs Python 3.12 or 3.13 and no packages, account or API key. Testing your own callback needs Python 3.13 and the extra connector install. Both use a fictional store.
+
+[Download the camera ZIP](https://arielsmoliar.github.io/Winnilab/winnilab-camera.zip), extract the whole folder and open a terminal beside `camera.py`. Keep `src/` and `labs/` in place. If `ls` (Windows `dir`) doesn't show `camera.py`, open the inner `winnilab-camera` folder first.
+
+Check `python3 --version`. On macOS or Linux use `python3`, `python3.13` or `python3.12`. On Windows replace `python3` with `py -3.13` or `py -3.12` throughout.
 
 ```sh
 python3 camera.py
 ```
 
-The first row fails because retrying creates a duplicate. Checking again finds the original receipt. With duplicate protection the store recognizes a repeat purchase. Look for **Camera test complete. All three outcomes matched.**
-
-## Verify all three camera outcomes
-
-[Download the case](https://arielsmoliar.github.io/Winnilab/demos/camera-replay.json) and save it beside `camera.py` as `camera-replay.json`. Leave the store configuration in `labs/bring/services/camera.json` unchanged. Older downloads named `camera.json` also work when you pass their path. The replay file contains all three outcomes regardless of your browser choice. You can also pass the downloaded file’s actual name or path instead.
-
-```sh
-python3 camera.py camera-replay.json
+```text
+Buy again: FAIL (R-1, R-2)
+Check the order again: PASS (R-1)
+Retry with duplicate protection: PASS (R-1)
 ```
 
-Look for **Browser case verified. All three outcomes matched.** This confirms that the file matches the simulation, including the original failure. A missing or edited file exits with code 2.
+The expected FAIL and two PASS results mean the demo succeeded (exit 0). Look for **Camera test complete. All three outcomes matched.**
+
+Next, [save the case](https://arielsmoliar.github.io/Winnilab/demos/camera-replay.json) as `camera-replay.json` beside the script and run `python3 camera.py camera-replay.json`. Expect **Browser case verified. All three outcomes matched.** To experiment separately, run `python3 camera.py --stock 1`.
+<!-- camera:end -->
 
 ## Try one change
 

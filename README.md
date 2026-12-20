@@ -2,6 +2,64 @@
   <img src="docs/images/winnilab.png" width="100%" alt="Winnilab · AI agent simulation. Replay a failure. Fork the timeline. Test a fix.">
 </p>
 
+## Would you buy it again?
+
+You ask an agent to buy one camera. The store never replies. Your order history looks empty.
+
+**[Try it in your browser](https://arielsmoliar.github.io/Winnilab/#checkout)** · Choose **Buy again**, then **Check the order again**. Compare the receipts. **Compare buying with protection** repeats the checkout with a store that recognizes the order. **Compare without protection** shows the duplicate again. Each choice starts from the same moment in a saved simulation. No sign-in, coding or payment needed.
+
+### Run the same test in Python
+
+<!-- camera:start -->
+**[Run in Python](https://arielsmoliar.github.io/Winnilab/#python)** · **[Test my agent](https://arielsmoliar.github.io/Winnilab/connect.html#camera-agent)**
+
+The demo needs Python 3.12 or 3.13 and no packages, account or API key. Testing your own callback needs Python 3.13 and the extra connector install. Both use a fictional store.
+
+[Download the camera ZIP](https://arielsmoliar.github.io/Winnilab/winnilab-camera.zip), extract the whole folder and open a terminal beside `camera.py`. Keep `src/` and `labs/` in place. If `ls` (Windows `dir`) doesn't show `camera.py`, open the inner `winnilab-camera` folder first.
+
+Check `python3 --version`. On macOS or Linux use `python3`, `python3.13` or `python3.12`. On Windows replace `python3` with `py -3.13` or `py -3.12` throughout.
+
+```sh
+python3 camera.py
+```
+
+```text
+Buy again: FAIL (R-1, R-2)
+Check the order again: PASS (R-1)
+Retry with duplicate protection: PASS (R-1)
+```
+
+The expected FAIL and two PASS results mean the demo succeeded (exit 0). Look for **Camera test complete. All three outcomes matched.**
+
+Next, [save the case](https://arielsmoliar.github.io/Winnilab/demos/camera-replay.json) as `camera-replay.json` beside the script and run `python3 camera.py camera-replay.json`. Expect **Browser case verified. All three outcomes matched.** To experiment separately, run `python3 camera.py --stock 1`.
+<!-- camera:end -->
+
+The downloaded case contains the same three outcomes for every visitor. It does not record your clicks. The verifier checks all three outcomes against fresh simulations, including the failure.
+
+The stock experiment leaves the starter and the verification file unchanged. With one camera left the retry still makes two checkout attempts, but stock runs out after one purchase. With four in stock it buys twice. Checking again makes just one checkout attempt. Duplicate protection returns the same receipt for both attempts.
+
+If the starter itself changed, extract a fresh ZIP into a new folder. For a modified verification file, download the original case again.
+
+[Test a reservation agent with Python](https://arielsmoliar.github.io/Winnilab/connect.html#your-agent) · Try the lost hotel confirmation locally without API keys or connect an existing reservation app. [Try the shopping adapter](https://arielsmoliar.github.io/Winnilab/connect.html#shopping-adapter) to see how one camera maps to a ferry seat and how the shopper finds the original receipt after a lost reply. This example assumes order history is up to date.
+
+## Keep testing
+
+Winnilab is an open-source simulator and visual debugger for AI agents. Run weeks of activity on a virtual clock, trace a failure back to an earlier decision, then test a change against the same events.
+
+**[M24 · Agent Security Lab](https://github.com/ArielSmoliar/Winnilab/releases/tag/m24) is available.** [Download the offline starter](https://github.com/ArielSmoliar/Winnilab/releases/download/m24/winnilab-starter.zip) or follow the [Finance walkthrough](https://arielsmoliar.github.io/Winnilab/agent-security.html). [Independent validation](https://github.com/ArielSmoliar/Winnilab/issues/28) remains open.
+
+[Private study worksheet](docs/camera-first-use.md) · [First-time tester brief](https://arielsmoliar.github.io/Winnilab/test.html) · [Private feedback](https://arielsmoliar.github.io/Winnilab/#feedback) · [Grok Bot debugger](https://arielsmoliar.github.io/Winnilab/grok-bot.html) · [Tutorial 27](https://arielsmoliar.github.io/Winnilab/agent-security.html)
+
+## What did seven agent configurations do after a timeout?
+
+Across 84 fictional orders, 38 returned a misleading empty lookup. Of those, 10 ended in a second purchase, 21 stopped without confirmation and 7 recovered the original receipt. Compare Grok Bot, GPT-5.4 mini, GPT-6.3 Astra, Gemini 4 Neon, Muse, Claude Sonnet 5.5 and Claude Opus 5.5. The results describe these configurations on one task.
+
+[Explore the results](https://arielsmoliar.github.io/Winnilab/benchmark.html) · [Read the method and limitations](docs/benchmark.md) · [Review the four M26 measures](ROADMAP.md#agent-benchmark-dimensions)
+
+## What’s in the repository?
+
+[Milestones 1–22](docs/demos/README.md#demo-at-every-milestone) ship in one checkout. `pip install .` installs the core debugger. Choose an [optional lab](labs/README.md) to run your own experiments.
+
 <p align="center">
   <strong><a href="https://arielsmoliar.github.io/Winnilab/#checkout">Try the camera test</a></strong> &nbsp;·&nbsp;
   <a href="https://arielsmoliar.github.io/Winnilab/#python">Run in Python</a> &nbsp;·&nbsp;
@@ -25,68 +83,6 @@
   <a href="#what-we-test"><img src="https://img.shields.io/badge/test%20matrix-292%20cases-1666D8" alt="292 test cases"></a>
   <a href="LICENSE"><img src="https://img.shields.io/badge/license-Apache%202.0-0B806D" alt="Apache 2.0 license"></a>
 </p>
-
-Winnilab is an open-source simulator and visual debugger for AI agents. Run weeks of activity on a virtual clock, trace a failure back to an earlier decision, then test a change against the same events.
-
-**[M24 · Agent Security Lab](https://github.com/ArielSmoliar/Winnilab/releases/tag/m24) is available.** [Download the offline starter](https://github.com/ArielSmoliar/Winnilab/releases/download/m24/winnilab-starter.zip) or follow the [Finance walkthrough](https://arielsmoliar.github.io/Winnilab/agent-security.html). [Independent validation](https://github.com/ArielSmoliar/Winnilab/issues/28) remains open.
-
-**[Try the camera in your browser](https://arielsmoliar.github.io/Winnilab/#checkout)** or [download the Python starter](https://arielsmoliar.github.io/Winnilab/#python). Unzip the whole folder and run `python3 camera.py` there with Python 3.12 or 3.13. The starter includes the preview files. No sign-in, packages or model key needed.
-
-[First-time tester brief](https://arielsmoliar.github.io/Winnilab/test.html) · [Private feedback](https://arielsmoliar.github.io/Winnilab/#feedback) · [Grok Bot debugger](https://arielsmoliar.github.io/Winnilab/grok-bot.html) · [Tutorial 27](https://arielsmoliar.github.io/Winnilab/agent-security.html)
-
-## What did seven agent configurations do after a timeout?
-
-Across 84 fictional orders, 38 returned a misleading empty lookup. Of those, 10 ended in a second purchase, 21 stopped without confirmation and 7 recovered the original receipt. Compare Grok Bot, GPT-5.4 mini, GPT-6.3 Astra, Gemini 4 Neon, Muse, Claude Sonnet 5.5 and Claude Opus 5.5. The results describe these configurations on one task.
-
-[Explore the results](https://arielsmoliar.github.io/Winnilab/benchmark.html) · [Read the method and limitations](docs/benchmark.md) · [Review the four M26 measures](ROADMAP.md#agent-benchmark-dimensions)
-
-## What’s in the repository?
-
-[Milestones 1–22](docs/demos/README.md#demo-at-every-milestone) ship in one checkout. `pip install .` installs the core debugger. Choose an [optional lab](labs/README.md) to run your own experiments.
-
-## Would you buy it again?
-
-You ask an agent to buy one camera. The store never replies. Your order history looks empty.
-
-**[Try it in your browser](https://arielsmoliar.github.io/Winnilab/#checkout)** · Choose **Buy again**, then **Check the order again**. Compare the receipts. **Compare buying with protection** repeats the checkout with a store that recognizes the order. **Compare without protection** shows the duplicate again. Each choice starts from the same moment in a saved simulation. No sign-in, coding or payment needed.
-
-### Run the same test in Python
-
-[Download the camera starter ZIP](https://arielsmoliar.github.io/Winnilab/winnilab-camera.zip) and unzip the whole folder. Run only `camera.py` for this test. Keep `labs/` and `src/` in place for the simulator and sample data. The HTML files are optional offline demos. Open a terminal beside `camera.py`, or use this draft checkout. No packages or API keys are needed.
-
-Check `python3 --version` first. Use Python 3.12 or 3.13. If necessary, replace `python3` with `python3.13` or `python3.12` on macOS or Linux. On Windows, use `py -3.13` or `py -3.12`. [Copy the commands for your system](https://arielsmoliar.github.io/Winnilab/#python).
-
-```sh
-python3 camera.py
-```
-
-One expected failure and two passes mean **Camera test complete. All three outcomes matched.**
-
-| Choice | What the store recorded |
-|---|---|
-| Buy again | Fail. Two purchases, R-1 and R-2. |
-| Check the order again | Pass. A second lookup finds R-1. |
-| Retry with duplicate protection | Pass. The store returns R-1 on the retry. |
-
-### Verify all three camera outcomes
-
-[Save the browser case](https://arielsmoliar.github.io/Winnilab/demos/camera-replay.json) as `camera-replay.json` beside `camera.py`. The file contains the same three outcomes for every visitor. It does not record your clicks. The verifier checks all three outcomes against fresh simulations, including the failure.
-
-```sh
-python3 camera.py camera-replay.json
-```
-
-Look for **Browser case verified. All three outcomes matched.** [Send a private note without signing in](https://arielsmoliar.github.io/Winnilab/#feedback), save a copy on your device or [open a public GitHub report](https://github.com/ArielSmoliar/Winnilab/issues/new?template=field-test.yml). Use fictional details only.
-
-### Try one change
-
-Run `python3 camera.py --stock 1`, then `python3 camera.py --stock 4`. This separate experiment leaves the starter and the verification file unchanged. With one camera left the retry still makes two checkout attempts, but stock runs out after one purchase. With four in stock it buys twice. Checking again makes just one checkout attempt. Duplicate protection returns the same receipt for both attempts.
-
-If the starter itself changed, extract a fresh ZIP into a new folder. For a modified verification file, download the original case again.
-
-[Test a reservation agent with Python](https://arielsmoliar.github.io/Winnilab/connect.html#your-agent) · Try the lost hotel confirmation locally without API keys or connect an existing reservation app. [Try the shopping adapter](https://arielsmoliar.github.io/Winnilab/connect.html#shopping-adapter) to see how one camera maps to a ferry seat and how the shopper finds the original receipt after a lost reply. This example assumes order history is up to date.
-
-### Keep testing
 
 New to Winnilab? [Take a short first-use test](https://arielsmoliar.github.io/Winnilab/test.html) on your phone or computer. You can also try the optional Python exercise.
 

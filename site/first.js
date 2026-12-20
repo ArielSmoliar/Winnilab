@@ -11,9 +11,9 @@
   const retry = get("store-fix");
   const actions = document.querySelectorAll("[data-policy]");
   const explanation = {
-    unchanged: "The first purchase went through. The order history was out of date, so buying again created a second order.",
-    "verify-first": "The agent found the first receipt and stopped. The store can also prevent duplicate purchases.",
-    idempotent: "The agent tried to buy twice. The store recognized the retry and returned the first receipt."
+    unchanged: "The first purchase went through. The order history was out of date, so buying again created a second order. Try checking the order again.",
+    "verify-first": "The agent found the first receipt and stopped. Compare buying with protection to see how the store handles a retry.",
+    idempotent: "The agent tried to buy twice. The store recognized the retry and returned the first receipt. Run the example in Python to verify all three results."
   };
   const labels = {unchanged:"Buy again", "verify-first":"Check the order again", idempotent:"Buy again with duplicate protection"};
   const initialMessage = get("finding").textContent;
@@ -80,7 +80,7 @@
     replay.textContent = "";
     const run = runs[policy];
     // The adapter comparison would give away the first decision on a wide screen.
-    get("adapter-scope").hidden = !run;
+    get("adapter-scope").hidden = get("camera-next").hidden = !run;
     for (const button of actions) button.setAttribute("aria-pressed", String(button.dataset.policy === policy));
     retry.hidden = get("reset-choice").hidden = !run;
     get("unprotected").textContent = policy === "idempotent" ? " without protection" : "";
@@ -167,7 +167,7 @@
     get("python").focus();
     get("python").scrollIntoView({block:"start"});
   }
-  document.querySelector('#checkout a[href="#python"]').addEventListener("click", event => {
+  for (const link of document.querySelectorAll('a[href="#python"]')) link.addEventListener("click", event => {
     if (!event.ctrlKey && !event.metaKey && !event.shiftKey && !event.altKey) openPython();
   });
   window.addEventListener("hashchange", () => {
@@ -176,6 +176,8 @@
   });
   if (location.hash === "#python") openPython();
 
+  const commandArgs = Array.from(document.querySelectorAll(".command-line code"),
+    node => [node, node.textContent.slice("python3 ".length)]);
   const systems = document.querySelectorAll("[data-python]");
   for (const button of systems) button.addEventListener("click", () => {
     for (const item of systems) item.setAttribute("aria-pressed", String(item === button));
@@ -200,9 +202,7 @@
   get("launcher").addEventListener("change", updateCommands);
   function updateCommands() {
     const python = get("launcher").querySelector(":checked").value;
-    get("first-command").textContent = python + " camera.py";
-    get("verify-command").textContent = python + " camera.py camera-replay.json";
-    get("stock-command").textContent = python + " camera.py --stock 1";
+    for (const [element, suffix] of commandArgs) element.textContent = python + " " + suffix;
     for (const status of document.querySelectorAll(".terminal [role=status]")) status.textContent = "";
   }
   // Include the interpreter when the selector has scrolled out of view.

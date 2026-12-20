@@ -7,6 +7,7 @@ from html import escape
 from pathlib import Path
 
 import benchmark
+import camera_guide
 from hosted import style_site
 from lessons import LESSONS
 from quickstart import walkthrough
@@ -151,7 +152,7 @@ def first_test():
              "Save notes without signing in. Direct guest delivery is not available yet.")
     privacy = ("Your note and the choice shown above go to the private feedback inbox." if FEEDBACK_API else
                "If someone invited you to test, return the saved file to them privately.")
-    return ((HERE / "first.html").read_text(encoding="utf-8")
+    return (camera_guide.render((HERE / "first.html").read_text(encoding="utf-8"))
             .replace("{{feedback-api}}", escape(FEEDBACK_API))
             .replace("{{feedback-intro}}", intro)
             .replace("{{feedback-privacy}}", privacy)

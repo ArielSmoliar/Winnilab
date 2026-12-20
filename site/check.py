@@ -11,6 +11,7 @@ from urllib.parse import urljoin
 
 from playwright.sync_api import sync_playwright
 
+import camera_guide
 from check_links import check
 from check_support import check_support
 from lessons import LESSONS
@@ -18,6 +19,7 @@ from lessons import LESSONS
 ROOT = Path(__file__).resolve().parents[1] / "dist/site"
 url = sys.argv[1] if len(sys.argv) > 1 else ROOT.as_uri() + "/"
 check(ROOT)
+camera_guide.check()
 errors = []
 with sync_playwright() as pw:
     browser = pw.chromium.launch(executable_path=os.getenv("WINNILAB_CHROMIUM"))
@@ -125,6 +127,33 @@ with sync_playwright() as pw:
         assert pair.nth(first).get_attribute("aria-pressed") == "true"
         trial.close()
 
+    # A 640 px window at 200% has a 320 CSS pixel layout viewport.
+    for width, zoom in ((320, 1), (640, 2)):
+        page.set_viewport_size({"width": width, "height": 800})
+        for label in ("Run in Python", "Test my agent"):
+            visit("index.html")
+            page.evaluate("zoom => document.documentElement.style.zoom = zoom", zoom)
+            routes = page.locator("#camera-next")
+            assert routes.is_hidden()
+            page.locator('[data-policy="unchanged"]').press("Enter")
+            assert "Fail." in page.locator("#finding[role=status]").inner_text()
+            fits()
+            routes.get_by_role("link", name=label, exact=True).press("Enter")
+            if label == "Run in Python":
+                assert page.locator("#python").evaluate("el => el === document.activeElement")
+                assert page.inner_text("#camera-output") == camera_guide.OUTPUT
+                page.locator('[data-python="py -3.13"]').press("Enter")
+                page.evaluate("Object.defineProperty(navigator, 'clipboard', {configurable:true, value:{writeText:s=>window.copied=s}})")
+                for step, command in zip(("first", "verify", "stock"), camera_guide.COMMANDS):
+                    page.locator("#copy-" + step).press("Enter")
+                    assert page.evaluate("window.copied") == "py -3.13 " + command
+            else:
+                page.wait_for_url("**/connect.html#camera-agent")
+                page.evaluate("zoom => document.documentElement.style.zoom = zoom", zoom)
+                assert page.locator("#camera-agent").is_visible()
+                assert page.locator("#camera-agent a[download]").get_attribute("download") == "shopper.py"
+            fits()
+
     for width, height in ((1366, 768), (1440, 900), (1920, 1080)):
         page.set_viewport_size({"width": width, "height": height})
         visit("index.html")
@@ -213,7 +242,7 @@ with sync_playwright() as pw:
             rect = page.locator(target).bounding_box()
             assert 0 <= rect["y"] and rect["y"] + rect["height"] <= height, (width, target, rect)
         assert page.locator("#replay-note").is_hidden()
-        page.locator(".next-test").get_by_text("Test your own agent · Shopping and reservations").click()
+        page.locator(".next-test").get_by_text("Explore the reservation examples").click()
         assert page.url.endswith("connect.html#your-agent")
         assert "shopping agent needs an adapter" in page.inner_text("#your-agent")
         assert "camera order becomes a ferry reservation" in page.inner_text("#your-agent")
@@ -309,7 +338,7 @@ with sync_playwright() as pw:
         assert "optional offline demos" in page.inner_text(".local-copy")
         page.locator("#python details summary").focus()
         page.keyboard.press("Tab")
-        agent_guide = page.locator('#python h3 a[href="connect.html#your-agent"]')
+        agent_guide = page.locator('#python h3 a[href="connect.html#camera-agent"]')
         assert agent_guide.evaluate("el => el === document.activeElement"), width
         page.locator("#python summary").press("Enter")
         for python in ("py -3.13", "python3"):
