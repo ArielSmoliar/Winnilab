@@ -1,0 +1,18 @@
+{
+  "format": "winnilab-support-calibration/1",
+  "source": "synthetic",
+  "authorized_use": "human-baseline-calibration",
+  "retention_days": 30,
+  "gaps": [],
+  "timezone": "+02:00",
+  "train_start": "2027-01-04",
+  "holdout_start": "2027-01-18",
+  "days": 5,
+  "minimum_cases": 5,
+  "workers": {"general": 1, "specialist": 1},
+  "segments": ["normal", "specialist-exception"],
+  "tolerances": {
+    "throughput": 1, "wait_p50": 3, "wait_p95": 5,
+    "durable_percent": 5, "staff_minutes": 10
+  }
+}

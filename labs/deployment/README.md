@@ -28,6 +28,10 @@ using [fictional observations](examples/observations.json). A valid record can
 contain a stop. Invalid inputs instead exit 2 with a field and a correction,
 and produce no decision.
 
+## Check your baseline
+
+[Calibrate human service](calibration/README.md) against a separate week of fictional support history. Compare predicted and observed outcomes before relying on staffing estimates.
+
 ## Read the decision
 
 The first row below explains why a percentage target alone can be misleading.
