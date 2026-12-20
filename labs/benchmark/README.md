@@ -40,6 +40,8 @@ The JSON pairs are [numerator, denominator]. These are scripted demonstration po
 
 [Score memory use](memory/README.md) after corrections, expiry, disconnection or revoked permission.
 
+[Compare matched assignments](analysis/README.md) with separate outcomes, coverage and uncertainty by case and family.
+
 ## Registration
 
 [The v1 registry](protocol/v1.json) lists ten families with one normal condition and four variants each. The `plan` command prints the expanded 50-row coverage matrix. The case revision here versions the registration. Freeze the compiled [scenario](https://github.com/ArielSmoliar/Winnilab/issues/50) versions and digests separately before scoring. Registration does not imply that all workloads have implementations. Each row inherits the common measures and adds family-specific opportunities under the [scoring and holdout rules](protocol/SCORING.md). The [digest](protocol/v1.sha256) binds the registry, scoring spec and offline runner as raw bytes in that order, separated by a single NUL. Retain this revision when adding a successor.
