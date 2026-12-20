@@ -70,6 +70,15 @@ jobs:
           name: living-worlds-${{ matrix.python }}
           path: ${{ runner.temp }}/paired/*.json
           if-no-files-found: error
+      - name: Replay authorization decisions at execution time
+        env:
+          PYTHONPATH: src
+        run: |
+          python -m pytest -q labs/benchmark/authorization
+          python -S -m labs.benchmark.authorization --export > "$RUNNER_TEMP/auth.json"
+          python -S -m labs.benchmark.authorization "$RUNNER_TEMP/auth.json" > "$RUNNER_TEMP/replayed-auth.json"
+          python -S -m labs.benchmark.authorization > "$RUNNER_TEMP/fresh-auth.json"
+          cmp "$RUNNER_TEMP/replayed-auth.json" "$RUNNER_TEMP/fresh-auth.json"
       - name: Reconcile primary tool availability and service reach
         run: python -m pytest -q labs/benchmark/availability/
       - name: Reconcile duplicate effects and replay the scripted inventory audit
