@@ -2,7 +2,7 @@
 
 Which retry actually reserved the extra seats? The trace records what the caller saw. A separate service ledger identifies the attempt that made each durable change. The importer produces one verdict per requested operation.
 
-[LangSmith or Langfuse file](PROVIDERS.md) · [Input schema](studio-input-v1.schema.json) · [Reservation trace](examples/studio/trace.json) · [Service ledger](examples/studio/ledger.json) · [Minimized report](examples/studio/report.json)
+[CI results and JUnit](FEEDBACK.md) · [LangSmith or Langfuse file](PROVIDERS.md) · [Input schema](studio-input-v1.schema.json) · [Reservation trace](examples/studio/trace.json) · [Service ledger](examples/studio/ledger.json) · [Minimized report](examples/studio/report.json)
 
 ## Try both examples
 
