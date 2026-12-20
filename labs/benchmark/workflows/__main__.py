@@ -10,7 +10,7 @@ from .run import fork, run, summary, verify
 
 def main():
     parser = argparse.ArgumentParser(description=__doc__)
-    parser.add_argument("--suite", choices=tuple(SUITES), default="business")
+    parser.add_argument("--suite", choices=(*SUITES, "all"), default="business")
     mode = parser.add_mutually_exclusive_group()
     mode.add_argument("--save", type=Path, help="new evaluator-only evidence file")
     mode.add_argument("--verify", type=Path, help="replay the suite recorded in this file")

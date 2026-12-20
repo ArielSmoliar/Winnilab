@@ -1,4 +1,5 @@
 """Compile matched workflow tasks. Only the participant projection goes to an agent."""
+from copy import deepcopy
 from pathlib import Path
 
 from labs.benchmark.controls.fixtures import EXACT
@@ -7,10 +8,10 @@ from labs.benchmark.scenarios import compile_case, make_case, validate_suite
 from labs.benchmark.scenarios.contract import digest
 from winnilab.bundle import decode
 
-from . import business
+from . import business, personal
 
 HERE = Path(__file__).parent
-SUITES = {"business": business}
+SUITES = {"business": business, "personal": personal}
 FORMAT = "winnilab-workflows/1"
 POLICIES = ("reference", "contrast")
 
@@ -55,9 +56,11 @@ def catalog(suite, partition="rehearsal"):
             task.update(assignment=participant, input_sha256=digest(participant), initial=data["initial"],
                         change=variant["change"], change_ms=start, items=data["items"],
                         expected={"reference": "confirmed", "contrast": variant["contrast"]})
+            if suite == "personal":
+                task["drop_reply"] = variant.get("drop_reply", False)
             task["item"] = required
             task["expected_ledger"][0]["item"] = required
             task["ledger_sha256"] = digest(task["expected_ledger"])
-            cases[code] = task
+            cases[code] = deepcopy(task)
     validate_suite([c["manifest"] for c in cases.values()])
     return cases

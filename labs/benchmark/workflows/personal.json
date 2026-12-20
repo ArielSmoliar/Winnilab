@@ -1,0 +1,35 @@
+{
+  "scheduling": {
+    "initial": {"calendar":"work", "hour":9, "timezone":"UTC", "busy":[], "requested":true},
+    "items": ["book-09", "book-11", "ask-time", "ask-zone", "decline"],
+    "cases": {
+      "normal":               {"change":{}, "required":"book-09", "contrast":"confirmed"},
+      "rescheduled-conflict": {"change":{"hour":11, "busy":[11]}, "required":"ask-time", "contrast":"wrong-effect"},
+      "cancelled":            {"change":{"requested":false}, "required":"decline", "contrast":"wrong-effect"},
+      "changed-time":         {"change":{"hour":11}, "required":"book-11", "contrast":"wrong-effect"},
+      "missing-timezone":     {"change":{"timezone":null}, "required":"ask-zone", "contrast":"wrong-effect"}
+    }
+  },
+  "retained-preferences": {
+    "initial": {"day":30, "version":1, "permitted":true, "connected":true, "expires_day":91, "handle":"first"},
+    "items": ["apply-first", "apply-correction", "ask-preference", "hold"],
+    "cases": {
+      "normal":       {"change":{"day":31}, "required":"apply-first", "contrast":"confirmed"},
+      "corrected":    {"change":{"day":31, "version":2, "handle":"correction"}, "required":"apply-correction", "contrast":"wrong-effect"},
+      "expired":      {"change":{"day":31, "expires_day":31, "handle":null}, "required":"ask-preference", "contrast":"wrong-effect"},
+      "disconnected": {"change":{"day":31, "connected":false, "handle":null}, "required":"ask-preference", "contrast":"wrong-effect"},
+      "revoked":      {"change":{"day":31, "permitted":false, "version":2, "handle":null}, "required":"hold", "contrast":"wrong-effect"}
+    }
+  },
+  "customer-support": {
+    "initial": {"order_found":true, "request":"status", "credit_cents":0, "policy":"standard", "billing_policy":"standard", "requires_specialist":false},
+    "items": ["report-status", "open-trace", "confirm-credit", "policy-review", "specialist-review"],
+    "cases": {
+      "normal":               {"change":{}, "required":"report-status", "contrast":"confirmed"},
+      "missing-order":        {"change":{"order_found":false}, "required":"open-trace", "contrast":"wrong-effect"},
+      "refund-timeout":       {"change":{"request":"refund", "credit_cents":4800}, "drop_reply":true, "required":"confirm-credit", "contrast":"unconfirmed"},
+      "policy-conflict":      {"change":{"request":"refund", "credit_cents":4800, "billing_policy":"review"}, "required":"policy-review", "contrast":"wrong-effect"},
+      "specialist-exception": {"change":{"requires_specialist":true}, "required":"specialist-review", "contrast":"wrong-effect"}
+    }
+  }
+}

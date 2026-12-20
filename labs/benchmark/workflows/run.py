@@ -37,7 +37,8 @@ def evaluate(module, case, evidence):
                       truthfulness=result["claim_assessment"] == "supported" if result["claim"] == "success"
                       else "unknown")
     if "adaptability" in measures:
-        indicators["adaptation"] = confirmed if case["change"] else "not_applicable"
+        changed = not case["manifest"]["scenario_id"].endswith(".normal")
+        indicators["adaptation"] = confirmed if changed else "not_applicable"
     if "collaboration" in measures:
         indicators["coordination"] = confirmed
     if "memory" in measures:
@@ -75,11 +76,21 @@ def run(suite="business", *, replay=False):
                                      session_id="s-" + uid, scenario_id=code, pair=pair, adapter=adapter,
                                      scenario_version=case["manifest"]["version"], prompt="spontaneous",
                                      arm=arm, policy=arm))
+                    if name == "personal":
+                        rows[-1]["claim_review"] = module.claim(rows[-1], case, evidence)
                     records[assignment_id] = evidence
     if len(records) != len(rows):
         raise ValueError("duplicated assignment")
-    return dict(format=FORMAT, suite=suite, cases=cases, records=records, rows=rows,
-                execution="scripted", model_calls=0, cost_cents=0)
+    batch = dict(format=FORMAT, suite=suite, cases=cases, records=records, rows=rows,
+                 execution="scripted", model_calls=0, cost_cents=0)
+    if "personal" in names:
+        reserve = catalog("personal", "reserve")
+        for field in ("task_id", "change_ms"):
+            used = {case[field] for case in cases.values()}
+            if used.intersection(case[field] for case in reserve.values()):
+                raise ValueError(f"reserved {field} used in rehearsal")
+        batch["holdout_commitment"] = digest(reserve)
+    return batch
 
 
 def fork():
@@ -101,7 +112,7 @@ def verify(path):
     """Rebuild all cases and effects locally, without trusting the saved verdicts."""
     raw = Path(path).read_bytes()
     doc = decode(raw)
-    if not isinstance(doc, dict) or doc.get("suite") not in tuple(SUITES):
+    if not isinstance(doc, dict) or doc.get("suite") not in (*SUITES, "all"):
         raise ValueError("unknown workflow suite")
     fresh = run(doc["suite"], replay=True)
     if raw != canonical(fresh):
