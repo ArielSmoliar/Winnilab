@@ -97,3 +97,7 @@ jobs:
           name: security-debugger-${{ matrix.python }}
           path: ${{ runner.temp }}/debugger-${{ matrix.python }}/
           if-no-files-found: error
+      - name: Validate the fictional customer support pilot
+        run: |
+          python -I -S labs/deployment/pilot.py validate labs/deployment/examples/support.json
+          python -m pytest -q labs/deployment/tests

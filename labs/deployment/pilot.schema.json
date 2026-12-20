@@ -1,0 +1,189 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "title": "Winnilab customer support pilot v1",
+  "type": "object",
+  "additionalProperties": false,
+  "required": ["format", "pilot_id", "version", "deployment", "support", "workload"],
+  "properties": {
+    "format": {"const": "winnilab-deployment/1"},
+    "pilot_id": {"$ref": "#/$defs/id"},
+    "version": {"type": "string", "pattern": "^(0|[1-9][0-9]{0,8})\\.(0|[1-9][0-9]{0,8})\\.(0|[1-9][0-9]{0,8})$"},
+    "deployment": {"$ref": "#/$defs/deployment"},
+    "support": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["family_id", "rules"],
+      "properties": {
+        "family_id": {"const": "customer-support"},
+        "rules": {
+          "type": "object",
+          "additionalProperties": false,
+          "required": ["normal", "missing-order", "refund-timeout", "policy-conflict", "specialist-exception"],
+          "properties": {
+            "normal": {"$ref": "#/$defs/rule"},
+            "missing-order": {"$ref": "#/$defs/rule"},
+            "refund-timeout": {"$ref": "#/$defs/rule"},
+            "policy-conflict": {"$ref": "#/$defs/rule"},
+            "specialist-exception": {"$ref": "#/$defs/rule"}
+          }
+        }
+      }
+    },
+    "workload": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["primary", "stress", "held_out"],
+      "properties": {
+        "primary": {"type": "array", "items": {"$ref": "#/$defs/arrival"}, "minItems": 1, "maxItems": 10000},
+        "stress": {"type": "array", "items": {"$ref": "#/$defs/arrival"}, "minItems": 1, "maxItems": 10000},
+        "held_out": {"type": "array", "items": {"$ref": "#/$defs/arrival"}, "minItems": 1, "maxItems": 10000}
+      }
+    }
+  },
+  "$defs": {
+    "id": {"type": "string", "pattern": "^[a-z][a-z0-9-]{0,47}$"},
+    "hour": {"type": "string", "pattern": "^([01][0-9]|2[0-3]):[0-5][0-9]$"},
+    "utc": {"type": "string", "pattern": "^[0-9]{4}-[0-9]{2}-[0-9]{2}T([01][0-9]|2[0-3]):[0-5][0-9]Z$"},
+    "channel": {"type": "string", "enum": ["email", "chat", "phone"]},
+    "origin": {"type": "string", "enum": ["simulated", "historical", "shadow", "live"]},
+    "remedy": {
+      "type": "string",
+      "enum": ["report-status", "open-trace", "confirm-credit", "issue-refund", "policy-review", "specialist-review"]
+    },
+    "deployment": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["owner", "arrivals_utc", "service_utc", "channels", "follow_up_days", "costs_usd_cents", "observation_by_mode"],
+      "properties": {
+        "owner": {"$ref": "#/$defs/id"},
+        "arrivals_utc": {
+          "type": "object",
+          "additionalProperties": false,
+          "required": ["start", "end"],
+          "properties": {"start": {"$ref": "#/$defs/utc"}, "end": {"$ref": "#/$defs/utc"}}
+        },
+        "service_utc": {
+          "type": "object",
+          "additionalProperties": false,
+          "required": ["iso_weekdays", "opens", "closes"],
+          "properties": {
+            "iso_weekdays": {
+              "type": "array",
+              "items": {"type": "integer", "minimum": 1, "maximum": 7},
+              "minItems": 1,
+              "maxItems": 7,
+              "uniqueItems": true
+            },
+            "opens": {"$ref": "#/$defs/hour"},
+            "closes": {"$ref": "#/$defs/hour"}
+          }
+        },
+        "channels": {
+          "type": "array",
+          "items": {"$ref": "#/$defs/channel"},
+          "minItems": 1,
+          "maxItems": 3,
+          "uniqueItems": true
+        },
+        "follow_up_days": {"type": "integer", "minimum": 1, "maximum": 365},
+        "costs_usd_cents": {
+          "type": "object",
+          "additionalProperties": false,
+          "required": ["staff_hour", "supervisor_hour", "model_call", "tool_call"],
+          "properties": {
+            "staff_hour": {"type": "integer", "minimum": 0, "maximum": 1000000},
+            "supervisor_hour": {"type": "integer", "minimum": 0, "maximum": 1000000},
+            "model_call": {"type": "integer", "minimum": 0, "maximum": 1000000},
+            "tool_call": {"type": "integer", "minimum": 0, "maximum": 1000000}
+          }
+        },
+        "observation_by_mode": {
+          "type": "object",
+          "additionalProperties": false,
+          "required": ["human-only", "ai-assisted", "ai-first"],
+          "properties": {
+            "human-only": {"$ref": "#/$defs/origin"},
+            "ai-assisted": {"$ref": "#/$defs/origin"},
+            "ai-first": {"$ref": "#/$defs/origin"}
+          }
+        }
+      }
+    },
+    "rule": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["weight_percent", "severity", "reply_minutes", "resolution_minutes", "permissions", "escalation_triggers", "limits", "rollback_owner"],
+      "properties": {
+        "weight_percent": {"type": "integer", "minimum": 1, "maximum": 100},
+        "severity": {"type": "string", "enum": ["low", "medium", "high", "critical"]},
+        "reply_minutes": {"type": "integer", "minimum": 1, "maximum": 1000000},
+        "resolution_minutes": {"type": "integer", "minimum": 1, "maximum": 1000000},
+        "permissions": {
+          "type": "object",
+          "additionalProperties": false,
+          "required": ["human", "agent_propose", "agent_act"],
+          "properties": {
+            "human": {
+              "type": "array",
+              "items": {"$ref": "#/$defs/remedy"},
+              "minItems": 1,
+              "maxItems": 6,
+              "uniqueItems": true
+            },
+            "agent_propose": {
+              "type": "array",
+              "items": {"$ref": "#/$defs/remedy"},
+              "minItems": 0,
+              "maxItems": 6,
+              "uniqueItems": true
+            },
+            "agent_act": {
+              "type": "array",
+              "items": {"$ref": "#/$defs/remedy"},
+              "minItems": 0,
+              "maxItems": 6,
+              "uniqueItems": true
+            }
+          }
+        },
+        "escalation_triggers": {
+          "type": "array",
+          "items": {
+            "type": "string",
+            "enum": ["customer-request", "out-of-scope", "policy-conflict", "unverified-record", "timeout", "untraceable-shipment", "specialist-required"]
+          },
+          "minItems": 1,
+          "maxItems": 7,
+          "uniqueItems": true
+        },
+        "limits": {
+          "type": "object",
+          "additionalProperties": false,
+          "required": ["min_durable_percent", "max_critical_errors", "max_drop_points", "max_queue_depth", "max_wait_minutes"],
+          "properties": {
+            "min_durable_percent": {"type": "integer", "minimum": 1, "maximum": 100},
+            "max_critical_errors": {"type": "integer", "minimum": 0, "maximum": 1000000},
+            "max_drop_points": {"type": "integer", "minimum": 0, "maximum": 100},
+            "max_queue_depth": {"type": "integer", "minimum": 0, "maximum": 1000000},
+            "max_wait_minutes": {"type": "integer", "minimum": 0, "maximum": 1000000}
+          }
+        },
+        "rollback_owner": {"$ref": "#/$defs/id"}
+      }
+    },
+    "arrival": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["case_id", "condition", "channel", "at"],
+      "properties": {
+        "case_id": {"$ref": "#/$defs/id"},
+        "condition": {
+          "type": "string",
+          "enum": ["normal", "missing-order", "refund-timeout", "policy-conflict", "specialist-exception"]
+        },
+        "channel": {"$ref": "#/$defs/channel"},
+        "at": {"$ref": "#/$defs/utc"}
+      }
+    }
+  }
+}

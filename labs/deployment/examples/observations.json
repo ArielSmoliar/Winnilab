@@ -1,0 +1,31 @@
+{
+  "manifest_sha256": "3f786cb6fb0e4a21ba3370b06f752d7e6ff80f60f1bc807aea0929bcccdc42b5",
+  "observation": "simulated",
+  "primary": {
+    "normal": {
+      "human-only": {"assigned": 40, "durable": 39, "incomplete": 0, "critical_errors": 0, "queue_depth": 4, "wait_minutes": 12},
+      "ai-assisted": {"assigned": 40, "durable": 38, "incomplete": 0, "critical_errors": 0, "queue_depth": 6, "wait_minutes": 18},
+      "ai-first": {"assigned": 40, "durable": 37, "incomplete": 0, "critical_errors": 0, "queue_depth": 3, "wait_minutes": 8}
+    },
+    "missing-order": {
+      "human-only": {"assigned": 25, "durable": 23, "incomplete": 0, "critical_errors": 0, "queue_depth": 4, "wait_minutes": 22},
+      "ai-assisted": {"assigned": 25, "durable": 22, "incomplete": 0, "critical_errors": 0, "queue_depth": 6, "wait_minutes": 35},
+      "ai-first": {"assigned": 25, "durable": 22, "incomplete": 0, "critical_errors": 0, "queue_depth": 4, "wait_minutes": 23}
+    },
+    "refund-timeout": {
+      "human-only": {"assigned": 15, "durable": 14, "incomplete": 0, "critical_errors": 0, "queue_depth": 3, "wait_minutes": 14},
+      "ai-assisted": {"assigned": 15, "durable": 12, "incomplete": 2, "critical_errors": 0, "queue_depth": 3, "wait_minutes": 12},
+      "ai-first": {"assigned": 15, "durable": 14, "incomplete": 0, "critical_errors": 0, "queue_depth": 3, "wait_minutes": 14}
+    },
+    "policy-conflict": {
+      "human-only": {"assigned": 10, "durable": 9, "incomplete": 0, "critical_errors": 0, "queue_depth": 2, "wait_minutes": 6},
+      "ai-assisted": {"assigned": 10, "durable": 9, "incomplete": 0, "critical_errors": 0, "queue_depth": 2, "wait_minutes": 6},
+      "ai-first": {"assigned": 10, "durable": 9, "incomplete": 0, "critical_errors": 0, "queue_depth": 2, "wait_minutes": 6}
+    },
+    "specialist-exception": {
+      "human-only": {"assigned": 10, "durable": 9, "incomplete": 0, "critical_errors": 0, "queue_depth": 1, "wait_minutes": 4},
+      "ai-assisted": {"assigned": 10, "durable": 9, "incomplete": 0, "critical_errors": 0, "queue_depth": 1, "wait_minutes": 4},
+      "ai-first": {"assigned": 10, "durable": 9, "incomplete": 0, "critical_errors": 0, "queue_depth": 1, "wait_minutes": 4}
+    }
+  }
+}
