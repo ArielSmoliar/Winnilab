@@ -6,7 +6,7 @@ import sys
 from winnilab import bundle
 from winnilab.cli import _publish
 
-from . import studio_replay
+from . import providers, studio_replay
 from .handoff import build
 from .incident import read, reconstruct
 from .studio import import_incident
@@ -66,7 +66,10 @@ def main(argv=None):
         if name == "replay":
             cmd.add_argument("--branch", choices=("baseline", "repair"), default="repair")
         if name in ("import", "fork", "replay"):
-            cmd.add_argument("--m13", action="store_true", help="read the original M13 refund profile")
+            source = cmd.add_mutually_exclusive_group()
+            source.add_argument("--m13", action="store_true", help="read the M13 refund profile")
+            source.add_argument("--provider", choices=tuple(providers.FORMATS),
+                                help="read a versioned, sanitized provider export")
         cmd.add_argument("trace", type=Path, help="sanitized trace JSON")
         cmd.add_argument("ledger", type=Path, nargs="?", help="service JSON for the same application")
         if name in ("import", "analyze", "handoff", "fork"):
@@ -76,7 +79,8 @@ def main(argv=None):
     try:
         trace, ledger = read(args.trace), read(args.ledger) if args.ledger else None
         if args.command in ("fork", "replay"):
-            options = dict(m13=args.m13, operation=args.operation, after=args.after)
+            options = dict(m13=args.m13, provider=args.provider,
+                           operation=args.operation, after=args.after)
             if args.command == "fork":
                 result = studio_replay.regression(trace, ledger, **options)
                 if args.output:
@@ -89,7 +93,7 @@ def main(argv=None):
                   {0: "pass", 1: "fail", 3: "inconclusive"}[code])
             return code
         if args.command == "import":
-            report = import_incident(trace, ledger, m13=args.m13)
+            report = import_incident(trace, ledger, m13=args.m13, provider=args.provider)
         else:
             report = reconstruct(trace, ledger)
         if args.command == "verify":

@@ -94,6 +94,18 @@ jobs:
             sed 's/"verdict":"fail"/"verdict":"pass"/' "$file" > "$RUNNER_TEMP/edited.json"
             expect 2 "$@" "$RUNNER_TEMP/edited.json" "$dir/trace.json" "$dir/ledger.json"
           done
+      - name: Match LangSmith and Langfuse receipts against an independent ledger offline
+        run: |
+          d=labs/evidence/examples
+          for provider in langsmith langfuse; do
+            trace="$d/providers/$provider.json"
+            out="$RUNNER_TEMP/$provider.json"
+            winnilab-incident fork --provider "$provider" "$trace" "$d/studio/ledger.json" -o "$out"
+            winnilab-incident replay --provider "$provider" "$out" "$trace" "$d/studio/ledger.json"
+            winnilab-incident import --provider "$provider" "$trace" > "$RUNNER_TEMP/$provider-only.json"
+          done
+          cmp "$RUNNER_TEMP/langsmith.json" "$RUNNER_TEMP/langfuse.json"
+          cmp "$RUNNER_TEMP/langsmith-only.json" "$RUNNER_TEMP/langfuse-only.json"
       - name: Match real in-memory OpenTelemetry SDK spans against the synthetic report
         run: |
           python -m pip install opentelemetry-sdk==1.38.0 opentelemetry-exporter-otlp-proto-common==1.38.0

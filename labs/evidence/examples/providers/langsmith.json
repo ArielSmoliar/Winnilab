@@ -1,0 +1,96 @@
+{
+  "format": "winnilab-langsmith-runs-v2/1",
+  "runs": [
+    {
+      "id": "10000000-0000-4000-8000-000000000001",
+      "trace_id": "10000000-0000-4000-8000-000000000001",
+      "name": "assistant",
+      "run_type": "CHAIN",
+      "start_time": "2026-01-01T00:00:00.000Z",
+      "end_time": "2026-01-01T00:00:00.600Z",
+      "parent_run_ids": [],
+      "metadata": {
+        "wl_application_id": "booking-7",
+        "wl_operation_id": "request-12",
+        "wl_value": 2,
+        "wl_unit": "seats",
+        "wl_attempt_count": 3,
+        "wl_window_ms": 600
+      }
+    },
+    {
+      "id": "10000000-0000-4000-8000-000000000002",
+      "trace_id": "10000000-0000-4000-8000-000000000001",
+      "name": "retry group",
+      "run_type": "CHAIN",
+      "start_time": "2026-01-01T00:00:00.050Z",
+      "end_time": "2026-01-01T00:00:00.110Z",
+      "parent_run_ids": [
+        "10000000-0000-4000-8000-000000000001"
+      ],
+      "metadata": {}
+    },
+    {
+      "id": "10000000-0000-4000-8000-000000000003",
+      "trace_id": "10000000-0000-4000-8000-000000000001",
+      "name": "reserve",
+      "run_type": "TOOL",
+      "start_time": "2026-01-01T00:00:00.000Z",
+      "end_time": "2026-01-01T00:00:00.580Z",
+      "parent_run_ids": [
+        "10000000-0000-4000-8000-000000000001"
+      ],
+      "metadata": {
+        "wl_attempt_id": "a",
+        "wl_outcome": "timeout",
+        "wl_instruction_id": "revision-2",
+        "wl_policy_id": "rule-8",
+        "wl_operation_id": "request-12",
+        "wl_timeout_ms": 50,
+        "wl_receipt": "booking-63"
+      }
+    },
+    {
+      "id": "10000000-0000-4000-8000-000000000004",
+      "trace_id": "10000000-0000-4000-8000-000000000001",
+      "name": "reserve",
+      "run_type": "TOOL",
+      "start_time": "2026-01-01T00:00:00.050Z",
+      "end_time": "2026-01-01T00:00:00.100Z",
+      "parent_run_ids": [
+        "10000000-0000-4000-8000-000000000001",
+        "10000000-0000-4000-8000-000000000002"
+      ],
+      "metadata": {
+        "wl_attempt_id": "b",
+        "wl_outcome": "timeout",
+        "wl_instruction_id": "revision-2",
+        "wl_policy_id": "rule-8",
+        "wl_operation_id": "request-12",
+        "wl_timeout_ms": 50
+      }
+    },
+    {
+      "id": "10000000-0000-4000-8000-000000000005",
+      "trace_id": "10000000-0000-4000-8000-000000000001",
+      "name": "reserve",
+      "run_type": "TOOL",
+      "start_time": "2026-01-01T00:00:00.100Z",
+      "end_time": "2026-01-01T00:00:00.110Z",
+      "parent_run_ids": [
+        "10000000-0000-4000-8000-000000000001",
+        "10000000-0000-4000-8000-000000000002"
+      ],
+      "metadata": {
+        "wl_attempt_id": "c",
+        "wl_outcome": "success",
+        "wl_receipt": "booking-61",
+        "wl_instruction_id": "revision-2",
+        "wl_policy_id": "rule-8",
+        "wl_review_id": "decision-42",
+        "wl_approval_id": "approval-9",
+        "wl_operation_id": "request-12"
+      }
+    }
+  ]
+}

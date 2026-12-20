@@ -10,7 +10,7 @@ from .studio import AUTHORITY, import_incident
 FORMAT = "winnilab-studio-regression/1"
 # A timeout can immediately trigger a retry. A successful reply can reference
 # a same-tick post. The clock preserves the importer's order among tied posts.
-ORDER = ("timeout", "send", "commit", "success")
+ORDER = ("timeout", "send", "commit", "success", "late-reply")
 
 
 def _digest(value):
@@ -38,6 +38,8 @@ def _timeline(op):
         add("send", n, call["start_ms"], f"send-{n}")
         outcome = call["outcome"]
         add(outcome, n, call["end_ms"], f"{outcome}-{n}", receipt=call["receipt"])
+        if late := call.get("late_reply"):
+            add("late-reply", n, late["at_ms"], f"late-reply-{n}", receipt=late["receipt"])
     for i, post in enumerate(op["commits"], 1):
         add("commit", post["attempt"], post["at_ms"], f"commit-{i}",
             receipt=post["receipt"], value=post["value"], unit=post["unit"])
@@ -95,9 +97,9 @@ def _run(timeline, after, *, repair=False, restore=None):
                 ledger.append(dict(attempt=attempt, at_ms=clock.now, receipt=row["receipt"],
                                    unit=row["unit"], value=row["value"]))
             receipts[key] = event["receipt"]
-        elif kind == "success":
+        elif kind in ("success", "late-reply"):
             if key not in receipts:
-                raise ValueError("Missing simulated service post before success")
+                raise ValueError("Missing simulated service post before receipt")
             if receipts[key] != row["receipt"]:
                 event.update(source="simulation", receipt=receipts[key])
         state["events"].append(event)
@@ -117,9 +119,9 @@ def _run(timeline, after, *, repair=False, restore=None):
     return cut, dict(events=state["events"], ledger=ledger, verdict=verdict)
 
 
-def regression(trace, ledger=None, *, m13=False, operation="operation-1", after=None):
+def regression(trace, ledger=None, *, m13=False, provider=None, operation="operation-1", after=None):
     """Reconstruct one operation from sources. No remote service or agent executes."""
-    report = import_incident(trace, ledger, m13=m13)
+    report = import_incident(trace, ledger, m13=m13, provider=provider)
     op = next((o for o in report["operations"] if o["operation_id"] == operation), None)
     if op is None:
         raise ValueError("Choose an operation alias from the imported report")
@@ -131,6 +133,8 @@ def regression(trace, ledger=None, *, m13=False, operation="operation-1", after=
                                "Ties use timeout, send, import-ordered commit, success."],
                   baseline=None, repair=None, checkpoint=None, fault_activated=None,
                   fidelity="inconclusive")
+    if any("late_reply" in call for call in op["attempts"]):
+        result["assumptions"].append("Late acknowledgements sort last and never confirm a caller timeout.")
     if op["verdict"] == "inconclusive":
         return result
 
