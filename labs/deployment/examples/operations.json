@@ -1,0 +1,39 @@
+{
+  "seed": 4711,
+  "workers": {
+    "general": 1,
+    "specialist": 1
+  },
+  "handling_minutes": {
+    "service": [
+      13,
+      17,
+      21
+    ],
+    "review": [
+      4,
+      6,
+      8
+    ],
+    "specialist": [
+      18,
+      24,
+      30
+    ],
+    "rework": [
+      8,
+      12
+    ]
+  },
+  "correction_minutes": 3,
+  "supervision_minutes": 1,
+  "agent_minutes": 1,
+  "patience_minutes": {
+    "chat": 45,
+    "email": 2880,
+    "phone": 30
+  },
+  "confidence_threshold": 80,
+  "peak_spacing_minutes": 2,
+  "outage_minutes": 100
+}

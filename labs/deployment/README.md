@@ -5,10 +5,11 @@ Which tickets can an agent handle, which need review, and what would make you st
 problems. Its lead sets permissions and stop criteria before comparing three
 ways to handle the same arrivals.
 
-This is the planning step of [M27](../../ROADMAP.md#milestone-27). It generates
-assignments and rehearses decisions with invented counts. The ticket simulator,
-measured outcomes and field review come later. No credentials, customers or
-running services are involved.
+[Run the 300-assignment simulation](SIMULATION.md) with `python3 -I -S labs/deployment/demo.py`.
+The demo runs the operating models offline and checks their results against
+the plan. The planning commands below use hand-written example observations
+to exercise the decision rules independently. No real customers or services
+are involved.
 
 ## Try the plan offline
 

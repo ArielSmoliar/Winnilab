@@ -118,3 +118,7 @@ jobs:
         run: |
           python -I -S labs/deployment/pilot.py validate labs/deployment/examples/support.json
           python -m pytest -q labs/deployment/tests
+      - name: Verify 300 support assignments under ordinary, peak and outage scenarios
+        run: |
+          python -I -S labs/deployment/demo.py --save "$RUNNER_TEMP/support"
+          python -I -S labs/deployment/demo.py --verify "$RUNNER_TEMP/support"
