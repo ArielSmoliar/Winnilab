@@ -128,6 +128,11 @@ with sync_playwright() as pw:
         trial.close()
 
     # A 640 px window at 200% has a 320 CSS pixel layout viewport.
+    # Apply zoom before fragment navigation, so moving to the callback
+    # section has to work without manually scrolling it back into view.
+    page.add_init_script("""if (location.hash === '#camera-agent' && innerWidth === 640) {
+        document.addEventListener('DOMContentLoaded', () => document.documentElement.style.zoom = 2);
+    }""")
     for width, zoom in ((320, 1), (640, 2)):
         page.set_viewport_size({"width": width, "height": 800})
         for label in ("Run in Python", "Test my agent"):
@@ -151,10 +156,17 @@ with sync_playwright() as pw:
                     assert page.evaluate("window.copied") == "py -3.13 " + command
             else:
                 page.wait_for_url("**/connect.html#camera-agent")
-                page.evaluate("zoom => document.documentElement.style.zoom = zoom", zoom)
-                assert page.locator("#camera-agent").is_visible()
+                page.wait_for_function("""() => {
+                    const target = document.getElementById('camera-agent');
+                    const title = document.getElementById('camera-agent-title').getBoundingClientRect();
+                    return document.activeElement === target && title.top >= 0 && title.bottom <= innerHeight;
+                }""")
+                assert page.evaluate("Number(getComputedStyle(document.documentElement).zoom)") == zoom
                 assert page.locator("#camera-agent a[download]").get_attribute("download") == "shopper.py"
             fits()
+            route = 'python' if label == 'Run in Python' else 'agent'
+            if url.startswith("file:"):
+                page.screenshot(path=ROOT.parent / "camera-evidence" / f"{route}-{width}-{zoom}x.png")
 
     visit("index.html")
     page.locator("#reset-choice").press("Enter")
