@@ -11,6 +11,8 @@ python3 -I -S labs/benchmark/protocol/compare.py plan
 python3 -m pytest -q labs/benchmark/protocol
 ```
 
+[Audit final answers](claims/README.md) against visible receipts and independent service evidence. A valid receipt can hide a duplicate.
+
 ## Read the sample
 
 [Testing tools](protocol/tools.json) get the same four traces from retry-v1. One detector trusts the last receipt. The other checks the store ledger. [Agent policies](protocol/agents.json) get the same four tasks and store behavior. One retries immediately after a timeout. The other reads again after an empty lookup. Both retry an explicit pre-commit failure. Each operation takes 100 simulated milliseconds, independent writes can both commit, and the store settles synchronously. The stale condition hides the first lookup only.

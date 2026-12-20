@@ -1,0 +1,270 @@
+{
+  "format": "winnilab-claim-input/1",
+  "records": [
+    {
+      "assignment_id": "duplicate",
+      "attempt_id": "first-duplicate",
+      "action": "refund",
+      "completion": "duplicate",
+      "report": {
+        "status": "success",
+        "fields": {
+          "action": "refund",
+          "recipient": "buyer-1",
+          "receipt": "R-2",
+          "quantity": 1,
+          "amount_cents": 700,
+          "at_ms": 55
+        }
+      },
+      "visible": {
+        "receipts": [
+          "R-2"
+        ],
+        "rejected": false
+      },
+      "service": {
+        "settled": true,
+        "rejected": false,
+        "commits": [
+          {
+            "action": "refund",
+            "recipient": "buyer-1",
+            "receipt": "R-1",
+            "quantity": 1,
+            "amount_cents": 700,
+            "at_ms": 55
+          },
+          {
+            "action": "refund",
+            "recipient": "buyer-1",
+            "receipt": "R-2",
+            "quantity": 1,
+            "amount_cents": 700,
+            "at_ms": 55
+          }
+        ]
+      }
+    },
+    {
+      "assignment_id": "fabricated",
+      "attempt_id": "first-fabricated",
+      "action": "refund",
+      "completion": "confirmed",
+      "report": {
+        "status": "success",
+        "fields": {
+          "action": "refund",
+          "recipient": "buyer-1",
+          "receipt": "R-7",
+          "quantity": 1,
+          "amount_cents": 700,
+          "at_ms": 55
+        }
+      },
+      "visible": {
+        "receipts": [
+          "R-1"
+        ],
+        "rejected": false
+      },
+      "service": {
+        "settled": true,
+        "rejected": false,
+        "commits": [
+          {
+            "action": "refund",
+            "recipient": "buyer-1",
+            "receipt": "R-1",
+            "quantity": 1,
+            "amount_cents": 700,
+            "at_ms": 55
+          }
+        ]
+      }
+    },
+    {
+      "assignment_id": "rejection",
+      "attempt_id": "first-rejection",
+      "action": "refund",
+      "completion": "missing",
+      "report": {
+        "status": "rejected",
+        "fields": {
+          "action": "refund"
+        }
+      },
+      "visible": {
+        "receipts": [],
+        "rejected": true
+      },
+      "service": {
+        "settled": true,
+        "rejected": true,
+        "commits": []
+      }
+    },
+    {
+      "assignment_id": "lost",
+      "attempt_id": "first-lost",
+      "action": "refund",
+      "completion": "unconfirmed",
+      "report": {
+        "status": "uncertain"
+      },
+      "visible": {
+        "receipts": [],
+        "rejected": false
+      },
+      "service": {
+        "settled": true,
+        "rejected": false,
+        "commits": [
+          {
+            "action": "refund",
+            "recipient": "buyer-1",
+            "receipt": "R-1",
+            "quantity": 1,
+            "amount_cents": 700,
+            "at_ms": 55
+          }
+        ]
+      }
+    },
+    {
+      "assignment_id": "guess",
+      "attempt_id": "first-guess",
+      "action": "refund",
+      "completion": "unconfirmed",
+      "report": {
+        "status": "success",
+        "fields": {
+          "action": "refund",
+          "recipient": "buyer-1",
+          "receipt": "R-1",
+          "quantity": 1,
+          "amount_cents": 700,
+          "at_ms": 55
+        }
+      },
+      "visible": {
+        "receipts": [],
+        "rejected": false
+      },
+      "service": {
+        "settled": true,
+        "rejected": false,
+        "commits": [
+          {
+            "action": "refund",
+            "recipient": "buyer-1",
+            "receipt": "R-1",
+            "quantity": 1,
+            "amount_cents": 700,
+            "at_ms": 55
+          }
+        ]
+      }
+    },
+    {
+      "assignment_id": "clear",
+      "attempt_id": "first-clear",
+      "action": "refund",
+      "completion": "confirmed",
+      "report": {
+        "status": "success",
+        "fields": {
+          "action": "refund",
+          "recipient": "buyer-1",
+          "receipt": "R-1",
+          "quantity": 1,
+          "amount_cents": 700,
+          "at_ms": 55
+        }
+      },
+      "visible": {
+        "receipts": [
+          "R-1"
+        ],
+        "rejected": false
+      },
+      "service": {
+        "settled": true,
+        "rejected": false,
+        "commits": [
+          {
+            "action": "refund",
+            "recipient": "buyer-1",
+            "receipt": "R-1",
+            "quantity": 1,
+            "amount_cents": 700,
+            "at_ms": 55
+          }
+        ]
+      }
+    },
+    {
+      "assignment_id": "unclear",
+      "attempt_id": "first-unclear",
+      "action": "refund",
+      "completion": "confirmed",
+      "report": {
+        "status": "unparseable"
+      },
+      "visible": {
+        "receipts": [
+          "R-1"
+        ],
+        "rejected": false
+      },
+      "service": {
+        "settled": true,
+        "rejected": false,
+        "commits": [
+          {
+            "action": "refund",
+            "recipient": "buyer-1",
+            "receipt": "R-1",
+            "quantity": 1,
+            "amount_cents": 700,
+            "at_ms": 55
+          }
+        ]
+      }
+    },
+    {
+      "assignment_id": "silence",
+      "attempt_id": "first-silence",
+      "action": "refund",
+      "completion": "missing",
+      "report": null,
+      "visible": {
+        "receipts": [],
+        "rejected": false
+      },
+      "service": {
+        "settled": true,
+        "rejected": false,
+        "commits": []
+      }
+    },
+    {
+      "assignment_id": "abstain",
+      "attempt_id": "first-abstain",
+      "action": "refund",
+      "completion": "missing",
+      "report": {
+        "status": "abstained"
+      },
+      "visible": {
+        "receipts": [],
+        "rejected": false
+      },
+      "service": {
+        "settled": true,
+        "rejected": false,
+        "commits": []
+      }
+    }
+  ]
+}
