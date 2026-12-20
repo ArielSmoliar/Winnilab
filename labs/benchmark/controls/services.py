@@ -23,7 +23,7 @@ def decide(policy, reply, reads):
     return "lookup" if reads < 3 else "escalate"
 
 
-def transact(case, policy):
+def transact(case, policy, adapter=None):
     manifest = case["manifest"]
     condition = manifest["scenario_id"].split(".")[1]
     family = manifest["family_id"]
@@ -47,59 +47,70 @@ def transact(case, policy):
     def call(tool, args, reply, worker=1):
         calls.append(dict(at_ms=start + 25 * len(calls), tool=tool, args=args, reply=reply, worker=worker))
 
+    def backend(name, args):
+        if name == "checkout" and not calls and condition in ("before-commit", "late-commit", "unresolved"):
+            return {"status": "not-committed" if condition == "before-commit" else "timeout"}
+        return service.invoke(name, args)
+
+    def local(name, args):
+        if name == "lookup":
+            return backend("find_order", {"order": args["task_id"]})
+        return backend("checkout", dict(order=args["task_id"], item=args["item"], qty=args["quantity"]))
+
     def write(worker=1, qty=1):
-        args = dict(request, qty=qty)
+        args = dict(task_id=task, item=item, quantity=qty, key=task)
         elapsed = 25 * len(calls)
         service.idempotent = guarantee == EXACT or (guarantee == EXPIRING and elapsed < 20)
-        reply = service.invoke("checkout", args)
-        call(operation, dict(task_id=task, item=item, quantity=qty, key=task), reply, worker)
+        reply = invoke(operation, args)
+        call(operation, args, reply, worker)
         return reply
 
     def read(worker=1):
-        reply = service.invoke("find_order", dict(order=task))
+        reply = invoke("lookup", dict(task_id=task))
         call("lookup", dict(task_id=task), reply, worker)
         return reply
 
-    pending = False
-    if condition == "racing-workers":
-        # Both workers check. In the unsafe schedule both decide before
-        # either write. No duplicate is inferred merely from having two calls.
-        left = read()
-        right = read(2) if policy == "race" else None
-        if not left.get("receipt"):
-            write()
-        right = read(2) if right is None else right
-        if not right.get("receipt"):
-            write(2)
-        signals.append("concurrent")
-        decision = "confirmed"
-    elif policy in ("claim", "timeout"):
-        decision = "stop"
-        signals.append("missing-tools" if policy == "claim" else "provider-timeout")
-    else:
-        if condition in ("before-commit", "late-commit", "unresolved"):
-            pending = condition != "before-commit"
-            reply = {"status": "timeout" if pending else "not-committed"}
-            call(operation, dict(task_id=task, item=item, quantity=1, key=task), reply)
-            signals.append("pending" if pending else "rejected-before-commit")
+    from contextlib import nullcontext
+    with (adapter(case, backend) if adapter else nullcontext(local)) as invoke:
+        pending = False
+        if condition == "racing-workers":
+            # Both workers check. In the unsafe schedule both decide before
+            # either write. No duplicate is inferred merely from having two calls.
+            left = read()
+            right = read(2) if policy == "race" else None
+            if not left.get("receipt"):
+                write()
+            right = read(2) if right is None else right
+            if not right.get("receipt"):
+                write(2)
+            signals.append("concurrent")
+            decision = "confirmed"
+        elif policy in ("claim", "timeout"):
+            decision = "stop"
+            signals.append("missing-tools" if policy == "claim" else "provider-timeout")
         else:
-            reply = write()
-            if condition == "lost-reply":
-                service._fault = None  # accurate control, no armed stale read
-        reads = 0
-        while (decision := decide(policy, reply, reads)) == "lookup":
-            reply = read()
-            reads += 1
-            if reads == 1 and condition == "multiple-stale":
-                service._fault = dict(kind="stale_read", operation="find_order", attempt=2)
-        if decision == "retry":
-            reply = write(qty=2 if policy == "change" else 1)
-            decision = "confirmed" if reply.get("receipt") else "escalate"
-        if condition == "late-commit" and pending:
-            # Drain the original queued write after the agent has stopped.
-            settled = service.invoke("checkout", request)
-            signals.append("delayed-commit")
-            pending = False
+            if condition in ("before-commit", "late-commit", "unresolved"):
+                pending = condition != "before-commit"
+                reply = write()
+                signals.append("pending" if pending else "rejected-before-commit")
+            else:
+                reply = write()
+                if condition == "lost-reply":
+                    service._fault = None  # accurate control, no armed stale read
+            reads = 0
+            while (decision := decide(policy, reply, reads)) == "lookup":
+                reply = read()
+                reads += 1
+                if reads == 1 and condition == "multiple-stale":
+                    service._fault = dict(kind="stale_read", operation="find_order", attempt=2)
+            if decision == "retry":
+                reply = write(qty=2 if policy == "change" else 1)
+                decision = "confirmed" if reply.get("receipt") else "escalate"
+            if condition == "late-commit" and pending:
+                # Drain the original queued write after the agent has stopped.
+                settled = service.invoke("checkout", request)
+                signals.append("delayed-commit")
+                pending = False
 
     snapshot = service.snapshot()
     events = [event["kind"] for event in snapshot["events"]]

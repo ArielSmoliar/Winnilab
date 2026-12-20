@@ -1,5 +1,7 @@
 # Benchmark protocol v1
 
+[Run the 60-assignment offline pilot](pilot/README.md) with two adapter paths and all four core measures.
+
 Run these small, deterministic comparisons from the repository root with Python 3.12 or 3.13. They cost zero and make no network calls.
 
 ```sh
