@@ -72,3 +72,12 @@ def check_support(page, visit, fits):
     page.wait_for_url("**/support.html#peak-1-1-80")
     assert resolved() == ["52", "54", "74"]
     page.set_viewport_size({"width": 375, "height": 667})
+
+    page.locator('a[href="support-report.html"]').press("Enter")
+    page.wait_for_url("**/support-report.html")
+    assert page.inner_text("#comparison").count("35/40") == 3
+    page.get_by_label("Ticket type").select_option("all")
+    page.get_by_label("Workload").select_option("peak")
+    assert page.locator(".number").all_text_contents() == ["52/100", "54/100", "74/100"]
+    page.evaluate("document.documentElement.style.fontSize = '200%'")
+    fits()
