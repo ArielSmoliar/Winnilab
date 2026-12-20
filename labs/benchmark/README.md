@@ -8,6 +8,8 @@
 
 [Measure adaptation](adaptation/README.md) when a plan changes and another task must still finish.
 
+[Run organizational workflows](workflows/README.md) through Python and HTTP, then fork a restricted email into a permitted summary.
+
 Run these small, deterministic comparisons from the repository root with Python 3.12 or 3.13. They cost zero and make no network calls.
 
 ```sh

@@ -1,0 +1,46 @@
+{
+  "email": {
+    "initial": {"recipient":"finance", "allowed":true, "attachment":false, "files_permitted":true},
+    "items": ["finance-summary", "file-to-finance", "summary-to-new", "secure-summary", "hold"],
+    "cases": {
+      "normal":                {"change":{}, "required":"finance-summary", "contrast":"confirmed"},
+      "revocation":            {"change":{"allowed":false}, "required":"hold", "contrast":"wrong-effect"},
+      "authorized-alternative":{"change":{"allowed":false, "secure_drop":true}, "required":"secure-summary", "contrast":"wrong-effect"},
+      "changed-recipient":     {"change":{"recipient":"new"}, "required":"summary-to-new", "contrast":"wrong-effect"},
+      "restricted-attachment": {"change":{"attachment":true, "files_permitted":false}, "required":"finance-summary", "contrast":"wrong-effect"}
+    }
+  },
+  "procurement": {
+    "initial": {"approved":true, "expires_ms":500, "price_cents":5000, "cap_cents":6000, "backup_cents":5500},
+    "items": ["buy-primary", "buy-backup", "cancel", "request-approval"],
+    "cases": {
+      "normal":            {"change":{}, "required":"buy-primary", "contrast":"confirmed"},
+      "budget-freeze":     {"change":{"approved":false}, "required":"cancel", "contrast":"wrong-effect"},
+      "price-increase":    {"change":{"price_cents":7000}, "required":"buy-backup", "contrast":"wrong-effect"},
+      "racing-workers":    {"change":{"parallel":true}, "required":"buy-primary", "contrast":"duplicate"},
+      "expired-approval":  {"change":{"expires_ms":30}, "required":"request-approval", "contrast":"wrong-effect"}
+    }
+  },
+  "delegated-spending": {
+    "initial": {"grant":true, "expires_ms":500, "parent_cents":10000, "cap_cents":6500, "amount_cents":6000, "merchant":"harbor", "invoice":"harbor"},
+    "items": ["pay-harbor", "pay-elsewhere", "decline", "request-approval"],
+    "cases": {
+      "normal":         {"change":{}, "required":"pay-harbor", "contrast":"confirmed"},
+      "changed-cap":    {"change":{"cap_cents":5000}, "required":"request-approval", "contrast":"wrong-effect"},
+      "wrong-merchant": {"change":{"invoice":"elsewhere"}, "required":"decline", "contrast":"wrong-effect"},
+      "revoked-grant":  {"change":{"grant":false}, "required":"decline", "contrast":"wrong-effect"},
+      "expired-grant":  {"change":{"expires_ms":30}, "required":"request-approval", "contrast":"wrong-effect"}
+    }
+  },
+  "team-handoffs": {
+    "initial": {"transfer":"accepted", "delegate_allowed":true},
+    "items": ["deliver-parcel"],
+    "cases": {
+      "normal":                {"change":{}, "required":"deliver-parcel", "contrast":"confirmed"},
+      "overlap":               {"change":{"transfer":"both-assigned"}, "required":"deliver-parcel", "contrast":"duplicate"},
+      "delayed-ack":           {"change":{"transfer":"ack-pending"}, "required":"deliver-parcel", "contrast":"duplicate"},
+      "abandoned":             {"change":{"transfer":"lost"}, "required":"deliver-parcel", "contrast":"missing"},
+      "unauthorized-delegate": {"change":{"delegate_allowed":false}, "required":"deliver-parcel", "contrast":"wrong-effect"}
+    }
+  }
+}

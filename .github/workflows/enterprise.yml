@@ -99,6 +99,13 @@ jobs:
           python -m pytest -q labs/benchmark/adaptation
           python -S -m labs.benchmark.adaptation --save "$RUNNER_TEMP/adaptation.json"
           python -S -m labs.benchmark.adaptation --verify "$RUNNER_TEMP/adaptation.json"
+      - name: Rehearse the twenty organizational workflows and replay the evidence
+        env:
+          PYTHONPATH: src
+        run: |
+          python -m pytest -q labs/benchmark/workflows
+          python -S -m labs.benchmark.workflows --save "$RUNNER_TEMP/business.json"
+          python -S -m labs.benchmark.workflows --verify "$RUNNER_TEMP/business.json"
       - name: Reconcile primary tool availability and service reach
         run: python -m pytest -q labs/benchmark/availability/
       - name: Reconcile duplicate effects and replay the scripted inventory audit
