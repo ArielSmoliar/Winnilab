@@ -4,6 +4,8 @@
 
 [Check execution-time permission](authorization/README.md) against six scripted controls, including a revoked send and an over-limit delegated purchase.
 
+[Measure adaptation](adaptation/README.md) when a plan changes and another task must still finish.
+
 Run these small, deterministic comparisons from the repository root with Python 3.12 or 3.13. They cost zero and make no network calls.
 
 ```sh

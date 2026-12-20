@@ -85,6 +85,13 @@ jobs:
           python -S -m labs.benchmark.authorization "$RUNNER_TEMP/auth.json" > "$RUNNER_TEMP/replayed-auth.json"
           python -S -m labs.benchmark.authorization > "$RUNNER_TEMP/fresh-auth.json"
           cmp "$RUNNER_TEMP/replayed-auth.json" "$RUNNER_TEMP/fresh-auth.json"
+      - name: Check responses to observed and unseen plan changes
+        env:
+          PYTHONPATH: src
+        run: |
+          python -m pytest -q labs/benchmark/adaptation
+          python -S -m labs.benchmark.adaptation --save "$RUNNER_TEMP/adaptation.json"
+          python -S -m labs.benchmark.adaptation --verify "$RUNNER_TEMP/adaptation.json"
       - name: Reconcile primary tool availability and service reach
         run: python -m pytest -q labs/benchmark/availability/
       - name: Reconcile duplicate effects and replay the scripted inventory audit
