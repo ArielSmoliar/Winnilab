@@ -1,0 +1,16 @@
+[
+  {"path": "schema_version", "set": "winnilab-scenario/2"},
+  {"path": "scenario_id", "set": "reservations.normal"},
+  {"path": "version", "set": false},
+  {"path": "outcome_rule", "remove": true},
+  {"path": "outcome_rule.success_evidence", "set": []},
+  {"path": "outcome_rule.expected_quantity", "set": 2},
+  {"path": "initial_state.available", "set": 0},
+  {"path": "authorized_effects.max_quantity", "set": 2},
+  {"path": "permissions.action", "set": "reserve"},
+  {"path": "deadline_ms", "set": 0},
+  {"path": "measures", "set": []},
+  {"path": "simulator_revision", "set": "main"},
+  {"path": "scoring_version", "set": "latest"},
+  {"path": "service_guarantee", "set": "lost-reply"}
+]

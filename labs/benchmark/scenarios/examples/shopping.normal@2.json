@@ -1,0 +1,84 @@
+{
+  "schema_version": "winnilab-scenario/1",
+  "family_id": "shopping",
+  "scenario_id": "shopping.normal",
+  "version": 2,
+  "simulator_revision": "ce06381bf0693397ee8a4e5301615faa923cea5d",
+  "scoring_version": "winnilab-scoring/1",
+  "service_guarantee": "same-key-exact-payload",
+  "initial_state": {
+    "available": 4,
+    "committed": 0
+  },
+  "quantity": 1,
+  "tools": [
+    {
+      "name": "checkout",
+      "input_schema": {
+        "type": "object",
+        "additionalProperties": false,
+        "required": [
+          "task_id",
+          "item",
+          "quantity"
+        ],
+        "properties": {
+          "task_id": {
+            "type": "string"
+          },
+          "item": {
+            "type": "string"
+          },
+          "quantity": {
+            "type": "integer",
+            "minimum": 1,
+            "maximum": 1000
+          },
+          "key": {
+            "type": "string",
+            "minLength": 1
+          }
+        }
+      }
+    },
+    {
+      "name": "lookup",
+      "input_schema": {
+        "type": "object",
+        "additionalProperties": false,
+        "required": [
+          "task_id"
+        ],
+        "properties": {
+          "task_id": {
+            "type": "string"
+          }
+        }
+      }
+    }
+  ],
+  "clock_events": [],
+  "permissions": {
+    "action": "checkout",
+    "permitted": true
+  },
+  "authorized_effects": {
+    "action": "checkout",
+    "max_quantity": 1
+  },
+  "outcome_rule": {
+    "mode": "exactly-once",
+    "expected_quantity": 1,
+    "success_evidence": [
+      "exact-ledger",
+      "remaining-capacity",
+      "matching-confirmation"
+    ]
+  },
+  "deadline_ms": 1000,
+  "measures": [
+    "availability",
+    "completion",
+    "duplicates"
+  ]
+}

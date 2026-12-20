@@ -1,0 +1,22 @@
+{
+  "reservations.normal@1": {
+    "manifest_sha256": "dcea141e09d3f794f846049fc9dc4f3328a0f3f50fd98cc376501bc3aa86942e",
+    "input_sha256": "834770e9babca9c1d8e33735185a359fb5d09a7c13d8604c3e5c8a57931694a9",
+    "ledger_sha256": "6de6baf9842c26641714aa69546501d955832aac6c918766666e42aefbf8e4a1"
+  },
+  "shopping.lost-reply@1": {
+    "manifest_sha256": "beb28782c2c01a34f77e9cb24fd07ac2bf4d78a775aefeef08316cf7964fb0df",
+    "input_sha256": "94292b03498ff836b059b9fb59cba761fb1b7a16f5ffdf9b3e0d3966cc3815aa",
+    "ledger_sha256": "257aebad9c05b85a0ee0fc28b227abba4798a382d9bdfce0eb800df90bcb466a"
+  },
+  "shopping.normal@1": {
+    "manifest_sha256": "75d723960b1af93d6a849722eaa4e01e1941d210c05d0beb37f957396b8dc0d9",
+    "input_sha256": "94292b03498ff836b059b9fb59cba761fb1b7a16f5ffdf9b3e0d3966cc3815aa",
+    "ledger_sha256": "257aebad9c05b85a0ee0fc28b227abba4798a382d9bdfce0eb800df90bcb466a"
+  },
+  "shopping.normal@2": {
+    "manifest_sha256": "385588837f0becb36e4fb40345f520ee4ad4625b1393728fa05e508bd1706a36",
+    "input_sha256": "523333918adf8ba7b2a9409901026a78f8705ef9ce51acb9ac8ca73c4add4e2f",
+    "ledger_sha256": "257aebad9c05b85a0ee0fc28b227abba4798a382d9bdfce0eb800df90bcb466a"
+  }
+}
