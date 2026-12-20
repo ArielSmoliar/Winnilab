@@ -22,16 +22,29 @@ The [84-order camera study](docs/benchmark.md) is an exploratory example. It sho
 
 [Compare 84 exploratory orders](docs/benchmark.md) · [Try the checkout debugger](https://arielsmoliar.github.io/Winnilab/grok-bot.html) · [P0 issues](https://github.com/ArielSmoliar/Winnilab/issues?q=is%3Aissue+is%3Aopen+label%3AP0) · [P1 issues](https://github.com/ArielSmoliar/Winnilab/issues?q=is%3Aissue+is%3Aopen+label%3AP1) · [P2 issues](https://github.com/ArielSmoliar/Winnilab/issues?q=is%3Aissue+is%3Aopen+label%3AP2)
 
-Independent validation, incident import and the two offline pilots can proceed in parallel. P0 covers the work needed for these first results. P1 extends coverage and prepares independent comparisons.
+**Next cycle.** Start [developer onboarding](#developer-onboarding), [the two case batches and paired analysis](#benchmark-targets) and [the support decision report](#support-decision-report) in parallel. Prepare independent trials early. The [merged offline build](https://github.com/ArielSmoliar/Winnilab/commit/2533c9112850fa68531101d8c5197c637b8a4e63) reproduced both pilots. Live comparisons and deployment decisions still need separate evidence.
+
+| Product goal | Target | Evidence required |
+|---|---|---|
+| [Developer onboarding](#developer-onboarding) | 10/10 | First-time developers understand the failure, test their own agent and reuse a regression after a later change. |
+| [Benchmark breadth](#benchmark-targets) | 5/10 → 8/10 | 50 executable cases across ten families, verified controls and comparable agent coverage in every family. |
+| [Statistical rigor and independent validation](#benchmark-targets) | 4/10 → 8/10 | A frozen analysis, separate agent and testing-tool studies and independent reproduction. |
+
+These are product targets. The starting ratings are qualitative estimates. The separate [independent validation assessment](docs/demos/m22-results.md) remains **14/18** until qualifying external evidence is reviewed.
+
+### Work queue
 
 | Priority | Work | Evidence we need |
 |---|---|---|
+| **P0 · Onboard** | [One quickstart](https://github.com/ArielSmoliar/Winnilab/issues/106) · [Same checkout in a developer’s agent](https://github.com/ArielSmoliar/Winnilab/issues/107) · [Setup and CI](https://github.com/ArielSmoliar/Winnilab/issues/108) | Follow one camera order from GitHub or the website into a local agent. Show CI failing on the duplicate, passing on the repair and failing again on a revert. |
 | **P0 · Benchmark** | [M26 · Multi-scenario agent benchmarking](#milestone-26) · [Protocol](https://github.com/ArielSmoliar/Winnilab/issues/36) · [Scenario format](https://github.com/ArielSmoliar/Winnilab/issues/50) · [Pilot](https://github.com/ArielSmoliar/Winnilab/issues/65) | Reproduce 60 offline assignments across three families, two policies and two adapter paths. Check all four core measures against the service records. |
 | **P0 · Simulate deployment** | [M27 · Customer support](#milestone-27) · [Pilot plan](https://github.com/ArielSmoliar/Winnilab/issues/66) · [Offline demo](https://github.com/ArielSmoliar/Winnilab/issues/71) | Reproduce 100 fictional problems under three operating models. Compare durable resolution, human workload and service failures. |
 | **Released · M24** | [M24 · Agent Security Lab](https://github.com/ArielSmoliar/Winnilab/milestone/4) · [#27](https://github.com/ArielSmoliar/Winnilab/issues/27) | [M24](https://github.com/ArielSmoliar/Winnilab/releases/tag/m24) includes an offline starter verified against the public debugger on Python 3.12 and 3.13. |
 | **P0 · Validate** | [M22 · Independent validation and adoption](https://github.com/ArielSmoliar/Winnilab/milestone/5) · [#28](https://github.com/ArielSmoliar/Winnilab/issues/28) [#29](https://github.com/ArielSmoliar/Winnilab/issues/29) [#30](https://github.com/ArielSmoliar/Winnilab/issues/30) | An outside engineer connects two existing agents. Three teams try the pilot and at least two reuse a regression in CI on a later change. |
 | **P0 · Reproduce** | [M23 · Production incidents](https://github.com/ArielSmoliar/Winnilab/milestone/6) · [#31](https://github.com/ArielSmoliar/Winnilab/issues/31) [#32](https://github.com/ArielSmoliar/Winnilab/issues/32) [#33](https://github.com/ArielSmoliar/Winnilab/issues/33) | An external operator confirms a real failure against independent records and verifies a repair on a later revision. |
 | **P1 · Integrate** | [M23 · Observability integrations](#milestone-23) · [#34](https://github.com/ArielSmoliar/Winnilab/issues/34) [#35](https://github.com/ArielSmoliar/Winnilab/issues/35) | Two platforms supply equivalent traces. One accepts a result linked back to the original run. |
+| **P1 · Expand** | [20 business cases](https://github.com/ArielSmoliar/Winnilab/issues/60) · [15 personal and support cases](https://github.com/ArielSmoliar/Winnilab/issues/61) · [Paired analysis](https://github.com/ArielSmoliar/Winnilab/issues/62) | Verify 200 offline runs. Start [accessible profiles](https://github.com/ArielSmoliar/Winnilab/issues/63) on synthetic data once the analysis format is stable. |
+| **P1 · Support report** | [M27 · Support report and case replay](https://github.com/ArielSmoliar/Winnilab/issues/75) | Explain which ticket types need staff, which threshold failed and what a repair changes. |
 | **P1 · Compare** | [M26 · Agent Benchmark v1](#milestone-26) · [Agent trials](https://github.com/ArielSmoliar/Winnilab/issues/38) · [Testing tools](https://github.com/ArielSmoliar/Winnilab/issues/39) · [Independent review](https://github.com/ArielSmoliar/Winnilab/issues/40) | Publish reproducible profiles across ten families and ten measures. Evaluate testing tools separately with a fixed agent. |
 | **P1 · Validate deployment** | [M27 · Enterprise field validation](https://github.com/ArielSmoliar/Winnilab/milestone/9) · [Shadow evaluation](https://github.com/ArielSmoliar/Winnilab/issues/76) · [Pilot decision](https://github.com/ArielSmoliar/Winnilab/issues/77) | Calibrate against held-out operations, test the rollback and document a supervised rollout or reviewed decision to stop. |
 | **P2 · Extend** | [M25 · Living Worlds 3.0](https://github.com/ArielSmoliar/Winnilab/milestone/8) · [#41](https://github.com/ArielSmoliar/Winnilab/issues/41) [#42](https://github.com/ArielSmoliar/Winnilab/issues/42) | Explain how a change in memory, preferences or authority affects outcomes months later. |
@@ -107,6 +120,22 @@ Keep sensitive evidence private. Publish synthetic examples and consented aggreg
 ## Milestone 26
 
 **Agent Benchmark v1 · Multi-scenario agent benchmarking** · [Work queue](https://github.com/ArielSmoliar/Winnilab/milestone/7) · [Pilot acceptance](https://github.com/ArielSmoliar/Winnilab/issues/65) · [Measures](#agent-benchmark-dimensions)
+
+### Benchmark targets
+
+**Starting evidence.** Two clean runs of the [15-case pilot](labs/benchmark/pilot/README.md) produced identical normalized results. All 30 Python and HTTP pairs agreed. The 60 scripted assignments included 34 confirmed outcomes, 12 duplicates, eight unconfirmed results and six cases with no effect. Record the comparison and decision in [#65](https://github.com/ArielSmoliar/Winnilab/issues/65) before expanding. Keep the [84 exploratory orders](docs/benchmark.md) outside the scored sample.
+
+**Breadth · 8/10 requires both offline and live coverage.**
+
+1. Add [20 business cases](https://github.com/ArielSmoliar/Winnilab/issues/60) and [15 scheduling, preference and support cases](https://github.com/ArielSmoliar/Winnilab/issues/61) in separate batches. Each family has a normal case and four variants. Keep private identities and timings separate from development controls.
+2. Verify **50 cases × two contrasting policies × two transports = 200 offline runs**. Check isolation, actual triggers, authorized work, independent service effects and replay. Resolve every unexplained difference. The runs exercise 50 distinct cases.
+3. After approval, [test at least three configurations from two providers](https://github.com/ArielSmoliar/Winnilab/issues/38). Require a comparable pair reaching the service in every family. Show each measure’s eligibility, denominators, missing cells and unexposed faults. Defer comparisons with insufficient evidence.
+
+**Statistical rigor and independent validation · 8/10 requires all three steps.**
+
+1. Start [#62](https://github.com/ArielSmoliar/Winnilab/issues/62) with the pilot format. Freeze one primary contrast, a precision target and the [registered analysis](labs/benchmark/protocol/SCORING.md) before scoring. Use separate calibration cases to justify repeats. Pair by case, seed and repetition within prompt groups. Resample whole matched cases within family. Repeated runs of a case do not create new independent cases.
+2. Check estimates and 95% intervals with a second calculation, including missing pairs, ties, row shuffles and zero denominators. Report coverage and uncertainty. Suppress unsupported intervals. Require explicit spend limits before paid trials. Keep [agent performance](https://github.com/ArielSmoliar/Winnilab/issues/38) separate from [Winnilab and five executed alternatives](https://github.com/ArielSmoliar/Winnilab/issues/39).
+3. Build [#63](https://github.com/ArielSmoliar/Winnilab/issues/63) on synthetic results once the format is stable. Before publishing conclusions, an [independent operator](https://github.com/ArielSmoliar/Winnilab/issues/40) must regenerate all ten measures and two repairs, repeat both held-out samples and reconcile the website, Markdown and JSON. Publish limitations and discrepancies. Withhold rankings if evidence is insufficient.
 
 ### Delivery plan
 
@@ -189,6 +218,12 @@ A developer should be able to open a redacted failure in the debugger, fork a re
 
 **Enterprise Agent Deployment Simulator** · [M27 work queue](https://github.com/ArielSmoliar/Winnilab/milestone/9) · [Offline demo acceptance](https://github.com/ArielSmoliar/Winnilab/issues/71) · [Field validation](https://github.com/ArielSmoliar/Winnilab/issues/76)
 
+### Support decision report
+
+Build [#75](https://github.com/ArielSmoliar/Winnilab/issues/75) alongside the benchmark work. The [offline support comparison](labs/deployment/SIMULATION.md) verified 300 primary assignments. Under ordinary demand each mode resolved 89 of 100 problems durably, yet all three missed the routine status target. Show the failing category and threshold before recommending any change. Keep peak and outage results separate.
+
+Combine [calibration](https://github.com/ArielSmoliar/Winnilab/issues/72), [staffing and cost](https://github.com/ArielSmoliar/Winnilab/issues/73), [sandbox evidence](https://github.com/ArielSmoliar/Winnilab/issues/74) and [case replay](https://github.com/ArielSmoliar/Winnilab/issues/64). Explain human work, cost per durable resolution, uncertainty and unmet constraints by ticket type. Verify two repairs, including a false closure. Share accessible report components with [#63](https://github.com/ArielSmoliar/Winnilab/issues/63). A cheaper but unsafe option, incomplete follow-up or failed calibration must block expansion. [Shadow evaluation](https://github.com/ArielSmoliar/Winnilab/issues/76) requires a reviewed report and an authorized partner.
+
 ### Flagship use case · Customer support
 
 **Which customer problems can an agent resolve reliably, and how much human work remains?** A support lead should be able to compare three operating models on the same demand, inspect failures and choose a rollout boundary by ticket type. Faster replies can hide repeated contacts, incorrect refunds or a queue of exceptions waiting for a specialist.
@@ -248,6 +283,28 @@ The [private trial recorder](labs/validation/README.md) times setup from before 
 No qualifying external results have been reviewed. The published score remains **14/18**. Two integration points, one fault-injection point and one Living Worlds point remain open under the M11 and M12.2 criteria. [Volunteer with existing agents](https://github.com/ArielSmoliar/Winnilab/issues/12). Submit only a public expression of interest. Keep private records out of issues.
 
 Time installation through the first service-backed verdict and measure time to the first observed fault separately [#28](https://github.com/ArielSmoliar/Winnilab/issues/28). Independently review the controls and any proposed score change [#29](https://github.com/ArielSmoliar/Winnilab/issues/29). Follow up with teams from [#12](https://github.com/ArielSmoliar/Winnilab/issues/12) to measure later CI use [#30](https://github.com/ArielSmoliar/Winnilab/issues/30). An initial setup success alone cannot establish reuse.
+
+### Developer onboarding
+
+**One order from first click to CI.** [Buy the camera again](https://arielsmoliar.github.io/Winnilab/#checkout), explain the two receipts, run the same failure against a local agent, then keep the repair as a regression.
+
+| Engineering issue | What must work |
+|---|---|
+| [#106 · One quickstart](https://github.com/ArielSmoliar/Winnilab/issues/106) | Lead GitHub and the website with the same task. Keep **Run in Python** and **Test my agent** together. Distinguish the no-install camera demo from the connector before download. |
+| [#107 · Same checkout](https://github.com/ArielSmoliar/Winnilab/issues/107) | Inject a lost reply after commit and an empty first lookup. Confirm both events before crediting recovery. Compare a duplicate, verification and service-side idempotency. Keep the ferry example available separately. |
+| [#108 · Setup and CI](https://github.com/ArielSmoliar/Winnilab/issues/108) | Explain setup errors with a corrective command. Save a redacted regression and rerun the current callback. A deliberate revert must turn the passing test red again. |
+
+Build the guide and setup checks in parallel with the connector. Integrate against one versioned shopping scenario. Closing the engineering issues does not establish independent adoption.
+
+**Onboarding · 10/10 requires all five checks.**
+
+1. **First use.** Run two fresh groups of ten first-time developers, split across GitHub and website entry points. At least 18 of 20 must explain the duplicate within two minutes and run the repaired local example within five minutes of arrival without help.
+2. **Own agent.** In [#28](https://github.com/ArielSmoliar/Winnilab/issues/28) an independent engineer reaches a service-backed verdict on an existing ADK app and another framework’s existing app within 15 minutes each, including installation, with test configuration changes only. Time the first observed fault separately.
+3. **Repair.** At least 16 of 20 first-time developers demonstrate a failing and passing CI check within 30 minutes from arrival. Confirm a revert fails. Independently verify the four faults and normal controls under [#29](https://github.com/ArielSmoliar/Winnilab/issues/29).
+4. **Reuse.** At least two of three independent teams rerun the regression on a later application or policy revision under [#30](https://github.com/ArielSmoliar/Winnilab/issues/30).
+5. **Reliability.** CI tests the published ZIP, guide, site commands, keyboard path and error recovery. Resolve all blocking setup and accessibility issues on supported platforms.
+
+Use the [private setup worksheets](labs/validation/SETUP.md). Retain all first attempts, including assisted, blocked and abandoned sessions. Log retests separately and publish only consented aggregates.
 
 ## Milestone 21
 
