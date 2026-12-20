@@ -10,6 +10,7 @@ import benchmark
 from hosted import style_site
 from lessons import LESSONS
 from quickstart import walkthrough
+import support
 from labs.security import debugger, forks
 
 HERE = Path(__file__).resolve().parent
@@ -34,7 +35,8 @@ def assets():
     demos = OUT / "demos"
     demos.mkdir(parents=True, exist_ok=True)
     write(".nojekyll", "")
-    for name in ("site.css", "benchmark.css", "site.js", "play.css", "play.js", "first.css", "first.js", "test.html"):
+    for name in ("site.css", "support.css", "support.js", "benchmark.css", "site.js",
+                 "play.css", "play.js", "first.css", "first.js", "test.html"):
         shutil.copy(HERE / name, OUT)
     shutil.copy(ROOT / "src/winnilab/viewer/winni.png", OUT / "winni.png")
     shutil.copy(ROOT / "docs/images/winni.png", OUT / "winni-large.png")
@@ -69,6 +71,12 @@ def page(name, title, body, desc=SUMMARY, preview="winnilab"):
         skip = '<a href="#choices" class="skip">Skip to the camera choices</a>'
     if name == "benchmark":
         extras = '<link rel="stylesheet" href="benchmark.css">'
+    if name == "support":
+        extras = '<link rel="stylesheet" href="support.css"><script defer src="support.js"></script>'
+    coverage = feature = '<a href="demos/m6-matrix.html">Test coverage</a>'
+    if name in ("index", "benchmark"):
+        feature = '<a href="support.html">Support simulator</a>'
+    extra_link = coverage if feature != coverage else ""
     home_path = "" if name == "index" else "index.html"
     if name == "index":
         extras = '<link rel="stylesheet" href="first.css">'
@@ -87,12 +95,12 @@ def page(name, title, body, desc=SUMMARY, preview="winnilab"):
 <header><div class="wrap top">
 <a class="brand" href="index.html">{LOGO}Winnilab</a>
 <nav aria-label="Main"><a href="{home_path}#tutorials">Tutorials</a>
-<a href="demos/m6-matrix.html">Test coverage</a>
+{feature}
 <a href="{home_path}#contribute">Contribute</a></nav>
 <a class="git" href="{GIT}">GitHub ↗</a></div></header>
 <main id="main" class="wrap">{body}</main>
 <footer><div class="wrap"><span>Winnilab · <a href="{GIT}/blob/main/LICENSE">Apache 2.0</a></span>
-<a href="benchmark.html">Agent results</a>
+<a href="benchmark.html">Agent results</a>{extra_link}
 <a href="{GIT}/blob/main/ROADMAP.md">Roadmap</a>
 <a href="{GIT}/blob/main/CONTRIBUTING.md">Contribution guide ↗</a></div></footer>
 </body></html>""")
@@ -449,6 +457,9 @@ if __name__ == "__main__":
     checkout()
     page("benchmark", "Did the agent buy just one camera?", benchmark.render(ROOT, OUT),
          "Explore 84 fictional orders across Grok Bot, GPT-5.4 mini, GPT-6.3 Astra, Gemini 4 Neon, Muse, Claude Sonnet 5.5 and Claude Opus 5.5. See who checked again after an empty lookup.")
+    page("support", "Customer support simulator", support.render(),
+         "Try three ways to handle 100 fictional support requests. Change staffing, demand and how often AI calls for help.",
+         preview="winni-large")
     page("play", "Try your first agent test", walkthrough(OUT),
          "Compare email safeguards and competing purchases in two scripted simulations. Download a Python starter.")
     standalone_icons()

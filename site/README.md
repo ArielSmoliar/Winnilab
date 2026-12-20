@@ -15,6 +15,14 @@ Visit [the preview](http://127.0.0.1:8080/), or open `dist/site/index.html` dire
 
 The final build step in `site/hosted.py` applies shared colors, keyboard focus, mobile target sizes and accessible markup to the website copies of the labs. It runs after packaging the offline starter. Each standalone page keeps its own styles and scripts. When updating a lab template, check the corresponding markup in the build step and run the browser checks below.
 
+## Customer support simulator
+
+[Try a rush of requests](https://arielsmoliar.github.io/Winnilab/support.html). Change the number of generalists from one to two, then compare resolutions, staff time and how many people left. Choose a single request type to check its service targets. The copied URL preserves the settings and request type. The CSV covers all five types and totals for the selected setup.
+
+[The builder](support.py) runs the [fictional M27 support example](../labs/deployment/SIMULATION.md) across three arrival or staffing conditions, three generalist counts, two specialist counts and three confidence thresholds. Every setup uses the same 100 cases in three modes. The page embeds aggregate results only and works offline. These are scripted alternatives for the same cases. Never pool the 54 setups as independent observations or use them to forecast staffing cuts.
+
+When changing the model, check the wording, service thresholds and pinned source link in the page. Rebuild and run the browser suite below. It exercises every combination, keyboard controls, filtering, share links, reset and CSV downloads.
+
 ## Updating the agent comparison
 
 The first table in [the report](../docs/benchmark.md) supplies the page counts. The builder checks the totals and writes the aggregate download. Keep the observed lookup denominators separate from the assigned counts. Verify every change against the scored store records before publishing. Keep order logs, app captures and access details private.
