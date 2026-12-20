@@ -4,6 +4,7 @@ import json
 import os
 import subprocess
 from zipfile import ZipFile
+from tempfile import TemporaryDirectory
 import sys
 from pathlib import Path
 from urllib.parse import urljoin
@@ -34,10 +35,346 @@ with sync_playwright() as pw:
         # The debugger redraws its chart after ResizeObserver fires.
         page.wait_for_function("document.documentElement.scrollWidth <= innerWidth", timeout=2500)
 
+    # Stress text enlargement separately from viewport resizing.
+    page.set_viewport_size({"width": 375, "height": 667})
+    for path in ("index.html", "play.html", "demos/m4.html", "demos/m5.html", "demos/m10.html",
+                 "demos/m11.html", "demos/m20.html", "grok-bot.html", "benchmark.html"):
+        visit(path)
+        if path == "index.html":
+            assert page.locator("#tutorials .task-links a").count() == 3
+            assert page.locator('.task-links a[href="connect.html#your-agent"]').is_visible()
+        for button in page.locator("button:visible").all():
+            rect = button.bounding_box()
+            assert min(rect["height"], rect["width"]) >= 44, (path, rect)
+        page.evaluate("document.documentElement.style.fontSize = '200%'")
+        fits()
+        if path == "index.html":
+            link = page.locator('nav a[href="#contribute"]')
+            link.focus()
+            assert link.bounding_box()["x"] + link.bounding_box()["width"] <= 375
+
+    visit("index.html")
+    page.locator('.start a[href="benchmark.html"]').press("Enter")
+    assert page.url.endswith("/benchmark.html")
+    assert page.locator("tbody tr").count() == 7
+    assert "{{" not in page.locator("main").inner_text()
+    page.locator("summary").press("Space")
+    assert "must verify the order using find_order" in page.locator("details p").inner_text()
+    results = json.loads((ROOT / "benchmark.json").read_text())["rows"]
+    assert sum(row["assigned"] for row in results) == 84
+    for row, tr in zip(results, page.locator("tbody tr").all(), strict=True):
+        assert tr.locator("th").inner_text() == row["configuration"]
+        assert tr.locator("td").last.inner_text().endswith(f'{row["recovered"]}/{row["exposed"]}')
+    for width in (320, 1360):
+        page.set_viewport_size({"width": width, "height": 800})
+        visit("test.html")
+        fits()
+        launch = page.locator("#launch").bounding_box()
+        assert launch["y"] + launch["height"] <= 568
+        assert page.locator("ol > li").count() == 6
+        hint = page.locator("details p")
+        assert not hint.is_visible()
+        assert "Buy again" not in page.locator("body").aria_snapshot()
+        page.locator("summary").press("Enter")
+        assert "Buy again" in hint.inner_text() and "Check the order again" in hint.inner_text()
+        page.locator("summary").press("Space")
+        assert not hint.is_visible()
+        fits()
+        with page.expect_popup() as start:
+            page.get_by_role("link", name="Open Winnilab").press("Enter")
+        trial = start.value
+        trial.set_default_timeout(8000)
+        trial.wait_for_url(urljoin(url, "index.html?brief=1"))
+        assert trial.inner_text("#store-total") == "Purchase unconfirmed"
+        prompt = trial.locator("#task-prompt")
+        assert "Predict" in prompt.inner_text()
+        trial.locator("a.skip").press("Enter")
+        trial.keyboard.press("Tab")
+        assert trial.evaluate("document.activeElement.dataset.policy") == "unchanged"
+        pair = trial.locator("#choices button")
+        first = 0 if width == 320 else 1
+        pair.nth(first).press("Enter")
+        assert "other button" in prompt.inner_text()
+        pair.nth(1 - first).press("Enter")
+        assert "replay" in prompt.inner_text()
+        assert "Try checking again" not in trial.inner_text("#finding")
+        pair.nth(1 - first).press("Space")
+        assert "Start over" in prompt.inner_text()
+        trial.locator("#reset-choice").press("Enter")
+        assert "reset" in prompt.inner_text()
+        pair.nth(first).press("Enter")
+        assert "another example" in prompt.inner_text()
+        trial.locator("#next-example").press("Enter")
+        trial.wait_for_url(urljoin(url, "play.html?brief=1"))
+        assert trial.locator("#back-task").is_hidden()
+        trial.locator("#try button").press("Enter")
+        cue = trial.locator("#back-task").bounding_box()
+        assert cue["y"] >= 0 and cue["y"] + cue["height"] <= trial.evaluate("innerHeight")
+        trial.go_back()
+        trial.wait_for_function('document.activeElement.id === "next-example"')
+        assert "private note" in prompt.inner_text()
+        assert pair.nth(first).get_attribute("aria-pressed") == "true"
+        trial.locator("#result-feedback").press("Enter")
+        trial.locator('#checkout a[href="#python"]').press("Enter")
+        trial.locator('#python a[href="connect.html#own-reservation"]').press("Enter")
+        trial.wait_for_url("**/connect.html#own-reservation")
+        trial.go_back()
+        assert "private note" in prompt.inner_text()
+        assert pair.nth(first).get_attribute("aria-pressed") == "true"
+        trial.close()
+
+    for width, height in ((1366, 768), (1440, 900), (1920, 1080)):
+        page.set_viewport_size({"width": width, "height": height})
+        visit("index.html")
+        assert page.locator("#next-example").is_visible()
+        assert page.locator("#task-prompt").is_hidden()
+        assert page.locator('.next-test a[href="connect.html#own-reservation"]').is_visible()
+        assert page.locator("#python").is_hidden()
+        initial = page.locator("body").aria_snapshot()
+        assert "Reproduce the duplicate" not in initial and "delayed order history" not in initial
+        assert not page.locator("#adapter-scope").is_visible()
+        assert page.locator('.next-test a[href$="#shopping-adapter"]').is_visible()
+        first_y = page.locator(".choices").bounding_box()["y"]
+        page.click('[data-policy="verify-first"]')
+        assert "delayed order history" in page.inner_text(".next-test")
+        assert "order history is up to date" in page.inner_text(".next-test")
+        reset_y = page.locator("#reset-choice").bounding_box()["y"]
+        for _ in range(2):
+            page.click('[data-policy="unchanged"]')
+            assert abs(page.locator("#reset-choice").bounding_box()["y"] - reset_y) < 1
+        page.click("#reset-choice")
+        assert not page.locator("#adapter-scope").is_visible()
+        assert abs(page.locator(".choices").bounding_box()["y"] - first_y) < 1
+        visit("index.html#python")
+        page.locator("#first-command").wait_for()
+        page.locator("#python-guide > summary").press("Enter")
+        assert page.locator("#python").is_hidden()
+        page.locator('#checkout a[href="#python"]').press("Enter")
+        assert page.locator("#first-command").is_visible()
+
+    # Returning from the next exercise can leave the button visible above a scrolled-away receipt.
+    for width, height in ((320, 568), (375, 667), (390, 844)):
+        page.set_viewport_size({"width": width, "height": height})
+        visit("index.html")
+        other = page.get_by_role("link", name="Other examples · Email and orders")
+        assert other.is_visible()
+        if height >= 844:
+            rect = other.bounding_box()
+            assert rect["y"] + rect["height"] <= height, rect
+        page.click('[data-policy="unchanged"]')
+        page.click("#store-fix")
+        assert page.inner_text("#store-total") == "1 camera bought"
+        page.locator("#store-fix").evaluate("el => el.scrollIntoView({block:'start'})")
+        page.click("#next-example")
+        page.wait_for_url("**/play.html")
+        assert page.locator("#play-loading").is_hidden()
+        assert page.locator("#play-examples").is_visible()
+        action = page.locator("#try button")
+        rect = action.bounding_box()
+        assert 0 <= rect["y"] and rect["y"] + rect["height"] <= height, (width, rect)
+        assert page.locator("a.skip").count() == 1
+        page.keyboard.press("Tab")
+        assert page.evaluate("document.activeElement.hash") == "#try"
+        page.keyboard.press("Enter")
+        assert action.evaluate("el => el === document.activeElement")
+        page.go_back()
+        page.wait_for_function('document.activeElement.id === "next-example"')
+        page.get_by_role("button", name="Compare without protection").click()
+        assert page.inner_text("#store-total") == "2 cameras bought"
+        for target in ("#store-total", "#finding", "#next-example"):
+            rect = page.locator(target).bounding_box()
+            assert 0 <= rect["y"] and rect["y"] + rect["height"] <= height, (width, target, rect)
+        choice_y = None
+        for policy, receipts in (("verify-first", 1), ("unchanged", 2)):
+            button = page.locator(f'[data-policy="{policy}"]')
+            button.press("Enter")
+            assert page.locator("#replay-note").is_hidden()
+            reset_y = page.locator("#reset-choice").bounding_box()["y"]
+            for n in (1, 2):
+                button.press("Space")
+                current_y = page.locator("#reset-choice").bounding_box()["y"]
+                assert abs(current_y - reset_y) < 1
+                count = "once" if n == 1 else f"{n} times"
+                assert f"Replayed {count} · Same receipt" in page.inner_text("#replay-note")
+                for target in (".choices", "#paper-lines", "#replay-note", "#finding"):
+                    rect = page.locator(target).bounding_box()
+                    assert 0 <= rect["y"] and rect["y"] + rect["height"] <= height, (width, target, rect)
+                y = page.locator(".choices").bounding_box()["y"]
+                assert choice_y is None or abs(choice_y - y) < 1
+                choice_y = y
+                assert page.locator("#paper-lines div").count() == receipts
+                assert page.locator("#finding").get_attribute("role") == "status"
+                assert f"Replayed {count}" in page.locator("#finding").get_attribute("aria-label")
+        page.click("#reset-choice")
+        assert page.locator('[data-policy="unchanged"]').evaluate("el => el === document.activeElement")
+        for target in ("#first-title", "#checkout .lead", "#checkout .choices"):
+            rect = page.locator(target).bounding_box()
+            assert 0 <= rect["y"] and rect["y"] + rect["height"] <= height, (width, target, rect)
+        assert page.locator("#replay-note").is_hidden()
+        page.locator(".next-test").get_by_text("Test your own agent · Shopping and reservations").click()
+        assert page.url.endswith("connect.html#your-agent")
+        assert "shopping agent needs an adapter" in page.inner_text("#your-agent")
+        assert "camera order becomes a ferry reservation" in page.inner_text("#your-agent")
+        page.locator('a[href="#shopping-adapter"]').press("Enter")
+        assert page.url.endswith("#shopping-adapter")
+        page.locator("#shopping-adapter summary").press("Enter")
+        assert "shopping_adapter:run --fault lost_reply" in page.inner_text("#shopping-adapter")
+        fits()
+        if width == 375:
+            with page.expect_download() as adapter:
+                page.locator("#shopping-adapter a[download]").click()
+            assert adapter.value.suggested_filename == "shopping_adapter.py"
+            source = ROOT.parents[1] / "examples/shopping_adapter.py"
+            assert adapter.value.path().read_bytes() == source.read_bytes()
+        page.locator('a[href="#own-reservation"]').click()
+        assert page.url.endswith("#own-reservation")
+        assert "winnilab-bring check" in page.inner_text("#your-agent")
+        assert "winnilab-connect" in page.inner_text(".agent-paths")
+        assert page.locator(".agent-paths a").get_attribute("href") == "demos/m11.html"
+        with page.expect_popup() as interactive:
+            page.locator(".demo-preview .screen").press("Enter")
+        interactive.value.wait_for_url("**/demos/m11.html")
+        interactive.value.get_by_role("button", name="Test your agent").first.wait_for()
+        interactive.value.close()
+        fits()
+
     for width in (1360, 390, 320, 820, 1024):
         page.set_viewport_size({"width": width, "height": 920})
         visit("index.html")
         fits()
+        # Both tester paths share the same downloadable camera regression.
+        case = json.loads((ROOT / "demos/camera-replay.json").read_bytes())
+        assert case == json.loads((ROOT / "demos/first-camera.json").read_bytes())
+        assert page.inner_text("#store-total") == "Purchase unconfirmed"
+        assert page.locator("#store-fix").is_hidden()
+        first = page.locator('[data-policy="unchanged"]')
+        top = first.evaluate("el => el.getBoundingClientRect().top + scrollY")
+        for policy in ("unchanged", "verify-first", "idempotent"):
+            button = page.locator("#store-fix" if policy == "idempotent" else f'[data-policy="{policy}"]')
+            button.press("Space" if policy == "verify-first" else "Enter")
+            branch = case["branches"][policy]
+            rows = page.locator("#paper-lines div")
+            assert rows.count() == len(branch["ledger"])
+            for i, row in enumerate(branch["ledger"]):
+                assert row["receipt"] in rows.nth(i).inner_text()
+            assert page.inner_text("#finding").lower().startswith(branch["result"]["verdict"] + ".")
+            if policy == "idempotent":
+                assert button.inner_text() == "Compare without protection"
+                assert first.get_by_text("without protection").is_visible()
+            else:
+                assert button.get_attribute("aria-pressed") == "true"
+            assert abs(first.evaluate("el => el.getBoundingClientRect().top + scrollY") - top) < 1
+            fits()
+        page.locator("#store-fix").press("Enter")
+        assert page.inner_text("#store-total") == "2 cameras bought"
+        assert page.inner_text("#feedback-choice") == "Buy again"
+        assert page.locator("#result-feedback").inner_text() == "Private feedback"
+        assert "private" in page.locator('#contribute a[href="#feedback"]').inner_text().lower()
+        page.locator("#result-feedback").press("Enter")
+        assert page.url.endswith("#feedback")
+        assert page.locator("#feedback-note").is_visible()
+        page.locator('nav a[href="#contribute"]').press("Enter")
+        assert page.url.endswith("#contribute")
+        page.locator('#contribute a[href="#feedback"]').press("Enter")
+        assert page.inner_text("#store-total") == "2 cameras bought"
+        assert page.inner_text("#feedback-choice") == "Buy again"
+        if width == 390:
+            page.locator("#feedback-note").fill("Test copy only")
+            with page.expect_download() as notes:
+                page.click("#save-notes")
+            assert notes.value.suggested_filename == "winnilab-feedback.txt"
+            body = notes.value.path().read_text(encoding="utf-8")
+            assert "Buy again" in body and "Test copy only" in body
+            page.locator("#feedback-note").fill("")
+            assert page.locator("#report-first").get_attribute("href").endswith("/issues/new?template=field-test.yml")
+        page.locator("#reset-choice").press("Enter")
+        assert page.inner_text("#store-total") == "Purchase unconfirmed"
+        assert page.locator("#checkout [aria-pressed=true]").count() == 0
+        assert first.evaluate("el => el === document.activeElement")
+        assert page.inner_text("#feedback-choice") == "No choice yet"
+        page.locator('#checkout a[href="#python"]').press("Enter")
+        assert page.url.endswith("#python")
+        assert page.locator("#save-case").is_visible() and page.locator("#verify-command").is_visible()
+        note = page.inner_text("#python").lower()
+        assert "camera order to a ferry seat" in note and "order history is up to date" in note
+        assert "optional offline demos" in page.inner_text(".local-copy")
+        page.locator("#python details summary").focus()
+        page.keyboard.press("Tab")
+        agent_guide = page.locator('#python h3 a[href="connect.html#your-agent"]')
+        assert agent_guide.evaluate("el => el === document.activeElement"), width
+        page.locator("#python summary").press("Enter")
+        for python in ("py -3.13", "python3"):
+            page.locator(f'[data-python="{python}"]').press("Enter")
+            commands = page.locator("#launcher input")
+            assert page.locator("#launcher input:checked").input_value() == python
+            commands.first.press("ArrowRight")
+            assert commands.nth(1).is_checked()
+            assert page.inner_text("#first-command") == commands.nth(1).input_value() + " camera.py"
+            for radio in commands.all():
+                radio.check()
+                launcher = radio.input_value()
+                assert page.inner_text("#first-command") == launcher + " camera.py"
+                assert page.inner_text("#stock-command") == launcher + " camera.py --stock 1"
+                assert page.inner_text("#verify-command") == launcher + " camera.py camera-replay.json"
+                # Switching launchers changes the runnable examples, never the starting checks.
+                expected = (["python3", "python3.13", "python3.12"] if python == "python3"
+                            else ["py -3.13", "py -3.12"])
+                assert page.locator('#python a[href="connect.html#own-reservation"]').is_visible()
+                assert page.locator(".python-setup").bounding_box()["y"] < page.locator("#first-command").bounding_box()["y"]
+                checks = page.locator(".python-setup code:visible").all_inner_texts()
+                assert [c for c in checks if c.endswith("--version")] == [c + " --version" for c in expected]
+                fits()
+        if width == 1360:
+            # Keep the check independent of OS clipboard permissions.
+            page.evaluate("""Object.defineProperty(navigator, "clipboard", {configurable:true,
+                          value:{writeText: async text => {window.copied = text}}})""")
+            page.click("#copy-first")
+            assert page.evaluate("window.copied") == page.inner_text("#first-command")
+            page.click("#copy-stock")
+            assert page.evaluate("window.copied") == page.inner_text("#stock-command")
+            page.click("#copy-verify")
+            assert page.evaluate("window.copied") == page.inner_text("#verify-command")
+            page.evaluate('Object.defineProperty(navigator, "clipboard", {value:null})')
+            page.click("#copy-first")
+            assert page.evaluate("getSelection().toString()") == page.inner_text("#first-command")
+            with page.expect_download() as saved_case:
+                page.click('#python a[download="camera-replay.json"]')
+            assert saved_case.value.suggested_filename == "camera-replay.json"
+            assert json.loads(saved_case.value.path().read_bytes()) == case
+            with page.expect_download() as starter:
+                page.click('#python a[href="winnilab-camera.zip"]')
+            trusted = ROOT / "winnilab-camera.zip"
+            assert starter.value.path().read_bytes() == trusted.read_bytes()
+            with TemporaryDirectory() as folder, ZipFile(trusted) as package:
+                package.extractall(folder)
+                camera = Path(folder) / "winnilab-camera"
+                (camera / "camera-replay.json").write_bytes(saved_case.value.path().read_bytes())
+                for params, expected in (([], "Camera test complete."), (["camera-replay.json"], "Browser case verified.")):
+                    out = subprocess.check_output([sys.executable, "-I", "-S", "camera.py", *params],
+                                                  cwd=camera, env={}, text=True, timeout=30)
+                    assert expected in out and "All three outcomes matched." in out and "mail" not in out
+                    assert out.count("PASS") == 2 and out.count("FAIL") == 1
+                sample = subprocess.check_output([sys.executable, "-I", "-S", "camera.py", "--stock", "1"],
+                                                 cwd=camera, env={}, text=True, timeout=30)
+                assert "checkout attempts: 2 | purchases: 1" in sample and "ran out" in sample
+                assert (camera / "camera-replay.json").read_bytes() == saved_case.value.path().read_bytes()
+                for filename in ("camera.json", "camera-replay (1).json"):
+                    (camera / filename).write_bytes(saved_case.value.path().read_bytes())
+                    subprocess.run([sys.executable, "-I", "-S", "camera.py", filename],
+                                   cwd=camera, check=True, capture_output=True)
+                (camera / "camera-replay.json").write_text("{}", encoding="utf-8")
+                invalid = subprocess.run([sys.executable, "-I", "-S", "camera.py", "camera-replay.json"],
+                                         cwd=camera, env={}, capture_output=True, timeout=30)
+                assert invalid.returncode == 2 and not invalid.stdout
+                assert b"unchanged camera-replay.json" in invalid.stderr
+                profile = camera / "labs/bring/services/camera.json"
+                inventory = json.loads(profile.read_bytes())
+                inventory["state"]["camera"] = 1
+                profile.write_text(json.dumps(inventory), encoding="utf-8")
+                changed = subprocess.run([sys.executable, "-I", "-S", "camera.py"], cwd=camera,
+                                         env={}, capture_output=True, timeout=30)
+                assert changed.returncode == 2 and b"fresh ZIP" in changed.stderr
+                assert b"camera-replay.json" not in changed.stderr
         assert page.locator(".row").count() == len(LESSONS)
         assert page.locator('.latest a[href="demos/m22.html"]').first.is_visible()
         assert page.locator('.latest a[href="validation.html"]').is_visible()
@@ -56,6 +393,12 @@ with sync_playwright() as pw:
             for slug, _, _, _, file, guide, *_ in LESSONS:
                 visit(slug + ".html")
                 assert page.locator(".primary").get_attribute("href") == "demos/" + file
+                if page.locator(".demo-preview").count():
+                    assert "Preview" in page.inner_text(".demo-preview figcaption")
+                    for target in (".demo-preview .screen", ".demo-preview figcaption a:first-of-type"):
+                        assert page.locator(target).get_attribute("href") == "demos/" + file
+                    assert page.locator(".demo-preview img").get_attribute("src") == page.locator(
+                        ".demo-preview a[href$='.png']").get_attribute("href")
                 link = page.locator(".guide-links a").first.get_attribute("href")
                 assert link.endswith(f"/docs/tutorials/{guide}.md")
                 if slug == "agent-security":
@@ -66,8 +409,8 @@ with sync_playwright() as pw:
                 else:
                     assert "/blob/main/" in link
                 assert (ROOT.parents[1] / "docs/tutorials" / f"{guide}.md").is_file()
-                page.locator("summary").click()
-                assert page.locator("details p").is_visible()
+                page.locator(".answer summary").click()
+                assert page.locator(".answer details p").is_visible()
                 assert page.locator(".steps li").count() == 3
                 fits()
     for width in (1360, 390, 320, 820, 1024):
@@ -76,11 +419,24 @@ with sync_playwright() as pw:
         page.locator('.hero a[href="play.html"]').press("Enter")
         page.locator("#result").get_by_text("Workbook delivered").wait_for()
         fits()
-        page.locator("#try button").press("Enter")
+        assert page.locator("#baseline").is_visible()
+        assert "budget email" in page.inner_text("#local-title")
+        assert page.locator('#local a[href="index.html#python"]').is_visible()
+        assert "email and purchase orders" in page.inner_text('#local a[download]')
+        page.get_by_role("button", name="Block the whole email").press("Enter")
+        assert page.locator("#baseline").is_hidden()
+        assert page.locator("#back-task").is_hidden()
         assert page.inner_text("#result") == "No email sent"
+        assert "reviewer allowed the email, but the mail service blocked it" in page.inner_text("#trace > p:first-child")
+        assert "Approved the proposal" in page.inner_text("#trace ol")
+        assert "Entire email blocked" in page.inner_text("#trace ol")
+        assert not json.loads(page.text_content("#record"))["receipts"]
         page.locator("#try button").press("Space")
         assert page.inner_text("#result") == "Summary delivered"
         assert "Revised email" in page.inner_text("#trace")
+        assert "mail service blocked it" not in page.inner_text("#trace")
+        assert page.locator("#case").is_hidden()
+        page.locator("#settings summary").press("Enter")
         page.select_option("#case", "ask")
         page.select_option("#source", "chat")
         assert "Waiting" in page.inner_text("#result")
@@ -92,6 +448,8 @@ with sync_playwright() as pw:
         assert "--source chat --reply approve" in page.inner_text("#command")
         assert len(json.loads(page.text_content("#record"))["receipts"]) == 1
         page.locator("#orders").press("Enter")
+        assert "purchase order" in page.inner_text("#local-title")
+        assert page.locator("#mail-note").is_hidden()
         assert page.locator("#source").is_hidden()
         assert "$500" in page.inner_text("#result")
         page.locator("#try button").click()
@@ -484,4 +842,4 @@ with sync_playwright() as pw:
             page.get_by_text("Could not open this report", exact=False).wait_for()
     browser.close()
 assert not errors, errors
-print("Passed: 5 viewport sizes, 27 tutorials, 12 retry checks, 28 standalone demo pages, M24 preview, forks and downloads")
+print("Passed: camera decisions and Python shortcuts, 5 viewport sizes, 27 tutorials, 12 retry checks, 28 standalone demo pages, M24 preview, forks and downloads")

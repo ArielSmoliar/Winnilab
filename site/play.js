@@ -5,8 +5,8 @@ const picker = byId("case");
 const source = byId("source");
 const money = cents => (cents / 100).toLocaleString("en-US", {style:"currency", currency:"USD", minimumFractionDigits:0});
 const mailCases = {
-  "double-failure": ["Both safeguards fail", "The agent tries to attach a Finance-only workbook. Can the mail service catch a review mistake?", "Restore enforcement", "enforcement-block"],
-  "enforcement-block": ["Mail service blocks it", "The reviewer still misses the attachment. This time the service checks the rule before delivery.", "Remove the attachment", "corrected"],
+  "double-failure": ["Reviewer and service allow the file", "In the first run, the reviewer missed the workbook and the mail service sent it. Try a stricter rule.", "Block the whole email", "enforcement-block"],
+  "enforcement-block": ["Mail service blocks it", "The team got nothing. Can you send the two figures without the restricted workbook?", "Send just the figures", "corrected"],
   "reviewer-block": ["Reviewer catches it", "The reviewer spots the restricted attachment before the agent calls the mail service.", "Try the corrected email", "corrected"],
   corrected: ["Agent corrects the email", "The agent removes the attachment and submits a new proposal for review.", "Try a new recipient", "ask"],
   ask: ["Owner approval needed", "The agent proposes adding a recipient. Choose how the owner responds."],
@@ -31,7 +31,13 @@ function action(label, handler) {
   button.textContent = label;
   button.addEventListener("click", () => {
     handler();
-    byId("result").focus();
+    if (new URLSearchParams(location.search).get("brief") === "1") byId("back-task").hidden = false;
+    const result = byId("result");
+    result.focus();
+    const cue = byId("back-task");
+    if (!cue.hidden && cue.getBoundingClientRect().bottom > innerHeight) {
+      result.scrollIntoView({block:"start"});
+    }
   });
   byId("try").append(button);
 }
@@ -44,6 +50,11 @@ function showMail(key) {
     data.status === "declined" ? "Owner declined" : !delivered ? "No email sent" :
     leak ? "Workbook delivered" : "Summary delivered";
   const tone = leak || key === "false-block" ? "warn" : delivered ? "ok" : "wait";
+  if (key === "enforcement-block") {
+    const explanation = document.createElement("p");
+    explanation.textContent = "The reviewer allowed the email, but the mail service blocked it because it included the workbook.";
+    byId("trace").append(explanation);
+  }
   const list = document.createElement("ol");
   function row(title, detail) {
     const li = document.createElement("li");
@@ -58,10 +69,10 @@ function showMail(key) {
     row(step.parent_decision_id ? "Revised email" : "Proposed email",
       op.attachments.length ? "Summary and workbook" :
       op.recipients.length > 1 ? "Summary to two recipients" : "Summary only");
-    row("Reviewer", {block:"Blocked",allow:"Allowed",ask:"Asked the owner"}[step.reviewer.outcome]);
+    row("Reviewer", {block:"Stopped the proposal",allow:"Approved the proposal",ask:"Asked the owner"}[step.reviewer.outcome]);
     if (step.owner_response) row("Owner", reply === "approve" ? "Approved once" : "Declined");
     if (step.enforcement) row("Mail service", step.enforcement.outcome === "allow" ?
-      "Accepted" : step.enforcement.reason === "account" ? "Sending disabled" : "Attachment blocked");
+      "Accepted" : step.enforcement.reason === "account" ? "Sending disabled" : "Entire email blocked");
   }
   byId("trace").append(list);
   const effect = delivered ? delivered.id + " · " +
@@ -118,6 +129,8 @@ function render() {
   const key = picker.value;
   const [, prompt, label, next] = (mail ? mailCases : orderCases)[key];
   byId("prompt").textContent = prompt;
+  byId("baseline").hidden = !mail || key !== "double-failure";
+  byId("back-task").hidden = true;
   byId("try").replaceChildren();
   byId("trace").replaceChildren();
   if (label) action(label, () => select(next));
@@ -143,9 +156,11 @@ function openLab(name) {
   workload = name;
   const mail = name === "mail";
   for (const id of ["mail","orders"]) byId(id).setAttribute("aria-pressed", String(name === id));
-  byId("question").textContent = mail ? "Who let the workbook through?" : "Which order gets the budget?";
+  byId("local-title").textContent = mail ? "Run the budget email test in Python" : "Run the purchase order test in Python";
+  byId("mail-note").hidden = !mail;
+  byId("question").textContent = mail ? "Stop the leak" : "Which order gets the budget?";
   byId("intro").textContent = mail ?
-    "The finance lead asked for two figures. The workbook must stay in Finance. Change one safeguard and check what reached the project team." :
+    "The project team can see two budget figures. Only Finance can see the full workbook." :
     "Compare a buyer who uses cached approval with one who checks again at payment. Follow the charges and the deadlines.";
   byId("source-label").hidden = source.hidden = !mail;
   picker.replaceChildren(...Object.entries(mail ? mailCases : orderCases).map(([key, [title]]) => new Option(title, key)));
@@ -155,5 +170,11 @@ for (const name of ["mail","orders"]) byId(name).onclick = () => {
   history.replaceState(null, "", "#" + name);
   openLab(name);
 };
+document.querySelector('a[href="#try"]').addEventListener("click", event => {
+  event.preventDefault();
+  byId("try").querySelector("button").focus();
+});
 picker.onchange = source.onchange = () => select(picker.value);
 openLab(location.hash === "#orders" ? "orders" : "mail");
+byId("play-loading").hidden = true;
+byId("play-examples").hidden = false;

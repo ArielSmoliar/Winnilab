@@ -6,15 +6,18 @@ import struct
 from html import escape
 from pathlib import Path
 
+import benchmark
+from hosted import style_site
 from lessons import LESSONS
 from quickstart import walkthrough
-from labs.security import debugger
+from labs.security import debugger, forks
 
 HERE = Path(__file__).resolve().parent
 ROOT = HERE.parent
 OUT = ROOT / "dist/site"
 GIT = "https://github.com/ArielSmoliar/Winnilab"
 URL = "https://arielsmoliar.github.io/Winnilab/"
+FEEDBACK_API = "https://winnilab-feedback.ariel-smoliar.chatgpt.site/api/feedback"
 ISSUE = GIT + "/issues/new?template=field-test.yml"
 SUMMARY = "Simulate weeks of AI agent activity, replay a failure and compare a fix. Try twenty-seven hands-on browser tutorials with fictional data."
 LOGO = '<img src="winni.png" width="48" height="48" alt="">'
@@ -31,9 +34,11 @@ def assets():
     demos = OUT / "demos"
     demos.mkdir(parents=True, exist_ok=True)
     write(".nojekyll", "")
-    for name in ("site.css", "site.js", "play.css", "play.js"):
+    for name in ("site.css", "benchmark.css", "site.js", "play.css", "play.js", "first.css", "first.js", "test.html"):
         shutil.copy(HERE / name, OUT)
-    for name in ("winni", "winnilab", "studio", "worlds", "replay", "m7-regression", "m8-evidence", "m9-agents", "m10-studio", "m11-connect", "m12-services", "m121-runner", "m122-living", "m13-incident", "m14-forks", "m141-team",
+    shutil.copy(ROOT / "src/winnilab/viewer/winni.png", OUT / "winni.png")
+    shutil.copy(ROOT / "docs/images/winni.png", OUT / "winni-large.png")
+    for name in ("winnilab", "studio", "worlds", "replay", "m7-regression", "m8-evidence", "m9-agents", "m10-studio", "m11-connect", "m12-services", "m121-runner", "m122-living", "m13-incident", "m14-forks", "m141-team",
                  "m15-pilot", "m16-workspace", "m18-interop", "m19-governance", "m20-enterprise", "m21-reliability", "m22-validation", "m24-checkout"):
         shutil.copy(ROOT / f"docs/images/{name}.png", OUT)
     for name in ("release.json", "handoff.json", "m1.html", "m2.html", "m3.html",
@@ -58,6 +63,15 @@ def assets():
 
 def page(name, title, body, desc=SUMMARY, preview="winnilab"):
     extras = '<link rel="stylesheet" href="play.css">' if name == "play" else ""
+    skip = ('<a href="#try" class="skip">Skip to exercise</a>' if name == "play"
+            else '<a href="#main" class="skip">Skip to content</a>')
+    if name == "index":
+        skip = '<a href="#choices" class="skip">Skip to the camera choices</a>'
+    if name == "benchmark":
+        extras = '<link rel="stylesheet" href="benchmark.css">'
+    home_path = "" if name == "index" else "index.html"
+    if name == "index":
+        extras = '<link rel="stylesheet" href="first.css">'
     write(name + ".html", f"""<!doctype html>
 <html lang="en"><head>
 <meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
@@ -69,15 +83,16 @@ def page(name, title, body, desc=SUMMARY, preview="winnilab"):
 <meta property="og:url" content="{URL}{'' if name == 'index' else name + '.html'}">
 <link rel="icon" type="image/png" href="winni.png">
 <link rel="stylesheet" href="site.css">{extras}<script defer src="site.js"></script>
-</head><body><a href="#main" class="skip">Skip to content</a>
+</head><body>{skip}
 <header><div class="wrap top">
 <a class="brand" href="index.html">{LOGO}Winnilab</a>
-<nav aria-label="Main"><a href="index.html#tutorials">Tutorials</a>
-<a href="demos/m6-matrix.html">Test matrix</a>
-<a href="index.html#contribute">Contribute</a></nav>
+<nav aria-label="Main"><a href="{home_path}#tutorials">Tutorials</a>
+<a href="demos/m6-matrix.html">Test coverage</a>
+<a href="{home_path}#contribute">Contribute</a></nav>
 <a class="git" href="{GIT}">GitHub ↗</a></div></header>
 <main id="main" class="wrap">{body}</main>
 <footer><div class="wrap"><span>Winnilab · <a href="{GIT}/blob/main/LICENSE">Apache 2.0</a></span>
+<a href="benchmark.html">Agent results</a>
 <a href="{GIT}/blob/main/ROADMAP.md">Roadmap</a>
 <a href="{GIT}/blob/main/CONTRIBUTING.md">Contribution guide ↗</a></div></footer>
 </body></html>""")
@@ -117,17 +132,36 @@ def screenshot_size(name):
     return f'width="{width}" height="{height}"'
 
 
+def first_test():
+    case = forks.regression("camera")
+    forks.verify(case)
+    # The embedded text doubles as an offline download for file:// browsers.
+    data = json.dumps(case, indent=2, allow_nan=False).replace("<", r"\u003c") + "\n"
+    write("demos/first-camera.json", data)  # Existing shared links.
+    write("demos/camera-replay.json", data)
+    intro = ("Send the Winnilab owner a private note. No sign-in required." if FEEDBACK_API else
+             "Save notes without signing in. Direct guest delivery is not available yet.")
+    privacy = ("Your note and the choice shown above go to the private feedback inbox." if FEEDBACK_API else
+               "If someone invited you to test, return the saved file to them privately.")
+    return ((HERE / "first.html").read_text(encoding="utf-8")
+            .replace("{{feedback-api}}", escape(FEEDBACK_API))
+            .replace("{{feedback-intro}}", intro)
+            .replace("{{feedback-privacy}}", privacy)
+            .replace("{{first-runs}}", data))
+
+
 def home():
     links = "".join(f"""<a class="row" href="{slug}.html"><span class="num">{n:02}</span>
 <strong>{title}</strong><span class="topic">{GROUPS[n-1]}</span><span>{time}</span>
 <span aria-hidden="true">→</span></a>""" for n, (slug, title, time, *_) in enumerate(LESSONS, 1))
     page("index", "AI agent simulation and replay", f"""
+{first_test()}
 <section class="hero"><div>
 <div class="eyebrow">AI agent simulation &amp; replay</div>
-<h1>One receipt.<br><em id="room-count">Two rooms.</em></h1>
+<h2>One receipt.<br><em id="room-count">Two rooms.</em></h2>
 <p>Why did an AI agent book twice? Rewind 21 simulated days, find the missing booking key and test a fix in your browser.</p>
 <div class="actions"><a class="primary" href="investigate.html">Start the investigation →</a>
-<a href="play.html">Try two tests without setup</a></div>
+<a href="play.html">Test an email or order</a></div>
 </div>{comparison()}</section>
 <details class="trace"><summary>What happened between day 4 and day 21?</summary>
 <ol><li><b>Day 4 · Handoff</b>The planner provides <code>trip-482</code>. The rate monitor drops the booking key.</li>
@@ -136,13 +170,13 @@ def home():
 <li><b>Replay · Shared key</b>Preserve <code>trip-482</code> at the handoff. Both workers now get HH-831, even with the same crash.</li></ol>
 <p><a href="fork.html">Compare the fork →</a> · Download the <a download href="demos/release.json">original</a> or <a download href="demos/handoff.json">corrected run</a>.</p></details>
 <section class="start" aria-labelledby="start-title"><div>
-<h2 id="start-title">One order. Two cameras.</h2>
-<p>Replay a Grok Bot checkout failure in a simulated store. Try another lookup or let the service recognize a duplicate. Compare the receipts.</p>
-<div class="actions"><a class="primary" href="grok-bot.html">Debug the Grok Bot checkout</a>
+<h2 id="start-title">Did the agent buy just one camera?</h2>
+<p>Compare seven agent configurations across 84 fictional orders. Then step through the earlier Grok Bot example and try two simulated fixes in the Agent Security Lab preview.</p>
+<div class="actions"><a class="primary" href="benchmark.html">Compare agent results</a>
+<a href="grok-bot.html">Debug the Grok Bot checkout</a>
 <a href="agent-security.html">Follow Tutorial 27</a>
 <a href="demos/m24-fork.html">Quick replay</a>
-<a href="play.html">Test the email</a>
-<a href="play.html#orders">Compare orders</a><a href="play.html#local">Get the Python starter</a></div></div>
+</div></div>
 </section>
 <section class="matrix latest" aria-labelledby="validation-title">
 <div><div class="eyebrow">Milestone 22 · Validation Lab</div>
@@ -181,6 +215,10 @@ def home():
 <a href="demos/m15.html"><img loading="lazy" {screenshot_size("m15-pilot")} src="m15-pilot.png" alt="Practice worksheet showing a fictional setup that took 17 minutes"></a></section>
 <section id="tutorials"><h2>Choose a tutorial</h2>
 <p>Start anywhere. Each exercise uses saved runs or fictional records. No account or API key required.</p>
+<div class="task-links" role="group" aria-label="Shortcuts by task">
+<a href="replay.html">Replay a failure</a><a href="suite.html">Test a policy</a>
+<a href="connect.html#your-agent">Connect a Python agent</a>
+</div>
 <div class="directory">{links}</div></section>
 <section class="matrix"><div><h2>What do 292 tests cover?</h2>
 <p>Inspect 48 local SDK cases, 216 Muse-style personal agent simulations and 28 selected Poppy Operations checks. The personal agents are fictional. Protocol coverage is partial.</p>
@@ -199,9 +237,9 @@ winnilab sample -o booking.local.json
 winnilab view booking.local.json</code></pre>
 <p>Open the local URL. Select <strong>Rewind to day 4</strong>, <strong>Shared</strong>, then <strong>Fork &amp; compare</strong>.
 <a href="{GIT}#run-it-locally">See the terminal walkthrough ↗</a></p></section>
-<section id="contribute"><img src="winni.png" alt="Winni, the Cavapoo who gave Winnilab her name">
-<div><h2>Help test Winnilab</h2><p>Try one lesson and tell us where you got stuck. Or propose a case where the agent reported success but the service did something else. GitHub reports are public. Use fictional data only.</p>
-<div class="actions"><a class="primary" href="{ISSUE}">Share a test report ↗</a><a href="{GIT}/blob/main/CONTRIBUTING.md">Contribute code ↗</a></div></div></section>""")
+<section id="contribute"><img loading="lazy" src="winni-large.png" width="480" height="480" alt="Winni, the Cavapoo who gave Winnilab her name">
+<div><h2>Help test Winnilab</h2><p>Tell us where you got stuck. Use fictional examples and leave out private information.</p>
+<div class="actions"><a class="primary" href="#feedback">Give private feedback</a><a href="{ISSUE}">Public GitHub report</a><a href="test.html">First-time tester brief</a><a href="{GIT}/blob/main/CONTRIBUTING.md">Contribute code</a></div></div></section>""")
 
 def lessons():
     # An embedded copy remains downloadable when opening a lesson via file://.
@@ -211,14 +249,16 @@ def lessons():
         revision = "d3cdff1b2e9261c8f713c9c2a7594bb7846d72e5" if slug == "agent-security" else "main"
         source = f"{GIT}/blob/{revision}/docs/tutorials/{guide}.md"
         extra = {
-            "agent-security": ('<a href="grok-bot.html">Debug the Grok Bot checkout</a>'
+            "agent-security": ('<a href="benchmark.html">Compare agent results</a>'
+                               '<a href="grok-bot.html">Debug the Grok Bot checkout</a>'
                                f'<a download="trial.json" href="data:application/json;base64,{month_input}">Editable month</a>'
                                '<a href="demos/m24-debugger.html#purchase">Compare purchases</a>'),
             "interop": (f'<a href="{GIT}/tree/main/labs/interop">Coverage and adapter ↗</a>'
                         '<a download href="demos/m18.json">Eight exchanges</a>'),
             "governance": (f'<a href="{GIT}/tree/main/labs/governance">Authority model ↗</a>'
                            '<a download href="demos/m19.json">Five cases</a>'),
-            "validation": ('<a download href="demos/m22.json">Practice data</a>'
+            "validation": ('<a href="benchmark.html">Compare agent results</a>'
+                           '<a download href="demos/m22.json">Practice data</a>'
                            f'<a href="{GIT}/tree/main/labs/validation">Private trial guide ↗</a>'),
             "reliability": ('<a download href="demos/m21.json">Sample regression</a>'
                             f'<a href="{GIT}/tree/main/labs/bring">Connect your agent ↗</a>'),
@@ -252,7 +292,7 @@ def lessons():
             "suite": ('<a download href="demos/m10.json">Quick fix report</a>'
                       f'<a href="{GIT}/blob/main/labs/bring/STARTER.md">Run your own policy ↗</a>'),
             "bring": ('<a download href="demos/m9.json">Sample scenario</a>'
-                      f'<a href="{GIT}/tree/main/labs/bring">Connect your code ↗</a>'),
+                      '<a href="connect.html#your-agent">Test a reservation agent with Python →</a>'),
             "handoff": '<a download href="demos/release.json">Download the parent JSON</a>',
             "evidence": ('<a download href="demos/caller.json">Caller JSON</a>'
                          '<a download href="demos/ledger.json">Ledger JSON</a>'),
@@ -265,8 +305,13 @@ def lessons():
                    "pilot": "m15-pilot", "workspace": "m16-workspace",
                    "interop": "m18-interop", "governance": "m19-governance",
                    "enterprise": "m20-enterprise", "reliability": "m21-reliability", "validation": "m22-validation"}.get(slug)
-        screenshot = (f'<a class="screen" href="{preview}.png"><img {screenshot_size(preview)} src="{preview}.png" '
-                      f'alt="Enlarge the {GROUPS[i]} example" loading="lazy"></a>') if preview else ""
+        screenshot = f"""<figure class="demo-preview">
+<figcaption><strong>Preview · {GROUPS[i]}</strong>
+<a href="demos/{file}" target="_blank" rel="noopener">Open interactive demo ↗</a>
+<a href="{preview}.png">View full-size image</a></figcaption>
+<a class="screen" href="demos/{file}" target="_blank" rel="noopener">
+<img {screenshot_size(preview)} src="{preview}.png" alt="Open the interactive {GROUPS[i]} demo in a new tab" loading="lazy"></a>
+</figure>""" if preview else ""
         following = "index.html#contribute", "Help test Winnilab"
         if i + 1 < len(LESSONS):
             following = LESSONS[i+1][0] + ".html", LESSONS[i+1][1]
@@ -283,10 +328,58 @@ def lessons():
 <h2>Try it</h2><ol class="steps">{''.join(f'<li>{step}</li>' for step in steps)}</ol>
 <div class="answer"><h3>{q}</h3><details><summary>Check your answer</summary><p>{answer}</p></details></div>
 </section></div>
-{screenshot}
+{agent_start() if slug == "connect" else ""}{screenshot}
 <div class="guide-links"><a href="{source}">Read the full guide ↗</a><a href="{ISSUE}">Report a lesson issue ↗</a></div>
 <a class="next" href="{following[0]}">Next · {following[1]} →</a></article>""",
              intro, preview or "winnilab")
+
+
+def agent_start():
+    # A local file link can open as text instead of downloading from file://.
+    adapter = b64encode((ROOT / "examples/shopping_adapter.py").read_bytes()).decode("ascii")
+    return f"""<section id="your-agent" class="install" aria-labelledby="agent-title">
+<h2 id="agent-title">Test a reservation agent with Python</h2>
+<p>The Python connector expects a reservation agent. A shopping agent needs an adapter to handle reservation requests. <a href="#shopping-adapter">See how a camera order becomes a ferry reservation</a>. The reply goes missing, but order history is up to date.</p>
+<ul class="agent-paths">
+<li><strong>Explore in your browser.</strong> <a href="demos/m11.html" target="_blank" rel="noopener">Open the interactive ferry demo ↗</a> to compare saved runs. Choose <strong>Test your agent</strong> to see how to set up your project.</li>
+<li><strong>Run a sample.</strong> <code>winnilab-bring</code> checks the included hotel example on your computer.</li>
+<li><strong>Test your code.</strong> <code>winnilab-connect</code> runs a fictional reservation through your own Python function.</li>
+</ul>
+<p>For setup instructions, <a href="{GIT}/blob/main/docs/tutorials/13-connect.md#5-point-the-test-at-your-own-project">read Tutorial 13, step 5 ↗</a></p>
+<section id="shopping-adapter" aria-labelledby="shopping-title">
+<h3 id="shopping-title">How one camera becomes one seat</h3>
+<p>Suppose your shopper orders one camera. For this test, the adapter treats that purchase as a ferry booking. It keeps the same order ID when it checks for a receipt.</p>
+<p>Already have a Python function? <a href="#own-reservation">Connect your own reservation function</a>.</p>
+<ul class="agent-paths">
+<li><strong>Order ID</strong> <code>order-42</code> becomes the reservation <code>key</code>.</li>
+<li><strong>Product</strong> <code>camera</code> maps to the <code>harbor</code> trip. The quantity of one becomes one seat.</li>
+<li><strong>Buy</strong> calls <code>reserve</code>. If the reply gets lost, <strong>find the order</strong> calls <code>lookup</code> with the same key, trip and seat count.</li>
+</ul>
+<p>The shopper finds receipt <code>R-1</code> and stops. The ledger shows one reservation. This example tests a lost reply with an up-to-date lookup. The camera exercise also shows what can happen when order history is stale.</p>
+<details><summary>Run the shopping adapter in Python</summary>
+<p>Use the <a href="{GIT}/blob/main/docs/tutorials/13-connect.md#5-point-the-test-at-your-own-project">Tutorial 13 setup</a> to install Winnilab and the connector in a Python 3.13 environment. <a href="data:text/plain;base64,{adapter}" download="shopping_adapter.py">Download shopping_adapter.py</a> into a fresh folder. Review the file, then run these commands there. The example uses simulated tools and fictional data.</p>
+<pre tabindex="0"><code>winnilab-connect init shopping_adapter:run --fault lost_reply --out camera-trial.json
+winnilab-connect preview camera-trial.json
+winnilab-connect run camera-trial.json</code></pre>
+<p>Expect <strong>PASS</strong>, one reservation and receipt <code>R-1</code>. To try your own offline shopper, replace <code>checkout</code> and keep its buy and find operations connected to the simulated tools.</p>
+</details>
+</section>
+<h3>Run the hotel sample without an API key</h3>
+<p>Use Git and Python 3.13 in a fresh folder on macOS or Linux. Installation requires internet access. The sample uses fictional reservations.</p>
+<pre tabindex="0"><code>git clone {GIT}.git
+cd Winnilab
+python3.13 -m venv .venv
+. .venv/bin/activate
+python -m pip install . ./labs/bring
+winnilab-bring check docs/demos/m9.json --strict</code></pre>
+<p>Look for two bookings ($396) in the original run and one ($198) in the corrected run, with five checks passing.</p>
+<h3 id="own-reservation" tabindex="-1">Connect your own reservation agent</h3>
+<p>This example expects a trusted offline reservation agent with a replaceable service URL or tools. In your project, replace <code>desk:run</code> with your Python module and function. Follow the <a href="{GIT}/blob/main/docs/tutorials/13-connect.md#5-point-the-test-at-your-own-project">setup instructions</a> before running these commands.</p>
+<pre tabindex="0"><code>winnilab-connect init desk:run
+winnilab-connect preview trial.json</code></pre>
+<p>Check the function, order and service parameter in the preview. With <code>url_param</code>, Winnilab starts a temporary local server and supplies its address when you run the test. With <code>tools_param</code>, it supplies the tools directly.</p>
+<p>Run <code>winnilab-connect run trial.json</code> to check one reservation under normal delivery before adding a lost reply.</p>
+</section>"""
 
 
 def retry():
@@ -316,9 +409,18 @@ def retry():
     path = OUT / "demos/retry.html"
     # Keep local navigation, assets and anchors relative when opened from a ZIP.
     html = path.read_text()
-    for name in ("site.css", "site.js", "winni.png", "index.html", "retry.html", "demos/m6-matrix.html"):
+    for name in ("site.css", "benchmark.html", "site.js", "winni.png", "index.html", "retry.html", "demos/m6-matrix.html"):
         html = html.replace(f'="{name}', f'="../{name}')
     path.write_text(html)
+
+
+def standalone_icons():
+    # Decorate only the hosted copies, after packaging the pinned offline starter.
+    icon = b64encode((ROOT / "src/winnilab/viewer/winni.png").read_bytes()).decode("ascii")
+    link = f'<link rel="icon" type="image/png" href="data:image/png;base64,{icon}">'
+    for name in ("grok-bot.html", "demos/m24-debugger.html", "demos/m24-fork.html"):
+        html = (OUT / name).read_text(encoding="utf-8")
+        write(name, html.replace("<title>", link + "\n<title>", 1))
 
 
 def checkout():
@@ -345,7 +447,11 @@ if __name__ == "__main__":
     assets()
     home()
     checkout()
+    page("benchmark", "Did the agent buy just one camera?", benchmark.render(ROOT, OUT),
+         "Explore 84 fictional orders across Grok Bot, GPT-5.4 mini, GPT-6.3 Astra, Gemini 4 Neon, Muse, Claude Sonnet 5.5 and Claude Opus 5.5. See who checked again after an empty lookup.")
     page("play", "Try your first agent test", walkthrough(OUT),
          "Compare email safeguards and competing purchases in two scripted simulations. Download a Python starter.")
+    standalone_icons()
     lessons()
     retry()
+    style_site(OUT)

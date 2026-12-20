@@ -1,0 +1,19 @@
+/* Map the palette names used by the standalone lab templates. */
+:root {
+  --tint:var(--selected-bg);--sky:var(--selected-bg);
+  --rust:var(--failure-ink);--red:var(--failure-ink)
+}
+.lab-heading {
+  position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%);white-space:nowrap
+}
+:focus-visible {outline:3px solid var(--focus);outline-offset:2px}
+button[aria-pressed=true]:not(:disabled) {text-decoration:underline;text-underline-offset:.18em}
+@media (max-width:820px), (pointer:coarse) {
+  /* Keep native toggles small. Their containing label takes the tap. */
+  :is(button,select,summary,[role=button],input:not([type=checkbox],[type=radio],[type=hidden])) {
+    min-height:44px !important;
+    min-width:min(44px,100%) !important;
+  }
+  label:has(input:is([type=checkbox],[type=radio])) {min-height:44px}
+  summary {align-content:center}
+}

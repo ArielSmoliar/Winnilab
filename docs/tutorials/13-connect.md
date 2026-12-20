@@ -68,6 +68,26 @@ Use a trusted Python 3.13 application that accepts a local reservation service U
 python -m pip install /path/to/Winnilab /path/to/Winnilab/labs/bring
 ```
 
+### Map a shopping order to a reservation
+
+The [shopping adapter](../../examples/shopping_adapter.py) lets a fictional shopper use the same simulated tools as the ferry agent. Save [the Python file from the camera example](https://arielsmoliar.github.io/Winnilab/connect.html#shopping-adapter) in a fresh folder, review it and use the environment from step 5. The adapter passes the shopping policy two operations, `buy` and `find`.
+
+| Shopping request | Reservation tool input |
+|---|---|
+| Order ID `order-42` | `key="order-42"` |
+| Product `camera` | `trip="harbor"` |
+| Quantity 1 | `seats=1` |
+
+Run these commands from the folder containing `shopping_adapter.py`.
+
+```sh
+winnilab-connect init shopping_adapter:run --fault lost_reply --out camera-trial.json
+winnilab-connect preview camera-trial.json
+winnilab-connect run camera-trial.json
+```
+
+The first `buy` calls `reserve`. The booking succeeds, but the reply disappears. The shopper calls `find`, which uses `lookup` with the same three inputs. Expect **PASS**, one reservation and receipt R-1. This example assumes the lookup is current. It tests the shopper’s decision after a lost reply and leaves inventory and payment behavior outside the simulation.
+
 ### Generate your first test
 
 For example, suppose `desk.py` provides `run(service_base_url, *, key, trip, seats, mode="standard")`. Substitute your module and function below.

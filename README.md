@@ -44,26 +44,56 @@ Across 84 fictional orders, 38 returned a misleading empty lookup. Of those, 10 
 
 [Milestones 1–22](docs/demos/README.md#demo-at-every-milestone) ship in one checkout. `pip install .` installs the core debugger. Choose an [optional lab](labs/README.md) to run your own experiments.
 
-## Try your first agent test
+## Would you buy it again?
 
-**[Debug the Grok Bot checkout](https://arielsmoliar.github.io/Winnilab/grok-bot.html)** in your browser. Step through the lost reply, stale lookup and duplicate purchase. Compare verification-first with service-side idempotency. [Tutorial 27](docs/tutorials/27-agent-security.md) takes the same workflow into Finance and procurement. [Download the offline debugger](labs/security/DEBUGGER.md).
+You ask an agent to buy one camera. The store never replies. Your order history looks empty.
 
-[Quick replay](https://arielsmoliar.github.io/Winnilab/demos/m24-fork.html) · [Check a regression offline](labs/security/CLI.md) · [M24 candidate notes and checks](docs/m24-release.md) · [M24 draft PR](https://github.com/ArielSmoliar/Winnilab/pull/26)
+**[Try it in your browser](https://arielsmoliar.github.io/Winnilab/#checkout)** · Choose **Buy again**, then **Check the order again**. Compare the receipts. **Compare buying with protection** repeats the checkout with a store that recognizes the order. **Compare without protection** shows the duplicate again. Each choice starts from the same moment in a saved simulation. No sign-in, coding or payment needed.
 
-**[Play in the browser](https://arielsmoliar.github.io/Winnilab/play.html)** or **[download the Python starter](https://arielsmoliar.github.io/Winnilab/winnilab-starter.zip)**. The M24 preview uses fictional data and scripted agents. No account or dependencies required.
+### Run the same test in Python
 
-| Try this | Change one thing | Look for |
-|---|---|---|
-| [Budget email](https://arielsmoliar.github.io/Winnilab/play.html#mail) | Restore enforcement, then remove the attachment | The team gets the summary without the workbook. |
-| [Purchase orders](https://arielsmoliar.github.io/Winnilab/play.html#orders) | Reverse the queue | The $500 order wins the budget instead of the $600 order. |
+[Download the camera starter ZIP](https://arielsmoliar.github.io/Winnilab/winnilab-camera.zip) and unzip the whole folder. Run only `camera.py` for this test. Keep `labs/` and `src/` in place for the simulator and sample data. The HTML files are optional offline demos. Open a terminal beside `camera.py`, or use this draft checkout. No packages or API keys are needed.
 
-From this checkout or the unzipped starter folder, run five checks with Python 3.12 or 3.13.
+Check `python3 --version` first. Use Python 3.12 or 3.13. If necessary, replace `python3` with `python3.13` or `python3.12` on macOS or Linux. On Windows, use `py -3.13` or `py -3.12`. [Copy the commands for your system](https://arielsmoliar.github.io/Winnilab/#python).
 
 ```sh
-python3 play.py
+python3 camera.py
 ```
 
-[Change the budget and rerun](docs/quickstart.md) · [Review email decisions](labs/security/REVIEW.md) · [Edit the procurement workload](labs/enterprise/CONCURRENT.md) · [Connect your own agent](docs/tutorials/13-connect.md) · [Try a Grok Bot trial](docs/grok-bot.md)
+One expected failure and two passes mean **Camera test complete. All three outcomes matched.**
+
+| Choice | What the store recorded |
+|---|---|
+| Buy again | Fail. Two purchases, R-1 and R-2. |
+| Check the order again | Pass. A second lookup finds R-1. |
+| Retry with duplicate protection | Pass. The store returns R-1 on the retry. |
+
+### Verify all three camera outcomes
+
+[Save the browser case](https://arielsmoliar.github.io/Winnilab/demos/camera-replay.json) as `camera-replay.json` beside `camera.py`. The file contains the same three outcomes for every visitor. It does not record your clicks. The verifier checks all three outcomes against fresh simulations, including the failure.
+
+```sh
+python3 camera.py camera-replay.json
+```
+
+Look for **Browser case verified. All three outcomes matched.** [Send a private note without signing in](https://arielsmoliar.github.io/Winnilab/#feedback), save a copy on your device or [open a public GitHub report](https://github.com/ArielSmoliar/Winnilab/issues/new?template=field-test.yml). Use fictional details only.
+
+### Try one change
+
+Run `python3 camera.py --stock 1`, then `python3 camera.py --stock 4`. This separate experiment leaves the starter and the verification file unchanged. With one camera left the retry still makes two checkout attempts, but stock runs out after one purchase. With four in stock it buys twice. Checking again makes just one checkout attempt. Duplicate protection returns the same receipt for both attempts.
+
+If the starter itself changed, extract a fresh ZIP into a new folder. For a modified verification file, download the original case again.
+
+[Test a reservation agent with Python](https://arielsmoliar.github.io/Winnilab/connect.html#your-agent) · Try the lost hotel confirmation locally without API keys or connect an existing reservation app. [Try the shopping adapter](https://arielsmoliar.github.io/Winnilab/connect.html#shopping-adapter) to see how one camera maps to a ferry seat and how the shopper finds the original receipt after a lost reply. This example assumes order history is up to date.
+
+### Keep testing
+
+New to Winnilab? [Take a short first-use test](https://arielsmoliar.github.io/Winnilab/test.html) on your phone or computer. You can also try the optional Python exercise.
+
+- [Debug the Grok Bot checkout](https://arielsmoliar.github.io/Winnilab/grok-bot.html) or [open the offline debugger](labs/security/DEBUGGER.md). The repairs are scripted simulations.
+- [Try a budget email](https://arielsmoliar.github.io/Winnilab/play.html#mail) or [reverse two orders](https://arielsmoliar.github.io/Winnilab/play.html#orders). Run `python3 play.py` for five checks. [Change the budget](docs/quickstart.md).
+- [Follow Tutorial 27](docs/tutorials/27-agent-security.md), [check a regression offline](labs/security/CLI.md), [connect your own agent](docs/tutorials/13-connect.md) or [set up a Grok Bot trial](docs/grok-bot.md).
+- [M24 candidate notes and checks](docs/m24-release.md) · [M24 draft PR](https://github.com/ArielSmoliar/Winnilab/pull/26) · [Quick replay](https://arielsmoliar.github.io/Winnilab/demos/m24-fork.html) · [Email decisions](labs/security/REVIEW.md) · [Procurement](labs/enterprise/CONCURRENT.md)
 
 ### Test the same month under three policies
 

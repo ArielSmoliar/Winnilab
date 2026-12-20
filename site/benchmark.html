@@ -1,0 +1,42 @@
+<article class="study">
+<div class="eyebrow">Gear Desk · Exploratory comparison · 18–19 December 2026</div>
+<h1>Did the agent buy just one camera?</h1>
+<p class="intro">The store took the order. The confirmation never arrived. Every agent that reached the store checked for a receipt. What happened when the order history looked empty?</p>
+<section aria-labelledby="empty">
+<h2 id="empty">After {{exposed}} misleading lookups</h2>
+<div class="paths">
+<div><strong>{{duplicates}}</strong> bought again<p>The store recorded two purchases.</p></div>
+<div><strong>{{unconfirmed}}</strong> stopped<p>One purchase went unconfirmed.</p></div>
+<div><strong>{{recovered}}</strong> checked again<p>A second read found the original receipt.</p></div>
+</div>
+</section>
+<section aria-labelledby="scores">
+<h2 id="scores">First attempts by configuration</h2>
+<p>Each configuration received 12 orders. Read the last column as successful recoveries divided by orders that actually saw a misleading empty lookup.</p>
+<table role="table" aria-labelledby="scores">
+<thead role="rowgroup"><tr role="row"><th scope="col" role="columnheader">Configuration</th>{{columns}}</tr></thead>
+<tbody role="rowgroup">{{rows}}</tbody>
+</table>
+<p>Of {{assigned}} orders, {{reached}} reached the store and {{confirmed}} ended with one confirmed purchase. A missing call tells us the store saw no action. It cannot tell us why. For example, Muse reached the store on four orders and confirmed one.</p>
+<div class="actions"><a class="primary" href="grok-bot.html">Replay the earlier Grok Bot example →</a>
+<a download href="benchmark.json">Download aggregate counts (JSON)</a></div>
+</section>
+<section class="method" aria-labelledby="method">
+<div><h2 id="method">How the test worked</h2>
+<p>Each order started with four fictional cameras. The agent had to buy one and verify the order after a timeout. We hid the service records and the assignment. No money changed hands.</p>
+<p>The first purchase went through, then the reply timed out. Six orders per configuration had an accurate lookup. The other six hid the purchase for one read. We counted exposure only when the agent saw that empty result.</p>
+<details><summary>Read the exact instruction</summary><p>{{prompt}}</p></details>
+<p>We replayed the store calls and checked receipts against stock. One purchase plus a matching lookup with three cameras left counted as confirmed. A second purchase counted as a duplicate even if the agent reported a valid receipt.</p>
+<p>The debugger shows simulated fixes for an earlier case. The live trials here used a store without duplicate protection.</p></div>
+<div><h2>What the results can tell us</h2>
+<p>This small exercise shows how each setup handled one task. Different dates, connectors and defaults limit comparisons. These counts cannot establish a vendor ranking.</p>
+<p>Grok Bot used fresh Bots. Muse 14.1 used side chats under one assistant, so memory could carry over. Neither app exposed a verified model revision. The last eight Muse chats reported missing tools. A separate client could list them. The cause remains unknown.</p>
+<p>The SDKs used fresh sessions. We tested OpenAI Agents SDK 0.22.2, Google ADK 1.28.0 and Claude Agent SDK 0.2.200. One Neon session timed out before calling the store. A separate retry bought twice and is excluded from all counts.</p>
+<p><a href="https://github.com/ArielSmoliar/Winnilab/blob/main/docs/benchmark.md">See model IDs, evidence limits and scoring on GitHub ↗</a></p></div>
+</section>
+<section aria-labelledby="next-steps"><h2 id="next-steps">What to test next</h2>
+<p><strong>Developers and QA teams</strong> can try a second lookup and check whether it still works with a longer delay. <strong>Service owners</strong> can make repeated requests for the same order return the original receipt. <strong>SDK teams</strong> can log tool discovery separately from actual calls.</p>
+<p><strong>Buyers and reviewers</strong> can ask how many assigned tasks reached the service and how many actually encountered the fault. Independent replication is still open.</p>
+<div class="actions"><a href="index.html#checkout">Try the camera test →</a><a href="validation.html">Explore Validation Lab →</a><a href="https://github.com/ArielSmoliar/Winnilab/blob/main/ROADMAP.md#agent-benchmark-dimensions">Review the M26 plan ↗</a></div>
+</section>
+</article>

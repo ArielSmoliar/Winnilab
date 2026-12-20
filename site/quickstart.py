@@ -39,15 +39,18 @@ def starter(output):
     paths.extend("src/winnilab/" + name + ".py" for name in (
         "__init__", "bundle", "engine", "cli", "comparison", "booking", "recording", "checkpoint",
     ))
-    with ZipFile(output / "winnilab-starter.zip", "w") as archive:
-        archive.writestr(ZipInfo("winnilab-starter/debugger.html"), (output / "demos/m24-debugger.html").read_bytes(),
-                         compress_type=ZIP_DEFLATED)
-        archive.writestr(ZipInfo("winnilab-starter/replay.html"), (output / "demos/m24-fork.html").read_bytes(),
-                         compress_type=ZIP_DEFLATED)
-        for path in paths + ["docs/quickstart.md"]:
-            name = "README.md" if path == "docs/quickstart.md" else path
-            archive.writestr(ZipInfo("winnilab-starter/" + name), (ROOT / path).read_bytes(),
-                             compress_type=ZIP_DEFLATED)
+    # Preserve the original M24 starter so the release candidate stays verifiable.
+    for name, guide, extra in (("winnilab-starter", "docs/quickstart.md", []),
+                               ("winnilab-camera", "docs/camera-start.md", ["camera.py"])):
+        with ZipFile(output / (name + ".zip"), "w") as archive:
+            def include(dest, source):
+                archive.writestr(ZipInfo(name + "/" + dest), source.read_bytes(), compress_type=ZIP_DEFLATED)
+
+            include("debugger.html", output / "demos/m24-debugger.html")
+            include("replay.html", output / "demos/m24-fork.html")
+            for path in paths + extra:
+                include(path, ROOT / path)
+            include("README.md", ROOT / guide)
 
 
 def walkthrough(output):
