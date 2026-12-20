@@ -69,6 +69,31 @@ jobs:
           winnilab-incident import --m13 "$case_dir/incident/trace.json" "$case_dir/incident/ledger.json"
           winnilab-incident import "$case_dir/studio/trace.json" "$case_dir/studio/ledger.json" -o "$RUNNER_TEMP/studio.json"
           cmp "$RUNNER_TEMP/studio.json" "$case_dir/studio/report.json"
+      - name: Verify both offline Studio regressions and their exit codes
+        run: |
+          set -eu
+          expect() {
+            expected="$1"
+            shift
+            actual=0
+            winnilab-incident replay "$@" || actual=$?
+            test "$actual" -eq "$expected"
+          }
+          for profile in incident studio; do
+            dir="labs/evidence/examples/$profile"
+            set --
+            if test "$profile" = incident; then set -- --m13; fi
+            file="$RUNNER_TEMP/$profile-fork.json"
+            winnilab-incident fork "$@" "$dir/trace.json" "$dir/ledger.json" -o "$file"
+            cmp "$file" "$dir/regression.json"
+            expect 1 "$@" --branch baseline "$file" "$dir/trace.json" "$dir/ledger.json"
+            expect 0 "$@" --branch repair "$file" "$dir/trace.json" "$dir/ledger.json"
+            missing="$RUNNER_TEMP/$profile-missing.json"
+            winnilab-incident fork "$@" "$dir/trace.json" -o "$missing"
+            expect 3 "$@" "$missing" "$dir/trace.json"
+            sed 's/"verdict":"fail"/"verdict":"pass"/' "$file" > "$RUNNER_TEMP/edited.json"
+            expect 2 "$@" "$RUNNER_TEMP/edited.json" "$dir/trace.json" "$dir/ledger.json"
+          done
       - name: Match real in-memory OpenTelemetry SDK spans against the synthetic report
         run: |
           python -m pip install opentelemetry-sdk==1.38.0 opentelemetry-exporter-otlp-proto-common==1.38.0
