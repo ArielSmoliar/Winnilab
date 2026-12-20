@@ -183,3 +183,49 @@ if main(["fork", *args, "-o", fork]) or main(["replay", fork, *args]):
 """
     subprocess.run([sys.executable, "-B", "-c", script, name, EXAMPLES / f"{name}.json",
                     LEDGER, tmp_path / "fork.json"], timeout=20, check=True)
+
+
+@pytest.mark.parametrize("problem", [
+    "missing-group-start", "bad-root-end", "reversed-group", "fractional-group",
+    "invalid-offset", "reversed-root",
+])
+def test_invalid_provider_timing_cannot_verify_a_repair(sample, problem, tmp_path, capsys):
+    name, data, (root, group, _, _, final) = sample
+    start, end = ("start_time", "end_time") if name == "langsmith" else ("startTime", "endTime")
+    trace, fork = tmp_path / "trace.json", tmp_path / "fork.json"
+    trace.write_bytes(bundle.canonical(data))
+    args = ["--provider", name, str(trace), str(LEDGER)]
+    assert main(["fork", *args, "-o", str(fork)]) == 0
+    capsys.readouterr()
+    if problem == "missing-group-start":
+        del group[start]
+    elif problem == "bad-root-end":
+        root[end] = "CANARY-private-end"
+    elif problem == "reversed-group":
+        group[end] = root[start]
+    elif problem == "fractional-group":
+        group[start] = "2026-01-01T00:00:00.050001Z"
+    elif problem == "invalid-offset":
+        # fromisoformat normalizes +00:60 to +01:00, masking malformed evidence.
+        final[end] = "2026-01-01T01:00:00.110+00:60"
+    elif problem == "reversed-root":
+        root[end] = "2025-12-31T23:59:59.999Z"
+    trace.write_bytes(bundle.canonical(data))
+    assert main(["import", *args]) == 2
+    assert main(["replay", str(fork), *args]) == 2
+    out = tmp_path / "result"
+    assert main(["feedback", str(fork), *args, "--out-dir", str(out)]) == 2
+    row = read(out / "result.json")
+    assert row["verdict"] == row["replay_fidelity"] == "invalid"
+    assert row["fault_activated"] is None
+    captured = capsys.readouterr()
+    assert "CANARY" not in captured.out + captured.err
+    assert all(b"CANARY" not in path.read_bytes() for path in out.iterdir())
+
+
+def test_async_child_can_finish_after_parent(sample):
+    name, data, (root, group, _, _, _) = sample
+    end = "end_time" if name == "langsmith" else "endTime"
+    root[end] = "2026-01-01T00:00:00.110Z"
+    group[end] = "2026-01-01T02:00:00.100+02:00"
+    assert import_incident(data, read(LEDGER), provider=name) == read(EXAMPLES / "report.json")

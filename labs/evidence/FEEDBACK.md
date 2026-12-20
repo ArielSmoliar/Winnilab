@@ -44,7 +44,7 @@ python -m pip install langsmith==0.18.0
 python labs/evidence/verify_feedback.py
 ```
 
-The [check](verify_feedback.py) uses the synthetic root run. The original returns `fail` twice and the repaired run returns `pass` twice. It decodes the SDK evaluation result, validates [feedback creation](https://docs.langchain.com/langsmith/smith-api/feedback/create-feedback) and [readback](https://docs.langchain.com/langsmith/smith-api/feedback/read-feedback) through the SDK's models, and uses an in-memory transport with socket calls disabled. Each branch creates one record and the second import returns `unchanged`. This is an offline SDK round trip. No hosted delivery has been validated.
+The [check](verify_feedback.py) uses the synthetic root run. The original returns `fail` twice and the repaired run returns `pass` twice. It decodes the SDK evaluation result, validates [feedback creation](https://docs.langchain.com/langsmith/smith-api/feedback/create-feedback) and [readback](https://docs.langchain.com/langsmith/smith-api/feedback/read-feedback) through the SDK's models, and uses an in-memory transport with socket calls disabled. Each branch creates one record and the second import returns `unchanged`. [Evidence Lab CI](../../.github/workflows/evidence.yml) repeats this offline SDK round trip on Python 3.13. No hosted delivery has been validated.
 
 To attach the evaluator to your own approved local LangSmith run, keep `run` and its reviewed root UUID outside agent-controlled input. Select the correct files and branch explicitly.
 

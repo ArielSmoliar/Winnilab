@@ -55,13 +55,13 @@ Use flat JSON objects for metadata. Supply only fields established by the applic
 | Timeout | Supply `wl_timeout_ms` as a positive duration from send. If the span finishes exactly at timeout, omit the receipt. If it ends later, supply the actual late `wl_receipt`. The later end is valid only when it marks that acknowledgement. |
 | Optional authority | `wl_instruction_id`, `wl_policy_id`, `wl_review_id`, `wl_approval_id`. These become local aliases. |
 
-The adapter accepts 1–32 tool spans among 2–256 total spans. Use explicit timezone offsets and whole milliseconds relative to the root. Use JSON integers for counts, durations and values. The [Studio limits](STUDIO.md#map-an-application) apply to each file. Missing or ambiguous correlation or a count mismatch withholds ledger attribution and leaves the verdict inconclusive. An unknown file version, unfinished pagination, cycle, invalid timing or unsupported outcome exits 2. Missing or conflicting late receipts stay inconclusive. The caller receipt stays empty after timeout. A separate `late_reply` on the minimized attempt carries the relative completion time and receipt alias.
+The adapter accepts 1–32 tool spans among 2–256 total spans. Include start and end timestamps for every span, including the root and intermediate parents. Use explicit timezone offsets and whole milliseconds relative to the root start. A span must start at or after the root start and end at or after its own start. An asynchronous child may finish after its parent. The independent service window still determines coverage. Use JSON integers for counts, durations and values. The [Studio limits](STUDIO.md#map-an-application) apply to each file. Missing or ambiguous correlation or a count mismatch withholds ledger attribution and leaves the verdict inconclusive. An unknown file version, unfinished pagination, cycle, invalid timing or unsupported outcome exits 2. Missing or conflicting late receipts stay inconclusive. The caller receipt stays empty after timeout. A separate `late_reply` on the minimized attempt carries the relative completion time and receipt alias.
 
 A tool span ending after timeout might reflect cleanup instead of a late receipt. Exclude unsupported cases from verified claims. Neither adapter authenticates the source, the tag values or the declared coverage. Keep the reviewed files available when checking a regression.
 
 ## Optional SDK compatibility check
 
-The normal tests use only committed fictional files. To reproduce the separate schema check in a disposable Python 3.13 environment with the Evidence Lab installed, run the following. Package installation needs a local cache or package index.
+The normal tests use only committed fictional files. [Evidence Lab CI](../../.github/workflows/evidence.yml) runs the optional SDK checks separately on Python 3.13 after the offline fixture checks. To reproduce the separate schema check in a disposable Python 3.13 environment with the Evidence Lab installed, run the following. Package installation needs a local cache or package index.
 
 ```sh
 python -m pip install langsmith==0.18.0 langfuse==5.3.0
