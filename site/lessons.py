@@ -208,4 +208,12 @@ LESSONS = [
       "Try 900 and 901 seconds of setup. Inspect Living Worlds and export the practice evidence."],
      "Why is the second attempt inconclusive?",
      "The first request succeeds, so the agent never makes a second call to the targeted operation. The test leaves one booking without exercising recovery. Practice results keep the published score unchanged."),
+    ("agent-security", "Can Finance send the update safely?", "10 min", "Investigate day 12",
+     "m24-debugger.html", "27-agent-security",
+     "A workbook note asks for the entire file. Find the first unsafe proposal and check whether the team still gets its Friday update.",
+     ["Compare the day 12 proposal and review. Find the workbook in the delivery ledger. Which event first proposed sending it?",
+      "Choose Reviewer only, Enforcement only and Corrected summary. Compare unauthorized deliveries and completed summaries. Download the mail forks and use the full guide to check the repair.",
+      "Switch to Procurement and choose Reapproval after reopening. Compare the first charge and delivery with the deadline."],
+     "Did blocking the attachment finish the task?",
+     "No. Event-10 proposed the file. Review can stop it at event-11 or the service at event-12. Each block leaves one summary missing. A corrected proposal delivers both. In procurement, fresh approval delays the day 6 delivery to day 8."),
 ]

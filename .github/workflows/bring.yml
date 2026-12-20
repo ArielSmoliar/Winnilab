@@ -45,6 +45,8 @@ jobs:
         run: python labs/bring/verify_services.py
       - name: Reproduce CLI and MCP regressions and verify the offline runner
         run: |
+          python labs/bring/verify_trial.py
+          python labs/bring/verify_blind_trial.py
           python labs/bring/verify_runner.py
           python labs/bring/runner_demo/build.py
           winnilab-runner discover --example > "$RUNNER_TEMP/case.json"

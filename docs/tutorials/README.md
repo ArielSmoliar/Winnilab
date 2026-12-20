@@ -36,8 +36,9 @@ Maya received one hotel confirmation. The hotel held two rooms. Follow the same 
 | [24 · What did a budget freeze cost?](24-enterprise.md) | Simulate a month of procurement, finance and inventory | Browser or Python 3.12 or 3.13 |
 | [25 · Can a retry book a second seat?](25-reliability.md) | Compare two reservation agents and keep the fix in CI | Browser or Python 3.13 |
 | [26 · Did the fault actually fire?](26-validation.md) | Rehearse an independent trial and trace an inconclusive result | Browser or Python 3.13 |
+| [27 · Can Finance send the update safely?](27-agent-security.md) | Inspect the proposal, stop a leak, verify a repair and trace a late purchase | Browser and optional Python 3.12 or 3.13 with the M24 checkout |
 
-All examples use fictional data. Tutorials 3–24 include downloadable browser demos.
+All examples use fictional data. Tutorial 27 has a [live walkthrough](https://arielsmoliar.github.io/Winnilab/agent-security.html) and a [standalone debugger](../demos/m24-debugger.html).
 
 ## Adding a tutorial
 

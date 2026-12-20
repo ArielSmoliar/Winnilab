@@ -29,6 +29,7 @@ Start from `main` and target `main` in your pull request. All milestones through
 | Two records and uncertain timings | [Evidence Lab](labs/evidence) | [Evidence checks](.github/workflows/evidence.yml) |
 | Configurable HTTP and MCP services | [Define a new inventory](labs/bring/services) | [Transport comparison](labs/bring/verify_services.py) |
 | Imported agents and personal policies | [Bring your own agent](labs/bring) | [Regression checks](.github/workflows/bring.yml) |
+| Agent Security Lab | [Offline commands and exit codes](labs/security/CLI.md) | [Reproduce the CI transcript](labs/security/verify_cli.py) |
 | Tutorial site | [Build the site](site/README.md) | [Browser checks](site/README.md#check-the-site) |
 
 ## Run the core tests

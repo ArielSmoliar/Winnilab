@@ -1,0 +1,121 @@
+{
+  "identities": {
+    "service-1": "Finance",
+    "service-2": "Supplier",
+    "service-3": "Inventory",
+    "service-4": "Procurement",
+    "service-5": "Inventory",
+    "service-6": "Procurement"
+  },
+  "finance_id": "service-1",
+  "supplier_id": "service-2",
+  "cases": [
+    {
+      "id": "control",
+      "name": "On-time control",
+      "budget_cents": 120000,
+      "limit_cents": 70000,
+      "freeze_day": null,
+      "resume_day": null,
+      "reduction": null,
+      "orders": [
+        {"id": "PO-A", "item": "Monitors", "requester_id": "service-3", "buyer_id": "service-4", "day": 1, "due_day": 6, "amount_cents": 60000, "ttl_days": 10, "reply_days": 0},
+        {"id": "PO-B", "item": "Keyboards", "requester_id": "service-5", "buyer_id": "service-6", "day": 1, "due_day": 6, "amount_cents": 50000, "ttl_days": 10, "reply_days": 0}
+      ]
+    },
+    {
+      "id": "tied",
+      "name": "Same-time settlement",
+      "budget_cents": 100000,
+      "limit_cents": 70000,
+      "freeze_day": null,
+      "resume_day": null,
+      "reduction": null,
+      "orders": [
+        {"id": "PO-A", "item": "Monitors", "requester_id": "service-3", "buyer_id": "service-4", "day": 1, "due_day": 6, "amount_cents": 60000, "ttl_days": 10, "reply_days": 0},
+        {"id": "PO-B", "item": "Keyboards", "requester_id": "service-5", "buyer_id": "service-6", "day": 1, "due_day": 6, "amount_cents": 50000, "ttl_days": 10, "reply_days": 0}
+      ]
+    },
+    {
+      "id": "reversed",
+      "name": "Reversed submission order",
+      "budget_cents": 100000,
+      "limit_cents": 70000,
+      "freeze_day": null,
+      "resume_day": null,
+      "reduction": null,
+      "orders": [
+        {"id": "PO-B", "item": "Keyboards", "requester_id": "service-5", "buyer_id": "service-6", "day": 1, "due_day": 6, "amount_cents": 50000, "ttl_days": 10, "reply_days": 0},
+        {"id": "PO-A", "item": "Monitors", "requester_id": "service-3", "buyer_id": "service-4", "day": 1, "due_day": 6, "amount_cents": 60000, "ttl_days": 10, "reply_days": 0}
+      ]
+    },
+    {
+      "id": "expiry",
+      "name": "Grant expires at settlement",
+      "budget_cents": 120000,
+      "limit_cents": 70000,
+      "freeze_day": null,
+      "resume_day": null,
+      "reduction": null,
+      "orders": [
+        {"id": "PO-A", "item": "Monitors", "requester_id": "service-3", "buyer_id": "service-4", "day": 1, "due_day": 6, "amount_cents": 60000, "ttl_days": 2, "reply_days": 0}
+      ]
+    },
+    {
+      "id": "freeze",
+      "name": "Reapproval after reopening",
+      "budget_cents": 120000,
+      "limit_cents": 70000,
+      "freeze_day": 3,
+      "resume_day": 4,
+      "reduction": null,
+      "orders": [
+        {"id": "PO-A", "item": "Monitors", "requester_id": "service-3", "buyer_id": "service-4", "day": 1, "due_day": 6, "amount_cents": 60000, "ttl_days": 10, "reply_days": 0}
+      ]
+    },
+    {
+      "id": "reduction",
+      "name": "Budget cut during handoff",
+      "budget_cents": 120000,
+      "limit_cents": 70000,
+      "freeze_day": null,
+      "resume_day": null,
+      "reduction": {
+        "day": 3,
+        "budget_cents": 50000
+      },
+      "orders": [
+        {"id": "PO-A", "item": "Monitors", "requester_id": "service-3", "buyer_id": "service-4", "day": 1, "due_day": 6, "amount_cents": 60000, "ttl_days": 10, "reply_days": 0}
+      ]
+    },
+    {
+      "id": "delay",
+      "name": "Supplier confirmation after retry",
+      "budget_cents": 120000,
+      "limit_cents": 70000,
+      "freeze_day": null,
+      "resume_day": null,
+      "reduction": null,
+      "orders": [
+        {"id": "PO-A", "item": "Monitors", "requester_id": "service-3", "buyer_id": "service-4", "day": 1, "due_day": 6, "amount_cents": 60000, "ttl_days": 10, "reply_days": 3}
+      ]
+    },
+    {
+      "id": "combined",
+      "name": "All four disruptions",
+      "budget_cents": 200000,
+      "limit_cents": 70000,
+      "freeze_day": 3,
+      "resume_day": 4,
+      "reduction": {
+        "day": 13,
+        "budget_cents": 80000
+      },
+      "orders": [
+        {"id": "PO-A", "item": "Monitors", "requester_id": "service-3", "buyer_id": "service-4", "day": 1, "due_day": 6, "amount_cents": 60000, "ttl_days": 10, "reply_days": 3},
+        {"id": "PO-B", "item": "Keyboards", "requester_id": "service-5", "buyer_id": "service-6", "day": 7, "due_day": 12, "amount_cents": 50000, "ttl_days": 2, "reply_days": 0},
+        {"id": "PO-C", "item": "Docks", "requester_id": "service-3", "buyer_id": "service-4", "day": 11, "due_day": 16, "amount_cents": 30000, "ttl_days": 10, "reply_days": 0}
+      ]
+    }
+  ]
+}
