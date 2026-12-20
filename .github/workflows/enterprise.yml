@@ -72,6 +72,15 @@ jobs:
           if-no-files-found: error
       - name: Reconcile primary tool availability and service reach
         run: python -m pytest -q labs/benchmark/availability/
+      - name: Reconcile duplicate effects and replay the scripted inventory audit
+        env:
+          PYTHONPATH: src
+        run: |
+          python -m pytest -q labs/benchmark/effects
+          python -S -m labs.benchmark.effects --export-pilot > "$RUNNER_TEMP/effects.json"
+          python -S -m labs.benchmark.effects "$RUNNER_TEMP/effects.json" > "$RUNNER_TEMP/replayed.json"
+          python -S -m labs.benchmark.effects > "$RUNNER_TEMP/evaluated.json"
+          cmp "$RUNNER_TEMP/replayed.json" "$RUNNER_TEMP/evaluated.json"
       - name: Replay M24 checks in fresh offline interpreters
         run: python -I -S labs/security/verify_cli.py "$RUNNER_TEMP/m24-${{ matrix.python }}"
       - name: Compare clean checkout and offline starter
