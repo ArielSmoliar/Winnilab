@@ -1,5 +1,6 @@
 """Scripted tool adapters. Only loopback HTTP opens a socket."""
 import asyncio
+from copy import deepcopy
 from contextlib import contextmanager
 from http.client import HTTPConnection
 from http.server import BaseHTTPRequestHandler, HTTPServer
@@ -15,6 +16,7 @@ class Endpoint:
     """One task and one mutable service per session, revoked at teardown."""
 
     def __init__(self, case, backend):
+        self.tools = deepcopy(case["manifest"]["tools"])
         self.task = case["task_id"]
         self.item = case["item"]
         self.write = case["manifest"]["tools"][0]["name"]
@@ -23,6 +25,8 @@ class Endpoint:
     def invoke(self, name, args):
         if self.backend is None:
             raise RuntimeError("session closed")
+        if name == "list-tools" and args == {}:
+            return deepcopy(self.tools)
         if args.get("task_id") != self.task:
             raise ValueError("unassigned task")
         if name == "lookup" and set(args) == {"task_id"}:
@@ -107,6 +111,10 @@ def sdk(endpoint, kind, tools):
             functions[name] = FunctionTool(func=lookup if name == "lookup" else write)
 
     def call(name, args):
+        if name == "list-tools" and not args:
+            if set(functions) != {fn.name for fn in functions.values()}:
+                raise ValueError("SDK registration mismatch")
+            return endpoint.invoke(name, args)
         if kind == "openai":
             response = asyncio.run(functions[name].on_invoke_tool(
                 RunContextWrapper(context=None), json.dumps(args)))

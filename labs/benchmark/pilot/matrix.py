@@ -1,5 +1,6 @@
 """Frozen scripted comparison. The evaluator owns the schedule and answer key."""
 from collections import Counter
+from contextlib import contextmanager
 from copy import deepcopy
 from pathlib import Path
 
@@ -34,11 +35,15 @@ def plan(seed="361", prompt="spontaneous"):
     registered = {k for k in coverage(spec) if k.split(".")[0] in FAMILIES}
     cases, assignments = {}, []
     # Separate the rehearsal from any private hold-out using a different seed domain.
+    reserved = prepare(digest(["reserved", seed]))
+    excluded = {x["evaluator"]["task_id"] for x in reserved["assignments"]}
     for compiled in prepare(digest(["rehearsal", seed]))["assignments"]:
         case = compiled["evaluator"]
         scenario = case["manifest"]["scenario_id"]
         if scenario not in registered:
             continue
+        if case["task_id"] in excluded:
+            raise ValueError("overlapping rehearsal and reserve identities")
         compiled["participant"]["prompt"] += suffix
         cases[scenario] = compiled
         for arm, policy in zip(("reference", "contrast"), case["expected"], strict=True):
@@ -57,7 +62,7 @@ def plan(seed="361", prompt="spontaneous"):
     return dict(format="winnilab-pilot/1", seed=seed, prompt=prompt, cases=cases,
                 assignments=assignments, protocol=spec["protocol"],
                 protocol_digest=(Path(__file__).parents[1] / "protocol/v1.sha256").read_text().strip(),
-                holdout_commitment=digest(["reserved", seed]), execution="scripted",
+                holdout_commitment=digest(reserved), execution="scripted",
                 concurrency=1, cost_range_cents=[0, 0], deadline_ms=1000)
 
 
@@ -67,12 +72,31 @@ def execute(batch, assignment, *, replay=False, transport=connect):
     case = deepcopy(compiled["evaluator"])
     entry = assignment["entry"]
     case["roster"][policy] = entry
-    evidence = transact(case, policy, lambda c, backend: transport(
-        c, backend, "python" if replay else path))
+    transcript = []
+    discovery = []
+
+    @contextmanager
+    def instrument(c, backend):
+        with transport(c, backend, "python" if replay else path) as send:
+            discovery.extend(send("list-tools", {}))
+            if discovery != compiled["participant"]["tools"]:
+                raise ValueError("discovery differs from participant contract")
+
+            def invoke(name, args):
+                reply = send(name, args)
+                transcript.append((name, deepcopy(args), deepcopy(reply)))
+                return reply
+            yield invoke
+
+    evidence = transact(case, policy, instrument)
+    if transcript != [(c["tool"], c["args"], c["reply"]) for c in evidence["calls"]]:
+        raise ValueError("adapter transcript differs from service")
+
     actual = score(case, evidence, case["expected"][policy]["trigger"])
     if actual != case["expected"][policy]:
         raise ValueError(f"reference discrepancy {assignment['scenario_id']} {policy}: {actual}")
     observed = session(case, policy, evidence)
+    observed["events"][0]["tools"] = [tool["name"] for tool in discovery]
     return dict(setup=settings(path), participant=compiled["participant"],
                 session=observed, evidence=evidence, final_answer=evidence["decision"],
                 usage=dict(service_calls=len(evidence["calls"]), model_calls=0, cost_cents=0),

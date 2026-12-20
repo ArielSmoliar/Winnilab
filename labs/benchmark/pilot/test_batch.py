@@ -121,4 +121,22 @@ def test_sdk_dispatch():
         for policy in case["expected"]:
             reference = transact(case, policy)
             for kind in ("adk", "openai", "http"):
+                with connect(case, lambda *args: {}, kind) as adapter:
+                    assert adapter("list-tools", {}) == case["manifest"]["tools"]
                 assert transact(case, policy, lambda c, b: connect(c, b, kind)) == reference
+
+
+def test_discovery_mismatch_stops_before_invocation():
+    from contextlib import contextmanager
+    from labs.benchmark.pilot.matrix import execute
+
+    @contextmanager
+    def incomplete(case, backend, kind):
+        def send(name, args):
+            assert name == "list-tools"
+            return case["manifest"]["tools"][:1]
+        yield send
+
+    batch_plan = plan()
+    with pytest.raises(ValueError, match="discovery"):
+        execute(batch_plan, batch_plan["assignments"][0], transport=incomplete)
