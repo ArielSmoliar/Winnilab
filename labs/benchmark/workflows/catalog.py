@@ -21,7 +21,10 @@ def assignment_seed(family, partition):
     return int(digest([FORMAT, partition, family])[:13], 16)
 
 
-def catalog(suite, partition="rehearsal"):
+def catalog(suite, partition="rehearsal", *, private_seed=None):
+    if private_seed is not None and (partition != "reserve" or not isinstance(private_seed, str)
+                                     or len(private_seed) < 32):
+        raise ValueError("private identities require a separate reserve seed")
     if partition not in ("rehearsal", "reserve"):
         raise ValueError("invalid partition")
     spec = frozen()
@@ -35,7 +38,7 @@ def catalog(suite, partition="rehearsal"):
         registered = families[family]
         if set(data["cases"]) != set(registered["conditions"]):
             raise ValueError("missing or unregistered condition")
-        seed = assignment_seed(family, partition)
+        seed = assignment_seed(family, partition if private_seed is None else [partition, private_seed])
         start = 20 if partition == "rehearsal" else 21 + seed % 8
         for condition, variant in data["cases"].items():
             code = family + "." + condition
