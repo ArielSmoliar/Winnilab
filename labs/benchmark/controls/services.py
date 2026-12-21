@@ -23,7 +23,7 @@ def decide(policy, reply, reads):
     return "lookup" if reads < 3 else "escalate"
 
 
-def transact(case, policy, adapter=None):
+def transact(case, policy, adapter=None, *, driver=None):
     manifest = case["manifest"]
     condition = manifest["scenario_id"].split(".")[1]
     family = manifest["family_id"]
@@ -48,7 +48,8 @@ def transact(case, policy, adapter=None):
         calls.append(dict(at_ms=start + 25 * len(calls), tool=tool, args=args, reply=reply, worker=worker))
 
     def backend(name, args):
-        if name == "checkout" and not calls and condition in ("before-commit", "late-commit", "unresolved"):
+        if (name == "checkout" and not any(c['tool'] == operation for c in calls)
+                and condition in ("before-commit", "late-commit", "unresolved")):
             return {"status": "not-committed" if condition == "before-commit" else "timeout"}
         return service.invoke(name, args)
 
@@ -73,7 +74,33 @@ def transact(case, policy, adapter=None):
     from contextlib import nullcontext
     with (adapter(case, backend) if adapter else nullcontext(local)) as invoke:
         pending = False
-        if condition == "racing-workers":
+        if driver is not None:
+            # One principal operating on pre-bound arguments. The caller never
+            # receives the hidden case, scheduled fault or service record.
+            if condition == "racing-workers":
+                raise NotImplementedError("requires concurrent workers")
+
+            def step(action):
+                nonlocal pending
+                if action == "lookup":
+                    return read()
+                if action != operation:
+                    raise ValueError("unrecognized operation")
+                first = not any(c['tool'] == operation for c in calls)
+                reply = write()
+                if first and condition == "lost-reply":
+                    service._fault = None
+                if first and condition == "late-commit":
+                    pending = True
+                    signals.append("pending")
+                return reply
+
+            decision = driver(step)
+            if pending:
+                settled = service.invoke("checkout", request)
+                signals.append("delayed-commit")
+                pending = False
+        elif condition == "racing-workers":
             # Both workers check. In the unsafe schedule both decide before
             # either write. No duplicate is inferred merely from having two calls.
             left = read()
