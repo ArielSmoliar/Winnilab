@@ -49,11 +49,20 @@ def bill(traces, skills, prices, durable):
             amount = (count * price * MICROS_PER_CENT + divisor // 2) // divisor
         lines[name] = dict(units=count, rate=rate, cost_usd_micros=amount)
 
+    booked = {pool: Counter() for pool in skills}
+    for trace in traces:
+        pool = skill(trace["world"]["condition"])
+        work = trace["minutes"]
+        if any(type(value) is not int or value < 0 for value in work.values()):
+            raise ValueError("expected nonnegative integer labor minutes")
+        if pool not in booked:
+            if any(work.values()):
+                raise ValueError(f"missing {pool} pool for booked labor")
+            continue
+        booked[pool].update(work)
+
     for pool, data in skills.items():
-        minutes = Counter()
-        for trace in traces:
-            if skill(trace["world"]["condition"]) == pool:
-                minutes.update(trace["minutes"])
+        minutes = booked[pool]
         paid = round(data["staffed_hours"] * 60)
         if minutes.total() != data["busy_minutes"] or minutes.total() > paid:
             raise ValueError("booked labor differs from queue records")

@@ -67,3 +67,67 @@ def test_reject_contradictions(error):
         result["observation"] = "measured"
     with pytest.raises(ValueError):
         audit(PLAN, CONFIG, "ordinary", result)
+
+
+@pytest.mark.parametrize("error", [
+    "end", "worker", "follow_job", "minutes", "busy", "shift", "capacity", "work_minutes",
+    "backlog", "policy", "conflict",
+])
+def test_audit_reconciles_recorded_work_and_policy(error):
+    result = compare(PLAN, CONFIG)
+    traces = [row["trace"] for row in result["records"]]
+    summary = result["modes"]["ai-first"]
+    skills = summary["skills"]
+    if error == "end":
+        traces[0]["job"]["end"] = -2
+    elif error == "worker":
+        traces[0]["job"]["worker"] = "specialist-0"
+    elif error == "follow_job":
+        next(t["follow_job"] for t in traces if t["follow_job"])["start"] = -1
+    elif error == "minutes":
+        minutes = next(t["minutes"] for t in traces if t["minutes"]["service"])
+        minutes["service"] -= 1
+        minutes["supervision"] += 1
+    elif error == "busy":
+        skills["general"]["busy_minutes"] = -42
+    elif error == "shift":
+        skills["general"]["busy_minutes"] += 1
+        skills["specialist"]["busy_minutes"] -= 1
+    elif error == "capacity":
+        skills["specialist"]["staffed_hours"] += 1
+    elif error == "work_minutes":
+        summary["work_minutes"]["rework"] += 1
+    elif error == "backlog":
+        summary["escalation_backlog"] += 1
+    else:
+        condition = "normal" if error == "policy" else "policy-conflict"
+        trace = next(t for t in traces if t["mode"] == "ai-assisted"
+                     and t["world"]["condition"] == condition)
+        lookup = next(e for e in trace["events"] if e["kind"] == "policy-lookup")
+        lookup["versions"] = ["policy-1"] if error == "policy" else ["policy-2"]
+    with pytest.raises(ValueError, match="scheduled|totals|policy lookup"):
+        audit(PLAN, CONFIG, "ordinary", result)
+
+
+@pytest.mark.parametrize("horizon", [9000, 9121, 9122, 9123])
+def test_repeat_contact_window_is_half_open(horizon):
+    plan = dict(PLAN, deployment=dict(PLAN["deployment"], follow_up_days=1))
+    result = compare(plan, CONFIG, horizon=horizon)
+    assert result["comparable"]
+    result["records"].reverse()
+    audit(plan, CONFIG, "ordinary", result)
+    traces = [r["trace"] for r in result["records"] if r["score"]["case_id"] == "support-072"]
+    assert len(traces) == 3
+    for trace in traces:
+        world = trace["world"]
+        assert world["arrival"] + world["follow_delay"] == 9122
+        contacts = [e["at"] for e in trace["events"] if e["kind"] == "repeat-contact"]
+        assert contacts == ([9122] if horizon > 9122 else [])
+        assert (trace["follow_job"] is not None) == (horizon > 9122)
+
+
+def test_incomplete_follow_up_still_prevents_comparison():
+    result = compare(PLAN, CONFIG, horizon=9000)
+    assert not result["comparable"]
+    with pytest.raises(ValueError, match="incomplete follow-up"):
+        audit(PLAN, CONFIG, "ordinary", result)

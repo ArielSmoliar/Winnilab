@@ -88,6 +88,10 @@ def duration(world, config, kind):
     return choices[draw(world["seed"], world["case_id"], kind, len(choices))]
 
 
+def repeat_in_window(world, horizon):
+    return world["repeated"] and world["arrival"] + world["follow_delay"] < horizon
+
+
 def arm(worlds, plan, config, mode, shifts, outages, horizon):
     clock = config["agent_minutes"]
     jobs, routes = [], {}
@@ -111,7 +115,7 @@ def arm(worlds, plan, config, mode, shifts, outages, horizon):
             patience = config["patience_minutes"][w["channel"]]
             jobs.append(Job(key, skill, w["arrival"]+offset, work,
                             max(0, patience-offset), PRIORITY[rule["severity"]]))
-        if w["repeated"] and w["arrival"] + w["follow_delay"] < horizon:
+        if repeat_in_window(w, horizon):
             jobs.append(Job(key+"-again", skill, w["arrival"]+w["follow_delay"],
                             duration(w, config, "rework"),
                             config["patience_minutes"][w["follow_channel"]], 2))
@@ -181,6 +185,24 @@ def arm(worlds, plan, config, mode, shifts, outages, horizon):
     return records, skills
 
 
+def summarize(traces, scores, skills, rules):
+    # Job waits start after automated triage. Ticket deadlines start on arrival.
+    for skill, stats in skills.items():
+        group = [s for s in scores if ("specialist" if s["condition"] in SPECIALIST
+                                        else "general") == skill]
+        stats.update(problems=len(group), reopened=sum(s["reopened"] for s in group),
+                    reply_breaches=sum(s["reply_breach"] for s in group),
+                    resolution_breaches=sum(s["resolution_breach"] for s in group),
+                    escalation_backlog=sum(s["escalation"] and s["pending"] for s in group))
+        if stats["busy_minutes"] != sum(s["staff_minutes"] for s in group):
+            raise ValueError(f"scheduled {skill} work differs from recorded staff time")
+    return dict(
+        overall=table(scores), skills=skills,
+        by_condition={c: table([r for r in scores if r["condition"] == c]) for c in rules},
+        work_minutes={k: sum(r["minutes"][k] for r in traces) for k in traces[0]["minutes"]},
+        escalation_backlog=sum(r["escalation"] and r["pending"] for r in scores))
+
+
 def compare(plan, config, load="ordinary", pool="primary", horizon=None):
     if load not in ("ordinary", "peak", "outage") or pool not in ("primary", "stress"):
         raise ValueError("unknown workload")
@@ -213,22 +235,7 @@ def compare(plan, config, load="ordinary", pool="primary", horizon=None):
             scores.append(check(trace, rules[w["condition"]], follow, horizon,
                                 confidence_threshold=config["confidence_threshold"]))
             records.append(dict(trace=trace, score=scores[-1]))
-        # Job waits start after automated triage. Ticket deadlines start on arrival.
-        for skill, stats in skills.items():
-            group = [s for s in scores if ("specialist" if s["condition"] in SPECIALIST
-                                            else "general") == skill]
-            stats.update(problems=len(group), reopened=sum(s["reopened"] for s in group),
-                        reply_breaches=sum(s["reply_breach"] for s in group),
-                        resolution_breaches=sum(s["resolution_breach"] for s in group),
-                        escalation_backlog=sum(s["escalation"] and s["pending"] for s in group))
-        if sum(pool["busy_minutes"] for pool in skills.values()) != sum(
-                s["staff_minutes"] for s in scores):
-            raise ValueError("scheduled work differs from recorded staff time")
-        summaries[mode] = dict(
-            overall=table(scores), skills=skills,
-            by_condition={c: table([r for r in scores if r["condition"] == c]) for c in rules},
-            work_minutes={k: sum(r["minutes"][k] for r in traces) for k in traces[0]["minutes"]},
-            escalation_backlog=sum(r["escalation"] and r["pending"] for r in scores))
+        summaries[mode] = summarize(traces, scores, skills, rules)
     if len({r["trace"]["assignment_id"] for r in records}) != len(manifest):
         raise ValueError("unmatched assignments")
     return dict(format="winnilab-support-comparison/1", load=load, pool=pool, seed=config["seed"],

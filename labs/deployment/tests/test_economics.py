@@ -9,6 +9,7 @@ import pytest
 from labs.deployment import calibration, pilot
 from labs.deployment.economics import HERE, VARIANTS, build, calibration_gaps
 from labs.deployment.economics.__main__ import render
+from labs.deployment.simulation import compare
 from labs.deployment.economics.pricing import bill, break_even, unit_costs, validate
 
 
@@ -33,6 +34,36 @@ def test_worked_costs_and_zero_resolutions():
     pools["general"]["busy_minutes"] += 1
     with pytest.raises(ValueError):
         bill(traces, pools, prices, 80)
+
+
+def test_real_workload_requires_every_booked_pool():
+    plan = pilot.read(pilot.HERE / "examples/support.json")
+    config = pilot.read(pilot.HERE / "examples/operations.json")
+    result = compare(plan, config)
+    mode = result["modes"]["human-only"]
+    traces = [r["trace"] for r in result["records"] if r["score"]["mode"] == "human-only"]
+    prices = pilot.read(HERE / "prices.json")
+    durable = mode["overall"]["durable"]["count"]
+    skills = mode["skills"]
+    assert skills["specialist"]["busy_minutes"] == 486
+    assert bill(traces, skills, prices, durable)["total"] == 13_387_300_000
+    for missing in skills:
+        reduced = dict(skills)
+        del reduced[missing]
+        with pytest.raises(ValueError, match=f"missing {missing} pool"):
+            bill(traces, reduced, prices, durable)
+
+
+def test_rework_alone_requires_a_pool_and_cannot_be_offset_by_negative_minutes():
+    prices = pilot.read(HERE / "prices.json")
+    trace = dict(mode="ai-first", world=dict(condition="normal"), minutes=dict(rework=0), events=[])
+    assert bill([trace], {}, prices, 0)["total"] is not None
+    trace["minutes"]["rework"] = 1
+    with pytest.raises(ValueError, match="missing general pool"):
+        bill([trace], {}, prices, 0)
+    trace["minutes"]["service"] = -1
+    with pytest.raises(ValueError, match="nonnegative"):
+        bill([trace], {}, prices, 0)
 
 
 def test_unpriced_usage_and_price_validation():
