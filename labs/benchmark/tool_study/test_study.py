@@ -4,6 +4,7 @@ import json
 from unittest import TestCase
 from unittest.mock import patch
 
+from . import arms
 from .sources import PLAN, ROOT
 from .study import counts, digest, execute, locate, references
 
@@ -60,7 +61,7 @@ class Audit(TestCase):
         _, policy, case, trace, _ = next(references())
         with self.assertRaisesRegex(ValueError, "Evidence drift"):
             execute("winnilab", policy, case, {})
-        with patch("labs.benchmark.tool_study.arms.winnilab", return_value=(None, {})):
+        with patch.object(arms, "winnilab", return_value=(None, {})):
             with self.assertRaisesRegex(ValueError, "unsupported verdict"):
                 execute("winnilab", policy, case, trace)
 
