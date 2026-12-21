@@ -1,10 +1,10 @@
-# Winnilab 0.1.0 preview
+# Winnilab 0.1.0
 
-[Winnilab 0.1.0 preview](https://github.com/ArielSmoliar/Winnilab/releases/tag/v0.1.0-rc.1) contains the portable wheel, core and optional native source archives, recorded samples and platform results. Both packages use version 0.1.0. The stable tag awaits independent human pilots and maintainer approval. This distribution uses GitHub Releases.
+[Winnilab 0.1.0](https://github.com/ArielSmoliar/Winnilab/releases/tag/v0.1.0) contains the portable wheel, core and optional native source archives, recorded samples and platform results. The maintainer approved the stable tag with independent human pilots still open. This distribution uses GitHub Releases.
 
 ## Install and verify
 
-Follow the [release instructions](https://github.com/ArielSmoliar/Winnilab/releases/tag/v0.1.0-rc.1) to check the files and install the wheel in a fresh environment. For native acceleration, build the matching source archive on the target host with C++17 and simdjson. See the [platform requirements](../native/README.md) and [repair example](../examples/interventions/README.md). Use the Python backend for independent verification or rollback.
+Follow the [release instructions](https://github.com/ArielSmoliar/Winnilab/releases/tag/v0.1.0) to check the files and install the wheel in a fresh environment. For native acceleration, build the matching source archive on the target host with C++17 and simdjson. See the [platform requirements](../native/README.md) and [repair example](../examples/interventions/README.md). Use the Python backend for independent verification or rollback.
 
 [Release CI](https://github.com/ArielSmoliar/Winnilab/actions/runs/50718648588) tested the same wheel on Linux x86-64 and macOS arm64 with CPython 3.12 and 3.13. Each job passed 210 core tests and 45 focused tests with native acceleration installed. The attached test-results.zip contains the results and limits. [Issue 11](https://github.com/ArielSmoliar/Winnilab/issues/11) tracks release verification.
 

@@ -2,11 +2,11 @@
 
 One engineer reproduces a booking failure, fixes it and sends a child run to a second engineer. The recipient checks the bytes and reruns it without the original parent, account, model weights or network connection.
 
-**[Winnilab 0.1.0 preview](https://github.com/ArielSmoliar/Winnilab/releases/tag/v0.1.0-rc.1)** For the standalone browser preview, [download the demo](https://github.com/ArielSmoliar/Winnilab/raw/refs/heads/main/docs/demos/m3.html) and open the saved HTML file. It uses precomputed branches. The installed viewer executes forks locally.
+For the standalone browser preview, [download the demo](https://github.com/ArielSmoliar/Winnilab/raw/refs/heads/main/docs/demos/m3.html) and open the saved HTML file. It uses precomputed branches. The installed viewer executes forks locally.
 
 ## 1. Obtain and verify the downloads
 
-Use CPython 3.12 or 3.13 with `venv` and `pip` on Linux x86-64 or macOS arm64. Download the assets from the [Winnilab 0.1.0 preview](https://github.com/ArielSmoliar/Winnilab/releases/tag/v0.1.0-rc.1) release into one empty folder. The two automatic GitHub source snapshots are unnecessary. The attached tutorial and notes preserve their original build-time status. Use this page for the published installation steps.
+Use CPython 3.12 or 3.13 with `venv` and `pip` on Linux x86-64 or macOS arm64. Download the assets from the [Winnilab 0.1.0](https://github.com/ArielSmoliar/Winnilab/releases/tag/v0.1.0) release into one empty folder. The two automatic GitHub source snapshots are unnecessary. The attached tutorial and notes preserve their original build-time status. Use this page for the published installation steps.
 
 Compare the wheel and source archive hashes with the [build log](https://github.com/ArielSmoliar/Winnilab/actions/runs/50718648588). Disconnect from the network and run these commands in the download folder.
 

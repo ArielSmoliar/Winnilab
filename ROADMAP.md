@@ -566,7 +566,7 @@ GitHub tracks current work. The criteria below define completion. Before closing
 
 ## Optional labs
 
-Milestones 4–22 are [optional experiments](labs/README.md) in the same checkout as the debugger. Each lab has its own installation instructions. [Winnilab 0.1.0 preview](https://github.com/ArielSmoliar/Winnilab/releases/tag/v0.1.0-rc.1) includes the core debugger and optional native package. The stable tag awaits independent human pilots and maintainer approval.
+Milestones 4–22 are [optional experiments](labs/README.md) in the same checkout as the debugger. Each lab has its own installation instructions. [Winnilab 0.1.0](https://github.com/ArielSmoliar/Winnilab/releases/tag/v0.1.0) includes the core debugger and optional native package. Independent human pilots remain open.
 
 | Phase | Candidate deliverables | Evidence for the next investment |
 |---|---|---|

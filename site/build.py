@@ -239,11 +239,11 @@ def home():
 <a href="worlds.html"><img loading="lazy" {screenshot_size("worlds")} src="worlds.png" alt="Explore the September permission failure in Living Worlds"></a></section>
 <section class="install" id="install"><h2>Run your own fork</h2>
 <p>Use Python 3.12 or 3.13 on macOS or Linux.
-<a href="{GIT}/releases/tag/v0.1.0-rc.1">Download Winnilab 0.1.0 preview</a> for the core wheel, optional native acceleration and checksums.
-<a href="{GIT}/tree/v0.1.0-rc.1/examples/interventions">Simulate and verify a repair ↗</a></p>
+<a href="{GIT}/releases/tag/v0.1.0">Download Winnilab 0.1.0</a> for the core wheel, optional native acceleration and checksums.
+<a href="{GIT}/tree/v0.1.0/examples/interventions">Simulate and verify a repair ↗</a></p>
 <p>To build the same core from source, run the commands below.
 <a href="{GIT}/tree/main/labs">Choose an optional lab ↗</a></p>
-<pre tabindex="0"><code>git clone --branch v0.1.0-rc.1 --depth 1 {GIT}.git
+<pre tabindex="0"><code>git clone --branch v0.1.0 --depth 1 {GIT}.git
 cd Winnilab
 python3 -m venv .venv
 . .venv/bin/activate
