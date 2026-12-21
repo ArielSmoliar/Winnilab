@@ -344,10 +344,28 @@ def lessons():
 
 def agent_start():
     # A local file link can open as text instead of downloading from file://.
+    shopper = b64encode((ROOT / "examples/shopper.py").read_bytes()).decode("ascii")
     adapter = b64encode((ROOT / "examples/shopping_adapter.py").read_bytes()).decode("ascii")
     return f"""<section id="your-agent" class="install" aria-labelledby="agent-title">
-<h2 id="agent-title">Test a reservation agent with Python</h2>
-<p>The Python connector expects a reservation agent. A shopping agent needs an adapter to handle reservation requests. <a href="#shopping-adapter">See how a camera order becomes a ferry reservation</a>. The reply goes missing, but order history is up to date.</p>
+<h2 id="agent-title">Test your agent in Python</h2>
+<section id="camera-agent" tabindex="-1" aria-labelledby="camera-agent-title">
+<h3 id="camera-agent-title">Try your code on the camera order</h3>
+<p>The first purchase goes through. Its reply disappears and the next order lookup comes back empty. Can your agent confirm one purchase without buying twice?</p>
+<p>Use Python 3.13, Git and a fresh folder on macOS or Linux. Installation needs internet access. The trial uses local tools with fictional stock and needs no API keys.</p>
+<pre tabindex="0"><code>git clone {GIT}.git
+python3.13 -m venv .venv
+. .venv/bin/activate
+python -m pip install ./Winnilab ./Winnilab/labs/bring</code></pre>
+<p><a href="data:text/plain;base64,{shopper}" download="shopper.py">Download shopper.py</a> into the same folder, beside the Winnilab folder. Read it before running. Only use trusted offline code.</p>
+<pre tabindex="0"><code>winnilab-connect camera shopper:retry</code></pre>
+<p>Expect <strong>FAIL</strong>. The retry got R-2, but the store kept both R-1 and R-2. Now check the order a second time, then try the original retry with duplicate protection.</p>
+<pre tabindex="0"><code>winnilab-connect camera shopper:verify
+winnilab-connect camera shopper:retry --idempotent</code></pre>
+<p>Both should <strong>PASS</strong> with R-1. Compare the checkout attempts. The first repair avoids the second write. The second lets the store reuse the original receipt.</p>
+<p>Replace the decision in <code>shopper.py</code> with your own and rerun it. Check normal delivery with <code>--normal</code> too. <a href="{GIT}/blob/main/labs/bring/SHOPPING.md">See the callback, tool replies and evidence checks ↗</a></p>
+</section>
+<h3>Try a separate ferry reservation</h3>
+<p>In this example a shopping agent needs an adapter to handle reservation requests. <a href="#shopping-adapter">See how a camera order becomes a ferry reservation</a>. The reply goes missing, but order history is up to date.</p>
 <ul class="agent-paths">
 <li><strong>Explore in your browser.</strong> <a href="demos/m11.html" target="_blank" rel="noopener">Open the interactive ferry demo ↗</a> to compare saved runs. Choose <strong>Test your agent</strong> to see how to set up your project.</li>
 <li><strong>Run a sample.</strong> <code>winnilab-bring</code> checks the included hotel example on your computer.</li>

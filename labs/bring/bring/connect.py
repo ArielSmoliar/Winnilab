@@ -1,4 +1,4 @@
-"""Run one trusted agent against an isolated, local reservation ledger."""
+"""Run one trusted agent against an isolated reservation or camera service."""
 import argparse
 import asyncio
 from contextlib import contextmanager, ExitStack
@@ -317,6 +317,11 @@ def _parse(argv):
     execute = commands.add_parser("run", help="Run the local test.")
     execute.add_argument("config", type=Path)
     execute.add_argument("--report", type=Path)
+    camera = commands.add_parser("camera", help="Test a trusted shopping agent with a lost reply and stale lookup.")
+    camera.add_argument("agent", metavar="module:function", help="Local callback, e.g. shopper:retry")
+    camera.add_argument("--normal", action="store_true", help="Deliver the first receipt normally.")
+    camera.add_argument("--idempotent", action="store_true", help="Reuse the receipt on identical retries.")
+    camera.add_argument("--report", type=Path, help="Save a new JSON service record.")
     return parser.parse_args(argv)
 
 
@@ -326,6 +331,9 @@ def main(argv=None):
     finder = _ProjectImports()
     sys.meta_path.insert(sys.meta_path.index(PathFinder), finder)
     try:
+        if ns.command == "camera":
+            from . import shopping
+            return shopping.command(ns)
         if ns.command == "init":
             return _init(ns)
         config = validate(json.loads(ns.config.read_text(encoding="utf-8"), object_pairs_hook=_object))
