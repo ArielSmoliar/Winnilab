@@ -44,6 +44,8 @@ winnilab-connect camera shopper:verify --normal
 
 The three fault runs share the first two observations. Verification sees R-1 because the first post-timeout lookup alone was stale. A second empty lookup in another service could still be ambiguous. Duplicate protection is a store guarantee for an identical request with the same order identity.
 
+[Save the failure and run it in CI](CAMERA_CI.md) to catch a later change that buys twice. Use `winnilab-camera doctor shopper:verify` to diagnose local setup.
+
 ## Substitute your callback
 
 Copy your trusted decision into `shopper.py` or use a separate module. For instance, save this as `myshop.py` beside the example.

@@ -34,8 +34,10 @@ Run `python3 camera.py --stock 1`, then `python3 camera.py --stock 4`. This sepa
 
 If the starter itself changed, extract a fresh ZIP into a new folder. For a modified verification file, download the original case again.
 
-[Test your own agent with Python](https://arielsmoliar.github.io/Winnilab/connect.html#your-agent) · Try the lost hotel confirmation locally without API keys or connect an existing reservation app.
+[Connect your camera shopper](../labs/bring/SHOPPING.md) and [catch a duplicate in CI](../labs/bring/CAMERA_CI.md). The connector uses Python 3.13 and a separate install.
 
-For a shopping agent, [map a camera order to a ferry reservation](https://arielsmoliar.github.io/Winnilab/connect.html#shopping-adapter). The adapter handles a missing reply with up-to-date order history. The original camera test also simulates a delayed order history.
+[Test a reservation agent with Python](https://arielsmoliar.github.io/Winnilab/connect.html#your-agent) · Try the lost hotel confirmation locally without API keys or connect an existing reservation app.
+
+For a separate example, [map a camera order to a ferry reservation](https://arielsmoliar.github.io/Winnilab/connect.html#shopping-adapter). The adapter handles a missing reply with up-to-date order history. The original camera test also simulates a delayed order history.
 
 [Send feedback without signing in](https://arielsmoliar.github.io/Winnilab/#feedback) or [try the email and procurement examples](https://arielsmoliar.github.io/Winnilab/play.html).

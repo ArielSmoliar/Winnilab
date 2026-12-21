@@ -18,6 +18,7 @@ jobs:
         run: |
           python -m pip install . ./labs/bring
           python -I labs/bring/verify_shopping.py
+          python -I labs/bring/verify_camera_ci.py
           winnilab-bring check docs/demos/m9.json --strict
           status=0
           winnilab-bring check docs/demos/m9.json --policy baseline --strict || status=$?

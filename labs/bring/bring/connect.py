@@ -317,7 +317,8 @@ def _parse(argv):
     execute = commands.add_parser("run", help="Run the local test.")
     execute.add_argument("config", type=Path)
     execute.add_argument("--report", type=Path)
-    camera = commands.add_parser("camera", help="Test a trusted shopping agent with a lost reply and stale lookup.")
+    camera = commands.add_parser("camera", epilog="For setup and CI run winnilab-camera --help.",
+                                 help="Test a trusted shopping agent with a lost reply and stale lookup.")
     camera.add_argument("agent", metavar="module:function", help="Local callback, e.g. shopper:retry")
     camera.add_argument("--normal", action="store_true", help="Deliver the first receipt normally.")
     camera.add_argument("--idempotent", action="store_true", help="Reuse the receipt on identical retries.")

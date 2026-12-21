@@ -34,6 +34,8 @@ The expected FAIL and two PASS results mean the demo succeeded (exit 0). Look fo
 Next, [save the case](https://arielsmoliar.github.io/Winnilab/demos/camera-replay.json) as `camera-replay.json` beside the script and run `python3 camera.py camera-replay.json`. Expect **Browser case verified. All three outcomes matched.** To experiment separately, run `python3 camera.py --stock 1`.
 <!-- camera:end -->
 
+Ready to test your code? [Connect a Python shopper](labs/bring/SHOPPING.md) and [make CI catch a repeat purchase](labs/bring/CAMERA_CI.md).
+
 The downloaded case contains the same three outcomes for every visitor. It does not record your clicks. The verifier checks all three outcomes against fresh simulations, including the failure.
 
 The stock experiment leaves the starter and the verification file unchanged. With one camera left the retry still makes two checkout attempts, but stock runs out after one purchase. With four in stock it buys twice. Checking again makes just one checkout attempt. Duplicate protection returns the same receipt for both attempts.
