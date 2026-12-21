@@ -12,7 +12,7 @@
 
 **[Service Lab](https://arielsmoliar.github.io/Winnilab/demos/m12.html)** lets you configure stock, tool arguments and reply fields in JSON and compare HTTP with local MCP. [Try Tutorial 14](../../docs/tutorials/14-services.md), [define an inventory](services/README.md) or [connect your client](TRANSPORTS.md).
 
-**Start with [Agent Connect](https://arielsmoliar.github.io/Winnilab/demos/m11.html)** if your Python app accepts a reservation service URL or injectable tools. [Tutorial 13](../../docs/tutorials/13-connect.md) covers configuration, fault injection and CI. After installing the lab, run `winnilab-connect init desk:run` with your own Python entry point. Review `trial.json`, then run `winnilab-connect run trial.json`. The application owns the retry. [See the three example apps](agents11/) and [test results](../../docs/demos/m11-results.md).
+**Start with [Agent Connect](https://arielsmoliar.github.io/Winnilab/demos/m11.html)** if your Python app accepts a reservation service URL or injectable tools. [Tutorial 13](../../docs/tutorials/13-connect.md) covers configuration, fault injection and CI. After installing the lab, run `winnilab-connect init desk:run` with your own Python entry point. Review `trial.json`, then run `winnilab-connect run trial.json`. The application owns the retry. To confirm a reservation, return a receipt that the service delivered in this trial. If a reply times out, look up the reservation before reporting success. A matching ledger entry alone cannot prove the agent saw the receipt. [See the three example apps](agents11/) and [test results](../../docs/demos/m11-results.md).
 
 ## Scripted comparisons for milestones 9 and 10
 
