@@ -76,7 +76,11 @@ The program checks the operator's declarations. It cannot grant permission or ce
    Use `max_jobs` for staged passes. Use `resume=True` only after reviewing an interruption.
    Never resume from imported or restored evidence. A local lock, write-once attempt
    markers and durable maximum-price reservations prevent redispatch from this journal.
-   A disputed charge blocks the journal. An interrupted attempt stays quarantined.
+   If the price callback raises an exception or returns an invalid or over-limit
+   charge, the journal records a billing dispute and blocks further calls, including
+   retries and restarts. Keep the original journal and reconcile the disputed request
+   against provider records before planning any more work. An interrupted attempt
+   stays quarantined.
 5. A separate `diagnostic_id` is an assignment ID. Only an adapter attesting a first-turn
    no-response failure with zero invocations and commits may signal
    `batch.NoResponseBeforeDispatch`. At most one explicitly requested diagnostic can
