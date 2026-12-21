@@ -7,7 +7,7 @@ python3 -I -S labs/security/debugger.py checkout.html --start camera
 python3 -I -S labs/security/debugger.py finance.html
 ```
 
-The site features the Grok Bot example at `demos/m24-debugger.html#camera`. Without a fragment, the debugger opens on day 12 in Finance. The starter includes the same standalone file as `debugger.html`. No model, server or account is needed. Every trace comes from a fictional, precomputed simulation.
+The site features the Grok Bot example at `demos/m24-debugger.html#camera`. Without a fragment, the debugger opens on day 12 in Finance. The camera starter includes the same standalone file as `debugger.html`. No model, server or account is needed. Every trace comes from a fictional, precomputed simulation.
 
 ## Follow one order through two purchases
 
@@ -55,7 +55,7 @@ python3 -I -S labs/security/cli.py verify mail.json
 python3 -I -S labs/security/cli.py check mail.json --branch corrected
 ```
 
-[Verification and policy checks](CLI.md) answer different questions. The unchanged controls verify and fail their policy checks. The browser recognizes only matching built-in fork JSON exports up to 1 MiB. It checks syntax and compares the file with known exports. Only bundled examples render. The viewer contains its own assets, restricts scripts to its bundled code and blocks network connections.
+[Verification and policy checks](CLI.md) answer different questions. The unchanged controls verify and fail their policy checks. The browser recognizes only matching built-in fork JSON exports up to 1 MiB. It accepts literal Unicode and escaped JSON strings from Python exports and earlier camera downloads. Duplicate keys and altered records fail the comparison. Only bundled examples render. The viewer contains its own assets, restricts scripts to its bundled code and blocks network connections.
 
 ## Reproduce the browser evidence
 

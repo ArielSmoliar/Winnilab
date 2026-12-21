@@ -149,7 +149,7 @@ def first_test():
     case = forks.regression("camera")
     forks.verify(case)
     # The embedded text doubles as an offline download for file:// browsers.
-    data = json.dumps(case, indent=2, allow_nan=False).replace("<", r"\u003c") + "\n"
+    data = json.dumps(case, indent=2, ensure_ascii=False, allow_nan=False).replace("<", r"\u003c") + "\n"
     write("demos/first-camera.json", data)  # Existing shared links.
     write("demos/camera-replay.json", data)
     intro = ("Send the Winnilab owner a private note. No sign-in required." if FEEDBACK_API else

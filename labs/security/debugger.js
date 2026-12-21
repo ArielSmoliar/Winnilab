@@ -302,19 +302,7 @@ $('download').onclick=()=>{
   link.href=URL.createObjectURL(new Blob([JSON.stringify(data.regressions[mode],null,2)],{type:'application/json'}));
   link.click();setTimeout(()=>URL.revokeObjectURL(link.href),1000);
 };
-// Compare only against locally generated fixtures. Parse only to check syntax.
-// The imported object never enters the DOM or the renderer. Reject duplicate keys, new fields and altered values.
-function compact(text){
-  let quoted=false, slash=false, result='';
-  for(const c of text){
-    if(!quoted && ' \r\n\t'.includes(c))continue;
-    result+=c;
-    if(slash)slash=false;
-    else if(c==='\\')slash=true;
-    else if(c==='"')quoted=!quoted;
-  }
-  return result;
-}
+// {{compact}}
 function sorted(key,v){
   if(!v || typeof v!=='object' || Array.isArray(v))return v;
   return Object.fromEntries(Object.keys(v).sort().map(k=>[k,v[k]]));

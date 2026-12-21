@@ -169,20 +169,36 @@ def transfer(page, mode, folder):
         report = json.loads(process.stdout)
         assert report["verified"] and report["verdict"] == saved["branches"][branch]["result"]["verdict"]
         assert process.returncode == (0 if report["verdict"] == "pass" else 1)
-    page.set_input_files("#file", path)
-    page.locator("#notice").get_by_text("Matched the built-in " + mode, exact=False).wait_for()
-    page.locator("#purchase").click()
-    page.set_input_files("#file", dict(name="local.json", mimeType="application/json", buffer=bundle.canonical(saved)))
-    page.wait_for_function("name=>document.getElementById(name).getAttribute('aria-pressed')==='true'", arg=mode)
+    # Both the ASCII-escaped Python export and the sorted UTF-8 CLI export
+    # must open directly, without reserializing either file in the test.
+    with TemporaryDirectory() as tmp:
+        exported = Path(tmp) / "export.json"
+        cli = Path(tmp) / "fork.json"
+        command = [sys.executable, "-I", "-S"]
+        exported.write_bytes(subprocess.check_output(
+            [*command, HERE / "forks.py", "export", mode], cwd=tmp, env={}, timeout=30))
+        subprocess.run([*command, HERE / "cli.py", "fork", mode, "-o", cli],
+                       cwd=tmp, env={}, capture_output=True, check=True, timeout=30)
+        for source in (path, exported, cli):
+            page.locator("#purchase").click()
+            page.set_input_files("#file", source)
+            page.locator("#notice").get_by_text("Matched the built-in " + mode, exact=False).wait_for()
+            assert page.locator("#" + mode).get_attribute("aria-pressed") == "true"
 
 
 def reject(page):
     original = page.inner_text("#results")
     file = page.locator("#file")
-    for bad in (bundle.canonical(forks.regression("camera")).replace(b'true', b't rue', 1),
+    camera = bundle.canonical(forks.regression("camera"))
+    # Parsing to an object would silently discard the first value for each of these keys.
+    duplicate = camera.replace(b'"receipt":', b'"receipt":"R-99","receipt":', 1)
+    escaped = duplicate.replace(b'"receipt":', br'"\u0072eceipt":', 1)
+    assert duplicate != escaped and json.loads(duplicate) == json.loads(escaped) == json.loads(camera)
+    for bad in (duplicate, escaped, camera.replace(b'true', b't rue', 1),
                 b'[]', b'{"format":1,"format":2}', b' ' * 1048577,
                 b'{"case":"<img src=x onerror=alert(1)>"}', b'\xff',
-                bundle.canonical(forks.regression("camera")).replace(b"R-1", b"R-9", 1)):
+                camera.replace(b"R-1", b"R-9", 1),
+                camera.replace("·".encode(), br"\u00b6", 1)):
         page.evaluate("document.getElementById('notice').textContent=''")
         file.set_input_files(dict(name="bad.json", mimeType="application/json", buffer=bad))
         page.get_by_text("Invalid import", exact=False).wait_for()

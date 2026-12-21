@@ -43,14 +43,16 @@ def starter(output):
     for name, guide, extra in (("winnilab-starter", "docs/quickstart.md", []),
                                ("winnilab-camera", "docs/camera-start.md", ["camera.py"])):
         with ZipFile(output / (name + ".zip"), "w") as archive:
-            def include(dest, source):
-                archive.writestr(ZipInfo(name + "/" + dest), source.read_bytes(), compress_type=ZIP_DEFLATED)
+            def include(dest, contents):
+                archive.writestr(ZipInfo(name + "/" + dest), contents, compress_type=ZIP_DEFLATED)
 
-            include("debugger.html", output / "demos/m24-debugger.html")
-            include("replay.html", output / "demos/m24-fork.html")
+            # Only the released starter retains the original JSON comparison.
+            include("debugger.html", debugger.render(compact=ROOT / "site/m24-compact.js").encode()
+                    if name == "winnilab-starter" else (output / "demos/m24-debugger.html").read_bytes())
+            include("replay.html", (output / "demos/m24-fork.html").read_bytes())
             for path in paths + extra:
-                include(path, ROOT / path)
-            include("README.md", ROOT / guide)
+                include(path, (ROOT / path).read_bytes())
+            include("README.md", (ROOT / guide).read_bytes())
 
 
 def walkthrough(output):
