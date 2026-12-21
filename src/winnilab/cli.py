@@ -74,6 +74,20 @@ def replay(path):
 def main(argv=None):
     parser = argparse.ArgumentParser(prog="winnilab")
     commands = parser.add_subparsers(dest="command", required=True)
+    simulate = commands.add_parser("interventions", help="simulate and verify independent jobs")
+    simulate.add_argument("-o", "--output", required=True, type=Path)
+    check = commands.add_parser("verify-interventions", help="check a report against a retained source")
+    for command in (simulate, check):
+        command.add_argument("source", type=Path)
+        command.add_argument("--trusted-source", action="store_true", required=True,
+                             help="assert the source is a complete, trusted simulation")
+        command.add_argument("--backend", choices=("python", "native", "auto"), default="auto")
+    check.add_argument("report", type=Path)
+    audit = commands.add_parser("reconcile", help="check normalized service evidence")
+    audit.add_argument("requirements", type=Path)
+    audit.add_argument("evidence", type=Path)
+    audit.add_argument("--trusted-source", action="store_true",
+                       help="assert independently verified provenance and coverage declarations")
     sample = commands.add_parser("sample", help="export the packaged offline booking run")
     sample.add_argument("-o", "--output", required=True, type=Path)
     run = commands.add_parser("run", help="simulate a booking scenario")
@@ -96,6 +110,29 @@ def main(argv=None):
     view.add_argument("--port", type=int, default=0)
     args = parser.parse_args(argv)
     try:
+        if args.command in ("interventions", "verify-interventions"):
+            from .interventions import intervention_backend, verified_interventions, verify_interventions
+
+            backend = intervention_backend(args.backend)
+            with args.source.open("rb") as f:
+                source = f.read(bundle.MAX_BYTES + 1)
+            if args.command == "interventions":
+                report = verified_interventions(source, trusted=args.trusted_source, backend=backend)
+                _publish(args.output, report)
+                print(f"Verified and saved {args.output} ({backend} backend)")
+            else:
+                with args.report.open("rb") as f:
+                    report = f.read(bundle.MAX_BYTES + 1)
+                verify_interventions(source, report, trusted=args.trusted_source, backend=backend)
+                print(f"Verified {args.report} ({backend} backend)")
+            return 0
+        if args.command == "reconcile":
+            from .reconcile import reconcile
+
+            report = reconcile(bundle._read(args.requirements), bundle._read(args.evidence),
+                               trusted=args.trusted_source)
+            print(json.dumps(report, indent=2))
+            return {"pass": 0, "fail": 1, "inconclusive": 3}[report["verdict"]]
         if args.command == "sample":
             from .sample import example
             parent = example()

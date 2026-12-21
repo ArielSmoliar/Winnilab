@@ -18,7 +18,8 @@ PINS = {"build": "1.3.0", "setuptools": "80.9.0", "wheel": "0.45.1",
         "packaging": "25.0", "pyproject_hooks": "1.2.0"}
 EPOCH = 1704067200  # 2024-01-01 UTC, fixed even for an untagged checkout
 SAMPLES = ("examples/booking/scenario.json", "examples/booking/recordings.json",
-           "examples/booking/recordings-real.json", "docs/demos/parent.json", "docs/demos/release.json")
+           "examples/booking/recordings-real.json", "examples/interventions/return.json",
+           "docs/demos/parent.json", "docs/demos/release.json")
 
 
 class BuildPy(build_py):

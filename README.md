@@ -265,6 +265,14 @@ In Living Worlds, select **Mixed**, set the revocation alert to **Lost** and run
 
 ![Living Worlds compares three observation strategies. The September 15 inspector shows a booking request blocked by a current permission check.](docs/images/worlds.png)
 
+## Compare and verify repairs
+
+Run `winnilab interventions examples/interventions/return.json --trusted-source -o repairs.json` from an installed checkout. The [intervention guide](examples/interventions/README.md) covers the portable simulator, optional native acceleration and verification against a separately retained source.
+
+## Reconcile another workflow
+
+Compare a trusted plan with actual effects, grants and independent confirmations. The [library return example](examples/reconcile/README.md) shows how a fulfilled obligation can still fail its authority check. The Python API and `winnilab reconcile` command run offline.
+
 ## Run it locally
 
 Use Python 3.12 or 3.13 on macOS or Linux. From a fresh terminal, install the core debugger and open the hotel example.
