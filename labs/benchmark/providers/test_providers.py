@@ -18,7 +18,7 @@ def test_complete_rehearsal_and_replay(tmp_path):
     assert runner.run(root, seal) == 3000
     out = tmp_path / "review"
     result = report.verify(root, seal, out)
-    assert result["states"] == {"complete": 2920, "unsupported": 60, "turn-limit": 20}
+    assert result["states"] == {"complete": 2740, "unsupported": 240, "turn-limit": 20}
     assert result["primary"] == 3000 and result["diagnostics"] == 0
     rows = [json.loads(line) for line in (out/"assignments.jsonl").read_text().splitlines()]
     for name in ("assignment_id", "attempt_id", "session_id"):
@@ -36,6 +36,16 @@ def test_complete_rehearsal_and_replay(tmp_path):
         assert (ok == 0) == (table["configuration"] == "silent")
     assert all(x["primary_known_cents"] == 0 for x in result["spending"].values())
     assert len(json.loads((out/"profiles.json").read_text())["rows"]) == 366
+    for estimate in json.loads((out/"estimates.json").read_text()):
+        races = [t for t in estimate["tables"] if f'{t["family"]}.{t["condition"]}' in plan.CONCURRENT]
+        assert len(races) == 8
+        for table in races:
+            for name in ("confirmed", "duplicate"):
+                measure = table["measures"][name]
+                assert measure["paired"]["matched"] == 0
+                for cell in measure["by_config"].values():
+                    assert cell["assigned"] == cell["denominator"] == cell["unknown"] == 10
+                    assert cell["observed"] == cell["numerator"] == 0
     first = rows[0]
     path = root/(first["attempt_id"]+".json")
     record = json.loads(path.read_text())

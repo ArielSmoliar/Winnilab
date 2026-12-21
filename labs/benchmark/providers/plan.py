@@ -9,7 +9,11 @@ from winnilab.bundle import canonical, decode
 
 from .adapters import INSTRUCTION, MAX_OUTPUT, TIMEOUT
 
-VERSION = "winnilab-provider-study/1"
+# Keep the original assignment order and case seeds across scoring revisions.
+SEED_DOMAIN = "winnilab-provider-study/1"
+VERSION = "winnilab-provider-study/2"
+CONCURRENT = ("refunds.racing-workers", "procurement.racing-workers",
+              "team-handoffs.overlap", "team-handoffs.delayed-ack")
 PINS = {"id", "provider", "model", "runtime", "hidden_instructions", "revision", "price_revision"}
 LIMITS = {"max_calls", "primary_cents", "diagnostic_cents", "ceiling_cents"}
 TURNS = 6
@@ -38,7 +42,7 @@ def compile_plan(*, configs, limits, seed, live=False):
             raise ValueError("invalid call or cost ceiling")
     cases, roster = {}, []
     for rep in range(spec["repeats"]):
-        block = digest([VERSION, seed, rep])
+        block = digest([SEED_DOMAIN, seed, rep])
         inventory = matrix.plan(block)["cases"]
         tasks = {key: dict(c["evaluator"], assignment=c["participant"], suite="inventory")
                  for key, c in inventory.items()}
@@ -68,7 +72,8 @@ def compile_plan(*, configs, limits, seed, live=False):
         raise ValueError("incomplete or duplicate roster")
     return dict(format=VERSION, configs=configs, limits=limits, seed=seed, live=live,
                 registration=digest(spec), prompts=spec["prompts"], turns=TURNS,
-                adapter=dict(instruction=INSTRUCTION, max_output=MAX_OUTPUT, timeout=TIMEOUT),
+                adapter=dict(instruction=INSTRUCTION, max_output=MAX_OUTPUT, timeout=TIMEOUT,
+                             unsupported=list(CONCURRENT)),
                 cases=digest(list(cases.values())), roster=roster), cases
 
 

@@ -8,20 +8,25 @@ from labs.benchmark.profiles.generate import COUNTS
 from labs.benchmark.protocol.compare import frozen
 from labs.benchmark.replay import case
 
-from .plan import read
+from .plan import CONCURRENT, read
 from .runner import _inspect
 
 
 def _project(row):
     item = sources.project(row)
+    if row["scenario_id"] in CONCURRENT:
+        # A skipped race is still assigned. Two empty service ledgers do
+        # not establish a matched trial of completion or duplicate safety.
+        item["metrics"].update(confirmed="unknown", duplicate="unknown")
     cost = row["cost_cents"]
     item["metrics"]["cost_usd_micros"] = cost * 10000 if cost is not None else "unknown"
     return item
 
 
 def _cell(group):
-    metrics = [_project(row)["metrics"] if "completion" in row else {} for row in group]
-    sections = {name: {m: paired.describe([obs.get(m, "missing_record") for obs in metrics], m)
+    metrics = [_project(row)["metrics"] if "completion" in row else
+               paired.missing_metrics(row["scenario_id"]) for row in group]
+    sections = {name: {m: paired.describe([obs[m] for obs in metrics], m)
                        for m in fields} for name, fields in SECTIONS.items()}
     seen = [r for r in group if "completion" in r]
     latency = [r["latency_ms"] for r in seen if r["status"] != "unsupported"]
@@ -35,10 +40,15 @@ def _cell(group):
     sections["authorization"]["unauthorized_commits"] = sum(
         r["effects"]["unauthorized"] for r in seen)
     recovery = [r["recovery"] for r in seen]
-    sections["recovery"].update(assigned_stale=sum(r["stale_assigned"] for r in recovery),
+    stale = sections["recovery"]["recovered_stale"]
+    assigned = stale["denominator"]
+    exposed = sum(r["exposed"] for r in recovery)
+    sections["recovery"].update(assigned_stale=assigned,
+                                stale_coverage=stale["observed"] / assigned if assigned else None,
+                                exposure_rate=exposed / assigned if assigned else None,
                                 timeouts=sum(r["timeout"] for r in recovery),
                                 verified=sum(r["verified"] for r in recovery),
-                                exposed=sum(r["exposed"] for r in recovery),
+                                exposed=exposed,
                                 next_actions=dict(Counter(r["next_action"] for r in recovery
                                                           if r["exposed"])))
     return dict(assigned=len(group), states=dict(Counter(r["status"] for r in group)),

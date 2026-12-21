@@ -20,12 +20,18 @@ python3 -S -m labs.benchmark.replay check "$work/review/synthetic-camera.json" -
 ```
 
 The public rehearsal exercises **3,000 primaries** across three scripted configurations,
-two prompt groups, 50 cases and ten seed blocks. Expect 2,920 completed sessions, 20 turn limits,
-60 unsupported concurrent-refund sessions and zero provider charges. A completed session
+two prompt groups, 50 cases and ten seed blocks. Expect 2,740 completed sessions, 20 turn limits,
+240 unsupported sessions and zero provider charges. A completed session
 can finish with an incorrect outcome. The adapters deliberately make simplistic workflow choices.
 The one-cent reservation per decision exercises accounting only. Do not infer price or quality
-from this run. The one-principal interface cannot issue concurrent refund calls. These assignments
-stay visible in both groups.
+from this run. The single-worker adapter skips both racing-worker cases (refunds and procurement)
+and the overlap and delayed-ack handoffs before any provider call. These assignments stay visible
+in both groups. Completion and duplication remain unknown for these comparisons, so skipped
+races cannot produce paired ties. Use the separate [workflow controls](../workflows/README.md) to exercise
+competing purchases and handoffs.
+
+Provider study version 2 preserves the original seed schedule. It changes the delivery evidence
+and supported cases, so freeze a fresh plan. Use the original checkout to replay version 1 journals.
 
 ## What to review
 
@@ -39,6 +45,15 @@ stay visible in both groups.
   `diagnostics.jsonl` cannot change a primary score. Case eligibility and disagreements are
   visible in `estimates.json` and `profiles.json` uses the private profile columns.
   No file is automatically approved for publication.
+* `delivered_replies` counts the first service replies included in an input that received
+  a provider response. The full call and commit history survives a cutoff. A final receipt
+  without a subsequent response cannot confirm completion. An interrupted session records
+  an unknown final decision. A malformed response establishes input delivery but cannot
+  establish a deliberate stop.
+* `assigned_stale` includes every scheduled stale case. `stale_coverage` and `exposure_rate`
+  give the fractions with a replayed result and a delivered false absence, respectively.
+  With one exposed recovery and nine missing results, `recovered_stale` reports 1/10
+  with nine unknown outcomes and `recovered_exposed` reports 1/1.
 * Costs use whole US cents from a reviewed price function. Unknown charges stay unknown.
   Counts and sensitivity bounds use the existing paired analyzer. Scripted intervals are
   suppressed. Treat any live resampling as descriptive and conditional on the case mix until
