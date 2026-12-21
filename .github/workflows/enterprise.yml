@@ -31,6 +31,16 @@ jobs:
           commitment=$(python -S -m labs.benchmark.controls prepare "$folder")
           python -S -m labs.benchmark.controls run "$folder" "$commitment"
           python -S -m labs.benchmark.controls verify "$folder" "$commitment"
+      - name: Audit the detector study and replay pinned refund checks
+        env:
+          PYTHONPATH: src
+        run: |
+          python -S -m unittest labs.benchmark.tool_study.test_study
+          python -m venv "$RUNNER_TEMP/detectors"
+          runner="$RUNNER_TEMP/detectors/bin/python"
+          "$runner" -m pip install --only-binary=:all: -r labs/benchmark/tool_study/requirements.txt
+          "$runner" -B -m labs.benchmark.tool_study.sources "$RUNNER_TEMP/detector-trees"
+          "$runner" -B -m labs.benchmark.tool_study "$RUNNER_TEMP/detector-trees"
       - name: Install test dependencies
         run: |
           python -m pip install -r tools/test-requirements.txt

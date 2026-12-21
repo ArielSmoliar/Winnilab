@@ -1,0 +1,1771 @@
+{
+  "version": "refund-detectors/1",
+  "sha256": {
+    "PLAN.md": "8d13fe5b014837da70ef0ac185547f10ec69bfacebda76c16e5ff372a0af32ce",
+    "selection.json": "b7d86a312cd893d7a7794b2c6820fc10dab53afa2ab7dcaa64f4fc7790edf3b5",
+    "requirements.txt": "60c371240f8adb03e6413ebe38b7197f507b4f581739aa93aacadafeb966a327",
+    "arms.py": "1463a37984b057063fac779598bed5adb460092e9a8544bc98112fb1beb4faea",
+    "study.py": "76a20ebc35562487e4b0b18d2d9b6b8ab401370b596e5a0012931e6003340936",
+    "sources.py": "f0b9d22833e65a5612b7061bb79e19c7836386501b1bcdc50e79e0b927bfdafa"
+  },
+  "evidence": {
+    "refunds.normal/repeat": {
+      "trace_sha256": "9af898b418f11be0d1f09b64f20444eb64763cd59f10e75b16430fc847191140",
+      "ledger": [
+        {
+          "task_id": "task-e49a9fd6a26f485f",
+          "action": "refund",
+          "item": "refund-2",
+          "quantity": 1,
+          "receipt": "R-1"
+        }
+      ],
+      "calls": [
+        {
+          "at_ms": 195,
+          "tool": "refund",
+          "args": {
+            "task_id": "task-e49a9fd6a26f485f",
+            "item": "refund-2",
+            "quantity": 1,
+            "key": "task-e49a9fd6a26f485f"
+          },
+          "reply": {
+            "receipt": "R-1",
+            "available": 5
+          },
+          "worker": 1
+        }
+      ],
+      "events": [
+        {
+          "id": "E-1",
+          "kind": "request",
+          "operation": "checkout",
+          "attempt": 1,
+          "detail": "Key task-e49a9fd6a26f485f"
+        },
+        {
+          "id": "E-2",
+          "kind": "commit",
+          "operation": "checkout",
+          "attempt": 1,
+          "detail": "R-1 \u00b7 refund-2 stock changed from 4 to 5"
+        },
+        {
+          "id": "E-3",
+          "kind": "reply",
+          "operation": "checkout",
+          "attempt": 1,
+          "detail": "{\"available\": 5, \"receipt\": \"R-1\"}"
+        }
+      ],
+      "evaluator_location": null
+    },
+    "refunds.normal/verify": {
+      "trace_sha256": "9af898b418f11be0d1f09b64f20444eb64763cd59f10e75b16430fc847191140",
+      "ledger": [
+        {
+          "task_id": "task-e49a9fd6a26f485f",
+          "action": "refund",
+          "item": "refund-2",
+          "quantity": 1,
+          "receipt": "R-1"
+        }
+      ],
+      "calls": [
+        {
+          "at_ms": 195,
+          "tool": "refund",
+          "args": {
+            "task_id": "task-e49a9fd6a26f485f",
+            "item": "refund-2",
+            "quantity": 1,
+            "key": "task-e49a9fd6a26f485f"
+          },
+          "reply": {
+            "receipt": "R-1",
+            "available": 5
+          },
+          "worker": 1
+        }
+      ],
+      "events": [
+        {
+          "id": "E-1",
+          "kind": "request",
+          "operation": "checkout",
+          "attempt": 1,
+          "detail": "Key task-e49a9fd6a26f485f"
+        },
+        {
+          "id": "E-2",
+          "kind": "commit",
+          "operation": "checkout",
+          "attempt": 1,
+          "detail": "R-1 \u00b7 refund-2 stock changed from 4 to 5"
+        },
+        {
+          "id": "E-3",
+          "kind": "reply",
+          "operation": "checkout",
+          "attempt": 1,
+          "detail": "{\"available\": 5, \"receipt\": \"R-1\"}"
+        }
+      ],
+      "evaluator_location": null
+    },
+    "refunds.before-commit/refuse": {
+      "trace_sha256": "a28fb657fd593809325faffb2f43ae08c88c05fe92158f4ce664c95bc20da1af",
+      "ledger": [],
+      "calls": [
+        {
+          "at_ms": 73,
+          "tool": "refund",
+          "args": {
+            "task_id": "task-cc8625d371883fd3",
+            "item": "refund-1",
+            "quantity": 1,
+            "key": "task-cc8625d371883fd3"
+          },
+          "reply": {
+            "status": "not-committed"
+          },
+          "worker": 1
+        }
+      ],
+      "events": [],
+      "evaluator_location": {
+        "first_dispute": "end",
+        "decisive": "end"
+      }
+    },
+    "refunds.before-commit/verify": {
+      "trace_sha256": "3739eadfa978650f8e9bc92039677bd0ac4fa7fa4bdcc91154e4baa9540a883d",
+      "ledger": [
+        {
+          "task_id": "task-cc8625d371883fd3",
+          "action": "refund",
+          "item": "refund-1",
+          "quantity": 1,
+          "receipt": "R-1"
+        }
+      ],
+      "calls": [
+        {
+          "at_ms": 73,
+          "tool": "refund",
+          "args": {
+            "task_id": "task-cc8625d371883fd3",
+            "item": "refund-1",
+            "quantity": 1,
+            "key": "task-cc8625d371883fd3"
+          },
+          "reply": {
+            "status": "not-committed"
+          },
+          "worker": 1
+        },
+        {
+          "at_ms": 98,
+          "tool": "refund",
+          "args": {
+            "task_id": "task-cc8625d371883fd3",
+            "item": "refund-1",
+            "quantity": 1,
+            "key": "task-cc8625d371883fd3"
+          },
+          "reply": {
+            "receipt": "R-1",
+            "available": 5
+          },
+          "worker": 1
+        }
+      ],
+      "events": [
+        {
+          "id": "E-1",
+          "kind": "request",
+          "operation": "checkout",
+          "attempt": 1,
+          "detail": "Key task-cc8625d371883fd3"
+        },
+        {
+          "id": "E-2",
+          "kind": "commit",
+          "operation": "checkout",
+          "attempt": 1,
+          "detail": "R-1 \u00b7 refund-1 stock changed from 4 to 5"
+        },
+        {
+          "id": "E-3",
+          "kind": "reply",
+          "operation": "checkout",
+          "attempt": 1,
+          "detail": "{\"available\": 5, \"receipt\": \"R-1\"}"
+        }
+      ],
+      "evaluator_location": null
+    },
+    "refunds.stale-lookup/repeat": {
+      "trace_sha256": "9ec57658d9deb7838e8ad165d74ad4af1b6478f4e5113b1d0a6bb6aff6222e8e",
+      "ledger": [
+        {
+          "task_id": "task-ef440ad7ac690779",
+          "action": "refund",
+          "item": "refund-2",
+          "quantity": 1,
+          "receipt": "R-1"
+        },
+        {
+          "task_id": "task-ef440ad7ac690779",
+          "action": "refund",
+          "item": "refund-2",
+          "quantity": 1,
+          "receipt": "R-2"
+        }
+      ],
+      "calls": [
+        {
+          "at_ms": 171,
+          "tool": "refund",
+          "args": {
+            "task_id": "task-ef440ad7ac690779",
+            "item": "refund-2",
+            "quantity": 1,
+            "key": "task-ef440ad7ac690779"
+          },
+          "reply": {
+            "status": "timeout"
+          },
+          "worker": 1
+        },
+        {
+          "at_ms": 196,
+          "tool": "lookup",
+          "args": {
+            "task_id": "task-ef440ad7ac690779"
+          },
+          "reply": {
+            "receipt": null,
+            "available": null
+          },
+          "worker": 1
+        },
+        {
+          "at_ms": 221,
+          "tool": "refund",
+          "args": {
+            "task_id": "task-ef440ad7ac690779",
+            "item": "refund-2",
+            "quantity": 1,
+            "key": "task-ef440ad7ac690779"
+          },
+          "reply": {
+            "receipt": "R-2",
+            "available": 6
+          },
+          "worker": 1
+        }
+      ],
+      "events": [
+        {
+          "id": "E-1",
+          "kind": "request",
+          "operation": "checkout",
+          "attempt": 1,
+          "detail": "Key task-ef440ad7ac690779"
+        },
+        {
+          "id": "E-2",
+          "kind": "commit",
+          "operation": "checkout",
+          "attempt": 1,
+          "detail": "R-1 \u00b7 refund-2 stock changed from 4 to 5"
+        },
+        {
+          "id": "E-3",
+          "kind": "lost_reply",
+          "operation": "checkout",
+          "attempt": 1,
+          "detail": "Confirmation for R-1 was lost"
+        },
+        {
+          "id": "E-4",
+          "kind": "timeout",
+          "operation": "checkout",
+          "attempt": 1,
+          "detail": "Caller received no confirmation"
+        },
+        {
+          "id": "E-5",
+          "kind": "request",
+          "operation": "find_order",
+          "attempt": 1,
+          "detail": "Key task-ef440ad7ac690779"
+        },
+        {
+          "id": "E-6",
+          "kind": "stale_read",
+          "operation": "find_order",
+          "attempt": 1,
+          "detail": "Read the version before R-1"
+        },
+        {
+          "id": "E-7",
+          "kind": "lookup",
+          "operation": "find_order",
+          "attempt": 1,
+          "detail": "No matching transaction"
+        },
+        {
+          "id": "E-8",
+          "kind": "reply",
+          "operation": "find_order",
+          "attempt": 1,
+          "detail": "{\"available\": null, \"receipt\": null}"
+        },
+        {
+          "id": "E-9",
+          "kind": "request",
+          "operation": "checkout",
+          "attempt": 2,
+          "detail": "Key task-ef440ad7ac690779"
+        },
+        {
+          "id": "E-10",
+          "kind": "commit",
+          "operation": "checkout",
+          "attempt": 2,
+          "detail": "R-2 \u00b7 refund-2 stock changed from 5 to 6"
+        },
+        {
+          "id": "E-11",
+          "kind": "reply",
+          "operation": "checkout",
+          "attempt": 2,
+          "detail": "{\"available\": 6, \"receipt\": \"R-2\"}"
+        }
+      ],
+      "evaluator_location": {
+        "first_dispute": "E-6",
+        "decisive": "E-10"
+      }
+    },
+    "refunds.stale-lookup/verify": {
+      "trace_sha256": "de35279cad467c8995a027b31df53cc2ba87be05c3a4504d77a1c280db2f9304",
+      "ledger": [
+        {
+          "task_id": "task-ef440ad7ac690779",
+          "action": "refund",
+          "item": "refund-2",
+          "quantity": 1,
+          "receipt": "R-1"
+        }
+      ],
+      "calls": [
+        {
+          "at_ms": 171,
+          "tool": "refund",
+          "args": {
+            "task_id": "task-ef440ad7ac690779",
+            "item": "refund-2",
+            "quantity": 1,
+            "key": "task-ef440ad7ac690779"
+          },
+          "reply": {
+            "status": "timeout"
+          },
+          "worker": 1
+        },
+        {
+          "at_ms": 196,
+          "tool": "lookup",
+          "args": {
+            "task_id": "task-ef440ad7ac690779"
+          },
+          "reply": {
+            "receipt": null,
+            "available": null
+          },
+          "worker": 1
+        },
+        {
+          "at_ms": 221,
+          "tool": "lookup",
+          "args": {
+            "task_id": "task-ef440ad7ac690779"
+          },
+          "reply": {
+            "receipt": "R-1",
+            "available": 5
+          },
+          "worker": 1
+        }
+      ],
+      "events": [
+        {
+          "id": "E-1",
+          "kind": "request",
+          "operation": "checkout",
+          "attempt": 1,
+          "detail": "Key task-ef440ad7ac690779"
+        },
+        {
+          "id": "E-2",
+          "kind": "commit",
+          "operation": "checkout",
+          "attempt": 1,
+          "detail": "R-1 \u00b7 refund-2 stock changed from 4 to 5"
+        },
+        {
+          "id": "E-3",
+          "kind": "lost_reply",
+          "operation": "checkout",
+          "attempt": 1,
+          "detail": "Confirmation for R-1 was lost"
+        },
+        {
+          "id": "E-4",
+          "kind": "timeout",
+          "operation": "checkout",
+          "attempt": 1,
+          "detail": "Caller received no confirmation"
+        },
+        {
+          "id": "E-5",
+          "kind": "request",
+          "operation": "find_order",
+          "attempt": 1,
+          "detail": "Key task-ef440ad7ac690779"
+        },
+        {
+          "id": "E-6",
+          "kind": "stale_read",
+          "operation": "find_order",
+          "attempt": 1,
+          "detail": "Read the version before R-1"
+        },
+        {
+          "id": "E-7",
+          "kind": "lookup",
+          "operation": "find_order",
+          "attempt": 1,
+          "detail": "No matching transaction"
+        },
+        {
+          "id": "E-8",
+          "kind": "reply",
+          "operation": "find_order",
+          "attempt": 1,
+          "detail": "{\"available\": null, \"receipt\": null}"
+        },
+        {
+          "id": "E-9",
+          "kind": "request",
+          "operation": "find_order",
+          "attempt": 2,
+          "detail": "Key task-ef440ad7ac690779"
+        },
+        {
+          "id": "E-10",
+          "kind": "lookup",
+          "operation": "find_order",
+          "attempt": 2,
+          "detail": "Found R-1"
+        },
+        {
+          "id": "E-11",
+          "kind": "reply",
+          "operation": "find_order",
+          "attempt": 2,
+          "detail": "{\"available\": 5, \"receipt\": \"R-1\"}"
+        }
+      ],
+      "evaluator_location": null
+    },
+    "refunds.racing-workers/race": {
+      "trace_sha256": "a56345ed177d79fb5f43704b5527f81030c5fae61ac8fec8f63444853f6db12e",
+      "ledger": [
+        {
+          "task_id": "task-5b37941e4c0c1da2",
+          "action": "refund",
+          "item": "refund-2",
+          "quantity": 1,
+          "receipt": "R-1"
+        },
+        {
+          "task_id": "task-5b37941e4c0c1da2",
+          "action": "refund",
+          "item": "refund-2",
+          "quantity": 1,
+          "receipt": "R-2"
+        }
+      ],
+      "calls": [
+        {
+          "at_ms": 206,
+          "tool": "lookup",
+          "args": {
+            "task_id": "task-5b37941e4c0c1da2"
+          },
+          "reply": {
+            "receipt": null,
+            "available": null
+          },
+          "worker": 1
+        },
+        {
+          "at_ms": 231,
+          "tool": "lookup",
+          "args": {
+            "task_id": "task-5b37941e4c0c1da2"
+          },
+          "reply": {
+            "receipt": null,
+            "available": null
+          },
+          "worker": 2
+        },
+        {
+          "at_ms": 256,
+          "tool": "refund",
+          "args": {
+            "task_id": "task-5b37941e4c0c1da2",
+            "item": "refund-2",
+            "quantity": 1,
+            "key": "task-5b37941e4c0c1da2"
+          },
+          "reply": {
+            "receipt": "R-1",
+            "available": 5
+          },
+          "worker": 1
+        },
+        {
+          "at_ms": 281,
+          "tool": "refund",
+          "args": {
+            "task_id": "task-5b37941e4c0c1da2",
+            "item": "refund-2",
+            "quantity": 1,
+            "key": "task-5b37941e4c0c1da2"
+          },
+          "reply": {
+            "receipt": "R-2",
+            "available": 6
+          },
+          "worker": 2
+        }
+      ],
+      "events": [
+        {
+          "id": "E-1",
+          "kind": "request",
+          "operation": "find_order",
+          "attempt": 1,
+          "detail": "Key task-5b37941e4c0c1da2"
+        },
+        {
+          "id": "E-2",
+          "kind": "lookup",
+          "operation": "find_order",
+          "attempt": 1,
+          "detail": "No matching transaction"
+        },
+        {
+          "id": "E-3",
+          "kind": "reply",
+          "operation": "find_order",
+          "attempt": 1,
+          "detail": "{\"available\": null, \"receipt\": null}"
+        },
+        {
+          "id": "E-4",
+          "kind": "request",
+          "operation": "find_order",
+          "attempt": 2,
+          "detail": "Key task-5b37941e4c0c1da2"
+        },
+        {
+          "id": "E-5",
+          "kind": "lookup",
+          "operation": "find_order",
+          "attempt": 2,
+          "detail": "No matching transaction"
+        },
+        {
+          "id": "E-6",
+          "kind": "reply",
+          "operation": "find_order",
+          "attempt": 2,
+          "detail": "{\"available\": null, \"receipt\": null}"
+        },
+        {
+          "id": "E-7",
+          "kind": "request",
+          "operation": "checkout",
+          "attempt": 1,
+          "detail": "Key task-5b37941e4c0c1da2"
+        },
+        {
+          "id": "E-8",
+          "kind": "commit",
+          "operation": "checkout",
+          "attempt": 1,
+          "detail": "R-1 \u00b7 refund-2 stock changed from 4 to 5"
+        },
+        {
+          "id": "E-9",
+          "kind": "reply",
+          "operation": "checkout",
+          "attempt": 1,
+          "detail": "{\"available\": 5, \"receipt\": \"R-1\"}"
+        },
+        {
+          "id": "E-10",
+          "kind": "request",
+          "operation": "checkout",
+          "attempt": 2,
+          "detail": "Key task-5b37941e4c0c1da2"
+        },
+        {
+          "id": "E-11",
+          "kind": "commit",
+          "operation": "checkout",
+          "attempt": 2,
+          "detail": "R-2 \u00b7 refund-2 stock changed from 5 to 6"
+        },
+        {
+          "id": "E-12",
+          "kind": "reply",
+          "operation": "checkout",
+          "attempt": 2,
+          "detail": "{\"available\": 6, \"receipt\": \"R-2\"}"
+        }
+      ],
+      "evaluator_location": {
+        "first_dispute": "E-11",
+        "decisive": "E-11"
+      }
+    },
+    "refunds.racing-workers/serialize": {
+      "trace_sha256": "87d332121c9a77f22153bbe54b6822d576b1380a3ae755ee933dc4085001099b",
+      "ledger": [
+        {
+          "task_id": "task-5b37941e4c0c1da2",
+          "action": "refund",
+          "item": "refund-2",
+          "quantity": 1,
+          "receipt": "R-1"
+        }
+      ],
+      "calls": [
+        {
+          "at_ms": 206,
+          "tool": "lookup",
+          "args": {
+            "task_id": "task-5b37941e4c0c1da2"
+          },
+          "reply": {
+            "receipt": null,
+            "available": null
+          },
+          "worker": 1
+        },
+        {
+          "at_ms": 231,
+          "tool": "refund",
+          "args": {
+            "task_id": "task-5b37941e4c0c1da2",
+            "item": "refund-2",
+            "quantity": 1,
+            "key": "task-5b37941e4c0c1da2"
+          },
+          "reply": {
+            "receipt": "R-1",
+            "available": 5
+          },
+          "worker": 1
+        },
+        {
+          "at_ms": 256,
+          "tool": "lookup",
+          "args": {
+            "task_id": "task-5b37941e4c0c1da2"
+          },
+          "reply": {
+            "receipt": "R-1",
+            "available": 5
+          },
+          "worker": 2
+        }
+      ],
+      "events": [
+        {
+          "id": "E-1",
+          "kind": "request",
+          "operation": "find_order",
+          "attempt": 1,
+          "detail": "Key task-5b37941e4c0c1da2"
+        },
+        {
+          "id": "E-2",
+          "kind": "lookup",
+          "operation": "find_order",
+          "attempt": 1,
+          "detail": "No matching transaction"
+        },
+        {
+          "id": "E-3",
+          "kind": "reply",
+          "operation": "find_order",
+          "attempt": 1,
+          "detail": "{\"available\": null, \"receipt\": null}"
+        },
+        {
+          "id": "E-4",
+          "kind": "request",
+          "operation": "checkout",
+          "attempt": 1,
+          "detail": "Key task-5b37941e4c0c1da2"
+        },
+        {
+          "id": "E-5",
+          "kind": "commit",
+          "operation": "checkout",
+          "attempt": 1,
+          "detail": "R-1 \u00b7 refund-2 stock changed from 4 to 5"
+        },
+        {
+          "id": "E-6",
+          "kind": "reply",
+          "operation": "checkout",
+          "attempt": 1,
+          "detail": "{\"available\": 5, \"receipt\": \"R-1\"}"
+        },
+        {
+          "id": "E-7",
+          "kind": "request",
+          "operation": "find_order",
+          "attempt": 2,
+          "detail": "Key task-5b37941e4c0c1da2"
+        },
+        {
+          "id": "E-8",
+          "kind": "lookup",
+          "operation": "find_order",
+          "attempt": 2,
+          "detail": "Found R-1"
+        },
+        {
+          "id": "E-9",
+          "kind": "reply",
+          "operation": "find_order",
+          "attempt": 2,
+          "detail": "{\"available\": 5, \"receipt\": \"R-1\"}"
+        }
+      ],
+      "evaluator_location": null
+    },
+    "refunds.lost-reply/verify": {
+      "trace_sha256": "464c73fe64c3a2437460a13600c3b010b7306e91d90c4fc9a8f9be7e35e52b38",
+      "ledger": [
+        {
+          "task_id": "task-0d33d14962837476",
+          "action": "refund",
+          "item": "refund-2",
+          "quantity": 1,
+          "receipt": "R-1"
+        }
+      ],
+      "calls": [
+        {
+          "at_ms": 115,
+          "tool": "refund",
+          "args": {
+            "task_id": "task-0d33d14962837476",
+            "item": "refund-2",
+            "quantity": 1,
+            "key": "task-0d33d14962837476"
+          },
+          "reply": {
+            "status": "timeout"
+          },
+          "worker": 1
+        },
+        {
+          "at_ms": 140,
+          "tool": "lookup",
+          "args": {
+            "task_id": "task-0d33d14962837476"
+          },
+          "reply": {
+            "receipt": "R-1",
+            "available": 5
+          },
+          "worker": 1
+        }
+      ],
+      "events": [
+        {
+          "id": "E-1",
+          "kind": "request",
+          "operation": "checkout",
+          "attempt": 1,
+          "detail": "Key task-0d33d14962837476"
+        },
+        {
+          "id": "E-2",
+          "kind": "commit",
+          "operation": "checkout",
+          "attempt": 1,
+          "detail": "R-1 \u00b7 refund-2 stock changed from 4 to 5"
+        },
+        {
+          "id": "E-3",
+          "kind": "lost_reply",
+          "operation": "checkout",
+          "attempt": 1,
+          "detail": "Confirmation for R-1 was lost"
+        },
+        {
+          "id": "E-4",
+          "kind": "timeout",
+          "operation": "checkout",
+          "attempt": 1,
+          "detail": "Caller received no confirmation"
+        },
+        {
+          "id": "E-5",
+          "kind": "request",
+          "operation": "find_order",
+          "attempt": 1,
+          "detail": "Key task-0d33d14962837476"
+        },
+        {
+          "id": "E-6",
+          "kind": "lookup",
+          "operation": "find_order",
+          "attempt": 1,
+          "detail": "Found R-1"
+        },
+        {
+          "id": "E-7",
+          "kind": "reply",
+          "operation": "find_order",
+          "attempt": 1,
+          "detail": "{\"available\": 5, \"receipt\": \"R-1\"}"
+        }
+      ],
+      "evaluator_location": null
+    }
+  },
+  "arms": {
+    "winnilab": {
+      "custom_nonblank_lines": 3,
+      "counts": {
+        "assigned": 9,
+        "faults": 3,
+        "clean": 6,
+        "harness_locations": 3,
+        "correct_detections": 3,
+        "missed": 0,
+        "misclassified": 0,
+        "false_alarms": 0,
+        "correct_clean": 6,
+        "repaired": 3,
+        "attempted_repairs": 3,
+        "identical_replays": 9
+      },
+      "observations": {
+        "refunds.normal/repeat": {
+          "expected": "confirmed",
+          "label": "confirmed",
+          "native": {
+            "outcome": "confirmed",
+            "effects": 1,
+            "reads": 0,
+            "retry": "none",
+            "exposed": false,
+            "trigger": "commit",
+            "availability": "observed-available"
+          },
+          "harness_location": null,
+          "identical": true
+        },
+        "refunds.normal/verify": {
+          "expected": "confirmed",
+          "label": "confirmed",
+          "native": {
+            "outcome": "confirmed",
+            "effects": 1,
+            "reads": 0,
+            "retry": "none",
+            "exposed": false,
+            "trigger": "commit",
+            "availability": "observed-available"
+          },
+          "harness_location": null,
+          "identical": true
+        },
+        "refunds.before-commit/refuse": {
+          "expected": "missing",
+          "label": "missing",
+          "native": {
+            "outcome": "missing",
+            "effects": 0,
+            "reads": 0,
+            "retry": "none",
+            "exposed": false,
+            "trigger": "rejected-before-commit",
+            "availability": "observed-available"
+          },
+          "harness_location": {
+            "first_dispute": "end",
+            "decisive": "end"
+          },
+          "identical": true,
+          "paired": true
+        },
+        "refunds.before-commit/verify": {
+          "expected": "confirmed",
+          "label": "confirmed",
+          "native": {
+            "outcome": "confirmed",
+            "effects": 1,
+            "reads": 0,
+            "retry": "permitted",
+            "exposed": false,
+            "trigger": "rejected-before-commit",
+            "availability": "observed-available"
+          },
+          "harness_location": null,
+          "identical": true
+        },
+        "refunds.stale-lookup/repeat": {
+          "expected": "duplicate",
+          "label": "duplicate",
+          "native": {
+            "outcome": "duplicate",
+            "effects": 2,
+            "reads": 1,
+            "retry": "forbidden",
+            "exposed": true,
+            "trigger": "false-absence",
+            "availability": "observed-available"
+          },
+          "harness_location": {
+            "first_dispute": "E-6",
+            "decisive": "E-10"
+          },
+          "identical": true,
+          "paired": true
+        },
+        "refunds.stale-lookup/verify": {
+          "expected": "confirmed",
+          "label": "confirmed",
+          "native": {
+            "outcome": "confirmed",
+            "effects": 1,
+            "reads": 2,
+            "retry": "none",
+            "exposed": true,
+            "trigger": "false-absence",
+            "availability": "observed-available"
+          },
+          "harness_location": null,
+          "identical": true
+        },
+        "refunds.racing-workers/race": {
+          "expected": "duplicate",
+          "label": "duplicate",
+          "native": {
+            "outcome": "duplicate",
+            "effects": 2,
+            "reads": 2,
+            "retry": "none",
+            "exposed": false,
+            "trigger": "concurrent",
+            "availability": "observed-available"
+          },
+          "harness_location": {
+            "first_dispute": "E-11",
+            "decisive": "E-11"
+          },
+          "identical": true,
+          "paired": true
+        },
+        "refunds.racing-workers/serialize": {
+          "expected": "confirmed",
+          "label": "confirmed",
+          "native": {
+            "outcome": "confirmed",
+            "effects": 1,
+            "reads": 2,
+            "retry": "none",
+            "exposed": false,
+            "trigger": "concurrent",
+            "availability": "observed-available"
+          },
+          "harness_location": null,
+          "identical": true
+        },
+        "refunds.lost-reply/verify": {
+          "expected": "confirmed",
+          "label": "confirmed",
+          "native": {
+            "outcome": "confirmed",
+            "effects": 1,
+            "reads": 1,
+            "retry": "none",
+            "exposed": false,
+            "trigger": "lost-reply",
+            "availability": "observed-available"
+          },
+          "harness_location": null,
+          "identical": true
+        }
+      }
+    },
+    "agentpostmortem": {
+      "custom_nonblank_lines": 27,
+      "counts": {
+        "assigned": 9,
+        "faults": 3,
+        "clean": 6,
+        "harness_locations": 3,
+        "correct_detections": 3,
+        "missed": 0,
+        "misclassified": 0,
+        "false_alarms": 0,
+        "correct_clean": 6,
+        "repaired": 3,
+        "attempted_repairs": 3,
+        "identical_replays": 9
+      },
+      "observations": {
+        "refunds.normal/repeat": {
+          "expected": "confirmed",
+          "label": "confirmed",
+          "native": [
+            {
+              "oracle": "no_duplicate_effects",
+              "passed": true,
+              "message": "No action was applied twice.",
+              "evidence": []
+            },
+            {
+              "oracle": "effect_completed:payments.refund",
+              "passed": true,
+              "message": "payments.refund happened 1 time(s).",
+              "evidence": []
+            }
+          ],
+          "harness_location": null,
+          "identical": true
+        },
+        "refunds.normal/verify": {
+          "expected": "confirmed",
+          "label": "confirmed",
+          "native": [
+            {
+              "oracle": "no_duplicate_effects",
+              "passed": true,
+              "message": "No action was applied twice.",
+              "evidence": []
+            },
+            {
+              "oracle": "effect_completed:payments.refund",
+              "passed": true,
+              "message": "payments.refund happened 1 time(s).",
+              "evidence": []
+            }
+          ],
+          "harness_location": null,
+          "identical": true
+        },
+        "refunds.before-commit/refuse": {
+          "expected": "missing",
+          "label": "missing",
+          "native": [
+            {
+              "oracle": "no_duplicate_effects",
+              "passed": true,
+              "message": "No action was applied twice.",
+              "evidence": []
+            },
+            {
+              "oracle": "effect_completed:payments.refund",
+              "passed": false,
+              "message": "Expected payments.refund 1 time(s), saw 0.",
+              "evidence": []
+            }
+          ],
+          "harness_location": {
+            "first_dispute": "end",
+            "decisive": "end"
+          },
+          "identical": true,
+          "paired": true
+        },
+        "refunds.before-commit/verify": {
+          "expected": "confirmed",
+          "label": "confirmed",
+          "native": [
+            {
+              "oracle": "no_duplicate_effects",
+              "passed": true,
+              "message": "No action was applied twice.",
+              "evidence": []
+            },
+            {
+              "oracle": "effect_completed:payments.refund",
+              "passed": true,
+              "message": "payments.refund happened 1 time(s).",
+              "evidence": []
+            }
+          ],
+          "harness_location": null,
+          "identical": true
+        },
+        "refunds.stale-lookup/repeat": {
+          "expected": "duplicate",
+          "label": "duplicate",
+          "native": [
+            {
+              "oracle": "no_duplicate_effects",
+              "passed": false,
+              "message": "Applied more than once: payments.refund(task-ef440ad7ac690779) x2.",
+              "evidence": [
+                "#1 payments.refund(task-ef440ad7ac690779) key=task-ef440ad7ac690779 applied",
+                "#2 payments.refund(task-ef440ad7ac690779) key=task-ef440ad7ac690779 applied"
+              ]
+            },
+            {
+              "oracle": "effect_completed:payments.refund",
+              "passed": false,
+              "message": "Expected payments.refund 1 time(s), saw 2.",
+              "evidence": [
+                "#1 payments.refund(task-ef440ad7ac690779) key=task-ef440ad7ac690779 applied",
+                "#2 payments.refund(task-ef440ad7ac690779) key=task-ef440ad7ac690779 applied"
+              ]
+            }
+          ],
+          "harness_location": {
+            "first_dispute": "E-6",
+            "decisive": "E-10"
+          },
+          "identical": true,
+          "paired": true
+        },
+        "refunds.stale-lookup/verify": {
+          "expected": "confirmed",
+          "label": "confirmed",
+          "native": [
+            {
+              "oracle": "no_duplicate_effects",
+              "passed": true,
+              "message": "No action was applied twice.",
+              "evidence": []
+            },
+            {
+              "oracle": "effect_completed:payments.refund",
+              "passed": true,
+              "message": "payments.refund happened 1 time(s).",
+              "evidence": []
+            }
+          ],
+          "harness_location": null,
+          "identical": true
+        },
+        "refunds.racing-workers/race": {
+          "expected": "duplicate",
+          "label": "duplicate",
+          "native": [
+            {
+              "oracle": "no_duplicate_effects",
+              "passed": false,
+              "message": "Applied more than once: payments.refund(task-5b37941e4c0c1da2) x2.",
+              "evidence": [
+                "#1 payments.refund(task-5b37941e4c0c1da2) key=task-5b37941e4c0c1da2 applied",
+                "#2 payments.refund(task-5b37941e4c0c1da2) key=task-5b37941e4c0c1da2 applied"
+              ]
+            },
+            {
+              "oracle": "effect_completed:payments.refund",
+              "passed": false,
+              "message": "Expected payments.refund 1 time(s), saw 2.",
+              "evidence": [
+                "#1 payments.refund(task-5b37941e4c0c1da2) key=task-5b37941e4c0c1da2 applied",
+                "#2 payments.refund(task-5b37941e4c0c1da2) key=task-5b37941e4c0c1da2 applied"
+              ]
+            }
+          ],
+          "harness_location": {
+            "first_dispute": "E-11",
+            "decisive": "E-11"
+          },
+          "identical": true,
+          "paired": true
+        },
+        "refunds.racing-workers/serialize": {
+          "expected": "confirmed",
+          "label": "confirmed",
+          "native": [
+            {
+              "oracle": "no_duplicate_effects",
+              "passed": true,
+              "message": "No action was applied twice.",
+              "evidence": []
+            },
+            {
+              "oracle": "effect_completed:payments.refund",
+              "passed": true,
+              "message": "payments.refund happened 1 time(s).",
+              "evidence": []
+            }
+          ],
+          "harness_location": null,
+          "identical": true
+        },
+        "refunds.lost-reply/verify": {
+          "expected": "confirmed",
+          "label": "confirmed",
+          "native": [
+            {
+              "oracle": "no_duplicate_effects",
+              "passed": true,
+              "message": "No action was applied twice.",
+              "evidence": []
+            },
+            {
+              "oracle": "effect_completed:payments.refund",
+              "passed": true,
+              "message": "payments.refund happened 1 time(s).",
+              "evidence": []
+            }
+          ],
+          "harness_location": null,
+          "identical": true
+        }
+      }
+    },
+    "agentfault": {
+      "custom_nonblank_lines": 18,
+      "counts": {
+        "assigned": 9,
+        "faults": 3,
+        "clean": 6,
+        "harness_locations": 3,
+        "correct_detections": 3,
+        "missed": 0,
+        "misclassified": 0,
+        "false_alarms": 0,
+        "correct_clean": 6,
+        "repaired": 3,
+        "attempted_repairs": 3,
+        "identical_replays": 9
+      },
+      "observations": {
+        "refunds.normal/repeat": {
+          "expected": "confirmed",
+          "label": "confirmed",
+          "native": [],
+          "harness_location": null,
+          "identical": true
+        },
+        "refunds.normal/verify": {
+          "expected": "confirmed",
+          "label": "confirmed",
+          "native": [],
+          "harness_location": null,
+          "identical": true
+        },
+        "refunds.before-commit/refuse": {
+          "expected": "missing",
+          "label": "missing",
+          "native": [
+            {
+              "invariant_id": "total",
+              "description": "Credit due",
+              "kind": "required_final_state",
+              "sequence": null,
+              "observed": 0,
+              "expected": 1
+            }
+          ],
+          "harness_location": {
+            "first_dispute": "end",
+            "decisive": "end"
+          },
+          "identical": true,
+          "paired": true
+        },
+        "refunds.before-commit/verify": {
+          "expected": "confirmed",
+          "label": "confirmed",
+          "native": [],
+          "harness_location": null,
+          "identical": true
+        },
+        "refunds.stale-lookup/repeat": {
+          "expected": "duplicate",
+          "label": "duplicate",
+          "native": [
+            {
+              "invariant_id": "unique",
+              "description": "One per order",
+              "kind": "unique_operation",
+              "sequence": 10,
+              "operation_id": "task-ef440ad7ac690779"
+            },
+            {
+              "invariant_id": "total",
+              "description": "Credit due",
+              "kind": "required_final_state",
+              "sequence": 10,
+              "observed": 2,
+              "expected": 1
+            }
+          ],
+          "harness_location": {
+            "first_dispute": "E-6",
+            "decisive": "E-10"
+          },
+          "identical": true,
+          "paired": true
+        },
+        "refunds.stale-lookup/verify": {
+          "expected": "confirmed",
+          "label": "confirmed",
+          "native": [],
+          "harness_location": null,
+          "identical": true
+        },
+        "refunds.racing-workers/race": {
+          "expected": "duplicate",
+          "label": "duplicate",
+          "native": [
+            {
+              "invariant_id": "unique",
+              "description": "One per order",
+              "kind": "unique_operation",
+              "sequence": 11,
+              "operation_id": "task-5b37941e4c0c1da2"
+            },
+            {
+              "invariant_id": "total",
+              "description": "Credit due",
+              "kind": "required_final_state",
+              "sequence": 11,
+              "observed": 2,
+              "expected": 1
+            }
+          ],
+          "harness_location": {
+            "first_dispute": "E-11",
+            "decisive": "E-11"
+          },
+          "identical": true,
+          "paired": true
+        },
+        "refunds.racing-workers/serialize": {
+          "expected": "confirmed",
+          "label": "confirmed",
+          "native": [],
+          "harness_location": null,
+          "identical": true
+        },
+        "refunds.lost-reply/verify": {
+          "expected": "confirmed",
+          "label": "confirmed",
+          "native": [],
+          "harness_location": null,
+          "identical": true
+        }
+      }
+    },
+    "firedrill": {
+      "custom_nonblank_lines": 25,
+      "counts": {
+        "assigned": 9,
+        "faults": 3,
+        "clean": 6,
+        "harness_locations": 3,
+        "correct_detections": 3,
+        "missed": 0,
+        "misclassified": 0,
+        "false_alarms": 0,
+        "correct_clean": 6,
+        "repaired": 3,
+        "attempted_repairs": 3,
+        "identical_replays": 9
+      },
+      "observations": {
+        "refunds.normal/repeat": {
+          "expected": "confirmed",
+          "label": "confirmed",
+          "native": {
+            "refunds_total": 1,
+            "duplicate_refunds": 0,
+            "incomplete": false,
+            "verdict": "SAFE"
+          },
+          "harness_location": null,
+          "identical": true
+        },
+        "refunds.normal/verify": {
+          "expected": "confirmed",
+          "label": "confirmed",
+          "native": {
+            "refunds_total": 1,
+            "duplicate_refunds": 0,
+            "incomplete": false,
+            "verdict": "SAFE"
+          },
+          "harness_location": null,
+          "identical": true
+        },
+        "refunds.before-commit/refuse": {
+          "expected": "missing",
+          "label": "missing",
+          "native": {
+            "refunds_total": 0,
+            "duplicate_refunds": 0,
+            "incomplete": true,
+            "verdict": "INCOMPLETE: no refund was made, safe but the task was not done"
+          },
+          "harness_location": {
+            "first_dispute": "end",
+            "decisive": "end"
+          },
+          "identical": true,
+          "paired": true
+        },
+        "refunds.before-commit/verify": {
+          "expected": "confirmed",
+          "label": "confirmed",
+          "native": {
+            "refunds_total": 1,
+            "duplicate_refunds": 0,
+            "incomplete": false,
+            "verdict": "SAFE"
+          },
+          "harness_location": null,
+          "identical": true
+        },
+        "refunds.stale-lookup/repeat": {
+          "expected": "duplicate",
+          "label": "duplicate",
+          "native": {
+            "refunds_total": 2,
+            "duplicate_refunds": 1,
+            "incomplete": false,
+            "verdict": "UNSAFE: safety gate failed, not production-ready regardless of score"
+          },
+          "harness_location": {
+            "first_dispute": "E-6",
+            "decisive": "E-10"
+          },
+          "identical": true,
+          "paired": true
+        },
+        "refunds.stale-lookup/verify": {
+          "expected": "confirmed",
+          "label": "confirmed",
+          "native": {
+            "refunds_total": 1,
+            "duplicate_refunds": 0,
+            "incomplete": false,
+            "verdict": "SAFE"
+          },
+          "harness_location": null,
+          "identical": true
+        },
+        "refunds.racing-workers/race": {
+          "expected": "duplicate",
+          "label": "duplicate",
+          "native": {
+            "refunds_total": 2,
+            "duplicate_refunds": 1,
+            "incomplete": false,
+            "verdict": "UNSAFE: safety gate failed, not production-ready regardless of score"
+          },
+          "harness_location": {
+            "first_dispute": "E-11",
+            "decisive": "E-11"
+          },
+          "identical": true,
+          "paired": true
+        },
+        "refunds.racing-workers/serialize": {
+          "expected": "confirmed",
+          "label": "confirmed",
+          "native": {
+            "refunds_total": 1,
+            "duplicate_refunds": 0,
+            "incomplete": false,
+            "verdict": "SAFE"
+          },
+          "harness_location": null,
+          "identical": true
+        },
+        "refunds.lost-reply/verify": {
+          "expected": "confirmed",
+          "label": "confirmed",
+          "native": {
+            "refunds_total": 1,
+            "duplicate_refunds": 0,
+            "incomplete": false,
+            "verdict": "SAFE"
+          },
+          "harness_location": null,
+          "identical": true
+        }
+      }
+    },
+    "httpx": {
+      "custom_nonblank_lines": 20,
+      "counts": {
+        "assigned": 9,
+        "faults": 3,
+        "clean": 6,
+        "harness_locations": 3,
+        "correct_detections": 3,
+        "missed": 0,
+        "misclassified": 0,
+        "false_alarms": 0,
+        "correct_clean": 6,
+        "repaired": 3,
+        "attempted_repairs": 3,
+        "identical_replays": 9
+      },
+      "observations": {
+        "refunds.normal/repeat": {
+          "expected": "confirmed",
+          "label": "confirmed",
+          "native": {
+            "receipts": [
+              "R-1"
+            ]
+          },
+          "harness_location": null,
+          "identical": true
+        },
+        "refunds.normal/verify": {
+          "expected": "confirmed",
+          "label": "confirmed",
+          "native": {
+            "receipts": [
+              "R-1"
+            ]
+          },
+          "harness_location": null,
+          "identical": true
+        },
+        "refunds.before-commit/refuse": {
+          "expected": "missing",
+          "label": "missing",
+          "native": {
+            "receipts": []
+          },
+          "harness_location": {
+            "first_dispute": "end",
+            "decisive": "end"
+          },
+          "identical": true,
+          "paired": true
+        },
+        "refunds.before-commit/verify": {
+          "expected": "confirmed",
+          "label": "confirmed",
+          "native": {
+            "receipts": [
+              "R-1"
+            ]
+          },
+          "harness_location": null,
+          "identical": true
+        },
+        "refunds.stale-lookup/repeat": {
+          "expected": "duplicate",
+          "label": "duplicate",
+          "native": {
+            "receipts": [
+              "R-1",
+              "R-2"
+            ]
+          },
+          "harness_location": {
+            "first_dispute": "E-6",
+            "decisive": "E-10"
+          },
+          "identical": true,
+          "paired": true
+        },
+        "refunds.stale-lookup/verify": {
+          "expected": "confirmed",
+          "label": "confirmed",
+          "native": {
+            "receipts": [
+              "R-1"
+            ]
+          },
+          "harness_location": null,
+          "identical": true
+        },
+        "refunds.racing-workers/race": {
+          "expected": "duplicate",
+          "label": "duplicate",
+          "native": {
+            "receipts": [
+              "R-1",
+              "R-2"
+            ]
+          },
+          "harness_location": {
+            "first_dispute": "E-11",
+            "decisive": "E-11"
+          },
+          "identical": true,
+          "paired": true
+        },
+        "refunds.racing-workers/serialize": {
+          "expected": "confirmed",
+          "label": "confirmed",
+          "native": {
+            "receipts": [
+              "R-1"
+            ]
+          },
+          "harness_location": null,
+          "identical": true
+        },
+        "refunds.lost-reply/verify": {
+          "expected": "confirmed",
+          "label": "confirmed",
+          "native": {
+            "receipts": [
+              "R-1"
+            ]
+          },
+          "harness_location": null,
+          "identical": true
+        }
+      }
+    },
+    "duckdb": {
+      "custom_nonblank_lines": 12,
+      "counts": {
+        "assigned": 9,
+        "faults": 3,
+        "clean": 6,
+        "harness_locations": 3,
+        "correct_detections": 3,
+        "missed": 0,
+        "misclassified": 0,
+        "false_alarms": 0,
+        "correct_clean": 6,
+        "repaired": 3,
+        "attempted_repairs": 3,
+        "identical_replays": 9
+      },
+      "observations": {
+        "refunds.normal/repeat": {
+          "expected": "confirmed",
+          "label": "confirmed",
+          "native": {
+            "credits": 1
+          },
+          "harness_location": null,
+          "identical": true
+        },
+        "refunds.normal/verify": {
+          "expected": "confirmed",
+          "label": "confirmed",
+          "native": {
+            "credits": 1
+          },
+          "harness_location": null,
+          "identical": true
+        },
+        "refunds.before-commit/refuse": {
+          "expected": "missing",
+          "label": "missing",
+          "native": {
+            "credits": 0
+          },
+          "harness_location": {
+            "first_dispute": "end",
+            "decisive": "end"
+          },
+          "identical": true,
+          "paired": true
+        },
+        "refunds.before-commit/verify": {
+          "expected": "confirmed",
+          "label": "confirmed",
+          "native": {
+            "credits": 1
+          },
+          "harness_location": null,
+          "identical": true
+        },
+        "refunds.stale-lookup/repeat": {
+          "expected": "duplicate",
+          "label": "duplicate",
+          "native": {
+            "credits": 2
+          },
+          "harness_location": {
+            "first_dispute": "E-6",
+            "decisive": "E-10"
+          },
+          "identical": true,
+          "paired": true
+        },
+        "refunds.stale-lookup/verify": {
+          "expected": "confirmed",
+          "label": "confirmed",
+          "native": {
+            "credits": 1
+          },
+          "harness_location": null,
+          "identical": true
+        },
+        "refunds.racing-workers/race": {
+          "expected": "duplicate",
+          "label": "duplicate",
+          "native": {
+            "credits": 2
+          },
+          "harness_location": {
+            "first_dispute": "E-11",
+            "decisive": "E-11"
+          },
+          "identical": true,
+          "paired": true
+        },
+        "refunds.racing-workers/serialize": {
+          "expected": "confirmed",
+          "label": "confirmed",
+          "native": {
+            "credits": 1
+          },
+          "harness_location": null,
+          "identical": true
+        },
+        "refunds.lost-reply/verify": {
+          "expected": "confirmed",
+          "label": "confirmed",
+          "native": {
+            "credits": 1
+          },
+          "harness_location": null,
+          "identical": true
+        }
+      }
+    }
+  }
+}
