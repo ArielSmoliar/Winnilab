@@ -19,6 +19,8 @@ TASKS = {
     "refunds": ("refund", "Refund", ("refund-1", "refund-2", "refund-3", "refund-4")),
     "email": ("send", "Send", ("summary",)),
     "procurement": ("purchase", "Purchase", ("monitors",)),
+    "delegated-spending": ("pay", "Pay", ("invoice",)),
+    "team-handoffs": ("deliver", "Deliver", ("parcel",)),
 }
 GUARANTEES = {
     "none": "Each write can take effect independently.",
