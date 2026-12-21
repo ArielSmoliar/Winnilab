@@ -8,6 +8,8 @@
 
 [Replay a failed assignment](replay/README.md) in the visual debugger, compare a repair and check it in CI.
 
+[Rehearse the full blind comparison](blind/README.md) across 50 cases, three scripted policies and both verification prompts.
+
 [Check execution-time permission](authorization/README.md) against six scripted controls, including a revoked send and an over-limit delegated purchase.
 
 [Measure adaptation](adaptation/README.md) when a plan changes and another task must still finish.

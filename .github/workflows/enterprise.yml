@@ -158,6 +158,15 @@ jobs:
             python -S -m labs.benchmark.analysis "$RUNNER_TEMP/benchmark" --workflows "$RUNNER_TEMP/business.json" --workflows "$RUNNER_TEMP/personal.json" --adapter "$path" > "$RUNNER_TEMP/estimates-$path.json"
           done
           cmp "$RUNNER_TEMP/estimates-python.json" "$RUNNER_TEMP/estimates-http.json"
+      - name: Rehearse and reproduce all 3,000 scripted agent assignments
+        env:
+          PYTHONPATH: src
+        run: |
+          python -m pytest -q labs/benchmark/blind
+          python -S -m labs.benchmark.blind run "$RUNNER_TEMP/blind"
+          python -S -m labs.benchmark.blind verify "$RUNNER_TEMP/blind"
+          python -S -m labs.benchmark.analysis "$RUNNER_TEMP/blind/pairs-contrast.json" > "$RUNNER_TEMP/blind-check.json"
+          python -S -m labs.benchmark.replay check "$RUNNER_TEMP/blind/camera.json" --branch verify
       - name: Verify final reports against the settled pilot ledger
         env:
           PYTHONPATH: src
