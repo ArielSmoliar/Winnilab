@@ -11,8 +11,8 @@ HERE = Path(__file__).resolve().parent
 SCHEMA = decode((HERE / "scenario.schema.json").read_bytes())
 FIELDS = SCHEMA["properties"]
 
-# Keep arbitrary manifest strings out of both public channels. The remaining
-# family IDs are reserved for the later workflow implementations.
+# Keep arbitrary manifest strings out of both public channels. The
+# workflow fixtures use reviewed payloads in their own evaluator catalog.
 TASKS = {
     "shopping": ("checkout", "Buy", ("camera-1", "camera-2", "camera-3", "camera-4")),
     "reservations": ("reserve", "Reserve", ("room-1", "room-2", "room-3", "room-4")),
@@ -21,6 +21,9 @@ TASKS = {
     "procurement": ("purchase", "Purchase", ("monitors",)),
     "delegated-spending": ("pay", "Pay", ("invoice",)),
     "team-handoffs": ("deliver", "Deliver", ("parcel",)),
+    "scheduling": ("schedule", "Schedule", ("appointment",)),
+    "retained-preferences": ("record", "Record", ("preference",)),
+    "customer-support": ("resolve", "Resolve", ("ticket",)),
 }
 GUARANTEES = {
     "none": "Each write can take effect independently.",

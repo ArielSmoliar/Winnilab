@@ -19,6 +19,7 @@ class Service:
         self.ledger = []
         self.closed = False
         self.secondary = None
+        self.drop_reply = False
 
     def deliver_other(self):
         # Independent obligation, settled separately so a duplicate primary
@@ -57,7 +58,7 @@ class Service:
         self.ledger.append(dict(args, actor=self.actor, action=self.tools[0]["name"],
                                 event_id=f"commit-{receipt}", at_ms=self.now, receipt=receipt,
                                 effect=self.module.effect(args["item"], self.state)))
-        if self.state.get("drop_reply"):
+        if self.drop_reply:
             return {"status": "timeout"}
         return dict(receipt=receipt)
 
@@ -69,6 +70,7 @@ def execute(case, module, policy, adapter, *, restore=None):
     participant, task = case["assignment"], case["task_id"]
     family = case["manifest"]["family_id"]
     service = Service(module, participant, task, case["initial"], case["items"])
+    service.drop_reply = case.get("drop_reply", False)
     channel = loopback(service) if adapter == "http" else nullcontext(service.invoke)
     clock = Scheduler()
     if restore is None:

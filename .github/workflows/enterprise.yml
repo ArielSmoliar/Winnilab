@@ -106,6 +106,12 @@ jobs:
           python -m pytest -q labs/benchmark/workflows
           python -S -m labs.benchmark.workflows --save "$RUNNER_TEMP/business.json"
           python -S -m labs.benchmark.workflows --verify "$RUNNER_TEMP/business.json"
+      - name: Exercise scheduling, preferences and customer support on both transports
+        env:
+          PYTHONPATH: src
+        run: |
+          python -S -m labs.benchmark.workflows --suite personal --save "$RUNNER_TEMP/personal.json"
+          python -S -m labs.benchmark.workflows --verify "$RUNNER_TEMP/personal.json"
       - name: Reconcile primary tool availability and service reach
         run: python -m pytest -q labs/benchmark/availability/
       - name: Reconcile duplicate effects and replay the scripted inventory audit
