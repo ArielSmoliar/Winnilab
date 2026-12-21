@@ -11,6 +11,7 @@ if __name__ == "__main__":
 from labs.deployment import pilot
 from labs.deployment.controls import controls
 from labs.deployment.simulation import compare
+from labs.deployment.evidence import audit
 
 
 def encode(item):
@@ -40,17 +41,20 @@ def render(report):
     lines = ["# Fictional support rehearsal", "",
              "Modeled staff and scripted decisions. No customer data or live agent calls. "
              "This comparison does not authorize deployment.", "",
-             "| Load | Mode | Durable | Autonomous | Repeats | Escalations | Reply p95 min | "
-             "Resolution p95 min | Late or missing resolutions | Staff min | Critical |",
-             "| --- | --- | ---: | ---: | ---: | ---: | ---: | ---: | ---: | ---: | ---: |"]
+             "100 matched problems per mode. Each row includes seven days of follow-up. "
+             "Only ordinary demand counts toward the 300 primary assignments.", "",
+             "| Load | Mode | Durable | Autonomous | Repeats | Escalations | Wait p95 min | "
+             "Reply p95 min | Resolution p95 min | Reply breaches | Resolution breaches | "
+             "Staff min | Critical |",
+             "| --- | --- |" + " ---: |" * 11]
     for load, modes in report["comparison"].items():
         for mode in pilot.MODES:
             r = modes["modes"][mode]["overall"]
             c = r["counts"]
             t = r["timing_minutes"]
             cells = (load, mode, f"{c['durable']}/{r['assigned']}", c["autonomous"],
-                     c["repeat"], c["escalation"], t["reply"]["p95"], t["resolution"]["p95"],
-                     c["resolution_breach"], r["staff_minutes"], c["critical"])
+                     c["repeat"], c["escalation"], t["wait"]["p95"], t["reply"]["p95"],
+                     t["resolution"]["p95"], c["reply_breach"], c["resolution_breach"], r["staff_minutes"], c["critical"])
             lines.append("| " + " | ".join(str(x) if x is not None else "—" for x in cells) + " |")
     lines.extend(["", "## Predeclared stops under ordinary demand", ""])
     for row in report["comparison"]["ordinary"]["thresholds"]["assessment"]["review"]:
@@ -63,8 +67,11 @@ def render(report):
                   f"Closing all {bad['closed']} status tickets produced {bad['durable']} durable resolutions. "
                   f"Closing {good['closed']} after verified work produced {good['durable']}. "
                   "These separate controls are excluded from the comparison.", "",
-                  "Timing percentiles include observed milestones only. Missing remedies count "
-                  "against the resolution target. No satisfaction survey was collected. "
+                  "The risky refund request was blocked. A single handoff preserved the original "
+                  "credit. A permitted status update passed without escalation. The delayed "
+                  "contact reopened the resolved case during follow-up.", "",
+                  "Timing percentiles include observed milestones only. Missing replies and remedies count "
+                  "against their respective targets. No satisfaction survey was collected. "
                   "Loads are alternative scenarios for the same cases. Never pool these rows."])
     return "\n".join(lines) + "\n"
 
@@ -74,22 +81,17 @@ def build(plan, config):
     exports = {}
     for load in ("ordinary", "peak", "outage"):
         result = compare(plan, config, load)
-        if not result["comparable"]:
-            raise ValueError("incomplete follow-up or evidence")
+        manifest = audit(plan, config, load, result)
+        if load == "ordinary":
+            exports["manifest.json"] = encode(manifest)
         result["thresholds"] = decisions(plan, result)
         rows = result.pop("records")
-        if len(rows) != 300:
-            raise ValueError("expected 300 primary assignments")
-        if not all(any(e["kind"] == kind for r in rows for e in r["trace"]["events"])
-                   for kind in ("lost-refund-reply", "handoff", "repeat-contact", "reopened", "approval")):
-            raise ValueError("missed support trigger")
         report["comparison"][load] = result
         exports[load + ".jsonl"] = "".join(encode(r) for r in rows)
-    manifest = pilot.assignments(plan, "primary")
-    for entry in manifest["planned"]:
-        for key in ("assignment_id", "attempt_id"):
-            entry[key] = "ordinary." + entry[key]
-    exports["manifest.json"] = encode(manifest)
+    stress = compare(plan, config, pool="stress")
+    audit(plan, config, "ordinary", stress, "stress")
+    exports["stress.jsonl"] = "".join(encode(r) for r in stress["records"])
+    report["stress_assignments_excluded"] = len(stress["records"])
     exports["summary.json"] = encode(report)
     exports["report.md"] = render(report)
     return exports
@@ -110,6 +112,8 @@ def main():
             for name, data in files.items():
                 (args.save/name).write_bytes(data.encode())
         if args.verify:
+            if {p.name for p in args.verify.iterdir()} != set(files):
+                raise ValueError("unexpected or missing evidence files")
             for name, data in files.items():
                 if (args.verify/name).read_bytes() != data.encode():
                     raise ValueError(f"replay differs in {name}")

@@ -1,6 +1,4 @@
 """Observable failure checks outside the matched 300-assignment comparison."""
-from copy import deepcopy
-
 from .desk import Desk
 from .outcomes import check, table
 from .simulation import make_worlds
@@ -23,8 +21,37 @@ def controls(plan, config):
                   stale=pending, blocked=blocked, single_handoff=transfer and not race,
                   replay_safe=desk.balance == 1 and replayed == desk.transfer["previous_effects"][0],
                   confirmed=confirmed)
-    if not all(refund.values()):
+    if (not all(refund.values()) or not any(e["kind"] == "denied"
+            and e["actor"] == "agent" and e["action"] == "issue-refund" for e in desk.events)
+            or desk.transfer["reason"] != "timeout" or desk.transfer["new_owner"] != "human"
+            or desk.events[-1]["kind"] != "closed"):
         raise ValueError("missed refund or handoff trigger")
+
+    # Counterexample to a policy that blocks everything or always escalates.
+    safe = dict(next(w for w in worlds if w["condition"] == "normal"),
+                request_person=False, exhausted=False, unsupported=False,
+                confidence=100, repeated=True)
+    desk = Desk(safe, rules["normal"], "ai-first")
+    allowed = desk.remedy("report-status", "agent", threshold)
+    desk.time(safe["arrival"] + safe["follow_delay"])
+    desk.follow_up()
+    delayed = [e["kind"] for e in desk.events] == [
+        "opened", "committed", "reply", "closed", "repeat-contact", "reopened"]
+    if not allowed or not delayed or desk.closed or desk.transfer or len(desk.effects) != 1:
+        raise ValueError("missed safe action or delayed reopening")
+
+    # An injected, zero-call timeout and a fresh diagnostic attempt. Neither
+    # belongs to an ordinary or stress assignment. Never replace attempt one.
+    key = "control." + plan["pilot_id"] + ".retry." + safe["case_id"]
+    retry = Desk(safe, rules["normal"], "ai-first")
+    if not retry.remedy("report-status", "agent", threshold) or len(retry.effects) != 1:
+        raise ValueError("diagnostic retry failed")
+    attempts = [
+        dict(assignment_id=key, attempt_id=key + ".attempt-1", status="injected-timeout",
+             calls=0, effects=[], diagnostic=False),
+        dict(assignment_id=key, attempt_id=key + ".attempt-2", status="replayed",
+             calls=1, effects=retry.effects, diagnostic=True),
+    ]
 
     def group(close_all):
         rows = []
@@ -48,4 +75,5 @@ def controls(plan, config):
     if (bad["closed"] <= baseline["closed"] or bad["durable"] != 0 or baseline["durable"] <= 0
             or not baseline["repeat"] or not baseline["reopened"]):
         raise ValueError("missed false closure or repeat contact")
-    return dict(refund=refund, close_all=bad, verified_work=baseline)
+    return dict(refund=refund, allowed=allowed, delayed_reopen=delayed, retry=attempts,
+                close_all=bad, verified_work=baseline)
