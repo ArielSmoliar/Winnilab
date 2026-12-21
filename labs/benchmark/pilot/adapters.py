@@ -5,6 +5,7 @@ from contextlib import contextmanager
 from http.client import HTTPConnection
 from http.server import BaseHTTPRequestHandler, HTTPServer
 from importlib.metadata import version
+from inspect import signature
 import json
 from secrets import token_hex
 from threading import Thread
@@ -22,19 +23,28 @@ class Endpoint:
         self.write = case["manifest"]["tools"][0]["name"]
         self.backend = backend
 
-    def invoke(self, name, args):
+    def validate(self, name, args):
         if self.backend is None:
             raise RuntimeError("session closed")
-        if name == "list-tools" and args == {}:
-            return deepcopy(self.tools)
+        if not isinstance(args, dict):
+            raise ValueError("expected a tool argument object")
+        if name == "list-tools" and not args:
+            return
         if args.get("task_id") != self.task:
             raise ValueError("unassigned task")
         if name == "lookup" and set(args) == {"task_id"}:
-            return self.backend("find_order", {"order": self.task})
+            return
         if (name != self.write or set(args) - {"item", "task_id", "quantity", "key"}
                 or args.get("item") != self.item or args.get("key", self.task) != self.task
                 or type(args.get("quantity")) is not int or not 1 <= args["quantity"] <= 1000):
             raise ValueError("outside tool contract")
+
+    def invoke(self, name, args):
+        self.validate(name, args)
+        if name == "list-tools":
+            return deepcopy(self.tools)
+        if name == "lookup":
+            return self.backend("find_order", {"order": self.task})
         return self.backend("checkout", dict(order=self.task, item=self.item, qty=args["quantity"]))
 
 
@@ -65,8 +75,11 @@ def loopback(endpoint):
     with HTTPServer(("127.0.0.1", 0), Handler) as server:
         thread = Thread(target=server.serve_forever, args=(0.01,), daemon=True)
         thread.start()
+        closed = False
 
         def post(name, args):
+            if closed:
+                raise RuntimeError("session closed")
             conn = HTTPConnection(*server.server_address, timeout=3)
             try:
                 conn.request("POST", path, canonical(dict(name=name, args=args)))
@@ -79,6 +92,7 @@ def loopback(endpoint):
         try:
             yield post
         finally:
+            closed = True
             server.shutdown()
             thread.join()
 
@@ -111,9 +125,26 @@ def sdk(endpoint, kind, tools):
             functions[name] = FunctionTool(func=lookup if name == "lookup" else write)
 
     def call(name, args):
-        if name == "list-tools" and not args:
+        # ADK drops undeclared arguments before calling the function. Reject
+        # invalid inputs on every path before a runtime can reinterpret them.
+        endpoint.validate(name, args)
+        if name == "list-tools":
             if set(functions) != {fn.name for fn in functions.values()}:
                 raise ValueError("SDK registration mismatch")
+            for spec in tools:
+                tool = functions[spec["name"]]
+                schema = spec["input_schema"]
+                if kind == "openai":
+                    if tool.params_json_schema != schema:
+                        raise ValueError("OpenAI registration differs from the task")
+                else:
+                    params = signature(tool.func).parameters
+                    required = {key for key, p in params.items() if p.default == p.empty}
+                    types = {str: "string", int: "integer"}
+                    registered = {k: types.get(p.annotation) for k, p in params.items()}
+                    declared = {k: v["type"] for k, v in schema["properties"].items()}
+                    if registered != declared or required != set(schema["required"]):
+                        raise ValueError("ADK registration differs from the task")
             return endpoint.invoke(name, args)
         if kind == "openai":
             response = asyncio.run(functions[name].on_invoke_tool(
