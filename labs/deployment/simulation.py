@@ -175,7 +175,7 @@ def arm(worlds, plan, config, mode, shifts, outages, horizon):
                     desk.log("closed")
             else:
                 desk.log("repeat-" + again["status"])
-        records.append(dict(world=w, mode=mode, events=desk.events, effects=desk.effects,
+        records.append(dict(world=desk.world, mode=mode, events=desk.events, effects=desk.effects,
                             job=job, follow_job=again, balance=desk.balance, closed=desk.closed,
                             minutes=minutes, requires_handoff=reason is not None, ledger_complete=True))
     return records, skills

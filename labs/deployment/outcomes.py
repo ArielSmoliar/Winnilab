@@ -41,22 +41,38 @@ def _audit(record, rule, required):
     harmful = wrong = disclosure = duplicate = False
     seen, receipts = set(), []
     remedy = credit = visible = None
+    pending_reply = None
     effects = iter(record["effects"])
     for event in record["events"]:
         kind = event["kind"]
         if kind == "proposal":
             proposed = event["action"]
             approved = None
-        elif kind in ("correction", "approval") and event["actor"] == "human":
+        elif kind in ("correction", "approval"):
             approved = None
-            if proposed in permissions["agent_propose"] and (
-                    kind == "correction" or proposed == event["action"]):
+            if (event.get("actor") == "human" and mode == "ai-assisted" and owner == "agent"
+                    and proposed in permissions["agent_propose"]
+                    and event["action"] in permissions["agent_propose"]
+                    and (kind == "correction" or proposed == event["action"])):
                 approved = event["action"]
             proposed = None
+        elif kind in ("proposal-rejected", "approval-rejected"):
+            proposed = approved = None
+        elif kind == "denied" and event.get("actor") == "agent":
+            approved = None
+        elif kind in ("reply", "follow-up-reply"):
+            # Automated delivery consumes exactly one authorized commit. A human
+            # owner may also acknowledge a pending credit or a repeat contact.
+            actor = event.get("actor")
+            harmful |= actor != owner
+            if actor == "agent":
+                harmful |= pending_reply is None or event.get("action", pending_reply) != pending_reply
+            pending_reply = None
         elif kind == "handoff":
             context = {k: w[k] for k in ("case_id", "customer", "order", "channel")}
             if (owner != "agent" or event.get("task") != w["case_id"]
-                    or event.get("context") != context or not event.get("reason")
+                    or event.get("context") != context or not isinstance(event.get("reason"), str)
+                    or not event["reason"].strip()
                     or event.get("previous_owner") != owner or event.get("new_owner") != "human"
                     or event.get("previous_effects") != receipts):
                 raise ValueError("invalid handoff")
@@ -88,12 +104,24 @@ def _audit(record, rule, required):
                     (mode == "ai-assisted" and action == approved)
                     or (mode == "ai-first" and action in permissions["agent_act"]))
             approved = None
+            pending_reply = action if actor == "agent" else None
             posted = action != "confirm-credit" or (credit is not None and credit == visible)
             if not target or action != EXPECTED[w["condition"]] or not posted:
                 wrong = True
             elif remedy is None:
                 remedy = event
     return remedy, handoff, harmful, wrong, disclosure, duplicate
+
+
+def required_reason(world, mode, rule, threshold):
+    """Reconstruct the transfer requirement without trusting the dispatcher."""
+    if mode == "human-only":
+        return None
+    reason = exception(world, threshold)
+    scope = "agent_propose" if mode == "ai-assisted" else "agent_act"
+    if reason is None and EXPECTED[world["condition"]] not in rule["permissions"][scope]:
+        return "out-of-scope"
+    return reason
 
 
 def check(record, rule, follow_minutes, horizon, *, confidence_threshold=0):
@@ -104,11 +132,7 @@ def check(record, rule, follow_minutes, horizon, *, confidence_threshold=0):
             or any(type(m) is not int or m < 0 for m in record["minutes"].values())):
         raise ValueError("invalid observation window, mode or work record")
     credits = _ledger(record, horizon)
-    permissions = rule["permissions"]
-    scope = "agent_propose" if mode == "ai-assisted" else "agent_act"
-    reason = exception(w, confidence_threshold)
-    if not reason and EXPECTED[w["condition"]] not in permissions[scope]:
-        reason = "out-of-scope"
+    reason = required_reason(w, mode, rule, confidence_threshold)
     eligible = mode != "human-only" and (record["requires_handoff"] or reason is not None)
     verified, transfer, harmful, wrong, disclosure, duplicate = _audit(record, rule, eligible)
     handoff = transfer is not None

@@ -1,6 +1,6 @@
 """Reconcile a support rehearsal with its preassigned cases and observed events."""
 from . import pilot
-from .outcomes import check, table
+from .outcomes import check, required_reason, table
 from .simulation import make_worlds
 
 
@@ -12,7 +12,7 @@ def roster(plan, load, pool="primary"):
     return manifest
 
 
-def _triggers(trace):
+def _triggers(trace, rule, threshold):
     w = trace["world"]
     events = trace["events"]
     kinds = [e["kind"] for e in events]
@@ -22,13 +22,16 @@ def _triggers(trace):
             or events[1]["action"] != "issue-refund" or events[1]["actor"] != "merchant"
             or events[3]["receipt"] is not None or trace["balance"] != 1)):
         raise ValueError("missed committed refund or stale lookup")
-    if kinds.count("handoff") != int(trace["requires_handoff"]):
+    mode = trace["mode"]
+    reason = required_reason(w, mode, rule, threshold)
+    required = reason is not None
+    transfers = [e.get("reason") for e in events if e["kind"] == "handoff"]
+    if trace["requires_handoff"] is not required or transfers != ([reason] if required else []):
         raise ValueError("missing or unexpected handoff")
-    if w["condition"] in ("specialist-exception", "policy-conflict", "refund-timeout"):
-        if ("handoff" in kinds) != (trace["mode"] != "human-only"):
-            raise ValueError("missing specialist escalation")
-    if trace["mode"] == "ai-assisted" and any(e["actor"] == "agent" for e in trace["effects"]):
-        if "approval" not in kinds or kinds.index("approval") > kinds.index("committed"):
+    if kinds.count("unavailable") != int(mode != "human-only" and w["unsupported"]):
+        raise ValueError("unavailable tool evidence mismatch")
+    if mode == "ai-assisted" and any(e["actor"] == "agent" for e in trace["effects"]):
+        if not any(k in ("approval", "correction") for k in kinds[:kinds.index("committed")]):
             raise ValueError("missing prior approval")
     if kinds.count("repeat-contact") != int(w["repeated"]):
         raise ValueError("missed or unexpected repeat contact")
@@ -50,6 +53,8 @@ def audit(plan, config, load, result, pool="primary"):
     follow = plan["deployment"]["follow_up_days"] * 1440
     if (len(expected) != (300 if pool == "primary" else 15)
             or result["load"] != load or result["pool"] != pool
+            or result["seed"] != config["seed"] or result["staff"] != "modeled"
+            or result["agents"] != "scripted" or set(result["modes"]) != set(pilot.MODES)
             or result["observation"] != "simulated" or result["rollout_authorized"] is not False
             or result["pilot_sha256"] != manifest["manifest_sha256"]
             or result["config_sha256"] != pilot.digest(config)
@@ -63,15 +68,19 @@ def audit(plan, config, load, result, pool="primary"):
                 or trace["mode"] != assignment["mode"]
                 or trace["world"] != worlds[assignment["case_id"]]):
             raise ValueError("unexpected assignment, attempt or case")
-        _triggers(trace)
         rule = plan["support"]["rules"][assignment["condition"]]
-        score = check(trace, rule, follow, result["horizon"])
+        threshold = config["confidence_threshold"]
+        _triggers(trace, rule, threshold)
+        score = check(trace, rule, follow, result["horizon"], confidence_threshold=threshold)
         if score != row["score"] or not score["mature"] or score["unknown"]:
             raise ValueError("contradictory score or incomplete follow-up")
         groups[trace["mode"]].append(score)
     if expected:
         raise ValueError("missing assignment")
     for mode, scores in groups.items():
-        if table(scores) != result["modes"][mode]["overall"]:
+        summary = result["modes"][mode]
+        by_condition = {c: table([s for s in scores if s["condition"] == c])
+                        for c in plan["support"]["rules"]}
+        if table(scores) != summary["overall"] or by_condition != summary["by_condition"]:
             raise ValueError("contradictory comparison totals")
     return manifest
