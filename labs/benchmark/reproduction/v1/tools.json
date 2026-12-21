@@ -1,0 +1,80 @@
+{
+  "archive_sha256": "fb514ace0c96f55ffa3c281389ed7faa39a6737c793a2cbb9eabe6db88f1a97d",
+  "arms": {
+    "agentfault": {
+      "clean": 6,
+      "correct_detections": 3,
+      "false_alarms": 0,
+      "faults": 3,
+      "identical_replays": 9,
+      "missed": 0,
+      "repaired": 3
+    },
+    "agentpostmortem": {
+      "clean": 6,
+      "correct_detections": 3,
+      "false_alarms": 0,
+      "faults": 3,
+      "identical_replays": 9,
+      "missed": 0,
+      "repaired": 3
+    },
+    "duckdb": {
+      "clean": 6,
+      "correct_detections": 3,
+      "false_alarms": 0,
+      "faults": 3,
+      "identical_replays": 9,
+      "missed": 0,
+      "repaired": 3
+    },
+    "firedrill": {
+      "clean": 6,
+      "correct_detections": 3,
+      "false_alarms": 0,
+      "faults": 3,
+      "identical_replays": 9,
+      "missed": 0,
+      "repaired": 3
+    },
+    "httpx": {
+      "clean": 6,
+      "correct_detections": 3,
+      "false_alarms": 0,
+      "faults": 3,
+      "identical_replays": 9,
+      "missed": 0,
+      "repaired": 3
+    },
+    "winnilab": {
+      "clean": 6,
+      "correct_detections": 3,
+      "false_alarms": 0,
+      "faults": 3,
+      "identical_replays": 9,
+      "missed": 0,
+      "repaired": 3
+    }
+  },
+  "assigned_per_arm": 9,
+  "commercial_access": false,
+  "developer_seconds": null,
+  "evidence": "archived native verdicts",
+  "independent_review": false,
+  "provider_cost_cents": 0,
+  "upstream": {
+    "agentfault": [
+      "faraz-369/agentfault-lab",
+      "9332f498a8faca8bc50db49bed559f985dc38fee"
+    ],
+    "agentpostmortem": [
+      "AgentPostmortem/agentpostmortem",
+      "a0e91d359745764fa657e63c31a9167739e18cd2"
+    ],
+    "firedrill": [
+      "elmir132/fire-drill-core",
+      "e1662305fc42dc3dea87f9e30c6898824993f4d1"
+    ]
+  },
+  "version": "refund-detectors/1"
+}

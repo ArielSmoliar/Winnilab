@@ -192,6 +192,14 @@ jobs:
           python -S -m labs.benchmark.claims "$RUNNER_TEMP/claims.json" > "$RUNNER_TEMP/claim-replay.json"
           python -S -m labs.benchmark.claims "$RUNNER_TEMP/benchmark" > "$RUNNER_TEMP/claim-report.json"
           cmp "$RUNNER_TEMP/claim-report.json" "$RUNNER_TEMP/claim-replay.json"
+      - name: Recount both studies and check the reviewed aggregate files offline
+        env:
+          PYTHONPATH: src
+        run: |
+          python -m pytest -q labs/benchmark/reproduction
+          python -S -m labs.benchmark.reproduction export "$RUNNER_TEMP/reproduction"
+          python -S -m labs.benchmark.reproduction verify "$RUNNER_TEMP/reproduction"
+          diff -ru labs/benchmark/reproduction/v1 "$RUNNER_TEMP/reproduction"
       - name: Replay M24 checks in fresh offline interpreters
         run: python -I -S labs/security/verify_cli.py "$RUNNER_TEMP/m24-${{ matrix.python }}"
       - name: Compare clean checkout and offline starter
