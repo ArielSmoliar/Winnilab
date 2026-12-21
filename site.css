@@ -71,6 +71,7 @@ h2 {font-size:clamp(2rem,3.6vw,3rem);margin:.65rem 0 1rem}
 .matrix p {margin-bottom:1rem}
 .matrix img,.screen img {border-radius:12px}
 .install {border-top:1px solid var(--line)}
+#camera-agent {scroll-margin-top:1rem}
 .install p {max-width:70ch}
 pre {background:#0c2040;padding:1.3rem 1.5rem;color:#d6ebff;overflow:auto;border-radius:12px;font-size:.9rem}
 code {font-family:var(--mono)}

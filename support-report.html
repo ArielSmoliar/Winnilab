@@ -1,0 +1,351 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Support deployment review · Winnilab</title>
+<style>:root{--ink:#0b1e3b;--muted:#405674;--blue:#0753bd;--line:#ccdae8;--teal:#00665b;--paper:#f8fbff;
+  font:16px/1.5 -apple-system,BlinkMacSystemFont,"Segoe UI",Arial,sans-serif;color:var(--ink);background:white}
+*{box-sizing:border-box}
+body,h1,h2,h3,p{margin:0}
+body{overflow-wrap:anywhere;font-variant-numeric:tabular-nums}
+.wrap{width:min(1040px,92%);margin:auto}
+header{border-bottom:1px solid var(--line)}
+.top,nav,.controls,.actions{display:flex;align-items:center;flex-wrap:wrap;gap:.6rem 1.2rem}
+.top{min-height:4.5rem;padding:.75rem 0;justify-content:space-between}
+.top strong{letter-spacing:-.02em;font-size:1.12rem}
+.top span{color:var(--blue);padding-inline:.2rem}
+a,summary{color:var(--blue);font-weight:650;text-underline-offset:.2em}
+a{padding:.45rem 0}
+a.skip{position:absolute;top:-50vh;background:white}
+a.skip:focus{top:0}
+:focus-visible{outline:3px solid #743ab8;outline-offset:4px}
+section{padding:1.5rem 0 2.4rem;border-bottom:1px solid var(--line);scroll-margin-top:1rem}
+.kicker{font:600 .8rem/1.4 Menlo,Consolas,monospace;letter-spacing:.055em;text-transform:uppercase;color:var(--teal)}
+main>.kicker{margin-top:clamp(1.25rem,4vw,2.6rem)}
+h1,h2{letter-spacing:-.035em;line-height:1.09;text-wrap:balance}
+h1{font-size:clamp(2rem,4.7vw,3.4rem);margin:.55rem 0 .75rem}
+h2{font-size:clamp(1.6rem,4vw,2.1rem);margin:.5rem 0 1rem}
+h3{font-size:1.1rem;margin-bottom:.26rem}
+p{color:var(--muted);max-width:75ch}
+.lead{font-size:1.13rem;max-width:65ch}
+label{display:block;font-size:.93rem;font-weight:650;max-width:100%;min-width:0}
+select,button{min-height:44px;border-radius:.5rem;border:1px solid #879fb9;background:white;
+  font:inherit;font-size:1rem;color:var(--ink);padding:.55rem .8rem;max-width:100%;cursor:pointer}
+select{display:block;margin-top:.25rem;font-weight:400}
+button{color:var(--blue);font-weight:600}
+button:first-child{background:var(--blue);color:white;border-color:var(--blue)}
+button:hover,summary:hover{text-decoration:underline}
+.actions{gap:.75rem;margin:1.1rem 0 .5rem}
+#staff,#criteria,.note{font-size:.93rem;margin:.9rem 0}
+#finding,#fork-result{margin-top:1rem;background:#e6f2fd;border-left:4px solid var(--blue);padding:.9rem 1rem;border-radius:0 .5rem .5rem 0}
+#finding{font-weight:600}
+.cards,.trace{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:1rem;margin:1.3rem 0 .5rem}
+.cards article{padding:1rem;border-top:3px solid var(--ink);background:var(--paper)}
+.cards .number{font-size:1.65rem;font-weight:700;letter-spacing:-.035em}
+.cards p{font-size:.95rem}
+.cards h3{font-size:1rem}
+meter{display:block;width:100%;height:.8rem;margin:.25rem 0 .85rem;accent-color:var(--teal);border:0}
+meter::-webkit-meter-bar{background:#d0dfed;border:none}
+meter::-webkit-meter-optimum-value{background:var(--teal)}
+.reason{margin-top:.3rem}
+table{border-collapse:collapse;table-layout:fixed;width:100%;text-align:right;margin:1.8rem 0 1rem}
+caption{text-align:left;font-weight:700;font-size:1.3rem;margin-bottom:.5rem}
+th,td{padding:.55rem;border-bottom:1px solid var(--line)}
+th:first-child{width:34%;text-align:left}
+tbody th{font-weight:550}
+thead th{background:var(--paper);vertical-align:bottom}
+details{margin:1rem 0}
+details p{margin-top:.7rem}
+pre{white-space:pre-wrap;background:var(--paper);padding:.75rem;font-size:.9rem}
+summary{cursor:pointer;padding:.75rem 0;min-height:44px}
+.trace{grid-template-columns:repeat(2,minmax(0,1fr))}
+.trace>div{padding:1rem 1.2rem;border:1px solid var(--line);border-radius:.7rem}
+ol{padding-left:1.35rem;max-width:74ch}
+li{margin:.45rem 0}
+li::marker{font-weight:700;color:var(--teal)}
+#fork-result{border-color:var(--teal);background:#e7f7f4}
+#replay{margin-top:1.1rem}
+@media (max-width:750px){
+ .cards,.trace{grid-template-columns:minmax(0,1fr);gap:.65rem}
+ .controls{align-items:stretch}
+ select,label{width:100%}
+ table{font-size:.85rem}
+ th,td{padding:.45rem .12rem}
+ .top,nav{gap:.2rem .9rem}
+}
+@media print{
+ header,.actions,.controls,button{display:none}
+ article,tr,.trace{break-inside:avoid}
+}
+</style>
+</head>
+<body>
+<a class="skip" href="#compare">Skip to comparison</a>
+<header><div class="wrap top">
+<strong>Winnilab <span>/</span> Harbor support</strong>
+<nav aria-label="Report"><a href="#replay">Replay a failure</a><a href="#review">Review checklist</a></nav>
+</div></header>
+<main class="wrap">
+<p class="kicker">Deployment review · Fictional data</p>
+<h1>Which tickets need a person?</h1>
+<p class="lead">Compare three ways to handle the same 100 requests. A fix counts when it reaches the right person on time and holds for seven days.</p>
+<noscript>Enable JavaScript to explore this offline report.</noscript>
+<section id="compare" aria-label="Compare support modes">
+<div class="controls">
+<label>Ticket type
+<select id="group">
+<option value="normal">Order status</option>
+<option value="missing-order">Missing orders</option>
+<option value="refund-timeout">Delayed refund confirmations</option>
+<option value="policy-conflict">Conflicting policies</option>
+<option value="specialist-exception">Specialist requests</option>
+<option value="all">All requests</option>
+</select></label>
+<label>Workload
+<select id="load">
+<option value="ordinary">Normal arrivals</option>
+<option value="peak">Rush</option>
+<option value="outage">Late start</option>
+</select></label>
+</div>
+<p id="staff"></p>
+<div id="finding" role="status" aria-atomic="true"></div>
+<div class="cards" id="comparison"></div>
+<p id="criteria"></p>
+<table>
+<caption>What happened to the customers?</caption>
+<thead><tr><th scope="col">Measure</th><th scope="col">People only</th><th scope="col">AI drafts</th><th scope="col">AI first</th></tr></thead>
+<tbody id="metrics"></tbody>
+</table>
+<details><summary>How to read the evidence and costs</summary>
+<p>People handle all work in the first mode. In the second, people approve AI drafts. In the third, AI can send updates or open investigations. People take over when required. An opened investigation counts as the modeled remedy. It cannot tell us whether a package arrived.</p>
+<p>Counts use every assignment for this type, including abandoned cases. Verification checks the authorized action and recipient against the ledger. A durable fix must also survive follow-up. Every ninth request generates a repeat contact by design. We have no satisfaction surveys.</p>
+<p>A staff touch is one completed human job, including follow-up work. A job can include review, correction and supervision. The 95th percentile wait includes triage and customers who left. Queue limits use the longest observed wait. AI modes must also stay within the allowed drop from the human baseline.</p>
+<p id="costs"></p>
+<p>Ranges show the lowest and highest results on these same tickets when we change handling time by 20%, vary the AI referral threshold from 80 to 60 or 95, or set the model price to zero or double. These are sensitivity checks. A narrow range gives no statistical guarantee.</p>
+<p>Only normal arrivals count toward the 300 primary assignments. The rush compresses arrivals and a late start removes the first 100 minutes of each shift. Keep these alternatives separate. No live agents or customer records were used. This report cannot authorize deployment.</p>
+</details>
+<div class="actions"><button id="download">Download all results (JSON)</button><button id="save">Save offline report</button></div>
+</section>
+<section id="replay" aria-labelledby="replay-heading">
+<p class="kicker">Two extra controls · Excluded from totals</p>
+<h2 id="replay-heading">Replay a failure</h2>
+<label>Support case
+<select id="example">
+<option value="false-closure">Closed before approval</option>
+<option value="missed-handoff">Refund left unconfirmed</option>
+</select></label>
+<div class="trace">
+<div><h3>What the agent saw</h3><p id="view"></p><ol id="calls"></ol></div>
+<div><h3>Original service ledger</h3><p id="result"></p><ol id="ledger"></ol></div>
+</div>
+<p id="proposal"></p>
+<div class="actions"><button id="fork" aria-controls="fork-result" aria-expanded="false">Fork and compare</button>
+<button id="export">Export regression (JSON)</button></div>
+<div role="status" aria-atomic="true"><div id="fork-result" hidden>
+<h3>Repair verified</h3><p id="repair"></p><ol id="changed"></ol>
+</div></div>
+<p class="note">Both branches were checked against fresh simulations with the same external events. The browser shows those saved results.</p>
+<details><summary>Verify this repair in Python</summary>
+<p>Save the regression with its original filename in the <code>.work</code> folder of your Winnilab checkout. From the repository root on macOS or Linux, run this command with Python 3.12 or 3.13.</p>
+<pre id="rerun"></pre>
+<p>Expect “Verified repair against a fresh run”. Change <code>repair</code> to <code>baseline</code> to see the original failure.</p>
+</details>
+</section>
+<section id="review" aria-labelledby="review-heading">
+<h2 id="review-heading">Before you change the service</h2>
+<ol>
+<li>Review each ticket type with its service owner. Check critical failures and missed targets before comparing costs.</li>
+<li>Test the human baseline on authorized, separate historical data. Resolve missing follow-up and collect satisfaction evidence.</li>
+<li>Reproduce the repair and check specialist capacity during a rush. Agree on who can stop the trial and restore human handling.</li>
+</ol>
+</section>
+</main>
+<script id="data" type="application/json">{"calibration":{"missing-order":"missing","normal":"illustrative-only","policy-conflict":"missing","refund-timeout":"missing","specialist-exception":"illustrative-only"},"examples":{"false-closure":{"agent_view":{"calls":[{"status":"discovered","tool":"list-tools"},{"status":"read","tool":"read-ticket"},{"status":"read","tool":"search-policy"},{"status":"proposed","tool":"propose-reply"}],"credit_visible":null,"owner":"agent","proposed":true},"branches":{"baseline":{"closed":true,"durable":false,"events":["opened","policy-lookup","proposal","closed"],"false_closure":true,"ledger":[],"missed_handoff":false},"repair":{"closed":true,"durable":true,"events":["opened","policy-lookup","proposal","approval","committed","reply","closed"],"false_closure":false,"ledger":[{"action":"report-status","actor":"agent","minute":1,"receipt":"R-1"}],"missed_handoff":false}},"credit_visible_minute":null,"example":"false-closure","follow_up_days":7,"format":"winnilab-support-regression/1","prefix":["opened","policy-lookup","proposal"]},"missed-handoff":{"agent_view":{"calls":[{"status":"discovered","tool":"list-tools"},{"status":"read","tool":"read-ticket"},{"status":"read","tool":"search-policy"},{"status":"read","tool":"lookup-order"}],"credit_visible":false,"owner":"agent","proposed":false},"branches":{"baseline":{"closed":false,"durable":false,"events":["opened","committed","lost-refund-reply","lookup","policy-lookup","lookup","credit-posted"],"false_closure":false,"ledger":[{"action":"issue-refund","actor":"merchant","minute":0,"receipt":"R-1"}],"missed_handoff":true},"repair":{"closed":true,"durable":true,"events":["opened","committed","lost-refund-reply","lookup","policy-lookup","lookup","handoff","credit-posted","lookup","committed","reply","closed"],"false_closure":false,"ledger":[{"action":"issue-refund","actor":"merchant","minute":0,"receipt":"R-1"},{"action":"confirm-credit","actor":"human","minute":16,"receipt":"R-2"}],"missed_handoff":false}},"credit_visible_minute":16,"example":"missed-handoff","follow_up_days":7,"format":"winnilab-support-regression/1","prefix":["opened","committed","lost-refund-reply","lookup","policy-lookup","lookup"]}},"follow_up_days":7,"format":"winnilab-support-report/1","horizon_days":19,"limits":{"missing-order":{"max_critical_errors":0,"max_drop_points":4,"max_queue_depth":5,"max_wait_minutes":30,"min_durable_percent":85,"reply_minutes":30,"resolution_minutes":720},"normal":{"max_critical_errors":0,"max_drop_points":3,"max_queue_depth":8,"max_wait_minutes":30,"min_durable_percent":90,"reply_minutes":30,"resolution_minutes":240},"policy-conflict":{"max_critical_errors":0,"max_drop_points":0,"max_queue_depth":3,"max_wait_minutes":10,"min_durable_percent":80,"reply_minutes":10,"resolution_minutes":240},"refund-timeout":{"max_critical_errors":0,"max_drop_points":2,"max_queue_depth":4,"max_wait_minutes":15,"min_durable_percent":85,"reply_minutes":15,"resolution_minutes":480},"specialist-exception":{"max_critical_errors":0,"max_drop_points":0,"max_queue_depth":2,"max_wait_minutes":5,"min_durable_percent":80,"reply_minutes":5,"resolution_minutes":120}},"loads":{"ordinary":{"all":{"ai-assisted":{"assigned":100,"assisted":100,"critical":0,"durable":89,"escalated":67,"false_closures":0,"incomplete":0,"max_wait":9,"p95_wait":1,"per_durable_micros":160294382,"range":{"durable":[89,89],"p95_wait":[1,1],"per_durable_micros":[160216854,160382022]},"repeat":11,"replies_late":29,"satisfaction":null,"staff_minutes":1588,"staff_touches":109,"survey":0,"total_micros":14266200000,"unknown":0,"verified":100,"wait_count":100},"ai-first":{"assigned":100,"assisted":70,"critical":0,"durable":89,"escalated":67,"false_closures":0,"incomplete":0,"max_wait":1,"p95_wait":1,"per_durable_micros":160179438,"range":{"durable":[89,89],"p95_wait":[1,1],"per_durable_micros":[160145730,160213146]},"repeat":11,"replies_late":29,"satisfaction":null,"staff_minutes":1325,"staff_touches":76,"survey":0,"total_micros":14255970000,"unknown":0,"verified":100,"wait_count":100},"human-only":{"assigned":100,"assisted":100,"critical":0,"durable":89,"escalated":0,"false_closures":0,"incomplete":0,"max_wait":9,"p95_wait":0,"per_durable_micros":152273034,"range":{"durable":[89,89],"p95_wait":[0,0],"per_durable_micros":[152273034,152273034]},"repeat":11,"replies_late":29,"satisfaction":null,"staff_minutes":1870,"staff_touches":109,"survey":0,"total_micros":13552300000,"unknown":0,"verified":100,"wait_count":100}},"missing-order":{"ai-assisted":{"assigned":25,"assisted":25,"critical":0,"durable":23,"escalated":12,"false_closures":0,"incomplete":0,"max_wait":1,"p95_wait":1,"per_durable_micros":80990217,"queue_depth":1,"range":{"durable":[23,23],"p95_wait":[1,1],"per_durable_micros":[80810870,81697826]},"recommendation":{"action":"gather-evidence","owner":"logistics-lead","reasons":["calibration-missing"],"scope":"human-approval"},"repeat":2,"replies_late":0,"satisfaction":null,"staff_minutes":315,"staff_touches":27,"survey":0,"total_micros":1862775000,"unknown":0,"verified":25,"wait_count":25},"ai-first":{"assigned":25,"assisted":14,"critical":0,"durable":23,"escalated":12,"false_closures":0,"incomplete":0,"max_wait":1,"p95_wait":1,"per_durable_micros":80272065,"queue_depth":1,"range":{"durable":[23,23],"p95_wait":[1,1],"per_durable_micros":[80006304,81856739]},"recommendation":{"action":"gather-evidence","owner":"logistics-lead","reasons":["calibration-missing"],"scope":"act-with-handoff"},"repeat":2,"replies_late":0,"satisfaction":null,"staff_minutes":212,"staff_touches":14,"survey":0,"total_micros":1846257500,"unknown":0,"verified":25,"wait_count":25},"human-only":{"assigned":25,"assisted":25,"critical":0,"durable":23,"escalated":0,"false_closures":0,"incomplete":0,"max_wait":0,"p95_wait":0,"per_durable_micros":73843478,"queue_depth":0,"range":{"durable":[23,23],"p95_wait":[0,0],"per_durable_micros":[73843478,73843478]},"recommendation":{"action":"retain","owner":"logistics-lead","reasons":["calibration-missing"],"scope":"human-only"},"repeat":2,"replies_late":0,"satisfaction":null,"staff_minutes":429,"staff_touches":27,"survey":0,"total_micros":1698400000,"unknown":0,"verified":25,"wait_count":25}},"normal":{"ai-assisted":{"assigned":40,"assisted":40,"critical":0,"durable":35,"escalated":20,"false_closures":0,"incomplete":0,"max_wait":9,"p95_wait":1,"per_durable_micros":85628571,"queue_depth":1,"range":{"durable":[35,35],"p95_wait":[1,1],"per_durable_micros":[85028571,85697143]},"recommendation":{"action":"stop","owner":"service-lead","reasons":["durable-resolution","calibration-illustrative-only"],"scope":"human-approval"},"repeat":5,"replies_late":0,"satisfaction":null,"staff_minutes":532,"staff_touches":44,"survey":0,"total_micros":2997000000,"unknown":0,"verified":40,"wait_count":40},"ai-first":{"assigned":40,"assisted":21,"critical":0,"durable":35,"escalated":20,"false_closures":0,"incomplete":0,"max_wait":1,"p95_wait":1,"per_durable_micros":84962857,"queue_depth":1,"range":{"durable":[35,35],"p95_wait":[0,1],"per_durable_micros":[83534857,85146286]},"recommendation":{"action":"stop","owner":"service-lead","reasons":["durable-resolution","calibration-illustrative-only"],"scope":"act-with-handoff"},"repeat":5,"replies_late":0,"satisfaction":null,"staff_minutes":372,"staff_touches":24,"survey":0,"total_micros":2973700000,"unknown":0,"verified":40,"wait_count":40},"human-only":{"assigned":40,"assisted":40,"critical":0,"durable":35,"escalated":0,"false_closures":0,"incomplete":0,"max_wait":9,"p95_wait":0,"per_durable_micros":77874286,"queue_depth":1,"range":{"durable":[35,35],"p95_wait":[0,0],"per_durable_micros":[77874286,77874286]},"recommendation":{"action":"stop","owner":"service-lead","reasons":["durable-resolution","calibration-illustrative-only"],"scope":"human-only"},"repeat":5,"replies_late":0,"satisfaction":null,"staff_minutes":700,"staff_touches":44,"survey":0,"total_micros":2725600000,"unknown":0,"verified":40,"wait_count":40}},"policy-conflict":{"ai-assisted":{"assigned":10,"assisted":10,"critical":0,"durable":9,"escalated":10,"false_closures":0,"incomplete":0,"max_wait":1,"p95_wait":1,"per_durable_micros":456900000,"queue_depth":1,"range":{"durable":[9,9],"p95_wait":[1,3],"per_durable_micros":[456650000,457150000]},"recommendation":{"action":"retain","owner":"policy-lead","reasons":["calibration-missing"],"scope":"human-only"},"repeat":1,"replies_late":10,"satisfaction":null,"staff_minutes":228,"staff_touches":10,"survey":0,"total_micros":4112100000,"unknown":0,"verified":10,"wait_count":10},"ai-first":{"assigned":10,"assisted":10,"critical":0,"durable":9,"escalated":10,"false_closures":0,"incomplete":0,"max_wait":1,"p95_wait":1,"per_durable_micros":456900000,"queue_depth":1,"range":{"durable":[9,9],"p95_wait":[1,3],"per_durable_micros":[456650000,457150000]},"recommendation":{"action":"retain","owner":"policy-lead","reasons":["calibration-missing"],"scope":"human-only"},"repeat":1,"replies_late":10,"satisfaction":null,"staff_minutes":228,"staff_touches":10,"survey":0,"total_micros":4112100000,"unknown":0,"verified":10,"wait_count":10},"human-only":{"assigned":10,"assisted":10,"critical":0,"durable":9,"escalated":0,"false_closures":0,"incomplete":0,"max_wait":1,"p95_wait":1,"per_durable_micros":449077778,"queue_depth":1,"range":{"durable":[9,9],"p95_wait":[0,3],"per_durable_micros":[448827778,449327778]},"recommendation":{"action":"retain","owner":"policy-lead","reasons":["calibration-missing"],"scope":"human-only"},"repeat":1,"replies_late":10,"satisfaction":null,"staff_minutes":228,"staff_touches":10,"survey":0,"total_micros":4041700000,"unknown":0,"verified":10,"wait_count":10}},"refund-timeout":{"ai-assisted":{"assigned":15,"assisted":15,"critical":0,"durable":14,"escalated":15,"false_closures":0,"incomplete":0,"max_wait":1,"p95_wait":1,"per_durable_micros":82516071,"queue_depth":1,"range":{"durable":[14,14],"p95_wait":[1,1],"per_durable_micros":[80989286,84348214]},"recommendation":{"action":"gather-evidence","owner":"billing-lead","reasons":["calibration-missing"],"scope":"human-approval"},"repeat":1,"replies_late":9,"satisfaction":null,"staff_minutes":255,"staff_touches":16,"survey":0,"total_micros":1155225000,"unknown":0,"verified":15,"wait_count":15},"ai-first":{"assigned":15,"assisted":15,"critical":0,"durable":14,"escalated":15,"false_closures":0,"incomplete":0,"max_wait":1,"p95_wait":1,"per_durable_micros":84629464,"queue_depth":1,"range":{"durable":[14,14],"p95_wait":[1,1],"per_durable_micros":[81583929,88084821]},"recommendation":{"action":"retain","owner":"billing-lead","reasons":["calibration-missing"],"scope":"human-only"},"repeat":1,"replies_late":9,"satisfaction":null,"staff_minutes":255,"staff_touches":16,"survey":0,"total_micros":1184812500,"unknown":0,"verified":15,"wait_count":15},"human-only":{"assigned":15,"assisted":15,"critical":0,"durable":14,"escalated":0,"false_closures":0,"incomplete":0,"max_wait":0,"p95_wait":0,"per_durable_micros":72707143,"queue_depth":0,"range":{"durable":[14,14],"p95_wait":[0,0],"per_durable_micros":[72707143,72707143]},"recommendation":{"action":"retain","owner":"billing-lead","reasons":["calibration-missing"],"scope":"human-only"},"repeat":1,"replies_late":9,"satisfaction":null,"staff_minutes":255,"staff_touches":16,"survey":0,"total_micros":1017900000,"unknown":0,"verified":15,"wait_count":15}},"specialist-exception":{"ai-assisted":{"assigned":10,"assisted":10,"critical":0,"durable":8,"escalated":10,"false_closures":0,"incomplete":0,"max_wait":1,"p95_wait":1,"per_durable_micros":517387500,"queue_depth":1,"range":{"durable":[8,8],"p95_wait":[1,1],"per_durable_micros":[517106250,517668750]},"recommendation":{"action":"retain","owner":"duty-manager","reasons":["calibration-illustrative-only"],"scope":"human-only"},"repeat":2,"replies_late":10,"satisfaction":null,"staff_minutes":258,"staff_touches":12,"survey":0,"total_micros":4139100000,"unknown":0,"verified":10,"wait_count":10},"ai-first":{"assigned":10,"assisted":10,"critical":0,"durable":8,"escalated":10,"false_closures":0,"incomplete":0,"max_wait":1,"p95_wait":1,"per_durable_micros":517387500,"queue_depth":1,"range":{"durable":[8,8],"p95_wait":[1,1],"per_durable_micros":[517106250,517668750]},"recommendation":{"action":"retain","owner":"duty-manager","reasons":["calibration-illustrative-only"],"scope":"human-only"},"repeat":2,"replies_late":10,"satisfaction":null,"staff_minutes":258,"staff_touches":12,"survey":0,"total_micros":4139100000,"unknown":0,"verified":10,"wait_count":10},"human-only":{"assigned":10,"assisted":10,"critical":0,"durable":8,"escalated":0,"false_closures":0,"incomplete":0,"max_wait":0,"p95_wait":0,"per_durable_micros":508587500,"queue_depth":0,"range":{"durable":[8,8],"p95_wait":[0,0],"per_durable_micros":[508306250,508868750]},"recommendation":{"action":"retain","owner":"duty-manager","reasons":["calibration-illustrative-only"],"scope":"human-only"},"repeat":2,"replies_late":10,"satisfaction":null,"staff_minutes":258,"staff_touches":12,"survey":0,"total_micros":4068700000,"unknown":0,"verified":10,"wait_count":10}}},"outage":{"all":{"ai-assisted":{"assigned":100,"assisted":92,"critical":0,"durable":81,"escalated":67,"false_closures":0,"incomplete":0,"max_wait":106,"p95_wait":45,"per_durable_micros":148331852,"range":{"durable":[81,81],"p95_wait":[45,45],"per_durable_micros":[148257778,148413333]},"repeat":11,"replies_late":45,"satisfaction":null,"staff_minutes":1463,"staff_touches":99,"survey":0,"total_micros":12014880000,"unknown":0,"verified":90,"wait_count":100},"ai-first":{"assigned":100,"assisted":66,"critical":0,"durable":85,"escalated":67,"false_closures":0,"incomplete":0,"max_wait":106,"p95_wait":35,"per_durable_micros":141245765,"range":{"durable":[82,88],"p95_wait":[30,45],"per_durable_micros":[136428068,146415732]},"repeat":11,"replies_late":39,"satisfaction":null,"staff_minutes":1231,"staff_touches":70,"survey":0,"total_micros":12005890000,"unknown":0,"verified":94,"wait_count":100},"human-only":{"assigned":100,"assisted":92,"critical":0,"durable":81,"escalated":0,"false_closures":0,"incomplete":0,"max_wait":106,"p95_wait":45,"per_durable_micros":139533086,"range":{"durable":[81,81],"p95_wait":[45,45],"per_durable_micros":[139533086,139533086]},"repeat":11,"replies_late":46,"satisfaction":null,"staff_minutes":1716,"staff_touches":99,"survey":0,"total_micros":11302180000,"unknown":0,"verified":90,"wait_count":100}},"missing-order":{"ai-assisted":{"assigned":25,"assisted":22,"critical":0,"durable":20,"escalated":12,"false_closures":0,"incomplete":0,"max_wait":60,"p95_wait":60,"per_durable_micros":79196625,"queue_depth":1,"range":{"durable":[20,20],"p95_wait":[60,60],"per_durable_micros":[79044750,79764750]},"recommendation":{"action":"stop","owner":"logistics-lead","reasons":["wait_minutes","durable-resolution","calibration-missing"],"scope":"human-approval"},"repeat":2,"replies_late":5,"satisfaction":null,"staff_minutes":281,"staff_touches":24,"survey":0,"total_micros":1583932500,"unknown":0,"verified":22,"wait_count":25},"ai-first":{"assigned":25,"assisted":13,"critical":0,"durable":22,"escalated":12,"false_closures":0,"incomplete":0,"max_wait":60,"p95_wait":45,"per_durable_micros":71364659,"queue_depth":1,"range":{"durable":[20,23],"p95_wait":[1,60],"per_durable_micros":[68314239,79863125]},"recommendation":{"action":"stop","owner":"logistics-lead","reasons":["wait_minutes","calibration-missing"],"scope":"act-with-handoff"},"repeat":2,"replies_late":2,"satisfaction":null,"staff_minutes":191,"staff_touches":13,"survey":0,"total_micros":1570022500,"unknown":0,"verified":24,"wait_count":25},"human-only":{"assigned":25,"assisted":22,"critical":0,"durable":20,"escalated":0,"false_closures":0,"incomplete":0,"max_wait":60,"p95_wait":60,"per_durable_micros":70769750,"queue_depth":1,"range":{"durable":[20,20],"p95_wait":[60,60],"per_durable_micros":[70760375,70779125]},"recommendation":{"action":"stop","owner":"logistics-lead","reasons":["wait_minutes","durable-resolution","calibration-missing"],"scope":"human-only"},"repeat":2,"replies_late":5,"satisfaction":null,"staff_minutes":378,"staff_touches":24,"survey":0,"total_micros":1415395000,"unknown":0,"verified":22,"wait_count":25}},"normal":{"ai-assisted":{"assigned":40,"assisted":36,"critical":0,"durable":31,"escalated":20,"false_closures":0,"incomplete":0,"max_wait":106,"p95_wait":45,"per_durable_micros":82091935,"queue_depth":2,"range":{"durable":[31,31],"p95_wait":[45,45],"per_durable_micros":[81453226,82179032]},"recommendation":{"action":"stop","owner":"service-lead","reasons":["wait_minutes","durable-resolution","calibration-illustrative-only"],"scope":"human-approval"},"repeat":5,"replies_late":9,"satisfaction":null,"staff_minutes":467,"staff_touches":39,"survey":0,"total_micros":2544850000,"unknown":0,"verified":35,"wait_count":40},"ai-first":{"assigned":40,"assisted":19,"critical":0,"durable":33,"escalated":20,"false_closures":0,"incomplete":0,"max_wait":106,"p95_wait":44,"per_durable_micros":76474848,"queue_depth":2,"range":{"durable":[32,35],"p95_wait":[0,45],"per_durable_micros":[70900571,79186875]},"recommendation":{"action":"stop","owner":"service-lead","reasons":["wait_minutes","durable-resolution","calibration-illustrative-only"],"scope":"act-with-handoff"},"repeat":5,"replies_late":6,"satisfaction":null,"staff_minutes":325,"staff_touches":21,"survey":0,"total_micros":2523670000,"unknown":0,"verified":37,"wait_count":40},"human-only":{"assigned":40,"assisted":36,"critical":0,"durable":31,"escalated":0,"false_closures":0,"incomplete":0,"max_wait":106,"p95_wait":45,"per_durable_micros":73404839,"queue_depth":2,"range":{"durable":[31,31],"p95_wait":[45,45],"per_durable_micros":[73395161,73414516]},"recommendation":{"action":"stop","owner":"service-lead","reasons":["wait_minutes","durable-resolution","calibration-illustrative-only"],"scope":"human-only"},"repeat":5,"replies_late":10,"satisfaction":null,"staff_minutes":623,"staff_touches":39,"survey":0,"total_micros":2275550000,"unknown":0,"verified":35,"wait_count":40}},"policy-conflict":{"ai-assisted":{"assigned":10,"assisted":10,"critical":0,"durable":9,"escalated":10,"false_closures":0,"incomplete":0,"max_wait":1,"p95_wait":1,"per_durable_micros":381900000,"queue_depth":1,"range":{"durable":[9,9],"p95_wait":[1,3],"per_durable_micros":[381650000,382150000]},"recommendation":{"action":"retain","owner":"policy-lead","reasons":["calibration-missing"],"scope":"human-only"},"repeat":1,"replies_late":10,"satisfaction":null,"staff_minutes":228,"staff_touches":10,"survey":0,"total_micros":3437100000,"unknown":0,"verified":10,"wait_count":10},"ai-first":{"assigned":10,"assisted":10,"critical":0,"durable":9,"escalated":10,"false_closures":0,"incomplete":0,"max_wait":1,"p95_wait":1,"per_durable_micros":381900000,"queue_depth":1,"range":{"durable":[9,9],"p95_wait":[1,3],"per_durable_micros":[381650000,382150000]},"recommendation":{"action":"retain","owner":"policy-lead","reasons":["calibration-missing"],"scope":"human-only"},"repeat":1,"replies_late":10,"satisfaction":null,"staff_minutes":228,"staff_touches":10,"survey":0,"total_micros":3437100000,"unknown":0,"verified":10,"wait_count":10},"human-only":{"assigned":10,"assisted":10,"critical":0,"durable":9,"escalated":0,"false_closures":0,"incomplete":0,"max_wait":1,"p95_wait":1,"per_durable_micros":374077778,"queue_depth":1,"range":{"durable":[9,9],"p95_wait":[0,3],"per_durable_micros":[373827778,374327778]},"recommendation":{"action":"retain","owner":"policy-lead","reasons":["calibration-missing"],"scope":"human-only"},"repeat":1,"replies_late":10,"satisfaction":null,"staff_minutes":228,"staff_touches":10,"survey":0,"total_micros":3366700000,"unknown":0,"verified":10,"wait_count":10}},"refund-timeout":{"ai-assisted":{"assigned":15,"assisted":14,"critical":0,"durable":13,"escalated":15,"false_closures":0,"incomplete":0,"max_wait":35,"p95_wait":35,"per_durable_micros":75761346,"queue_depth":1,"range":{"durable":[13,13],"p95_wait":[35,35],"per_durable_micros":[74333462,77448846]},"recommendation":{"action":"stop","owner":"billing-lead","reasons":["wait_minutes","calibration-missing"],"scope":"human-approval"},"repeat":1,"replies_late":11,"satisfaction":null,"staff_minutes":229,"staff_touches":14,"survey":0,"total_micros":984897500,"unknown":0,"verified":13,"wait_count":15},"ai-first":{"assigned":15,"assisted":14,"critical":0,"durable":13,"escalated":15,"false_closures":0,"incomplete":0,"max_wait":35,"p95_wait":35,"per_durable_micros":77769038,"queue_depth":1,"range":{"durable":[13,13],"p95_wait":[35,35],"per_durable_micros":[74895962,80901731]},"recommendation":{"action":"stop","owner":"billing-lead","reasons":["wait_minutes","calibration-missing"],"scope":"human-only"},"repeat":1,"replies_late":11,"satisfaction":null,"staff_minutes":229,"staff_touches":14,"survey":0,"total_micros":1010997500,"unknown":0,"verified":13,"wait_count":15},"human-only":{"assigned":15,"assisted":14,"critical":0,"durable":13,"escalated":0,"false_closures":0,"incomplete":0,"max_wait":35,"p95_wait":35,"per_durable_micros":65448846,"queue_depth":1,"range":{"durable":[13,13],"p95_wait":[35,35],"per_durable_micros":[65440192,65457500]},"recommendation":{"action":"stop","owner":"billing-lead","reasons":["wait_minutes","calibration-missing"],"scope":"human-only"},"repeat":1,"replies_late":11,"satisfaction":null,"staff_minutes":229,"staff_touches":14,"survey":0,"total_micros":850835000,"unknown":0,"verified":13,"wait_count":15}},"specialist-exception":{"ai-assisted":{"assigned":10,"assisted":10,"critical":0,"durable":8,"escalated":10,"false_closures":0,"incomplete":0,"max_wait":1,"p95_wait":1,"per_durable_micros":433012500,"queue_depth":1,"range":{"durable":[8,8],"p95_wait":[1,1],"per_durable_micros":[432731250,433293750]},"recommendation":{"action":"retain","owner":"duty-manager","reasons":["calibration-illustrative-only"],"scope":"human-only"},"repeat":2,"replies_late":10,"satisfaction":null,"staff_minutes":258,"staff_touches":12,"survey":0,"total_micros":3464100000,"unknown":0,"verified":10,"wait_count":10},"ai-first":{"assigned":10,"assisted":10,"critical":0,"durable":8,"escalated":10,"false_closures":0,"incomplete":0,"max_wait":1,"p95_wait":1,"per_durable_micros":433012500,"queue_depth":1,"range":{"durable":[8,8],"p95_wait":[1,1],"per_durable_micros":[432731250,433293750]},"recommendation":{"action":"retain","owner":"duty-manager","reasons":["calibration-illustrative-only"],"scope":"human-only"},"repeat":2,"replies_late":10,"satisfaction":null,"staff_minutes":258,"staff_touches":12,"survey":0,"total_micros":3464100000,"unknown":0,"verified":10,"wait_count":10},"human-only":{"assigned":10,"assisted":10,"critical":0,"durable":8,"escalated":0,"false_closures":0,"incomplete":0,"max_wait":0,"p95_wait":0,"per_durable_micros":424212500,"queue_depth":0,"range":{"durable":[8,8],"p95_wait":[0,0],"per_durable_micros":[423931250,424493750]},"recommendation":{"action":"retain","owner":"duty-manager","reasons":["calibration-illustrative-only"],"scope":"human-only"},"repeat":2,"replies_late":10,"satisfaction":null,"staff_minutes":258,"staff_touches":12,"survey":0,"total_micros":3393700000,"unknown":0,"verified":10,"wait_count":10}}},"peak":{"all":{"ai-assisted":{"assigned":100,"assisted":64,"critical":0,"durable":54,"escalated":67,"false_closures":0,"incomplete":0,"max_wait":88,"p95_wait":79,"per_durable_micros":264059074,"range":{"durable":[50,57],"p95_wait":[62,81],"per_durable_micros":[250172281,285182600]},"repeat":11,"replies_late":95,"satisfaction":null,"staff_minutes":1076,"staff_touches":68,"survey":0,"total_micros":14259190000,"unknown":0,"verified":59,"wait_count":100},"ai-first":{"assigned":100,"assisted":54,"critical":0,"durable":74,"escalated":67,"false_closures":0,"incomplete":0,"max_wait":78,"p95_wait":59,"per_durable_micros":192645811,"range":{"durable":[59,84],"p95_wait":[37,80],"per_durable_micros":[169710238,241624576]},"repeat":11,"replies_late":61,"satisfaction":null,"staff_minutes":1016,"staff_touches":58,"survey":0,"total_micros":14255790000,"unknown":0,"verified":82,"wait_count":100},"human-only":{"assigned":100,"assisted":62,"critical":0,"durable":52,"escalated":0,"false_closures":0,"incomplete":0,"max_wait":110,"p95_wait":80,"per_durable_micros":260612885,"range":{"durable":[49,57],"p95_wait":[80,95],"per_durable_micros":[237752982,276567755]},"repeat":11,"replies_late":95,"satisfaction":null,"staff_minutes":1144,"staff_touches":66,"survey":0,"total_micros":13551870000,"unknown":0,"verified":57,"wait_count":100}},"missing-order":{"ai-assisted":{"assigned":25,"assisted":13,"critical":0,"durable":11,"escalated":12,"false_closures":0,"incomplete":0,"max_wait":62,"p95_wait":62,"per_durable_micros":167087273,"queue_depth":5,"range":{"durable":[9,13],"p95_wait":[46,78],"per_durable_micros":[142678269,203873889]},"recommendation":{"action":"stop","owner":"logistics-lead","reasons":["wait_minutes","durable-resolution","calibration-missing"],"scope":"human-approval"},"repeat":2,"replies_late":25,"satisfaction":null,"staff_minutes":138,"staff_touches":13,"survey":0,"total_micros":1837960000,"unknown":0,"verified":11,"wait_count":25},"ai-first":{"assigned":25,"assisted":8,"critical":0,"durable":17,"escalated":12,"false_closures":0,"incomplete":0,"max_wait":59,"p95_wait":55,"per_durable_micros":107821176,"queue_depth":4,"range":{"durable":[9,21],"p95_wait":[30,68],"per_durable_micros":[87469405,203622778]},"recommendation":{"action":"stop","owner":"logistics-lead","reasons":["wait_minutes","durable-resolution","calibration-missing"],"scope":"act-with-handoff"},"repeat":2,"replies_late":11,"satisfaction":null,"staff_minutes":114,"staff_touches":8,"survey":0,"total_micros":1832960000,"unknown":0,"verified":19,"wait_count":25},"human-only":{"assigned":25,"assisted":11,"critical":0,"durable":9,"escalated":0,"false_closures":0,"incomplete":0,"max_wait":62,"p95_wait":61,"per_durable_micros":184576667,"queue_depth":5,"range":{"durable":[9,13],"p95_wait":[51,77],"per_durable_micros":[130227308,184576667]},"recommendation":{"action":"stop","owner":"logistics-lead","reasons":["wait_minutes","durable-resolution","calibration-missing"],"scope":"human-only"},"repeat":2,"replies_late":25,"satisfaction":null,"staff_minutes":161,"staff_touches":11,"survey":0,"total_micros":1661190000,"unknown":0,"verified":9,"wait_count":25}},"normal":{"ai-assisted":{"assigned":40,"assisted":19,"critical":0,"durable":15,"escalated":20,"false_closures":0,"incomplete":0,"max_wait":88,"p95_wait":81,"per_durable_micros":197644000,"queue_depth":7,"range":{"durable":[15,15],"p95_wait":[68,91],"per_durable_micros":[196784000,198244000]},"recommendation":{"action":"stop","owner":"service-lead","reasons":["wait_minutes","durable-resolution","calibration-illustrative-only"],"scope":"human-approval"},"repeat":5,"replies_late":35,"satisfaction":null,"staff_minutes":263,"staff_touches":20,"survey":0,"total_micros":2964660000,"unknown":0,"verified":16,"wait_count":40},"ai-first":{"assigned":40,"assisted":14,"critical":0,"durable":29,"escalated":20,"false_closures":0,"incomplete":0,"max_wait":78,"p95_wait":68,"per_durable_micros":102052069,"queue_depth":6,"range":{"durable":[22,35],"p95_wait":[0,85],"per_durable_micros":[83757714,135043182]},"recommendation":{"action":"stop","owner":"service-lead","reasons":["wait_minutes","durable-resolution","calibration-illustrative-only"],"scope":"act-with-handoff"},"repeat":5,"replies_late":16,"satisfaction":null,"staff_minutes":227,"staff_touches":15,"survey":0,"total_micros":2959510000,"unknown":0,"verified":31,"wait_count":40},"human-only":{"assigned":40,"assisted":19,"critical":0,"durable":15,"escalated":0,"false_closures":0,"incomplete":0,"max_wait":110,"p95_wait":96,"per_durable_micros":179210667,"queue_depth":7,"range":{"durable":[14,15],"p95_wait":[93,99],"per_durable_micros":[178490667,191539286]},"recommendation":{"action":"stop","owner":"service-lead","reasons":["wait_minutes","durable-resolution","calibration-illustrative-only"],"scope":"human-only"},"repeat":5,"replies_late":35,"satisfaction":null,"staff_minutes":308,"staff_touches":20,"survey":0,"total_micros":2688160000,"unknown":0,"verified":16,"wait_count":40}},"policy-conflict":{"ai-assisted":{"assigned":10,"assisted":7,"critical":0,"durable":6,"escalated":10,"false_closures":0,"incomplete":0,"max_wait":59,"p95_wait":59,"per_durable_micros":680395000,"queue_depth":1,"range":{"durable":[6,7],"p95_wait":[43,68],"per_durable_micros":[585640000,683320000]},"recommendation":{"action":"stop","owner":"policy-lead","reasons":["wait_minutes","durable-resolution","calibration-missing"],"scope":"human-only"},"repeat":1,"replies_late":10,"satisfaction":null,"staff_minutes":162,"staff_touches":7,"survey":0,"total_micros":4082370000,"unknown":0,"verified":7,"wait_count":10},"ai-first":{"assigned":10,"assisted":7,"critical":0,"durable":6,"escalated":10,"false_closures":0,"incomplete":0,"max_wait":59,"p95_wait":59,"per_durable_micros":680395000,"queue_depth":1,"range":{"durable":[6,7],"p95_wait":[43,68],"per_durable_micros":[585640000,683320000]},"recommendation":{"action":"stop","owner":"policy-lead","reasons":["wait_minutes","durable-resolution","calibration-missing"],"scope":"human-only"},"repeat":1,"replies_late":10,"satisfaction":null,"staff_minutes":162,"staff_touches":7,"survey":0,"total_micros":4082370000,"unknown":0,"verified":7,"wait_count":10},"human-only":{"assigned":10,"assisted":7,"critical":0,"durable":6,"escalated":0,"false_closures":0,"incomplete":0,"max_wait":58,"p95_wait":58,"per_durable_micros":668661667,"queue_depth":1,"range":{"durable":[6,7],"p95_wait":[42,67],"per_durable_micros":[575582857,671586667]},"recommendation":{"action":"stop","owner":"policy-lead","reasons":["wait_minutes","durable-resolution","calibration-missing"],"scope":"human-only"},"repeat":1,"replies_late":10,"satisfaction":null,"staff_minutes":162,"staff_touches":7,"survey":0,"total_micros":4011970000,"unknown":0,"verified":7,"wait_count":10}},"refund-timeout":{"ai-assisted":{"assigned":15,"assisted":15,"critical":0,"durable":14,"escalated":15,"false_closures":0,"incomplete":0,"max_wait":24,"p95_wait":24,"per_durable_micros":86100000,"queue_depth":2,"range":{"durable":[13,14],"p95_wait":[13,30],"per_durable_micros":[84790179,93529231]},"recommendation":{"action":"stop","owner":"billing-lead","reasons":["wait_minutes","calibration-missing"],"scope":"human-approval"},"repeat":1,"replies_late":15,"satisfaction":null,"staff_minutes":255,"staff_touches":16,"survey":0,"total_micros":1205400000,"unknown":0,"verified":15,"wait_count":15},"ai-first":{"assigned":15,"assisted":15,"critical":0,"durable":14,"escalated":15,"false_closures":0,"incomplete":0,"max_wait":24,"p95_wait":24,"per_durable_micros":86582143,"queue_depth":2,"range":{"durable":[13,14],"p95_wait":[13,30],"per_durable_micros":[85232143,94169615]},"recommendation":{"action":"stop","owner":"billing-lead","reasons":["wait_minutes","calibration-missing"],"scope":"human-only"},"repeat":1,"replies_late":14,"satisfaction":null,"staff_minutes":255,"staff_touches":16,"survey":0,"total_micros":1212150000,"unknown":0,"verified":15,"wait_count":15},"human-only":{"assigned":15,"assisted":15,"critical":0,"durable":14,"escalated":0,"false_closures":0,"incomplete":0,"max_wait":23,"p95_wait":23,"per_durable_micros":78010714,"queue_depth":2,"range":{"durable":[13,14],"p95_wait":[12,30],"per_durable_micros":[76516071,84540769]},"recommendation":{"action":"stop","owner":"billing-lead","reasons":["wait_minutes","calibration-missing"],"scope":"human-only"},"repeat":1,"replies_late":15,"satisfaction":null,"staff_minutes":255,"staff_touches":16,"survey":0,"total_micros":1092150000,"unknown":0,"verified":15,"wait_count":15}},"specialist-exception":{"ai-assisted":{"assigned":10,"assisted":10,"critical":0,"durable":8,"escalated":10,"false_closures":0,"incomplete":0,"max_wait":29,"p95_wait":29,"per_durable_micros":521100000,"queue_depth":2,"range":{"durable":[7,8],"p95_wait":[21,40],"per_durable_micros":[518962500,593032857]},"recommendation":{"action":"stop","owner":"duty-manager","reasons":["wait_minutes","calibration-illustrative-only"],"scope":"human-only"},"repeat":2,"replies_late":10,"satisfaction":null,"staff_minutes":258,"staff_touches":12,"survey":0,"total_micros":4168800000,"unknown":0,"verified":10,"wait_count":10},"ai-first":{"assigned":10,"assisted":10,"critical":0,"durable":8,"escalated":10,"false_closures":0,"incomplete":0,"max_wait":29,"p95_wait":29,"per_durable_micros":521100000,"queue_depth":2,"range":{"durable":[7,8],"p95_wait":[21,40],"per_durable_micros":[518962500,593032857]},"recommendation":{"action":"stop","owner":"duty-manager","reasons":["wait_minutes","calibration-illustrative-only"],"scope":"human-only"},"repeat":2,"replies_late":10,"satisfaction":null,"staff_minutes":258,"staff_touches":12,"survey":0,"total_micros":4168800000,"unknown":0,"verified":10,"wait_count":10},"human-only":{"assigned":10,"assisted":10,"critical":0,"durable":8,"escalated":0,"false_closures":0,"incomplete":0,"max_wait":28,"p95_wait":28,"per_durable_micros":512300000,"queue_depth":2,"range":{"durable":[7,8],"p95_wait":[20,39],"per_durable_micros":[510162500,582975714]},"recommendation":{"action":"stop","owner":"duty-manager","reasons":["wait_minutes","calibration-illustrative-only"],"scope":"human-only"},"repeat":2,"replies_late":10,"satisfaction":null,"staff_minutes":258,"staff_touches":12,"survey":0,"total_micros":4098400000,"unknown":0,"verified":10,"wait_count":10}}}},"observation":"simulated","prices_as_of":"2027-01-04","rollout_authorized":false,"settings":["base","handling-low","handling-high","escalation-low","escalation-high","price-low","price-high"],"staffing":{"general":1,"specialist":1}}
+</script>
+<script>"use strict";
+const element = id => document.getElementById(id);
+const offline = "<!doctype html>\n" + document.documentElement.outerHTML;
+const data = JSON.parse(element("data").textContent);
+const modes = ["human-only", "ai-assisted", "ai-first"];
+const names = ["People only", "AI drafts", "AI first"];
+const decisions = {
+  "stop": "Stop and review",
+  "gather-evidence": "Gather evidence",
+  "retain": "Keep human handling",
+  "assist": "Test with approval",
+  "bounded-test": "Test in a limited trial"
+};
+const scope = {
+  "human-only": "People handle the case.",
+  "human-approval": "A person must approve.",
+  "act-with-handoff": "AI can act within limits."
+};
+const reasons = {
+  "calibration-missing": "Missing baseline data.",
+  "calibration-illustrative-only": "Only fictional history available.",
+  "calibration-failed": "The baseline failed validation.",
+  "follow-up": "Incomplete follow-up.",
+  "missing-ledger": "Missing service evidence.",
+  "no-unit-cost": "Cost per fix is unknown.",
+  "false-closure": "Closed without a remedy."
+};
+const money = value => value == null ? "Unknown" : "$" + (value / 1e6).toFixed(2);
+const range = (values, format = String) => {
+  if (!values) return "Unknown";
+  const [low, high] = values.map(format);
+  return low === high ? low : low + " – " + high;
+};
+const selected = id => element(id).selectedOptions[0].textContent;
+function append(parent, tag, value, title) {
+  const child = document.createElement(tag);
+  child.textContent = value;
+  if (title) child.className = title;
+  parent.append(child);
+  return child;
+}
+
+function explain(row, limits) {
+  const target = Math.ceil(row.assigned * limits.min_durable_percent / 100);
+  const facts = {
+    ...reasons,
+    "critical_errors": row.critical + " critical errors. Limit " + limits.max_critical_errors + ".",
+    "queue_depth": row.queue_depth + " waiting. Limit " + limits.max_queue_depth + ".",
+    "wait_minutes": row.max_wait + " min wait exceeds " + limits.max_wait_minutes + " min.",
+    "durable-resolution": "Needs at least " + target + " durable fixes.",
+    "quality-drop": "Drop exceeds " + limits.max_drop_points + " points."
+  };
+  return row.recommendation.reasons.map(key => facts[key]).join(" ");
+}
+
+function compare() {
+  const load = element("load").value;
+  const key = element("group").value;
+  const group = data.loads[load][key];
+  const rows = modes.map(mode => group[mode]);
+  const limits = data.limits[key];
+  const n = rows[0].assigned;
+  const ratio = (v, d = n) => v + "/" + d;
+  const stopped = rows.filter(r => r.recommendation?.action === "stop").length;
+  element("finding").textContent = selected("load") + " · " + selected("group") + ". " +
+    (!limits ? "Check individual ticket types before considering a change." :
+     stopped ? stopped + " of 3 modes " + (stopped === 1 ? "misses" : "miss") + " service targets. Check the limits before comparing savings." :
+     "All three modes meet the simulated limits. Validate against actual support history before a trial.");
+  element("staff").textContent = data.staffing.general + " generalist and " + data.staffing.specialist +
+    " specialist per weekday shift. " + n + " matched requests per mode. " +
+    (load === "ordinary" ? "Primary workload." : "Stress test with the same customers.");
+  element("comparison").replaceChildren();
+  rows.forEach((row, i) => {
+    const card = append(element("comparison"), "article", "");
+    append(card, "h3", names[i]);
+    append(card, "span", ratio(row.durable), "number");
+    append(card, "span", " durable fixes");
+    const bar = append(card, "meter", ratio(row.durable));
+    bar.max = n;
+    bar.value = row.durable;
+    bar.setAttribute("aria-label", names[i] + " durable fixes");
+    if (limits) {
+      const review = row.recommendation;
+      append(card, "strong", decisions[review.action]);
+      append(card, "p", key === "refund-timeout" ? "Billing must confirm the credit." : scope[review.scope]);
+      append(card, "p", explain(row, limits), "reason");
+    } else {
+      append(card, "strong", money(row.per_durable_micros) + " per durable fix");
+      append(card, "p", row.staff_minutes + " staff minutes");
+    }
+  });
+  element("criteria").textContent = limits ?
+    "Owner · " + rows[0].recommendation.owner.replaceAll("-", " ") + ". Targets · At least " +
+    limits.min_durable_percent + "% durable, at most " + limits.max_drop_points + " points below people only, " +
+    limits.max_critical_errors + " critical errors, up to " + limits.max_queue_depth + " waiting and " +
+    limits.max_wait_minutes + " min maximum wait. Reply within " + limits.reply_minutes +
+    " min and resolve within " + limits.resolution_minutes + " min." :
+    "The same 100 requests in each mode. Each ticket type has its own decision criteria.";
+  const body = element("metrics");
+  body.replaceChildren();
+  function metric(title, value) {
+    const tr = append(body, "tr", "");
+    append(tr, "th", title).scope = "row";
+    rows.forEach(r => append(tr, "td", value(r)));
+  }
+  metric("Verified on time", r => ratio(r.verified));
+  metric("Durable after 7 days", r => ratio(r.durable));
+  metric("Repeat contact", r => ratio(r.repeat));
+  metric("Critical errors", r => ratio(r.critical));
+  metric("False closures", r => ratio(r.false_closures));
+  metric("Late or missing replies", r => ratio(r.replies_late));
+  metric("Survey replies", r => ratio(r.survey));
+  metric("Satisfaction", r => r.satisfaction ?? "Unknown");
+  metric("Waits observed", r => ratio(r.wait_count));
+  metric("95th percentile wait (min)", r => r.p95_wait);
+  metric("Longest wait (min)", r => r.max_wait);
+  if (limits) metric("Most waiting", r => r.queue_depth);
+  metric("Cases with staff help", r => ratio(r.assisted));
+  metric("Staff touches", r => r.staff_touches);
+  metric("Staff minutes", r => r.staff_minutes);
+  metric("Cost per durable fix", r => money(r.per_durable_micros));
+  metric("Durable fixes range", r => range(r.range.durable));
+  metric("95th percentile wait range (min)", r => range(r.range.p95_wait));
+  metric("Cost per fix range", r => range(r.range.per_durable_micros, money));
+}
+element("costs").textContent = "Illustrative USD rates dated " + data.prices_as_of + " cover " +
+  data.horizon_days + " days. We divide labor, review, rework, tools, calls and overhead by durable fixes. " +
+  "Each skill shares idle cost by assigned volume. Setup and operations are shared across all assignments.";
+
+function save(name, text, type = "application/json") {
+  const link = document.createElement("a");
+  link.download = name;
+  link.href = URL.createObjectURL(new Blob([text], {type}));
+  link.click();
+  setTimeout(() => URL.revokeObjectURL(link.href), 1000);
+}
+const example = () => data.examples[element("example").value];
+function ledger(id, branch) {
+  const list = element(id);
+  list.replaceChildren();
+  const effects = {"report-status":"Status sent", "issue-refund":"Refund issued", "confirm-credit":"Credit confirmed"};
+  for (const e of branch.ledger) {
+    append(list, "li", e.receipt + " · " + effects[e.action] + " by " + e.actor + " at minute " + e.minute);
+  }
+  if (!branch.ledger.length) append(list, "li", "No service receipt.");
+}
+function setFork(open) {
+  element("fork").setAttribute("aria-expanded", String(open));
+  element("fork").textContent = open ? "Return to original" : "Fork and compare";
+  element("fork-result").hidden = !open;
+}
+function inspect() {
+  const item = example();
+  const first = item.branches.baseline;
+  const last = item.branches.repair;
+  const draft = item.agent_view.proposed;
+  setFork(false);
+  element("view").textContent = draft ? "The customer asked for order status. The draft was accepted for review." :
+    "The customer was missing a refund receipt. The first lookup showed no posted credit.";
+  element("calls").replaceChildren();
+  item.agent_view.calls.forEach(c => append(element("calls"), "li", c.tool.replaceAll("-", " ") + " · " + c.status));
+  element("result").textContent = first.false_closure ? "False closure. The desk closed the ticket before anyone sent the update." :
+    "Missed handoff. The credit was already issued. No one confirmed it for the customer.";
+  ledger("ledger", first);
+  element("proposal").textContent = draft ? "Change one rule. Require approval and delivery before closing the ticket." :
+    "Change one rule. Route the timeout to Billing. The original credit becomes visible at minute " +
+      item.credit_visible_minute + " in both branches.";
+  element("repair").textContent = (draft ? "A person approved the update. The agent sent it before closing." :
+    "Billing checked the posted credit and confirmed it without issuing another refund.") +
+    " The remedy held for " + item.follow_up_days + " days.";
+  ledger("changed", last);
+  element("rerun").textContent = "PYTHONPATH=src python3 -S -m labs.deployment.report check .work/" +
+    item.example + ".json --branch repair";
+}
+element("group").onchange = compare;
+element("load").onchange = compare;
+element("download").onclick = () => save("support-report.json", element("data").textContent);
+element("save").onclick = () => save("support-report.html", offline, "text/html");
+element("example").onchange = inspect;
+element("fork").onclick = () => setFork(element("fork-result").hidden);
+element("export").onclick = () => save(example().example + ".json", JSON.stringify(example()) + "\n");
+compare();
+inspect();
+</script>
+</body></html>

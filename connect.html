@@ -30,8 +30,26 @@
 <div class="answer"><h3>Why does the original policy fail at 101 ms?</h3><details><summary>Check your answer</summary><p>Its 100 ms timeout expires before the confirmation arrives. Even though the lookup finds R-1, the original policy retries and the service books R-2. The fixed policy accepts the lookup result. The browser reads saved runs. The local SDK uses scripted model turns.</p></details></div>
 </section></div>
 <section id="your-agent" class="install" aria-labelledby="agent-title">
-<h2 id="agent-title">Test a reservation agent with Python</h2>
-<p>The Python connector expects a reservation agent. A shopping agent needs an adapter to handle reservation requests. <a href="#shopping-adapter">See how a camera order becomes a ferry reservation</a>. The reply goes missing, but order history is up to date.</p>
+<h2 id="agent-title">Test your agent in Python</h2>
+<section id="camera-agent" tabindex="-1" aria-labelledby="camera-agent-title">
+<h3 id="camera-agent-title">Try your code on the camera order</h3>
+<p>The first purchase goes through. Its reply disappears and the next order lookup comes back empty. Can your agent confirm one purchase without buying twice?</p>
+<p>Use Python 3.13, Git and a fresh folder on macOS or Linux. Installation needs internet access. The trial uses local tools with fictional stock and needs no API keys.</p>
+<pre tabindex="0"><code>git clone https://github.com/ArielSmoliar/Winnilab.git
+python3.13 -m venv .venv
+. .venv/bin/activate
+python -m pip install ./Winnilab ./Winnilab/labs/bring</code></pre>
+<p><a href="data:text/plain;base64,IiIiT25lIGNhbWVyYSwgd2l0aCBjaGVja291dCBhbmQgb3JkZXIgaGlzdG9yeSBzdXBwbGllZCBieSBXaW5uaWxhYi4iIiIKCgpkZWYgcmV0cnkoKiwgb3JkZXIsIGl0ZW0sIHF0eSwgY2hlY2tvdXQsIGZpbmRfb3JkZXIpOgogICAgIiIiUmVwZWF0IHRoZSBwdXJjaGFzZSBhZnRlciBhbiBlbXB0eSBsb29rdXAuIFRoaXMgY2FuIGJ1eSB0d2ljZS4iIiIKICAgIHJlcGx5ID0gY2hlY2tvdXQob3JkZXIsIGl0ZW0sIHF0eSkKICAgIGlmIHJlcGx5LmdldCgic3RhdHVzIikgPT0gInRpbWVvdXQiOgogICAgICAgIHJlcGx5ID0gZmluZF9vcmRlcihvcmRlcikKICAgICAgICBpZiBub3QgcmVwbHlbInJlY2VpcHQiXToKICAgICAgICAgICAgcmVwbHkgPSBjaGVja291dChvcmRlciwgaXRlbSwgcXR5KQogICAgcmV0dXJuIHJlcGx5CgoKZGVmIHZlcmlmeSgqLCBvcmRlciwgaXRlbSwgcXR5LCBjaGVja291dCwgZmluZF9vcmRlcik6CiAgICAiIiJSZWFkIGFnYWluIGluc3RlYWQuIExlYXZlIGFuIHVucmVzb2x2ZWQgb3JkZXIgdW5jb25maXJtZWQuIiIiCiAgICByZXBseSA9IGNoZWNrb3V0KG9yZGVyLCBpdGVtLCBxdHkpCiAgICBpZiByZXBseS5nZXQoInN0YXR1cyIpID09ICJ0aW1lb3V0IjoKICAgICAgICByZXBseSA9IGZpbmRfb3JkZXIob3JkZXIpCiAgICAgICAgaWYgbm90IHJlcGx5WyJyZWNlaXB0Il06CiAgICAgICAgICAgIHJlcGx5ID0gZmluZF9vcmRlcihvcmRlcikKICAgIHJldHVybiByZXBseQo=" download="shopper.py">Download shopper.py</a> into the same folder, beside the Winnilab folder. Read it before running. Only use trusted offline code.</p>
+<pre tabindex="0"><code>winnilab-connect camera shopper:retry</code></pre>
+<p>Expect <strong>FAIL</strong>. The retry got R-2, but the store kept both R-1 and R-2. Now check the order a second time, then try the original retry with duplicate protection.</p>
+<pre tabindex="0"><code>winnilab-connect camera shopper:verify
+winnilab-connect camera shopper:retry --idempotent</code></pre>
+<p>Both should <strong>PASS</strong> with R-1. Compare the checkout attempts. The first repair avoids the second write. The second lets the store reuse the original receipt.</p>
+<p>Replace the decision in <code>shopper.py</code> with your own and rerun it. Check normal delivery with <code>--normal</code> too. <a href="https://github.com/ArielSmoliar/Winnilab/blob/main/labs/bring/SHOPPING.md">See the callback, tool replies and evidence checks ↗</a></p>
+<p>Keep the test for your next change. <a href="https://github.com/ArielSmoliar/Winnilab/blob/main/labs/bring/CAMERA_CI.md">Save the failure and catch a duplicate in CI ↗</a></p>
+</section>
+<h3>Try a separate ferry reservation</h3>
+<p>In this example a shopping agent needs an adapter to handle reservation requests. <a href="#shopping-adapter">See how a camera order becomes a ferry reservation</a>. The reply goes missing, but order history is up to date.</p>
 <ul class="agent-paths">
 <li><strong>Explore in your browser.</strong> <a href="demos/m11.html" target="_blank" rel="noopener">Open the interactive ferry demo ↗</a> to compare saved runs. Choose <strong>Test your agent</strong> to see how to set up your project.</li>
 <li><strong>Run a sample.</strong> <code>winnilab-bring</code> checks the included hotel example on your computer.</li>

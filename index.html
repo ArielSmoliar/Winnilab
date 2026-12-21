@@ -61,9 +61,13 @@
 <a id="next-example" href="play.html">Other examples · Email and orders →</a>
 </div>
 </section>
+<nav id="camera-next" aria-label="Continue this checkout" hidden>
+<div><a href="#python">Run in Python</a><small>Replay the example · Python 3.12 or 3.13, no install</small></div>
+<div><a href="connect.html#camera-agent">Test my agent</a><small>Use your own code · Python 3.13 and the connector</small></div>
+</nav>
 <div class="next-test">
 <a href="grok-bot.html">Inspect the Grok Bot example →</a>
-<span><a href="connect.html#your-agent">Test your own agent · Shopping and reservations →</a>
+<span><a href="connect.html#your-agent">Explore the reservation examples →</a>
 <small><a href="connect.html#shopping-adapter">Map a camera order to a ferry seat</a> with the shopping adapter.<span id="adapter-scope" hidden><br>The reply goes missing, but order history is up to date.<br>The camera test also covers delayed order history.</span><br><a href="connect.html#own-reservation">Connect a Python reservation function →</a></small></span>
 </div>
 <details id="python-guide">
@@ -72,7 +76,8 @@
 <div class="local-copy">
 <div class="eyebrow">Python 3.12 or 3.13</div>
 <h2 id="local-title">Run the camera test locally</h2>
-<p>Unzip the whole folder. Open a terminal there and run only <code>camera.py</code>. No packages or API keys are needed.</p>
+<p>Use Python 3.12 or 3.13. No extra packages, account or API key needed. <a href="connect.html#camera-agent">Testing your own agent</a> requires Python 3.13 and a separate connector install.</p>
+<p>Extract the whole ZIP. Open a terminal in the folder containing <code>camera.py</code>. Check with <code>ls</code> or <code>dir</code> on Windows. If you see only the folder <code>winnilab-camera</code>, run <code>cd winnilab-camera</code> first.</p>
 <p>The <code>labs</code> and <code>src</code> folders supply the simulator and sample data. Keep them in place. The HTML files are optional offline demos. Use <code>play.py</code> only for the other examples.</p>
 <a class="primary" download href="winnilab-camera.zip">Download camera starter ZIP</a>
 </div>
@@ -92,7 +97,11 @@
 <h3>1. Reproduce the duplicate</h3>
 <div class="command-line"><code id="first-command">python3 camera.py</code><button id="copy-first" data-copy="first-command" aria-label="Copy camera test command">Copy</button></div>
 <p id="copy-status" role="status"></p>
-<p>Expect one <strong>FAIL</strong> for the duplicate, then two <strong>PASS</strong> results. The last line should say “Camera test complete. All three outcomes matched.”</p>
+<p>Expect one <strong>FAIL</strong> for the duplicate, then two <strong>PASS</strong> results. The demo succeeds (exit 0) when all three match.</p>
+<pre id="camera-output">Buy again: FAIL (R-1, R-2)
+Check the order again: PASS (R-1)
+Retry with duplicate protection: PASS (R-1)</pre>
+<p>Look for “Camera test complete. All three outcomes matched.”</p>
 <h3>2. Verify all three camera outcomes</h3>
 <p><a id="save-case" href="demos/camera-replay.json" download="camera-replay.json">Download camera-replay.json</a> beside <code>camera.py</code>. This file contains all three outcomes. Leave the store settings in the ZIP unchanged. If your browser added a number, use the saved filename in quotes. Python compares the receipts with fresh simulations.</p>
 <div class="command-line"><code id="verify-command">python3 camera.py camera-replay.json</code><button id="copy-verify" data-copy="verify-command" aria-label="Copy verification command">Copy</button></div>
@@ -107,9 +116,9 @@
 <p>If Python is missing, install Python 3.12 or 3.13 or continue in the browser. If the file is missing, check that you extracted the ZIP. Use the exact name of the downloaded JSON file, including any number your browser added.</p>
 <p>For a modified starter, extract a fresh ZIP into a new folder. For a changed verification file, download the original case again.</p>
 </details>
-<h3><a href="connect.html#your-agent">Test your own agent with Python →</a></h3>
+<h3><a href="connect.html#camera-agent">Test my agent on this checkout →</a></h3>
 <p><a href="connect.html#own-reservation">Connect a Python reservation function →</a></p>
-<p>For a shopping agent, <a href="connect.html#shopping-adapter">map a camera order to a ferry seat</a> with the shopping adapter. The reply goes missing, but order history is up to date. This example skips the delayed history in the camera test.</p>
+<p>For a separate example, <a href="connect.html#shopping-adapter">map a camera order to a ferry seat</a> with the shopping adapter. The reply goes missing, but order history is up to date. This example skips the delayed history in the camera test.</p>
 </div>
 </section>
 </details>
