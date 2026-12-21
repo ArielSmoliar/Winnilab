@@ -209,3 +209,10 @@ jobs:
         run: |
           python -S -m labs.deployment.report export "$RUNNER_TEMP/support-report"
           python -S -m labs.deployment.report verify "$RUNNER_TEMP/support-report"
+      - name: Verify read-only shadow advice, drift and return to human handling
+        env:
+          PYTHONPATH: src
+        run: |
+          token=$(python -S -m labs.deployment.shadow freeze)
+          python -S -m labs.deployment.shadow export "$token" "$RUNNER_TEMP/support-shadow"
+          python -S -m labs.deployment.shadow verify "$token" "$RUNNER_TEMP/support-shadow"

@@ -15,6 +15,8 @@ are involved.
 
 [Review deployment decisions by ticket type](report/README.md). Compare costs against service limits, replay a false closure and verify a refund handoff before sharing the offline report.
 
+[Rehearse read-only shadow evaluation](shadow/README.md). Check the human-service forecast against a fictional holdout and stop advice after an attempted write. Field validation still requires partner approval and review.
+
 ## Try the plan offline
 
 From the repository root with Python 3.12 or 3.13, run these commands.
