@@ -397,7 +397,12 @@ with sync_playwright() as pw:
             with page.expect_download() as saved_case:
                 page.click('#python a[download="camera-replay.json"]')
             assert saved_case.value.suggested_filename == "camera-replay.json"
-            assert json.loads(saved_case.value.path().read_bytes()) == case
+            assert saved_case.value.path().read_bytes() == (ROOT / "demos/camera-replay.json").read_bytes()
+            viewer = browser.new_page(offline=url.startswith("file:"))
+            viewer.goto(urljoin(url, "demos/m24-debugger.html"))
+            viewer.set_input_files("#file", saved_case.value.path())
+            viewer.locator("#notice").filter(has_text="Matched the built-in camera").wait_for(timeout=4000)
+            viewer.close()
             with page.expect_download() as starter:
                 page.click('#python a[href="winnilab-camera.zip"]')
             trusted = ROOT / "winnilab-camera.zip"

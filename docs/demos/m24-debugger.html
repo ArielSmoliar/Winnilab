@@ -1,7 +1,7 @@
 <!doctype html>
 <html lang="en">
 <meta charset="utf-8">
-<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'sha256-QAIAe7xjSfzlpCIBVcW+26z6aTjg5BTadBvMePiF8Uc='; style-src 'unsafe-inline'; img-src data:; connect-src 'none'; object-src 'none'; base-uri 'none'; form-action 'none'">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'sha256-0ja44ZH+3FbyK6/kafVOgqUcdoSOCupPWHXs60dtAkM='; style-src 'unsafe-inline'; img-src data:; connect-src 'none'; object-src 'none'; base-uri 'none'; form-action 'none'">
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <title>Agent Security Lab · Winnilab</title>
 <style>:root{color-scheme:light;--ink:#122e4c;--muted:#506580;--blue:#154ebc;--rule:#cfdaea;--rust:#a03024;--sea:#006951}
@@ -476,18 +476,12 @@ $('download').onclick=()=>{
   link.href=URL.createObjectURL(new Blob([JSON.stringify(data.regressions[mode],null,2)],{type:'application/json'}));
   link.click();setTimeout(()=>URL.revokeObjectURL(link.href),1000);
 };
-// Compare only against locally generated fixtures. Parse only to check syntax.
-// The imported object never enters the DOM or the renderer. Reject duplicate keys, new fields and altered values.
+// Syntax was checked on the full input. Normalize string tokens individually
+// so Python's Unicode escapes match literal characters without losing duplicate
+// keys, numeric spellings or whitespace inside strings.
 function compact(text){
-  let quoted=false, slash=false, result='';
-  for(const c of text){
-    if(!quoted && ' \r\n\t'.includes(c))continue;
-    result+=c;
-    if(slash)slash=false;
-    else if(c==='\\')slash=true;
-    else if(c==='"')quoted=!quoted;
-  }
-  return result;
+  return text.replace(/"(?:[^"\\]|\\.)*"|[ \r\n\t]+/g, token=>
+    token[0]==='"' ? JSON.stringify(JSON.parse(token)) : '');
 }
 function sorted(key,v){
   if(!v || typeof v!=='object' || Array.isArray(v))return v;

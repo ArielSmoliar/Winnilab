@@ -3,6 +3,8 @@
   const {types, runs} = JSON.parse(byId("support-data").textContent);
   const form = byId("settings");
   const group = byId("group");
+  const publicURL = document.querySelector('meta[property="og:url"]').content;
+  let shareURL;
   const fields = ["load", "general", "specialist", "threshold"];
   const modes = ["People only", "AI drafts", "AI first"];
   const roles = ["Staff handle every request", "Staff check each draft", "AI handles routine work"];
@@ -118,6 +120,7 @@
     byId("fallback").hidden = true;
     byId("notice").textContent = "";
     const hash = key + (group.value === "all" ? "" : "/" + group.value);
+    shareURL = publicURL + "#" + hash;
     if (location.hash.slice(1) !== hash) history.replaceState(null, "", "#" + hash);
   }
   function restore() {
@@ -140,15 +143,24 @@
   });
   window.addEventListener("hashchange", restore);
 
+  // The fragment stores the setup, so move focus without navigating to #main.
+  document.querySelector('a.skip[href="#main"]').addEventListener("click", event => {
+    event.preventDefault();
+    const main = byId("main");
+    main.tabIndex = -1;
+    main.focus();
+    main.scrollIntoView();
+  });
+
   byId("copy").addEventListener("click", async () => {
     try {
-      await navigator.clipboard.writeText(location.href);
+      await navigator.clipboard.writeText(shareURL);
       byId("notice").textContent = "Link copied.";
     } catch {
       const fallback = byId("fallback");
       fallback.hidden = false;
       const input = fallback.querySelector("input");
-      input.value = location.href;
+      input.value = shareURL;
       input.select();
     }
   });

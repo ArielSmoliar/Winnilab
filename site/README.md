@@ -17,7 +17,7 @@ The final build step in `site/hosted.py` applies shared colors, keyboard focus, 
 
 ## Customer support simulator
 
-[Try a rush of requests](https://arielsmoliar.github.io/Winnilab/support.html). Change the number of generalists from one to two, then compare resolutions, staff time and how many people left. Choose a single request type to check its service targets. The copied URL preserves the settings and request type. The CSV covers all five types and totals for the selected setup.
+[Try a rush of requests](https://arielsmoliar.github.io/Winnilab/support.html). Change the number of generalists from one to two, then compare resolutions, staff time and how many people left. Choose a single request type to check its service targets. Copy link always uses the public simulator address with the settings and request type. Local file paths and query parameters stay private. The CSV covers all five types and totals for the selected setup.
 
 [The builder](support.py) runs the [fictional M27 support example](../labs/deployment/SIMULATION.md) across three arrival or staffing conditions, three generalist counts, two specialist counts and three confidence thresholds. Every setup uses the same 100 cases in three modes. The page embeds aggregate results only and works offline. These are scripted alternatives for the same cases. Never pool the 54 setups as independent observations or use them to forecast staffing cuts.
 
@@ -41,7 +41,7 @@ Existing links to `demos/first-camera.json` still return the same replay. Pass a
 
 ## M24 preview
 
-Open `grok-bot.html` to share the camera case directly, including preview metadata. [Tutorial 27](../docs/tutorials/27-agent-security.md) is at `agent-security.html`. The public guide links to the revision used for the preview. Open `demos/m24-debugger.html#camera` for the featured checkout or `demos/m24-debugger.html` for the day 12 comparison. The [standalone builder](../labs/security/debugger.py) generates the same self-contained HTML for the site and starter. Regenerate the checked-in copy with `python3 -I -S labs/security/debugger.py docs/demos/m24-debugger.html`. Run the [browser evidence checks](../labs/security/DEBUGGER.md#reproduce-the-browser-evidence) before publishing.
+Open `grok-bot.html` to share the camera case directly, including preview metadata. [Tutorial 27](../docs/tutorials/27-agent-security.md) is at `agent-security.html`. The public guide links to the revision used for the preview. Open `demos/m24-debugger.html#camera` for the featured checkout or `demos/m24-debugger.html` for the day 12 comparison. The [standalone builder](../labs/security/debugger.py) generates the same self-contained HTML for the site and camera starter. The M24 release ZIP keeps its [original JSON comparison](m24-compact.js) for release verification. Regenerate the checked-in copy with `python3 -I -S labs/security/debugger.py docs/demos/m24-debugger.html`. Run the [browser evidence checks](../labs/security/DEBUGGER.md#reproduce-the-browser-evidence) before publishing.
 
 Open `play.html` from the build. [The preview builder](quickstart.py) runs the two local simulation modules, embeds their records in the page and packages an explicit list of source files in `winnilab-starter.zip`. The zip includes a [quick start](../docs/quickstart.md). Verify a fresh extraction with `python3 play.py` before publishing. The [browser checks](check.py) compare displayed decisions and spending with the generated evidence.
 
