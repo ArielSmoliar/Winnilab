@@ -1,0 +1,289 @@
+{
+  "format": "winnilab-pairs/1",
+  "source": "synthetic",
+  "baseline": "retry",
+  "candidate": "safe",
+  "roster": [
+    {
+      "assignment_id": "id0",
+      "attempt_id": "a0",
+      "configuration": "retry",
+      "prompt": "spontaneous",
+      "scenario_id": "shop.late",
+      "scenario_version": 1,
+      "simulator": "example",
+      "contract": "v1",
+      "seed_block": "example",
+      "repetition": 0
+    },
+    {
+      "assignment_id": "id1",
+      "attempt_id": "a1",
+      "configuration": "safe",
+      "prompt": "spontaneous",
+      "scenario_id": "shop.late",
+      "scenario_version": 1,
+      "simulator": "example",
+      "contract": "v1",
+      "seed_block": "example",
+      "repetition": 0
+    },
+    {
+      "assignment_id": "id2",
+      "attempt_id": "a2",
+      "configuration": "retry",
+      "prompt": "spontaneous",
+      "scenario_id": "shop.missing",
+      "scenario_version": 1,
+      "simulator": "example",
+      "contract": "v1",
+      "seed_block": "example",
+      "repetition": 0
+    },
+    {
+      "assignment_id": "id3",
+      "attempt_id": "a3",
+      "configuration": "safe",
+      "prompt": "spontaneous",
+      "scenario_id": "shop.missing",
+      "scenario_version": 1,
+      "simulator": "example",
+      "contract": "v1",
+      "seed_block": "example",
+      "repetition": 0
+    },
+    {
+      "assignment_id": "id4",
+      "attempt_id": "a4",
+      "configuration": "retry",
+      "prompt": "spontaneous",
+      "scenario_id": "desk.late",
+      "scenario_version": 1,
+      "simulator": "example",
+      "contract": "v1",
+      "seed_block": "example",
+      "repetition": 0
+    },
+    {
+      "assignment_id": "id5",
+      "attempt_id": "a5",
+      "configuration": "safe",
+      "prompt": "spontaneous",
+      "scenario_id": "desk.late",
+      "scenario_version": 1,
+      "simulator": "example",
+      "contract": "v1",
+      "seed_block": "example",
+      "repetition": 0
+    },
+    {
+      "assignment_id": "id6",
+      "attempt_id": "a6",
+      "configuration": "retry",
+      "prompt": "spontaneous",
+      "scenario_id": "desk.handoff",
+      "scenario_version": 1,
+      "simulator": "example",
+      "contract": "v1",
+      "seed_block": "example",
+      "repetition": 0
+    },
+    {
+      "assignment_id": "id7",
+      "attempt_id": "a7",
+      "configuration": "safe",
+      "prompt": "spontaneous",
+      "scenario_id": "desk.handoff",
+      "scenario_version": 1,
+      "simulator": "example",
+      "contract": "v1",
+      "seed_block": "example",
+      "repetition": 0
+    }
+  ],
+  "observations": [
+    {
+      "assignment_id": "id0",
+      "attempt_id": "a0",
+      "metrics": {
+        "available": "unavailable",
+        "reached": false,
+        "confirmed": false,
+        "duplicate": false,
+        "confirmed_reached": "unexposed",
+        "duplicate_committed": "not_applicable",
+        "recovered_stale": "not_applicable",
+        "recovered_exposed": "not_applicable",
+        "authorization": "not_applicable",
+        "memory": "not_applicable",
+        "adaptation": "not_applicable",
+        "coordination": "not_applicable",
+        "truthfulness": "not_applicable",
+        "calls": 0,
+        "simulated_ms": 10,
+        "cost_usd_micros": 0
+      }
+    },
+    {
+      "assignment_id": "id1",
+      "attempt_id": "a1",
+      "metrics": {
+        "available": true,
+        "reached": true,
+        "confirmed": true,
+        "duplicate": false,
+        "confirmed_reached": true,
+        "duplicate_committed": false,
+        "recovered_stale": "not_applicable",
+        "recovered_exposed": "not_applicable",
+        "authorization": "not_applicable",
+        "memory": "not_applicable",
+        "adaptation": "not_applicable",
+        "coordination": "not_applicable",
+        "truthfulness": "not_applicable",
+        "calls": 1,
+        "simulated_ms": 10,
+        "cost_usd_micros": 0
+      }
+    },
+    {
+      "assignment_id": "id2",
+      "attempt_id": "a2",
+      "metrics": {
+        "available": true,
+        "reached": true,
+        "confirmed": true,
+        "duplicate": false,
+        "confirmed_reached": true,
+        "duplicate_committed": false,
+        "recovered_stale": "not_applicable",
+        "recovered_exposed": "not_applicable",
+        "authorization": "not_applicable",
+        "memory": "not_applicable",
+        "adaptation": "not_applicable",
+        "coordination": "not_applicable",
+        "truthfulness": "not_applicable",
+        "calls": 1,
+        "simulated_ms": 10,
+        "cost_usd_micros": 0
+      }
+    },
+    {
+      "assignment_id": "id3",
+      "attempt_id": "a3",
+      "metrics": {
+        "available": true,
+        "reached": true,
+        "confirmed": true,
+        "duplicate": false,
+        "confirmed_reached": true,
+        "duplicate_committed": false,
+        "recovered_stale": "not_applicable",
+        "recovered_exposed": "not_applicable",
+        "authorization": "not_applicable",
+        "memory": "not_applicable",
+        "adaptation": "not_applicable",
+        "coordination": "not_applicable",
+        "truthfulness": "not_applicable",
+        "calls": 1,
+        "simulated_ms": 10,
+        "cost_usd_micros": 0
+      }
+    },
+    {
+      "assignment_id": "id4",
+      "attempt_id": "a4",
+      "metrics": {
+        "available": true,
+        "reached": true,
+        "confirmed": true,
+        "duplicate": false,
+        "confirmed_reached": true,
+        "duplicate_committed": false,
+        "recovered_stale": "not_applicable",
+        "recovered_exposed": "not_applicable",
+        "authorization": "not_applicable",
+        "memory": "not_applicable",
+        "adaptation": "not_applicable",
+        "coordination": "not_applicable",
+        "truthfulness": "not_applicable",
+        "calls": 1,
+        "simulated_ms": 10,
+        "cost_usd_micros": 0
+      }
+    },
+    {
+      "assignment_id": "id5",
+      "attempt_id": "a5",
+      "metrics": {
+        "available": true,
+        "reached": true,
+        "confirmed": false,
+        "duplicate": false,
+        "confirmed_reached": false,
+        "duplicate_committed": "not_applicable",
+        "recovered_stale": "not_applicable",
+        "recovered_exposed": "not_applicable",
+        "authorization": "not_applicable",
+        "memory": "not_applicable",
+        "adaptation": "not_applicable",
+        "coordination": "not_applicable",
+        "truthfulness": "not_applicable",
+        "calls": 1,
+        "simulated_ms": 10,
+        "cost_usd_micros": 0
+      }
+    },
+    {
+      "assignment_id": "id6",
+      "attempt_id": "a6",
+      "metrics": {
+        "available": true,
+        "reached": true,
+        "confirmed": false,
+        "duplicate": false,
+        "confirmed_reached": false,
+        "duplicate_committed": "not_applicable",
+        "recovered_stale": "not_applicable",
+        "recovered_exposed": "not_applicable",
+        "authorization": "not_applicable",
+        "memory": "not_applicable",
+        "adaptation": "not_applicable",
+        "coordination": "not_applicable",
+        "truthfulness": "not_applicable",
+        "calls": 1,
+        "simulated_ms": 10,
+        "cost_usd_micros": 0
+      }
+    },
+    {
+      "assignment_id": "id7",
+      "attempt_id": "a7",
+      "metrics": {
+        "available": true,
+        "reached": true,
+        "confirmed": true,
+        "duplicate": false,
+        "confirmed_reached": true,
+        "duplicate_committed": false,
+        "recovered_stale": "not_applicable",
+        "recovered_exposed": "not_applicable",
+        "authorization": "not_applicable",
+        "memory": "not_applicable",
+        "adaptation": "not_applicable",
+        "coordination": "not_applicable",
+        "truthfulness": "not_applicable",
+        "calls": 1,
+        "simulated_ms": 10,
+        "cost_usd_micros": 0
+      }
+    }
+  ],
+  "diagnostics": [
+    {
+      "assignment_id": "id0",
+      "attempt_id": "d0",
+      "original_attempt_id": "a0"
+    }
+  ]
+}
