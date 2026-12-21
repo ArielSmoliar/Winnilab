@@ -138,6 +138,12 @@ jobs:
           python -S -m labs.benchmark.pilot plan "$RUNNER_TEMP/benchmark"
           python -S -m labs.benchmark.pilot run "$RUNNER_TEMP/benchmark"
           python -S -m labs.benchmark.pilot verify "$RUNNER_TEMP/benchmark"
+      - name: Reproduce the 60-row offline decision and enforce the paid hold
+        env:
+          PYTHONPATH: src
+        run: |
+          python -m pytest -q labs/benchmark/readiness
+          python -S -m labs.benchmark.readiness verify labs/benchmark/readiness/example
       - name: Check matched estimates, uncertainty and both pilot transports
         env:
           PYTHONPATH: src

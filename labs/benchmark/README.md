@@ -2,6 +2,8 @@
 
 [Run the 60-assignment offline pilot](pilot/README.md) with two adapter paths and all four core measures.
 
+[Reproduce the pilot decision](readiness/README.md) and review the separate seven-configuration estimate.
+
 [Replay a failed assignment](replay/README.md) in the visual debugger, compare a repair and check it in CI.
 
 [Check execution-time permission](authorization/README.md) against six scripted controls, including a revoked send and an over-limit delegated purchase.
