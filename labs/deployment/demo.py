@@ -56,6 +56,23 @@ def render(report):
                      c["repeat"], c["escalation"], t["wait"]["p95"], t["reply"]["p95"],
                      t["resolution"]["p95"], c["reply_breach"], c["resolution_breach"], r["staff_minutes"], c["critical"])
             lines.append("| " + " | ".join(str(x) if x is not None else "—" for x in cells) + " |")
+    lines.extend(["", "## Staff queues by skill", "",
+                  "Queue waits include abandoned and pending jobs through the observation cutoff. "
+                  "Repeat work enters as a separate job. Breaches count original problems by skill, "
+                  "including automated resolutions. Escalations waiting are part of the backlog.", "",
+                  "| Load | Mode | Skill | Jobs | Wait p95 min | Backlog | Escalations waiting | "
+                  "Abandoned jobs | Staffed hours | Busy min | Utilization | Reply breaches | Resolution breaches |",
+                  "| --- | --- | --- |" + " ---: |" * 10])
+    for load, result in report["comparison"].items():
+        for mode in pilot.MODES:
+            for skill, pool in sorted(result["modes"][mode]["skills"].items()):
+                use = pool["utilization"]
+                cells = (load, mode, skill, pool["arrived"], pool["wait_minutes"]["p95"],
+                         pool["backlog"], pool["escalation_backlog"], pool["abandoned"],
+                         f"{pool['staffed_hours']:.2f}", pool["busy_minutes"],
+                         f"{use:.1%}" if use is not None else None,
+                         pool["reply_breaches"], pool["resolution_breaches"])
+                lines.append("| " + " | ".join(str(v) if v is not None else "—" for v in cells) + " |")
     lines.extend(["", "## Predeclared stops under ordinary demand", ""])
     for row in report["comparison"]["ordinary"]["thresholds"]["assessment"]["review"]:
         if row["decision"] == "stop":
