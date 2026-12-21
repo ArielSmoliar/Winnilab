@@ -11,6 +11,8 @@ the plan. The planning commands below use hand-written example observations
 to exercise the decision rules independently. No real customers or services
 are involved.
 
+[Check resolution and survey scores](OUTCOMES.md). See why closing every ticket can still score zero and how incomplete follow-up affects comparisons.
+
 [Try a support agent in a fictional help desk](sandbox/README.md) using Python or local HTTP. Check what happens when a confirmation is lost or a person takes over.
 
 [Review deployment decisions by ticket type](report/README.md). Compare costs against service limits, replay a false closure and verify a refund handoff before sharing the offline report.

@@ -210,7 +210,8 @@ def compare(plan, config, load="ordinary", pool="primary", horizon=None):
             assignment = by_key[key, mode]
             trace["assignment_id"] = load + "." + assignment["assignment_id"]
             trace["attempt_id"] = trace["assignment_id"] + ".attempt-1"
-            scores.append(check(trace, rules[w["condition"]], follow, horizon))
+            scores.append(check(trace, rules[w["condition"]], follow, horizon,
+                                confidence_threshold=config["confidence_threshold"]))
             records.append(dict(trace=trace, score=scores[-1]))
         summaries[mode] = dict(
             overall=table(scores), skills=skills,
