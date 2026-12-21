@@ -203,6 +203,8 @@ jobs:
         run: |
           python -I -S labs/deployment/demo.py --save "$RUNNER_TEMP/support"
           python -I -S labs/deployment/demo.py --verify "$RUNNER_TEMP/support"
+          cmp labs/deployment/examples/expected-support.md "$RUNNER_TEMP/support/report.md"
+          cat "$RUNNER_TEMP/support/report.md" >> "$GITHUB_STEP_SUMMARY"
       - name: Rebuild the support decision report and replay its two forks
         env:
           PYTHONPATH: src

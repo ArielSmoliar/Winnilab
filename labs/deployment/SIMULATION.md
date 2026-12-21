@@ -6,7 +6,7 @@ From a source checkout with Python 3.12 or 3.13, run the synthetic demonstration
 python3 -I -S labs/deployment/demo.py
 ```
 
-Save a new evidence directory and check all six files against a deterministic replay.
+Save a new evidence directory and check all seven files against a deterministic replay.
 
 ```sh
 mkdir -p .work
@@ -15,6 +15,10 @@ python3 -I -S labs/deployment/demo.py --verify .work/support
 ```
 
 Read `report.md` for a short comparison. `manifest.json` lists the 300 ordinary assignments. Each line of `ordinary.jsonl` pairs one trace with its independent outcome. `peak.jsonl` and `outage.jsonl` rerun the same problems with distinct IDs and different load assumptions. Never add them to the primary sample. `summary.json` contains condition tables, the threshold inputs and decisions, capacity, scoring and negative controls. All material includes evaluator-only data. Never hand the plan, IDs, future records or answer key to a participant.
+
+Compare the [expected results for the default operations](examples/expected-support.md) with the regenerated report. CI checks this table on Python 3.12 and 3.13 and includes the generated comparison in its job summary. Use a fresh directory for each run. Extra files, missing records or changed bytes fail verification.
+
+The audit matches each assignment and first attempt to the declared problem, mode and workload. It checks observed refund and escalation sequences, approvals, delayed contacts, reopenings and settled scores before reporting. `stress.jsonl` records the five additional stress cases in all three modes. In `summary.json`, `controls.retry` preserves a synthetic zero-call timeout followed by a successful diagnostic attempt. The attempts share a control assignment ID and have distinct attempt IDs. These controls and all 15 stress assignments stay outside the 300 primaries.
 
 ## How the model works
 
