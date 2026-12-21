@@ -13,6 +13,7 @@ from lessons import LESSONS
 from quickstart import walkthrough
 import support
 from labs.security import debugger, forks
+from labs.benchmark import profiles
 from labs.deployment import report as support_report
 
 HERE = Path(__file__).resolve().parent
@@ -73,6 +74,8 @@ def page(name, title, body, desc=SUMMARY, preview="winnilab"):
         skip = '<a href="#choices" class="skip">Skip to the camera choices</a>'
     if name == "benchmark":
         extras = '<link rel="stylesheet" href="benchmark.css">'
+    if name == "profiles-v1":
+        extras = '<link rel="stylesheet" href="profiles.css">'
     if name == "support":
         extras = '<link rel="stylesheet" href="support.css"><script defer src="support.js"></script>'
     coverage = feature = '<a href="demos/m6-matrix.html">Test coverage</a>'
@@ -476,6 +479,10 @@ if __name__ == "__main__":
     assets()
     home()
     checkout()
+    for asset in ("profiles.css", "profiles.js"):
+        shutil.copy(profiles.HERE / asset, OUT)
+    page("profiles-v1", "Agent profiles · v1", profiles.render(OUT),
+         "Explore ten measures across 50 fictional tasks and replay a duplicate purchase.")
     page("benchmark", "Did the agent buy just one camera?", benchmark.render(ROOT, OUT),
          "Explore 84 fictional orders across Grok Bot, GPT-5.4 mini, GPT-6.3 Astra, Gemini 4 Neon, Muse, Claude Sonnet 5.5 and Claude Opus 5.5. See who checked again after an empty lookup.")
     page("support", "Customer support simulator", support.render(),

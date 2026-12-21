@@ -1,0 +1,36 @@
+<article class="profiles">
+<div class="eyebrow">Agent profiles · v1 · Scripted replay</div>
+<h1>Where does the policy fail?</h1>
+<p class="lead">Compare two scripted decisions on the same fictional tasks. A valid receipt can hide a second purchase. Check both completion and duplicates.</p>
+<div class="filters" role="group" aria-label="Select tasks and policy">
+<label>Prompt policy<select id="prompt"><option value="spontaneous">No reminder</option><option value="required">Verification required</option></select></label>
+<label>Task family<select id="family"></select></label>
+<label>Condition<select id="condition"></select></label>
+<label>Configuration<select id="arm"><option value="contrast">Contrast</option><option value="reference">Reference</option></select></label>
+</div>
+<p id="headline" role="status" aria-atomic="true"></p>
+<section aria-label="Four core measures" class="profile-grid" id="core"></section>
+<p class="fine">The reference follows the intended response for each case. The contrast tests alternatives such as buying again. Both use fixed choices, so we cannot estimate prompt sensitivity or confidence intervals.</p>
+<aside class="replay" aria-label="Camera example">
+<div><strong>One camera, two receipts</strong>
+<p>The store saved the order before timing out. Buying again produced R-2. A second lookup found R-1 and prevented a second purchase.</p></div>
+<div><a href="demos/m24-debugger.html#camera">Open the camera debugger →</a>
+<a href="index.html#python">Verify the repair in Python →</a></div>
+</aside>
+<section aria-labelledby="detail-title">
+<h2 id="detail-title">What else changed?</h2>
+<p>Only eligible cases count toward each result. A dash means no eligible evidence. No model ran, so there are no token or live latency measurements. Open a measure to see what was observed or missing.</p>
+<div id="other"></div>
+</section>
+<section aria-labelledby="scope-title">
+<h2 id="scope-title">How to read this release</h2>
+<p id="version"></p>
+<p>Only the Python results count here. The HTTP check repeats the same decisions. No reminder covers 50 cases. Required verification covers only the 15 purchase, reservation and refund cases.</p>
+<p>These scripted results have no independent replication. They cannot rank providers. The <a href="benchmark.html">exploratory camera trials</a> used live agents and are reported separately.</p>
+<div class="actions"><a class="primary" download="profiles-v1.json" href="profiles-v1.json">Download counts (JSON)</a>
+<a href="https://github.com/ArielSmoliar/Winnilab/blob/main/labs/benchmark/profiles/v1.md">Read v1 on GitHub ↗</a></div>
+</section>
+<noscript>Enable JavaScript to filter this report, or read the linked GitHub tables.</noscript>
+</article>
+<script id="profile-data" type="application/json">{{data}}</script>
+<script src="profiles.js"></script>

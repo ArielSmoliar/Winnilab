@@ -80,6 +80,7 @@ jobs:
       - name: Build the tutorial site from this checkout and exercise it offline
         if: matrix.os == 'ubuntu-24.04' && matrix.python == '3.13'
         run: |
+          python -m pytest -q labs/benchmark/profiles
           python site/build.py
           python site/check.py
           python site/camera_guide.py > dist/camera-evidence/zip-transcript.txt
@@ -92,4 +93,5 @@ jobs:
             limits.json
             dist/SHA256SUMS
             dist/camera-evidence/
+            dist/profile-evidence/
           if-no-files-found: error

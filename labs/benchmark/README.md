@@ -1,5 +1,7 @@
 # Benchmark protocol v1
 
+[Explore the versioned agent profiles](profiles/v1.md) for 50 scripted cases and a verified camera repair.
+
 [Run the 60-assignment offline pilot](pilot/README.md) with two adapter paths and all four core measures.
 
 [Replay a failed assignment](replay/README.md) in the visual debugger, compare a repair and check it in CI.

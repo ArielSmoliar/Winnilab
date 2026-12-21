@@ -1,0 +1,44 @@
+.profiles .eyebrow {margin:0}
+.profiles {margin:0;max-width:none;padding:2.3rem 0;overflow-wrap:anywhere}
+.profiles h1 {font-size:clamp(2.4rem,5vw,3.5rem)}
+.profiles .lead {max-width:65ch}
+.filters,.profile-grid {display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:1rem}
+.filters {border-block:1px solid var(--line);margin:1.8rem 0 1.2rem;padding:1rem 0 1.35rem}
+.filters label {font-weight:650;font-size:.92rem;min-width:0}
+.filters select {display:block;width:100%;min-height:46px;font:inherit;font-weight:450;margin-top:.4rem;padding:.55rem .45rem;background:white;color:var(--ink);border:1px solid #72819a;border-radius:6px}
+#headline {max-width:none;font-weight:650;color:var(--ink);margin-bottom:1.3rem}
+.profile-grid > div {border-top:3px solid #075dd9;padding:1rem .25rem}
+.profile-grid h3 {margin:0;font-size:1rem}
+.profile-grid .count {font-variant-numeric:tabular-nums;font-weight:730;letter-spacing:-.035em;font-size:2.2rem;display:block}
+.profile-grid .rule {min-height:2.7rem}
+.bar {height:7px;border-radius:2px;background:#dae4f0;overflow:hidden;margin:.35rem 0 .65rem}
+.bar span {display:block;background:#075dd9;height:100%}
+[data-measure="duplicate"] .bar span {background:#a03720}
+.profiles .secondary {font-variant-numeric:tabular-nums}
+.profiles .fine,.profiles details,.profiles .rule,.profiles .secondary {font-size:.91rem}
+.profiles details {border:0}
+.profiles summary {padding:.65rem 0;min-height:44px}
+.profiles details p {padding-bottom:.45rem}
+.profiles .fine {margin-top:.85rem;max-width:85ch}
+.replay {display:flex;align-items:center;justify-content:space-between;flex-wrap:wrap;gap:1rem 2rem;background:#e5f1ff;margin:2rem 0;padding:clamp(1rem,3vw,2rem);border-radius:10px}
+.replay p {max-width:57ch;color:var(--ink);margin-top:.5rem}
+.replay strong {font-size:1.35rem;line-height:1.2}
+.replay a {display:block;min-height:44px;padding:.55rem 0;color:#0045a5}
+.profiles h2 {font-size:clamp(1.65rem,3vw,2.3rem)}
+#other {margin:1rem 0 2rem}
+#other > div {display:grid;gap:.35rem 1.2rem;grid-template-columns:minmax(0,1fr) minmax(0,1fr);padding:.9rem 0;border-bottom:1px solid var(--line)}
+#other h3 {font-size:1rem;margin:0}
+#other .count {font-size:1.2rem;font-weight:650}
+#other details {grid-column:1/-1}
+.profiles p + p {margin-top:.5rem}
+@media(max-width:67rem) {
+ .filters,.profile-grid {grid-template-columns:repeat(2,minmax(0,1fr))}
+}
+@media(max-width:36rem) {
+ .filters,.profile-grid {grid-template-columns:minmax(0,1fr)}
+}
+@media(max-width:45rem) {
+ .profiles {padding:1.75rem 0}
+ #other > div {display:block}
+ .profile-grid .rule {min-height:0}
+}

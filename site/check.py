@@ -14,6 +14,7 @@ from playwright.sync_api import sync_playwright
 import camera_guide
 from check_links import check
 from check_support import check_support
+from check_profiles import check_profiles
 from lessons import LESSONS
 
 ROOT = Path(__file__).resolve().parents[1] / "dist/site"
@@ -56,6 +57,7 @@ with sync_playwright() as pw:
             link.focus()
             assert link.bounding_box()["x"] + link.bounding_box()["width"] <= 375
 
+    check_profiles(page, visit, fits, ROOT)
     check_support(page, visit, fits)
     visit("index.html")
     page.locator('.start a[href="benchmark.html"]').press("Enter")
