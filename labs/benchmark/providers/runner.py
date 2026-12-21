@@ -6,6 +6,7 @@ from labs.benchmark.pilot import batch, dispatch
 from labs.benchmark.scenarios.contract import digest
 from winnilab.bundle import canonical, decode
 
+from .adapters import UnverifiedPrice
 from .plan import read, TURNS
 from .session import play, FAILURES
 
@@ -63,6 +64,8 @@ def _reserve(used, cap, group, bucket):
 
 def _inspect(folder, spec, cases):
     files = {p.name for p in folder.iterdir()}
+    if "billing-dispute" in files:
+        raise ValueError("disputed charge requires reconciliation")
     files.remove("dispatch.json")
     records, used = {}, Counter()
     for primary in spec["roster"]:
@@ -137,13 +140,15 @@ def _attempt(folder, spec, cases, job, factory, used, cancelled):
                 provider = factory()
             action, cents = provider(view)
             if type(cents) is not int or not 0 <= cents <= cap["ceiling_cents"]:
-                batch.save(folder/"billing-dispute", b"reconcile before continuing")
-                raise ValueError("unverified price")
+                raise UnverifiedPrice("unverified price")
             item["cents"] = cents
             if not isinstance(action, str) or len(action) > 128:
                 item["reason"] = "invalid-response"
             else:
                 item["action"] = action
+        except UnverifiedPrice:
+            batch.save(folder/"billing-dispute", b"reconcile before continuing")
+            raise
         except (batch.NoResponseBeforeDispatch, batch.RateLimited, NotImplementedError) as exc:
             item.update(cents=None, reason="provider-timeout" if isinstance(
                 exc, batch.NoResponseBeforeDispatch) else "rate-limited" if isinstance(
