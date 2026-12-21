@@ -55,7 +55,11 @@ jobs:
           python labs/enterprise/engine.py check "$RUNNER_TEMP/month.json" --policy guarded || status=$?
           test "$status" -eq 1
       - name: Reproduce the frozen tool and agent comparisons
-        run: python -m pytest -q labs/benchmark/protocol/
+        env:
+          PYTHONPATH: src
+        run: |
+          python -m pytest -q labs/benchmark/protocol/
+          python -S -m labs.benchmark.protocol.registration
       - name: Reconcile measured and estimated costs per confirmed outcome
         env:
           PYTHONPATH: src
