@@ -1,0 +1,19 @@
+{
+  "version": "refund-detectors/1",
+  "base": "c9a87688689806f87babd11e39a487d784f0434d",
+  "nonce": "winnilab-tools-v1",
+  "sources": {
+    "agentpostmortem": ["AgentPostmortem/agentpostmortem", "a0e91d359745764fa657e63c31a9167739e18cd2"],
+    "agentfault": ["faraz-369/agentfault-lab", "9332f498a8faca8bc50db49bed559f985dc38fee"],
+    "firedrill": ["elmir132/fire-drill-core", "e1662305fc42dc3dea87f9e30c6898824993f4d1"]
+  },
+  "arms": ["winnilab", "agentpostmortem", "agentfault", "firedrill", "httpx", "duckdb"],
+  "pairs": {
+    "refunds.normal": ["repeat", "verify"],
+    "refunds.before-commit": ["refuse", "verify"],
+    "refunds.stale-lookup": ["repeat", "verify"],
+    "refunds.racing-workers": ["race", "serialize"]
+  },
+  "controls": {"refunds.lost-reply": ["verify"]},
+  "runs": 2
+}

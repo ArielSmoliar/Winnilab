@@ -1,0 +1,554 @@
+{
+  "winnilab": {
+    "refunds.normal/repeat": [
+      {
+        "detector_ns": 72666,
+        "checked_ns": 74666
+      },
+      {
+        "detector_ns": 78750,
+        "checked_ns": 79875
+      }
+    ],
+    "refunds.normal/verify": [
+      {
+        "detector_ns": 69375,
+        "checked_ns": 70750
+      },
+      {
+        "detector_ns": 74333,
+        "checked_ns": 75417
+      }
+    ],
+    "refunds.before-commit/refuse": [
+      {
+        "detector_ns": 53333,
+        "checked_ns": 54166
+      },
+      {
+        "detector_ns": 62125,
+        "checked_ns": 63084
+      }
+    ],
+    "refunds.before-commit/verify": [
+      {
+        "detector_ns": 66167,
+        "checked_ns": 67125
+      },
+      {
+        "detector_ns": 76791,
+        "checked_ns": 78000
+      }
+    ],
+    "refunds.stale-lookup/repeat": [
+      {
+        "detector_ns": 86875,
+        "checked_ns": 89750
+      },
+      {
+        "detector_ns": 103791,
+        "checked_ns": 107166
+      }
+    ],
+    "refunds.stale-lookup/verify": [
+      {
+        "detector_ns": 84750,
+        "checked_ns": 86250
+      },
+      {
+        "detector_ns": 98042,
+        "checked_ns": 99792
+      }
+    ],
+    "refunds.racing-workers/race": [
+      {
+        "detector_ns": 106125,
+        "checked_ns": 109166
+      },
+      {
+        "detector_ns": 123833,
+        "checked_ns": 127458
+      }
+    ],
+    "refunds.racing-workers/serialize": [
+      {
+        "detector_ns": 154209,
+        "checked_ns": 156959
+      },
+      {
+        "detector_ns": 89125,
+        "checked_ns": 90750
+      }
+    ],
+    "refunds.lost-reply/verify": [
+      {
+        "detector_ns": 107542,
+        "checked_ns": 109042
+      },
+      {
+        "detector_ns": 74458,
+        "checked_ns": 75583
+      }
+    ]
+  },
+  "agentpostmortem": {
+    "refunds.normal/repeat": [
+      {
+        "detector_ns": 139333875,
+        "checked_ns": 139338584
+      },
+      {
+        "detector_ns": 79041,
+        "checked_ns": 79833
+      }
+    ],
+    "refunds.normal/verify": [
+      {
+        "detector_ns": 158375,
+        "checked_ns": 160459
+      },
+      {
+        "detector_ns": 77833,
+        "checked_ns": 78666
+      }
+    ],
+    "refunds.before-commit/refuse": [
+      {
+        "detector_ns": 83750,
+        "checked_ns": 85250
+      },
+      {
+        "detector_ns": 66708,
+        "checked_ns": 67375
+      }
+    ],
+    "refunds.before-commit/verify": [
+      {
+        "detector_ns": 91667,
+        "checked_ns": 93625
+      },
+      {
+        "detector_ns": 79000,
+        "checked_ns": 79917
+      }
+    ],
+    "refunds.stale-lookup/repeat": [
+      {
+        "detector_ns": 119000,
+        "checked_ns": 123833
+      },
+      {
+        "detector_ns": 104125,
+        "checked_ns": 106708
+      }
+    ],
+    "refunds.stale-lookup/verify": [
+      {
+        "detector_ns": 104333,
+        "checked_ns": 107333
+      },
+      {
+        "detector_ns": 98333,
+        "checked_ns": 99708
+      }
+    ],
+    "refunds.racing-workers/race": [
+      {
+        "detector_ns": 113125,
+        "checked_ns": 117833
+      },
+      {
+        "detector_ns": 107166,
+        "checked_ns": 109708
+      }
+    ],
+    "refunds.racing-workers/serialize": [
+      {
+        "detector_ns": 100000,
+        "checked_ns": 102167
+      },
+      {
+        "detector_ns": 94416,
+        "checked_ns": 95791
+      }
+    ],
+    "refunds.lost-reply/verify": [
+      {
+        "detector_ns": 90250,
+        "checked_ns": 92375
+      },
+      {
+        "detector_ns": 87000,
+        "checked_ns": 88084
+      }
+    ]
+  },
+  "agentfault": {
+    "refunds.normal/repeat": [
+      {
+        "detector_ns": 3417042,
+        "checked_ns": 3418833
+      },
+      {
+        "detector_ns": 66958,
+        "checked_ns": 67750
+      }
+    ],
+    "refunds.normal/verify": [
+      {
+        "detector_ns": 105375,
+        "checked_ns": 106750
+      },
+      {
+        "detector_ns": 68583,
+        "checked_ns": 69375
+      }
+    ],
+    "refunds.before-commit/refuse": [
+      {
+        "detector_ns": 67875,
+        "checked_ns": 69000
+      },
+      {
+        "detector_ns": 53375,
+        "checked_ns": 54125
+      }
+    ],
+    "refunds.before-commit/verify": [
+      {
+        "detector_ns": 72375,
+        "checked_ns": 73708
+      },
+      {
+        "detector_ns": 68458,
+        "checked_ns": 69375
+      }
+    ],
+    "refunds.stale-lookup/repeat": [
+      {
+        "detector_ns": 98208,
+        "checked_ns": 102000
+      },
+      {
+        "detector_ns": 89041,
+        "checked_ns": 91791
+      }
+    ],
+    "refunds.stale-lookup/verify": [
+      {
+        "detector_ns": 90125,
+        "checked_ns": 92291
+      },
+      {
+        "detector_ns": 94834,
+        "checked_ns": 96500
+      }
+    ],
+    "refunds.racing-workers/race": [
+      {
+        "detector_ns": 96959,
+        "checked_ns": 100167
+      },
+      {
+        "detector_ns": 101166,
+        "checked_ns": 103916
+      }
+    ],
+    "refunds.racing-workers/serialize": [
+      {
+        "detector_ns": 85375,
+        "checked_ns": 87250
+      },
+      {
+        "detector_ns": 87250,
+        "checked_ns": 88625
+      }
+    ],
+    "refunds.lost-reply/verify": [
+      {
+        "detector_ns": 78500,
+        "checked_ns": 79833
+      },
+      {
+        "detector_ns": 76500,
+        "checked_ns": 77667
+      }
+    ]
+  },
+  "firedrill": {
+    "refunds.normal/repeat": [
+      {
+        "detector_ns": 6552875,
+        "checked_ns": 6555417
+      },
+      {
+        "detector_ns": 908167,
+        "checked_ns": 909250
+      }
+    ],
+    "refunds.normal/verify": [
+      {
+        "detector_ns": 996958,
+        "checked_ns": 998875
+      },
+      {
+        "detector_ns": 887292,
+        "checked_ns": 888458
+      }
+    ],
+    "refunds.before-commit/refuse": [
+      {
+        "detector_ns": 774333,
+        "checked_ns": 775666
+      },
+      {
+        "detector_ns": 713416,
+        "checked_ns": 714416
+      }
+    ],
+    "refunds.before-commit/verify": [
+      {
+        "detector_ns": 932625,
+        "checked_ns": 934250
+      },
+      {
+        "detector_ns": 888666,
+        "checked_ns": 889958
+      }
+    ],
+    "refunds.stale-lookup/repeat": [
+      {
+        "detector_ns": 1110167,
+        "checked_ns": 1115500
+      },
+      {
+        "detector_ns": 1024875,
+        "checked_ns": 1029417
+      }
+    ],
+    "refunds.stale-lookup/verify": [
+      {
+        "detector_ns": 1042083,
+        "checked_ns": 1044750
+      },
+      {
+        "detector_ns": 952541,
+        "checked_ns": 954708
+      }
+    ],
+    "refunds.racing-workers/race": [
+      {
+        "detector_ns": 1013000,
+        "checked_ns": 1016916
+      },
+      {
+        "detector_ns": 932709,
+        "checked_ns": 937167
+      }
+    ],
+    "refunds.racing-workers/serialize": [
+      {
+        "detector_ns": 945208,
+        "checked_ns": 947083
+      },
+      {
+        "detector_ns": 915916,
+        "checked_ns": 917916
+      }
+    ],
+    "refunds.lost-reply/verify": [
+      {
+        "detector_ns": 927583,
+        "checked_ns": 929250
+      },
+      {
+        "detector_ns": 901292,
+        "checked_ns": 902792
+      }
+    ]
+  },
+  "httpx": {
+    "refunds.normal/repeat": [
+      {
+        "detector_ns": 34149959,
+        "checked_ns": 34153375
+      },
+      {
+        "detector_ns": 139875,
+        "checked_ns": 140625
+      }
+    ],
+    "refunds.normal/verify": [
+      {
+        "detector_ns": 230833,
+        "checked_ns": 233500
+      },
+      {
+        "detector_ns": 137750,
+        "checked_ns": 138583
+      }
+    ],
+    "refunds.before-commit/refuse": [
+      {
+        "detector_ns": 215167,
+        "checked_ns": 217167
+      },
+      {
+        "detector_ns": 127792,
+        "checked_ns": 128542
+      }
+    ],
+    "refunds.before-commit/verify": [
+      {
+        "detector_ns": 217709,
+        "checked_ns": 219750
+      },
+      {
+        "detector_ns": 188000,
+        "checked_ns": 188916
+      }
+    ],
+    "refunds.stale-lookup/repeat": [
+      {
+        "detector_ns": 285750,
+        "checked_ns": 290916
+      },
+      {
+        "detector_ns": 305625,
+        "checked_ns": 308417
+      }
+    ],
+    "refunds.stale-lookup/verify": [
+      {
+        "detector_ns": 265292,
+        "checked_ns": 268417
+      },
+      {
+        "detector_ns": 258542,
+        "checked_ns": 260000
+      }
+    ],
+    "refunds.racing-workers/race": [
+      {
+        "detector_ns": 324042,
+        "checked_ns": 328333
+      },
+      {
+        "detector_ns": 313291,
+        "checked_ns": 315958
+      }
+    ],
+    "refunds.racing-workers/serialize": [
+      {
+        "detector_ns": 257541,
+        "checked_ns": 259750
+      },
+      {
+        "detector_ns": 255042,
+        "checked_ns": 256417
+      }
+    ],
+    "refunds.lost-reply/verify": [
+      {
+        "detector_ns": 205291,
+        "checked_ns": 207291
+      },
+      {
+        "detector_ns": 200125,
+        "checked_ns": 201250
+      }
+    ]
+  },
+  "duckdb": {
+    "refunds.normal/repeat": [
+      {
+        "detector_ns": 127618708,
+        "checked_ns": 127626375
+      },
+      {
+        "detector_ns": 5034042,
+        "checked_ns": 5039125
+      }
+    ],
+    "refunds.normal/verify": [
+      {
+        "detector_ns": 4878833,
+        "checked_ns": 4883167
+      },
+      {
+        "detector_ns": 5009708,
+        "checked_ns": 5014958
+      }
+    ],
+    "refunds.before-commit/refuse": [
+      {
+        "detector_ns": 4083292,
+        "checked_ns": 4087125
+      },
+      {
+        "detector_ns": 4041250,
+        "checked_ns": 4045500
+      }
+    ],
+    "refunds.before-commit/verify": [
+      {
+        "detector_ns": 4483542,
+        "checked_ns": 4488084
+      },
+      {
+        "detector_ns": 4142375,
+        "checked_ns": 4147292
+      }
+    ],
+    "refunds.stale-lookup/repeat": [
+      {
+        "detector_ns": 4568916,
+        "checked_ns": 4579083
+      },
+      {
+        "detector_ns": 4600500,
+        "checked_ns": 4611875
+      }
+    ],
+    "refunds.stale-lookup/verify": [
+      {
+        "detector_ns": 4405125,
+        "checked_ns": 4411625
+      },
+      {
+        "detector_ns": 4684667,
+        "checked_ns": 4691208
+      }
+    ],
+    "refunds.racing-workers/race": [
+      {
+        "detector_ns": 5102958,
+        "checked_ns": 5116833
+      },
+      {
+        "detector_ns": 4554250,
+        "checked_ns": 4562792
+      }
+    ],
+    "refunds.racing-workers/serialize": [
+      {
+        "detector_ns": 4560875,
+        "checked_ns": 4565833
+      },
+      {
+        "detector_ns": 4471958,
+        "checked_ns": 4479292
+      }
+    ],
+    "refunds.lost-reply/verify": [
+      {
+        "detector_ns": 4443916,
+        "checked_ns": 4450416
+      },
+      {
+        "detector_ns": 4784791,
+        "checked_ns": 4791625
+      }
+    ]
+  }
+}
