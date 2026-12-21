@@ -14,7 +14,7 @@ NAME = "winnilab-0.1.0"
 WHEEL = NAME + "-py3-none-any.whl"
 SDIST = NAME + ".tar.gz"
 ASSETS = ("viewer/index.html", "viewer/viewer.css", "viewer/viewer.js", "viewer/winni.png",
-          "data/scenario.json",
+          "data/return.json", "data/scenario.json",
           "data/recordings.json", "data/recordings-real.json", "data/parent.json", "data/release.json")
 
 
@@ -50,6 +50,8 @@ def verify_archives(dist):
             elif path.startswith("winnilab/data/"):
                 file = Path(path).name
                 folder = "docs/demos" if file in ("parent.json", "release.json") else "examples/booking"
+                if file == "return.json":
+                    folder = "examples/interventions"
                 compare(path, f"{folder}/{file}")
         release = wheel.read("winnilab/data/release.json")
         require(release == (dist / "release.json").read_bytes(), "Different portable release sample")
@@ -93,6 +95,14 @@ def smoke(dist, tmp):
     package = Path(installed.strip()).resolve().parent
     require(package.is_relative_to(venv.resolve()), "Smoke test imported a different package")
     cli("replay", package / "data/parent.json")
+    source = package / "data/return.json"
+    cli("interventions", source, "--trusted-source", "-o", "report.json")
+    cli("verify-interventions", source, "report.json", "--trusted-source")
+    simulated = json.loads((tmp / "report.json").read_bytes())
+    require(simulated["repair"] == "actor", "Expected an actor repair")
+    simulated["repair"] = "pin"
+    (tmp / "tampered.json").write_text(json.dumps(simulated))
+    cli("verify-interventions", source, "tampered.json", "--trusted-source", code=2)
     cli("sample", "-o", "parent.json")
     parent = tmp / "parent.json"
     original = parent.read_bytes()

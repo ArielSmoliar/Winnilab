@@ -1,0 +1,39 @@
+{
+  "coverage": {
+    "effects": "complete",
+    "events": "complete"
+  },
+  "effects": [
+    {
+      "id": "receipt-7",
+      "key": "return-17",
+      "operation": "move-8",
+      "actor": "clerk",
+      "action": "return",
+      "at": 890,
+      "payload": {
+        "book": "book-17"
+      }
+    }
+  ],
+  "grants": [
+    {
+      "key": "return-17",
+      "actor": "clerk",
+      "actions": [
+        "return"
+      ],
+      "start": 0,
+      "end": 900
+    }
+  ],
+  "attestations": [
+    {
+      "receipt": "receipt-7",
+      "operation": "move-8",
+      "actor": "shelf-scanner",
+      "role": "inventory",
+      "status": "confirmed"
+    }
+  ]
+}

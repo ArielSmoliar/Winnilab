@@ -1,5 +1,6 @@
 include LICENSE README.md pyproject.toml MANIFEST.in
 include tools/build_candidate.py tools/check_candidate.py
+include examples/interventions/return.json
 include examples/booking/scenario.json examples/booking/recordings.json examples/booking/recordings-real.json
 include docs/demos/parent.json docs/demos/release.json
 recursive-include src/winnilab/viewer *.html *.css *.js

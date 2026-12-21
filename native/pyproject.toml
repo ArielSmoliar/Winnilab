@@ -1,0 +1,15 @@
+[build-system]
+requires = ["setuptools==80.9.0", "wheel==0.45.1"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "winnilab-native"
+version = "0.1.0"
+requires-python = ">=3.12"
+description = "Optional CPython intervention simulator and independent replay checker for Winnilab"
+license = "Apache-2.0"
+license-files = ["LICENSE"]
+readme = "README.md"
+
+[tool.setuptools]
+packages = ["winnilab_native"]

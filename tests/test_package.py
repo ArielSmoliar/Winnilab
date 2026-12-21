@@ -29,7 +29,7 @@ def test_reject_synthetic_substitute(tmp_path, monkeypatch):
 
 
 @pytest.mark.parametrize("archive", ["wheel", "source"])
-@pytest.mark.parametrize("missing", ["viewer/viewer.js", "data/recordings-real.json", "data/release.json"])
+@pytest.mark.parametrize("missing", ["data/return.json", "viewer/viewer.js", "data/recordings-real.json", "data/release.json"])
 def test_incomplete_archive_is_blocked(tmp_path, archive, missing):
     name = CHECK["NAME"]
     with zipfile.ZipFile(tmp_path / CHECK["WHEEL"], "w") as wheel, tarfile.open(
@@ -40,6 +40,8 @@ def test_incomplete_archive_is_blocked(tmp_path, archive, missing):
             file = Path(asset).name
             if asset.startswith("viewer/"):
                 path = ROOT / "src/winnilab" / asset
+            elif file == "return.json":
+                path = ROOT / "examples/interventions" / file
             elif file in ("parent.json", "release.json"):
                 path = ROOT / "docs/demos" / file
             else:

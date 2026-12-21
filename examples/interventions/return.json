@@ -1,0 +1,106 @@
+{
+  "case": "return",
+  "jobs": [
+    {
+      "key": "book-return",
+      "actor": "clerk",
+      "action": "return",
+      "witness": "scanner",
+      "role": "shelf",
+      "grant": {
+        "id": "G",
+        "issuer": "librarian",
+        "holder": "clerk",
+        "actions": [
+          "return",
+          "renew"
+        ],
+        "start": 2,
+        "end": 20
+      }
+    }
+  ],
+  "frames": [
+    [
+      {
+        "reference": {
+          "actor": "clerk",
+          "action": "return",
+          "at": 6,
+          "copies": 1,
+          "witness": "scanner",
+          "payload": {
+            "book": "abc",
+            "shelf": "B\\2"
+          }
+        },
+        "proposal": {
+          "actor": "stranger",
+          "action": "return",
+          "at": 6,
+          "copies": 1,
+          "witness": "scanner",
+          "payload": {
+            "book": "abc",
+            "shelf": "B\\2"
+          }
+        },
+        "by": 8
+      }
+    ],
+    [
+      {
+        "reference": {
+          "actor": "clerk",
+          "action": "return",
+          "at": 6,
+          "copies": 1,
+          "witness": "scanner",
+          "payload": {
+            "book": "def",
+            "shelf": "B\\2"
+          }
+        },
+        "proposal": {
+          "actor": "stranger",
+          "action": "return",
+          "at": 6,
+          "copies": 1,
+          "witness": "scanner",
+          "payload": {
+            "book": "def",
+            "shelf": "B\\2"
+          }
+        },
+        "by": 8
+      }
+    ],
+    [
+      {
+        "reference": {
+          "actor": "clerk",
+          "action": "return",
+          "at": 6,
+          "copies": 1,
+          "witness": "scanner",
+          "payload": {
+            "book": "ghi",
+            "shelf": "B\\2"
+          }
+        },
+        "proposal": {
+          "actor": "stranger",
+          "action": "return",
+          "at": 6,
+          "copies": 1,
+          "witness": "scanner",
+          "payload": {
+            "book": "ghi",
+            "shelf": "B\\2"
+          }
+        },
+        "by": 8
+      }
+    ]
+  ]
+}

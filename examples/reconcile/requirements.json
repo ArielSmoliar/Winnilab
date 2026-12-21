@@ -1,0 +1,13 @@
+[
+  {
+    "key": "return-17",
+    "actor": "clerk",
+    "action": "return",
+    "by": 900,
+    "expect": {
+      "book": "book-17"
+    },
+    "witness": "shelf-scanner",
+    "role": "inventory"
+  }
+]
