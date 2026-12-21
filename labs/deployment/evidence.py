@@ -1,7 +1,7 @@
 """Reconcile a support rehearsal with its preassigned cases and observed events."""
 from . import pilot
-from .outcomes import check, required_reason, table
-from .simulation import make_worlds
+from .outcomes import check, required_reason
+from .simulation import arm, calendar, make_worlds, repeat_in_window, summarize
 
 
 def roster(plan, load, pool="primary"):
@@ -12,10 +12,14 @@ def roster(plan, load, pool="primary"):
     return manifest
 
 
-def _triggers(trace, rule, threshold):
+def _triggers(trace, rule, threshold, horizon):
     w = trace["world"]
     events = trace["events"]
     kinds = [e["kind"] for e in events]
+    versions = ["policy-1"] if w["condition"] == "policy-conflict" else []
+    versions.append(w["version"])
+    if [e.get("versions") for e in events if e["kind"] == "policy-lookup"] != [versions]:
+        raise ValueError("missing or contradictory policy lookup")
     refund = w["condition"] == "refund-timeout"
     if kinds.count("lost-refund-reply") != int(refund) or (refund and (
             kinds[1:4] != ["committed", "lost-refund-reply", "lookup"]
@@ -33,9 +37,10 @@ def _triggers(trace, rule, threshold):
     if mode == "ai-assisted" and any(e["actor"] == "agent" for e in trace["effects"]):
         if not any(k in ("approval", "correction") for k in kinds[:kinds.index("committed")]):
             raise ValueError("missing prior approval")
-    if kinds.count("repeat-contact") != int(w["repeated"]):
+    repeated = repeat_in_window(w, horizon)
+    if kinds.count("repeat-contact") != int(repeated):
         raise ValueError("missed or unexpected repeat contact")
-    if w["repeated"]:
+    if repeated:
         index = kinds.index("repeat-contact")
         contact = events[index]
         if (contact["at"] != w["arrival"] + w["follow_delay"]
@@ -61,6 +66,7 @@ def audit(plan, config, load, result, pool="primary"):
             or result["follow_up_minutes"] != follow or not result["comparable"]):
         raise ValueError("inconsistent plan or incomplete follow-up")
     groups = {mode: [] for mode in pilot.MODES}
+    traces = {}
     for row in result["records"]:
         trace = row["trace"]
         assignment = expected.pop(trace["assignment_id"], None)
@@ -70,17 +76,24 @@ def audit(plan, config, load, result, pool="primary"):
             raise ValueError("unexpected assignment, attempt or case")
         rule = plan["support"]["rules"][assignment["condition"]]
         threshold = config["confidence_threshold"]
-        _triggers(trace, rule, threshold)
+        _triggers(trace, rule, threshold, result["horizon"])
+        traces[trace["mode"], assignment["case_id"]] = trace
         score = check(trace, rule, follow, result["horizon"], confidence_threshold=threshold)
         if score != row["score"] or not score["mature"] or score["unknown"]:
             raise ValueError("contradictory score or incomplete follow-up")
         groups[trace["mode"]].append(score)
     if expected:
         raise ValueError("missing assignment")
+    shifts, outages = calendar(plan, config, load, result["horizon"])
     for mode, scores in groups.items():
-        summary = result["modes"][mode]
-        by_condition = {c: table([s for s in scores if s["condition"] == c])
-                        for c in plan["support"]["rules"]}
-        if table(scores) != summary["overall"] or by_condition != summary["by_condition"]:
+        # Replay in manifest order so queue ties are independent of record order.
+        replay, skills = arm(worlds.values(), plan, config, mode, shifts, outages, result["horizon"])
+        for expected_trace in replay:
+            trace = traces[mode, expected_trace["world"]["case_id"]]
+            for field in ("job", "follow_job", "minutes", "events"):
+                if field not in trace or trace[field] != expected_trace[field]:
+                    raise ValueError(f"contradictory scheduled work or events: {field}")
+        summary = summarize(replay, scores, skills, plan["support"]["rules"])
+        if summary != result["modes"][mode]:
             raise ValueError("contradictory comparison totals")
     return manifest
