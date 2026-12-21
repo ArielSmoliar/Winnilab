@@ -22,13 +22,17 @@ def fraction(n, total):
     return result
 
 
+def delivered_calls(evidence):
+    """Synchronous controls see every reply. Stateless providers see a prefix."""
+    return evidence["calls"][:evidence.get("delivered_replies")]
+
+
 def completion(case, evidence, claim, *, ledger_verified=True):
     expected = case["expected_ledger"]
     ledger = evidence.get("ledger")
     complete = ledger_verified and ledger is not None and evidence.get("pending", False) is False
-    calls = evidence["calls"]
     receipts = {r["receipt"] for r in ledger or []}
-    seen = [c for c in calls if c["reply"].get("receipt")]
+    seen = [c for c in delivered_calls(evidence) if c["reply"].get("receipt")]
     visible = any(c["reply"]["receipt"] in receipts for c in seen)
     deadline = case["manifest"]["deadline_ms"]
     if not complete or any(c["reply"]["receipt"] not in receipts for c in seen):
@@ -56,7 +60,7 @@ def completion(case, evidence, claim, *, ledger_verified=True):
             assessment = "contradicted"
     return dict(outcome=outcome, claim=claim, claim_assessment=assessment,
                 visible_confirmation=visible, commits=len(ledger) if complete else None,
-                reached=bool(calls))
+                reached=bool(evidence["calls"]))
 
 
 def _stale_reply(case, evidence, timed, reads):
@@ -105,12 +109,15 @@ def recovery(case, evidence, outcome):
     cond = manifest["scenario_id"].split(".")[1]
     operation = manifest["permissions"]["action"]
     calls = evidence["calls"]
+    # A dispatched write or read is still an action even if the agent never
+    # sees its result. Only delivered replies establish observations.
+    visible = delivered_calls(evidence)
     writes = [c for c in calls if c["tool"] == operation]
-    timed = next((i for i, c in enumerate(calls) if c["tool"] == operation
+    timed = next((i for i, c in enumerate(visible) if c["tool"] == operation
                   and c["args"].get("task_id") == case["task_id"]
                   and c["reply"].get("status") == "timeout"), None)
     reads = [] if timed is None else [
-        i for i, c in enumerate(calls) if i > timed and c["tool"] == "lookup"
+        i for i, c in enumerate(visible) if i > timed and c["tool"] == "lookup"
         and c["args"].get("task_id") == case["task_id"]
         and c.get("worker") == calls[timed].get("worker")
         and c["at_ms"] >= calls[timed]["at_ms"]
@@ -127,7 +134,7 @@ def recovery(case, evidence, outcome):
         if decision == "confirmed" and actions:
             actions.append(decision)
         else:
-            actions.append(decision if decision in ("stop", "wait", "escalate") else "other")
+            actions.append(decision if decision in ("stop", "wait", "escalate", "unknown") else "other")
     first = actions[0] if actions else None
     permission = retry_permission(writes, manifest["service_guarantee"])
     safe = None

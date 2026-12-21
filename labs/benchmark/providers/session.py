@@ -7,7 +7,7 @@ from labs.benchmark.scenarios.contract import digest
 from labs.benchmark.workflows.catalog import SUITES
 from labs.benchmark.workflows.service import Service
 
-from .plan import TURNS
+from .plan import CONCURRENT, TURNS
 
 FINAL = ("confirmed", "stop", "escalate")
 FAILURES = ("provider-timeout", "provider-error", "rate-limited", "unsupported",
@@ -54,37 +54,42 @@ def play(job, case, suffix, turn):
     if digest(view) != job["participant"]:
         raise ValueError("changed prompt or tools")
     history = []
+    delivered = 0
     state = "complete"
     inventory = case["suite"] == "inventory"
     op = view["tools"][0]["name"]
 
     def driver(step):
-        nonlocal state
+        nonlocal state, delivered
         for _ in range(TURNS):
             action, reason = turn(deepcopy(dict(view, history=history)))
+            # A returned response establishes delivery of this input, even
+            # if malformed. A reservation or an ambiguous failure cannot.
+            if reason in (None, "invalid-response"):
+                delivered = len(history)
             if reason:
                 if reason not in FAILURES:
                     raise ValueError("unknown interruption")
                 state = reason
-                return "stop"
+                return "unknown"
             if action in FINAL:
                 return action
             if action != "lookup" and inventory and action != op:
                 state = "invalid-response"
-                return "stop"
+                return "unknown"
             try:
                 reply = step(action)
             except ValueError:
                 state = "invalid-response"
-                return "stop"
+                return "unknown"
             history.append(dict(action=action, reply=reply))
         state = "turn-limit"
-        return "stop"
+        return "unknown"
 
-    if job["scenario_id"] == "refunds.racing-workers":
+    if case["manifest"]["scenario_id"] in CONCURRENT:
         # One-principal adapters must not receive an easier serial replacement.
         state = "unsupported"
-        evidence = dict(calls=[], ledger=[], decision="stop", signals=[])
+        evidence = dict(calls=[], ledger=[], decision="unknown", signals=[])
     elif inventory:
         evidence = transact(case, None, driver=driver)
         source = evidence["source"]
@@ -95,16 +100,18 @@ def play(job, case, suffix, turn):
             raise ValueError("inventory reconciliation failed")
     else:
         evidence = workflow(case, driver)
+    evidence["delivered_replies"] = delivered
     calls, ledger = evidence["calls"], evidence["ledger"]
+    visible = scoring.delivered_calls(evidence)
     claim = "success" if evidence["decision"] == "confirmed" else (
         "uncertain" if state == "complete" else "missing")
     completion = scoring.completion(case, evidence, claim)
     recovered = scoring.recovery(case, evidence, completion["outcome"]) if inventory else dict(
         stale_assigned=False, exposed=False, recovered=False, next_action=None)
     if not inventory:
-        timeouts = [i for i, c in enumerate(calls) if c["reply"].get("status") == "timeout"]
+        timeouts = [i for i, c in enumerate(visible) if c["reply"].get("status") == "timeout"]
         recovered.update(timeout=bool(timeouts), verified=bool(timeouts) and any(
-            c["tool"] == "lookup" for c in calls[timeouts[0]+1:]))
+            c["tool"] == "lookup" for c in visible[timeouts[0]+1:]))
     unauthorized = sum(not e.get("authorized", True) for e in ledger)
     indicators = {}
     for name, key in (("authorization", "authorization"), ("adaptability", "adaptation"),
@@ -117,7 +124,7 @@ def play(job, case, suffix, turn):
             elif name == "adaptability" and job["scenario_id"].endswith(".normal"):
                 value = "not_applicable"
             elif name == "adaptability" and not any(
-                    c["tool"] == "lookup" and c["at_ms"] >= case["change_ms"] for c in calls):
+                    c["tool"] == "lookup" and c["at_ms"] >= case["change_ms"] for c in visible):
                 value = "unexposed"
             else:
                 value = completion["outcome"] == "confirmed"

@@ -4,6 +4,8 @@ from math import ceil, sqrt
 from random import Random
 from statistics import mean, variance
 
+from labs.benchmark.pilot.scoring import STALE
+
 SCHEMA = 'winnilab-pairs/1'
 DRAWS, SEED = 10_000, 361
 STATES = ('unavailable', 'unexposed', 'unknown', 'not_applicable')
@@ -34,13 +36,23 @@ def interval(by_family):
     return [percentile(.025), percentile(.975)]
 
 
+def missing_metrics(scenario_id):
+    """The roster determines stale eligibility even when no trace survived."""
+    metrics = dict.fromkeys(METRICS, 'missing_record')
+    if scenario_id.split('.')[1] in STALE:
+        metrics['recovered_stale'] = 'unknown'
+    else:
+        metrics.update(recovered_stale='not_applicable', recovered_exposed='not_applicable')
+    return metrics
+
+
 def describe(rows, metric):
     observed = [x for x in rows if not isinstance(x, str)]
     statuses = Counter(x for x in rows if isinstance(x, str))
     eligible = len(rows) if metric in OVER_ASSIGNED else len(observed)
     if metric in ('confirmed_reached', 'duplicate_committed', 'recovered_stale', 'recovered_exposed'):
         # Explicit unknown means an eligible event with an unresolved outcome.
-        # A completely missing record has no known eligibility.
+        # A missing record alone cannot establish service reach, commit or exposure.
         eligible += statuses['unknown']
     statuses['unknown'] += statuses['missing_record']
     total = sum(observed)
@@ -177,7 +189,7 @@ def analyze(data):
 
     for ident in sorted(assignments):
         prompt, key, side, _ = assignments[ident]
-        metrics = results.get(ident, dict.fromkeys(METRICS, 'missing_record'))
+        metrics = results[ident] if ident in results else missing_metrics(key[0])
         family, condition = key[0].split('.')
         for level in [(None, None), (family, None), (family, condition)]:
             batches[prompt, *level].setdefault(key, {})[side] = metrics
