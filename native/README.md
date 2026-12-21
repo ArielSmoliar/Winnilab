@@ -22,6 +22,6 @@ winnilab interventions examples/interventions/return.json --trusted-source --bac
 winnilab verify-interventions examples/interventions/return.json report.json --trusted-source --backend python
 ```
 
-Set SIMDJSON_PREFIX to the installation prefix for other nonstandard include and library directories. The runtime loader must be able to find the matching simdjson shared library. The wheel is platform- and interpreter-specific. Keep the system library available and rebuild after ABI changes. Build from the same source revision as the core. Do not ship these local binaries as universal wheels.
+Set SIMDJSON_PREFIX to the installation prefix for other nonstandard include and library directories. The runtime loader must be able to find the matching simdjson shared library. The wheel is platform- and interpreter-specific. On macOS the wheel targets the running Python architecture even with a universal2 interpreter. Install a matching simdjson library. Keep the system library available and rebuild after ABI changes. Build from the same source revision as the core. Do not ship these local binaries as universal wheels.
 
 Run the installed-package tests with `python -m pytest -o pythonpath= -q tests/test_interventions.py tests/test_series.py` after installing the project's test requirements. The [intervention guide](../examples/interventions/README.md) covers source constraints, independent verification, strict fallback and rollback.

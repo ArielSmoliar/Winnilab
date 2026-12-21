@@ -91,6 +91,14 @@ jobs:
           python -m build --no-isolation --outdir "$RUNNER_TEMP/native" native
           python -m pip install --no-index --no-deps "$RUNNER_TEMP"/native/*.whl
           python -c "from winnilab.interventions import intervention_backend; print(intervention_backend('native'))"
+          if [ "$RUNNER_OS" = macOS ]; then
+            arch="$(python -c 'import platform; print(platform.machine())')"
+            test -f "$RUNNER_TEMP/native/"*"_${arch}.whl"
+            for module in _engine _checker; do
+              binary="$(python -c "from winnilab_native import $module; print($module.__file__)")"
+              test "$(lipo -archs "$binary")" = "$arch"
+            done
+          fi
           python -m pytest -o pythonpath= -q tests/test_interventions.py tests/test_series.py
           winnilab interventions examples/interventions/return.json --trusted-source --backend native -o "$RUNNER_TEMP/report.json"
           winnilab verify-interventions examples/interventions/return.json "$RUNNER_TEMP/report.json" --trusted-source --backend python
