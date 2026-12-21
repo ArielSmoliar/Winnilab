@@ -152,6 +152,8 @@ jobs:
           python -S -m labs.benchmark.pilot plan "$RUNNER_TEMP/benchmark"
           python -S -m labs.benchmark.pilot run "$RUNNER_TEMP/benchmark"
           python -S -m labs.benchmark.pilot verify "$RUNNER_TEMP/benchmark"
+          python -S -m labs.benchmark.pilot.transitions --save "$RUNNER_TEMP/recovery.json"
+          python -S -m labs.benchmark.pilot.transitions --verify "$RUNNER_TEMP/recovery.json"
       - name: Reproduce the 60-row offline decision and enforce the paid hold
         env:
           PYTHONPATH: src

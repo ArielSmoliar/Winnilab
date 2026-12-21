@@ -40,6 +40,8 @@ The reference and contrast are scripted controls selected per condition. They ar
 - [Duplicate effects](../effects/README.md) count excess units independently of write attempts. Compare key expiry to the protected-retry control in the reference suite.
 - Recovery requires an observed timeout after commit followed by an actual false absence. Count the first action separately from eventual recovery. A read can precede a harmful retry. Repeating an identical write requires a live guarantee or definitive noncommit. A decision to stop can avoid harm while leaving work unconfirmed. Unexposed cases retain a reason. Ratios use null for empty cohorts. Wilson intervals are descriptive diagnostics only. Paired scripted repetitions are dependent and do not support population inference.
 
+[Replay the recovery transitions](RECOVERY.md) for six original assignments, one separate diagnostic and both prompt groups.
+
 ### Compatibility
 
 Python and loopback HTTP run the full matrix. With the Bring lab SDK extras installed, `python -m pytest labs/benchmark/pilot/test_batch.py::test_sdk_dispatch` exercises the same policies through Google ADK FunctionTool and OpenAI Agents SDK FunctionTool dispatch. These checks test tool invocation, without model calls or full provider orchestration. To extend the adapter, retain the participant schemas, bind the tools to one Endpoint, return only its replies, and revoke access in teardown. For Claude Agent SDK expose those two tools through an in-process MCP server and disable unrelated capabilities. A Claude adapter is outside this pilot.
