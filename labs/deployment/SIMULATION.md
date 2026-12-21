@@ -40,6 +40,21 @@ These fixture names also appear in the M26 registry. The dedicated M26 decision 
 
 **Capacity.** Time is elapsed UTC minutes from the start of the plan. The queue serves by skill, priority and then arrival, with FIFO ties. Non-preemptive jobs must fit before shift or outage boundaries. Abandoned and pending jobs stay in the denominator. Ordinary demand follows the manifest. Peak compresses each day's arrivals. Outage removes the configured opening minutes of each shift. The team uses one generalist and one specialist by default. Staffed hours cover shifts through the observation horizon, including idle follow-up time. Utilization is busy minutes over available minutes. Peak waiting counts customers waiting at an arrival, including triage in the stop criteria. The additional five stress fixtures and five reserve examples never enter the primary set.
 
+## Reading the staff queues
+
+The queue observes minutes from zero up to the cutoff, excluding arrivals exactly at the cutoff.
+A future job keeps its ID with a null wait. Pending means a job arrived and was still waiting
+when observation ended. A customer can start at the last minute of their patience.
+Wait percentiles include elapsed waits for pending and abandoned work. With no arrivals the
+percentiles are undefined. Capacity excludes outages and time beyond the cutoff.
+
+Each human review, transfer or repeat job consumes a worker slot until it finishes.
+Initial triage contributes to the customer's wait, while the staff queue starts at referral.
+The ticket table counts each problem once. The queue table counts staff jobs, including rework.
+The two breach columns use the original problems assigned to each skill, even when automated.
+Staffed hours include idle capacity. Utilization divides busy minutes by available worker minutes.
+No capacity gives an undefined utilization. See the [expected table](examples/expected-support.md).
+
 ## Metric dictionary
 
 - A durable resolution requires a timely, authorized service effect with a matching recipient and no same-problem repeat or reopening during follow-up. Silence and closure alone earn nothing. The clock starts at the remedy, or the target deadline when no remedy exists. Unknown evidence and immature records prevent final comparison.

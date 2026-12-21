@@ -213,6 +213,17 @@ def compare(plan, config, load="ordinary", pool="primary", horizon=None):
             scores.append(check(trace, rules[w["condition"]], follow, horizon,
                                 confidence_threshold=config["confidence_threshold"]))
             records.append(dict(trace=trace, score=scores[-1]))
+        # Job waits start after automated triage. Ticket deadlines start on arrival.
+        for skill, stats in skills.items():
+            group = [s for s in scores if ("specialist" if s["condition"] in SPECIALIST
+                                            else "general") == skill]
+            stats.update(problems=len(group), reopened=sum(s["reopened"] for s in group),
+                        reply_breaches=sum(s["reply_breach"] for s in group),
+                        resolution_breaches=sum(s["resolution_breach"] for s in group),
+                        escalation_backlog=sum(s["escalation"] and s["pending"] for s in group))
+        if sum(pool["busy_minutes"] for pool in skills.values()) != sum(
+                s["staff_minutes"] for s in scores):
+            raise ValueError("scheduled work differs from recorded staff time")
         summaries[mode] = dict(
             overall=table(scores), skills=skills,
             by_condition={c: table([r for r in scores if r["condition"] == c]) for c in rules},

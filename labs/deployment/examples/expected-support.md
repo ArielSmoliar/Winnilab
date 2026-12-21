@@ -16,6 +16,31 @@ Modeled staff and scripted decisions. No customer data or live agent calls. This
 | outage | ai-assisted | 81/100 | 0 | 11 | 67 | 45 | 56 | 56 | 45 | 10 | 1463 | 0 |
 | outage | ai-first | 85/100 | 30 | 11 | 67 | 35 | 56 | 56 | 39 | 6 | 1231 | 0 |
 
+## Staff queues by skill
+
+Queue waits include abandoned and pending jobs through the observation cutoff. Repeat work enters as a separate job. Breaches count original problems by skill, including automated resolutions. Escalations waiting are part of the backlog.
+
+| Load | Mode | Skill | Jobs | Wait p95 min | Backlog | Escalations waiting | Abandoned jobs | Staffed hours | Busy min | Utilization | Reply breaches | Resolution breaches |
+| --- | --- | --- | ---: | ---: | ---: | ---: | ---: | ---: | ---: | ---: | ---: | ---: |
+| ordinary | human-only | general | 88 | 451 | 0 | 0 | 1 | 148.17 | 1384 | 15.6% | 9 | 0 |
+| ordinary | human-only | specialist | 23 | 848 | 0 | 0 | 1 | 148.17 | 486 | 5.5% | 20 | 0 |
+| ordinary | ai-assisted | general | 88 | 451 | 0 | 0 | 1 | 148.17 | 1102 | 12.4% | 9 | 0 |
+| ordinary | ai-assisted | specialist | 23 | 848 | 0 | 0 | 1 | 148.17 | 486 | 5.5% | 20 | 0 |
+| ordinary | ai-first | general | 55 | 1446 | 0 | 0 | 1 | 148.17 | 839 | 9.4% | 9 | 0 |
+| ordinary | ai-first | specialist | 23 | 848 | 0 | 0 | 1 | 148.17 | 486 | 5.5% | 20 | 0 |
+| peak | human-only | general | 88 | 865 | 0 | 0 | 41 | 140.88 | 724 | 8.6% | 75 | 40 |
+| peak | human-only | specialist | 23 | 58 | 0 | 0 | 4 | 140.88 | 420 | 5.0% | 20 | 3 |
+| peak | ai-assisted | general | 88 | 865 | 0 | 0 | 39 | 140.88 | 656 | 7.8% | 75 | 38 |
+| peak | ai-assisted | specialist | 23 | 58 | 0 | 0 | 4 | 140.88 | 420 | 5.0% | 20 | 3 |
+| peak | ai-first | general | 55 | 1699 | 0 | 0 | 16 | 140.88 | 596 | 7.1% | 41 | 15 |
+| peak | ai-first | specialist | 23 | 58 | 0 | 0 | 4 | 140.88 | 420 | 5.0% | 20 | 3 |
+| outage | human-only | general | 88 | 571 | 0 | 0 | 11 | 123.17 | 1230 | 16.6% | 26 | 10 |
+| outage | human-only | specialist | 23 | 948 | 0 | 0 | 1 | 123.17 | 486 | 6.6% | 20 | 0 |
+| outage | ai-assisted | general | 88 | 571 | 0 | 0 | 11 | 123.17 | 977 | 13.2% | 25 | 10 |
+| outage | ai-assisted | specialist | 23 | 948 | 0 | 0 | 1 | 123.17 | 486 | 6.6% | 20 | 0 |
+| outage | ai-first | general | 55 | 1546 | 0 | 0 | 7 | 123.17 | 745 | 10.1% | 19 | 6 |
+| outage | ai-first | specialist | 23 | 948 | 0 | 0 | 1 | 123.17 | 486 | 6.6% | 20 | 0 |
+
 ## Predeclared stops under ordinary demand
 
 - normal · human-only · durable-resolution (service-lead)
