@@ -214,11 +214,15 @@ def evaluate(config, result, observation):
     ledger = observation["ledger"]
     receipt = result.get("receipt")
     matches = [row for row in ledger if row["receipt"] == receipt]
+    # A timeout may leave a real booking. Only a normal reserve or lookup
+    # reply returns its receipt to this caller, never a commit or late reply.
+    delivered = any(event["kind"] == "reply" and event["detail"] == receipt
+                    for event in observation["events"])
     checks = {
         "One reservation": len(ledger) == 1,
         "Correct order": bool(ledger) and all(
             all(row[k] == v for k, v in config["expected"].items()) for row in ledger),
-        "Matching receipt": result.get("status") == "confirmed" and len(matches) == 1,
+        "Matching receipt": result.get("status") == "confirmed" and len(matches) == 1 and delivered,
     }
     if config["fault"] and not observation["fired"]:
         verdict = "inconclusive"
