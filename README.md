@@ -275,6 +275,8 @@ Compare a trusted plan with actual effects, grants and independent confirmations
 
 ## Run it locally
 
+Download [Winnilab 0.1.0 preview](https://github.com/ArielSmoliar/Winnilab/releases/tag/v0.1.0-rc.1) for the core wheel and optional native acceleration. [Install and verify](docs/release-notes.md) or [try a simulated repair](examples/interventions/README.md).
+
 Use Python 3.12 or 3.13 on macOS or Linux. From a fresh terminal, install the core debugger and open the hotel example.
 
 ```sh
@@ -323,7 +325,7 @@ Try [one of twenty-seven browser tutorials](https://arielsmoliar.github.io/Winni
 
 ## Project status
 
-The [core debugger](docs/release-notes.md) is an untagged v0.1 candidate. Independent human pilots and release approval remain open.
+See the [core release notes](docs/release-notes.md) for platform checks and limitations. The stable tag awaits independent human pilots and maintainer approval.
 
 [Full tutorials](docs/tutorials/README.md) · [Read the run format](docs/run-format.md) · [Follow the roadmap](ROADMAP.md) · [Apache 2.0](LICENSE)
 

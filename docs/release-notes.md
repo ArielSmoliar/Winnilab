@@ -1,6 +1,12 @@
-# Winnilab 0.1.0 candidate
+# Winnilab 0.1.0 preview
 
-**Unpublished.** The version inside the wheel is 0.1.0 so the exact tested files can later be promoted without rebuilding. There is no approved tag, GitHub Release or PyPI publication. [Issue 11](https://github.com/ArielSmoliar/Winnilab/issues/11) tracks release approval and public download verification.
+[Winnilab 0.1.0 preview](https://github.com/ArielSmoliar/Winnilab/releases/tag/v0.1.0-rc.1) contains the portable wheel, core and optional native source archives, recorded samples and platform results. Both packages use version 0.1.0. The stable tag awaits independent human pilots and maintainer approval. This distribution uses GitHub Releases.
+
+## Install and verify
+
+Follow the [release instructions](https://github.com/ArielSmoliar/Winnilab/releases/tag/v0.1.0-rc.1) to check the files and install the wheel in a fresh environment. For native acceleration, build the matching source archive on the target host with C++17 and simdjson. See the [platform requirements](../native/README.md) and [repair example](../examples/interventions/README.md). Use the Python backend for independent verification or rollback.
+
+[Release CI](https://github.com/ArielSmoliar/Winnilab/actions/runs/50718648588) tested the same wheel on Linux x86-64 and macOS arm64 with CPython 3.12 and 3.13. Each job passed 210 core tests and 45 focused tests with native acceleration installed. The attached test-results.zip contains the results and limits. [Issue 11](https://github.com/ArielSmoliar/Winnilab/issues/11) tracks release verification.
 
 ## What the demo establishes
 
@@ -37,4 +43,4 @@ The build creates the wheel, source archive, portable parent and `SHA256SUMS`. T
 * The [diagnosis pilot](demos/README.md#diagnosis-pilot-still-open) has no human timing results. The [child handoff](https://github.com/ArielSmoliar/Winnilab/issues/8) and [reuse exercise](https://github.com/ArielSmoliar/Winnilab/issues/10) still need independent human participants. No human time, success rate or missed target has been inferred from automation.
 * In a separate AI exercise an agent reused the unmodified scheduler for a [ferry seat allocator](../examples/ferry/README.md). Its first attempt lacked capacity feedback. The second had real seat inventory and 12 checked cases. The agent had prior code familiarity. Its exercise does not establish the two-hour human onboarding target. The standalone ferry service has no browser or checkpoint integration.
 
-Before tagging, link all candidate reports to the tested commit, finish the human pilots and obtain explicit maintainer approval. Attach the tested files, evidence and limitations to the GitHub Release. Download them again to verify checksums and repeat Tutorial 5.
+The original CI notes and Tutorial 5 in the release assets describe the build before publication. Use the [current walkthrough](tutorials/05-offline.md) for public downloads.

@@ -2,13 +2,13 @@
 
 One engineer reproduces a booking failure, fixes it and sends a child run to a second engineer. The recipient checks the bytes and reruns it without the original parent, account, model weights or network connection.
 
-**Version 0.1.0 is an untagged candidate.** For the standalone browser preview, [download the demo](https://github.com/ArielSmoliar/Winnilab/raw/refs/heads/main/docs/demos/m3.html) and open the saved HTML file. It uses precomputed branches. The installed viewer executes forks locally.
+**[Winnilab 0.1.0 preview](https://github.com/ArielSmoliar/Winnilab/releases/tag/v0.1.0-rc.1)** For the standalone browser preview, [download the demo](https://github.com/ArielSmoliar/Winnilab/raw/refs/heads/main/docs/demos/m3.html) and open the saved HTML file. It uses precomputed branches. The installed viewer executes forks locally.
 
-## 1. Obtain and verify the candidate
+## 1. Obtain and verify the downloads
 
-Use CPython 3.12 or 3.13 with `venv` and `pip` on Linux x86-64 or macOS arm64. While online, open a successful [Winnilab Actions run](https://github.com/ArielSmoliar/Winnilab/actions/workflows/ci.yml?query=branch%3Amain) for the revision under test, download the **winnilab-0.1.0-candidate** artifact and extract it. GitHub may require sign-in for artifact downloads. Use the same revision for both participants. If the artifact has expired, build from its exact source using the [build instructions](../release-notes.md).
+Use CPython 3.12 or 3.13 with `venv` and `pip` on Linux x86-64 or macOS arm64. Download the assets from the [Winnilab 0.1.0 preview](https://github.com/ArielSmoliar/Winnilab/releases/tag/v0.1.0-rc.1) release into one empty folder. The two automatic GitHub source snapshots are unnecessary. The attached tutorial and notes preserve their original build-time status. Use this page for the published installation steps.
 
-From the extracted folder, compare the listed hashes with the build job's output. Checksums detect accidental changes. A trusted source for the expected hashes matters. Disconnect from the network and run these commands in a new folder containing the extracted files.
+Compare the wheel and source archive hashes with the [build log](https://github.com/ArielSmoliar/Winnilab/actions/runs/50718648588). Disconnect from the network and run these commands in the download folder.
 
 ```sh
 shasum -a 256 -c SHA256SUMS
@@ -40,7 +40,7 @@ winnilab compare parent.json winnilab-shared.json
 shasum -a 256 winnilab-shared.json
 ```
 
-For this candidate the child file digest is `0a1b47b2f9a439db84be0f0b91a3e55430d2c64c6c2925a9016a0f6fd1802e86`. The first changed field is `output.key` at event 6.
+For this release the child file digest is `0a1b47b2f9a439db84be0f0b91a3e55430d2c64c6c2925a9016a0f6fd1802e86`. The first changed field is `output.key` at event 6.
 
 ## 3. Recipient on another machine
 

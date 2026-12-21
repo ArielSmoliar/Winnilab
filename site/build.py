@@ -237,11 +237,13 @@ def home():
 <p>Inspect 48 local SDK cases, 216 Muse-style personal agent simulations and 28 selected Poppy Operations checks. The personal agents are fictional. Protocol coverage is partial.</p>
 <a href="demos/m6-matrix.html">Explore the test matrix →</a></div>
 <a href="worlds.html"><img loading="lazy" {screenshot_size("worlds")} src="worlds.png" alt="Explore the September permission failure in Living Worlds"></a></section>
-<section class="install"><h2>Run your own fork</h2>
-<p>Use Python 3.12 or 3.13 on macOS or Linux. The core debugger is a v0.1 candidate.
-One clone includes all milestones through 22. The command below installs only the core debugger.
+<section class="install" id="install"><h2>Run your own fork</h2>
+<p>Use Python 3.12 or 3.13 on macOS or Linux.
+<a href="{GIT}/releases/tag/v0.1.0-rc.1">Download Winnilab 0.1.0 preview</a> for the core wheel, optional native acceleration and checksums.
+<a href="{GIT}/tree/v0.1.0-rc.1/examples/interventions">Simulate and verify a repair ↗</a></p>
+<p>To build the same core from source, run the commands below.
 <a href="{GIT}/tree/main/labs">Choose an optional lab ↗</a></p>
-<pre tabindex="0"><code>git clone {GIT}.git
+<pre tabindex="0"><code>git clone --branch v0.1.0-rc.1 --depth 1 {GIT}.git
 cd Winnilab
 python3 -m venv .venv
 . .venv/bin/activate
