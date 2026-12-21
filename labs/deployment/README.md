@@ -13,6 +13,8 @@ are involved.
 
 [Try a support agent in a fictional help desk](sandbox/README.md) using Python or local HTTP. Check what happens when a confirmation is lost or a person takes over.
 
+[Review deployment decisions by ticket type](report/README.md). Compare costs against service limits, replay a false closure and verify a refund handoff before sharing the offline report.
+
 ## Try the plan offline
 
 From the repository root with Python 3.12 or 3.13, run these commands.

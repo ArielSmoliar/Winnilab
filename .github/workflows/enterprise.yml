@@ -197,3 +197,9 @@ jobs:
         run: |
           python -I -S labs/deployment/demo.py --save "$RUNNER_TEMP/support"
           python -I -S labs/deployment/demo.py --verify "$RUNNER_TEMP/support"
+      - name: Rebuild the support decision report and replay its two forks
+        env:
+          PYTHONPATH: src
+        run: |
+          python -S -m labs.deployment.report export "$RUNNER_TEMP/support-report"
+          python -S -m labs.deployment.report verify "$RUNNER_TEMP/support-report"

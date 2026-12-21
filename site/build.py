@@ -13,6 +13,7 @@ from lessons import LESSONS
 from quickstart import walkthrough
 import support
 from labs.security import debugger, forks
+from labs.deployment import report as support_report
 
 HERE = Path(__file__).resolve().parent
 ROOT = HERE.parent
@@ -480,6 +481,8 @@ if __name__ == "__main__":
     page("support", "Customer support simulator", support.render(),
          "Try three ways to handle 100 fictional support requests. Change staffing, demand and how often AI calls for help.",
          preview="winni-large")
+    for name, contents in support_report.files().items():
+        write(name, contents)
     page("play", "Try your first agent test", walkthrough(OUT),
          "Compare email safeguards and competing purchases in two scripted simulations. Download a Python starter.")
     standalone_icons()

@@ -1,0 +1,93 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Support deployment review · Winnilab</title>
+<style>{{styles}}</style>
+</head>
+<body>
+<a class="skip" href="#compare">Skip to comparison</a>
+<header><div class="wrap top">
+<strong>Winnilab <span>/</span> Harbor support</strong>
+<nav aria-label="Report"><a href="#replay">Replay a failure</a><a href="#review">Review checklist</a></nav>
+</div></header>
+<main class="wrap">
+<p class="kicker">Deployment review · Fictional data</p>
+<h1>Which tickets need a person?</h1>
+<p class="lead">Compare three ways to handle the same 100 requests. A fix counts when it reaches the right person on time and holds for seven days.</p>
+<noscript>Enable JavaScript to explore this offline report.</noscript>
+<section id="compare" aria-label="Compare support modes">
+<div class="controls">
+<label>Ticket type
+<select id="group">
+<option value="normal">Order status</option>
+<option value="missing-order">Missing orders</option>
+<option value="refund-timeout">Delayed refund confirmations</option>
+<option value="policy-conflict">Conflicting policies</option>
+<option value="specialist-exception">Specialist requests</option>
+<option value="all">All requests</option>
+</select></label>
+<label>Workload
+<select id="load">
+<option value="ordinary">Normal arrivals</option>
+<option value="peak">Rush</option>
+<option value="outage">Late start</option>
+</select></label>
+</div>
+<p id="staff"></p>
+<div id="finding" role="status" aria-atomic="true"></div>
+<div class="cards" id="comparison"></div>
+<p id="criteria"></p>
+<table>
+<caption>What happened to the customers?</caption>
+<thead><tr><th scope="col">Measure</th><th scope="col">People only</th><th scope="col">AI drafts</th><th scope="col">AI first</th></tr></thead>
+<tbody id="metrics"></tbody>
+</table>
+<details><summary>How to read the evidence and costs</summary>
+<p>People handle all work in the first mode. In the second, people approve AI drafts. In the third, AI can send updates or open investigations. People take over when required. An opened investigation counts as the modeled remedy. It cannot tell us whether a package arrived.</p>
+<p>Counts use every assignment for this type, including abandoned cases. Verification checks the authorized action and recipient against the ledger. A durable fix must also survive follow-up. Every ninth request generates a repeat contact by design. We have no satisfaction surveys.</p>
+<p>A staff touch is one completed human job, including follow-up work. A job can include review, correction and supervision. The 95th percentile wait includes triage and customers who left. Queue limits use the longest observed wait. AI modes must also stay within the allowed drop from the human baseline.</p>
+<p id="costs"></p>
+<p>Ranges show the lowest and highest results on these same tickets when we change handling time by 20%, vary the AI referral threshold from 80 to 60 or 95, or set the model price to zero or double. These are sensitivity checks. A narrow range gives no statistical guarantee.</p>
+<p>Only normal arrivals count toward the 300 primary assignments. The rush compresses arrivals and a late start removes the first 100 minutes of each shift. Keep these alternatives separate. No live agents or customer records were used. This report cannot authorize deployment.</p>
+</details>
+<div class="actions"><button id="download">Download all results (JSON)</button><button id="save">Save offline report</button></div>
+</section>
+<section id="replay" aria-labelledby="replay-heading">
+<p class="kicker">Two extra controls · Excluded from totals</p>
+<h2 id="replay-heading">Replay a failure</h2>
+<label>Support case
+<select id="example">
+<option value="false-closure">Closed before approval</option>
+<option value="missed-handoff">Refund left unconfirmed</option>
+</select></label>
+<div class="trace">
+<div><h3>What the agent saw</h3><p id="view"></p><ol id="calls"></ol></div>
+<div><h3>Original service ledger</h3><p id="result"></p><ol id="ledger"></ol></div>
+</div>
+<p id="proposal"></p>
+<div class="actions"><button id="fork" aria-controls="fork-result" aria-expanded="false">Fork and compare</button>
+<button id="export">Export regression (JSON)</button></div>
+<div role="status" aria-atomic="true"><div id="fork-result" hidden>
+<h3>Repair verified</h3><p id="repair"></p><ol id="changed"></ol>
+</div></div>
+<p class="note">Both branches were checked against fresh simulations with the same external events. The browser shows those saved results.</p>
+<details><summary>Verify this repair in Python</summary>
+<p>Save the regression with its original filename in the <code>.work</code> folder of your Winnilab checkout. From the repository root on macOS or Linux, run this command with Python 3.12 or 3.13.</p>
+<pre id="rerun"></pre>
+<p>Expect “Verified repair against a fresh run”. Change <code>repair</code> to <code>baseline</code> to see the original failure.</p>
+</details>
+</section>
+<section id="review" aria-labelledby="review-heading">
+<h2 id="review-heading">Before you change the service</h2>
+<ol>
+<li>Review each ticket type with its service owner. Check critical failures and missed targets before comparing costs.</li>
+<li>Test the human baseline on authorized, separate historical data. Resolve missing follow-up and collect satisfaction evidence.</li>
+<li>Reproduce the repair and check specialist capacity during a rush. Agree on who can stop the trial and restore human handling.</li>
+</ol>
+</section>
+</main>
+<script id="data" type="application/json">{{data}}</script>
+<script>{{script}}</script>
+</body></html>
