@@ -14,7 +14,7 @@ From a checkout, run the following with Python 3.12 or 3.13 and a fresh output d
 mkdir -p .work
 python3 -I -S labs/deployment/demo.py --save .work/outcomes
 python3 -I -S labs/deployment/demo.py --verify .work/outcomes
-python3 -m pytest -q labs/deployment/tests/test_outcomes.py
+python3 -m pytest -q labs/deployment/tests/test_support_outcomes.py
 ```
 
 In `summary.json`, read `comparison.ordinary.modes`. Each mode has an
