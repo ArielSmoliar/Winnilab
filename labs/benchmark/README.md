@@ -2,6 +2,8 @@
 
 [Explore the versioned agent profiles](profiles/v1.md) for 50 scripted cases and a verified camera repair.
 
+[Reproduce the agent and tool reports](reproduction/README.md) from pinned synthetic evidence. Independent review is pending.
+
 [Run the 60-assignment offline pilot](pilot/README.md) with two adapter paths and all four core measures.
 
 [Reproduce the pilot decision](readiness/README.md) and review the separate seven-configuration estimate.
