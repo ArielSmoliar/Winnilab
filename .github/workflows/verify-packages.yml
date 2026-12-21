@@ -1,0 +1,65 @@
+name: Public package verification
+on:
+  workflow_dispatch:
+  pull_request:
+    paths:
+      - .github/workflows/verify-packages.yml
+permissions:
+  contents: read
+jobs:
+  install:
+    runs-on: ${{ matrix.os }}
+    timeout-minutes: 12
+    strategy:
+      fail-fast: false
+      matrix:
+        os: [ubuntu-24.04, macos-15]
+        python: ["3.12", "3.13"]
+    steps:
+      - uses: actions/setup-python@a309ff8b426b58ec0e2a45f0f869d46889d02405
+        with:
+          python-version: ${{ matrix.python }}
+      - name: Verify the public packages without a checkout
+        shell: bash
+        run: |
+          set -euo pipefail
+          base=https://github.com/ArielSmoliar/Winnilab/releases/download/v0.1.0
+          wheel=winnilab-0.1.0-py3-none-any.whl
+          native=winnilab_native-0.1.0.tar.gz
+          for file in "$wheel" "$native" release.json handoff.json; do
+            curl --fail --location --silent --show-error --retry 3 -O "$base/$file"
+          done
+          shasum -a 256 -c - <<'EOF'
+          417af335946095755f0943b60bbb2033997f4a1a7983a470d02a63a1e4f945e2  winnilab-0.1.0-py3-none-any.whl
+          8eed20ff77a5c35c6f273ca6077145b6c3be62e3e30b1d3e629906f755aba4ac  winnilab_native-0.1.0.tar.gz
+          96731f04c0def14a26a3452e2d29563d55da1dca816147c9577360ab32cd7a8b  release.json
+          0a1b47b2f9a439db84be0f0b91a3e55430d2c64c6c2925a9016a0f6fd1802e86  handoff.json
+          EOF
+          python -m venv env
+          . env/bin/activate
+          python -m pip install --no-index --no-deps "./$wheel"
+          winnilab sample -o parent.json
+          cmp parent.json release.json
+          winnilab fork parent.json --policy shared -o child.json
+          cmp child.json handoff.json
+          winnilab replay child.json
+          python -c "from importlib.resources import files; from pathlib import Path; Path('return.json').write_bytes(files('winnilab').joinpath('data/return.json').read_bytes())"
+          winnilab interventions return.json --trusted-source -o portable.json
+          if [ "$RUNNER_OS" = Linux ]; then
+            sudo apt-get update
+            sudo apt-get install -y libsimdjson-dev
+          else
+            brew list simdjson >/dev/null 2>&1 || brew install simdjson
+            export SIMDJSON_PREFIX="$(brew --prefix simdjson)"
+            export MACOSX_DEPLOYMENT_TARGET="$(sw_vers -productVersion | cut -d. -f1).0"
+          fi
+          python -m pip install --no-deps "./$native"
+          python -m pip check
+          python -c "from winnilab.interventions import intervention_backend; assert intervention_backend('auto') == 'native'"
+          winnilab interventions return.json --trusted-source --backend native -o native.json
+          cmp native.json portable.json
+          winnilab verify-interventions return.json native.json --trusted-source --backend python
+          winnilab verify-interventions return.json portable.json --trusted-source --backend native
+          python -m pip uninstall -y winnilab-native
+          winnilab interventions return.json --trusted-source -o rollback.json
+          cmp rollback.json portable.json
