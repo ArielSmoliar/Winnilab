@@ -33,6 +33,7 @@ Use a fresh virtual environment from the repository root. Python 3.13 works for 
 | Can two passing agents issue a duplicate refund? | [14.1 · Team Lab](../docs/tutorials/19-team.md) | `python -m pip install . ./labs/regression` |
 | Can our team repeat a regression in CI? | [15 · Adoption pilot](../docs/tutorials/20-pilot.md) | Browser and [pilot guide](pilot/README.md) |
 | How can an engineer share a fix with a product manager? | [16 · Workspace](../docs/tutorials/21-workspace.md) | `python -m pip install . ./labs/bring` |
+| Can a push succeed while a driver misses the deadline? | [Insurance replay](../docs/demos/insurance.html) | [Python 3.12 or 3.13](notifications/README.md), no install |
 | Did the traveler approve $62? | [18 · Poppy Lab](../docs/tutorials/22-interop.md) | [Python 3.12 or 3.13](interop/README.md) |
 | Can Checkout still spend $48? | [19 · Delegation Lab](../docs/tutorials/23-governance.md) | [Python 3.12 or 3.13](governance/README.md) |
 | What did a budget freeze cost? | [20 · Enterprise Lab](../docs/tutorials/24-enterprise.md) | [Python 3.12 or 3.13](enterprise/README.md) |

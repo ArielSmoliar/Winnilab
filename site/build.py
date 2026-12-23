@@ -38,6 +38,8 @@ def assets():
     demos = OUT / "demos"
     demos.mkdir(parents=True, exist_ok=True)
     write(".nojekyll", "")
+    shutil.copy(ROOT / "docs/demos/insurance.html", OUT)
+    shutil.copy(ROOT / "docs/images/insurance.png", OUT)
     for name in ("site.css", "support.css", "support.js", "benchmark.css", "site.js",
                  "play.css", "play.js", "first.css", "first.js", "test.html"):
         shutil.copy(HERE / name, OUT)
@@ -268,7 +270,8 @@ def lessons():
                                '<a href="grok-bot.html">Debug the Grok Bot checkout</a>'
                                f'<a download="trial.json" href="data:application/json;base64,{month_input}">Editable month</a>'
                                '<a href="demos/m24-debugger.html#purchase">Compare purchases</a>'),
-            "interop": (f'<a href="{GIT}/tree/main/labs/interop">Coverage and adapter ↗</a>'
+            "interop": ('<a href="insurance.html">Replay an insurance deadline</a>'
+                        f'<a href="{GIT}/tree/main/labs/interop">Coverage and adapter ↗</a>'
                         '<a download href="demos/m18.json">Eight exchanges</a>'),
             "governance": (f'<a href="{GIT}/tree/main/labs/governance">Authority model ↗</a>'
                            '<a download href="demos/m19.json">Five cases</a>'),

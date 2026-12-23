@@ -1,0 +1,244 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; img-src data:; style-src 'unsafe-inline'; script-src 'unsafe-inline'; base-uri 'none'; form-action 'none'">
+<link rel="icon" href="data:image/png;base64,@ICON@">
+<title>Will Maya keep her car insurance? · Winnilab</title>
+<link rel="canonical" href="https://arielsmoliar.github.io/Winnilab/insurance.html">
+<meta name="description" content="Two agents accept the same notification and then crash. Replay a fictional insurance deadline to see which one alerts the driver in time.">
+<meta property="og:type" content="website">
+<meta property="og:url" content="https://arielsmoliar.github.io/Winnilab/insurance.html">
+<meta property="og:title" content="Will Maya keep her car insurance? · Winnilab">
+<meta property="og:description" content="Both agents return 202. Only one remembers to follow up after a crash. Compare seven fictional notification scenarios.">
+<meta property="og:image" content="https://arielsmoliar.github.io/Winnilab/insurance.png">
+<meta property="og:image:alt" content="Winnilab compares an in-memory task with a saved task that survives a crash.">
+<meta name="twitter:card" content="summary_large_image">
+<style>
+*{box-sizing:border-box}
+:root{--ink:#142f46;--mute:#486179;--blue:#244fba;--line:#cedde8;--sea:#006d64;--berry:#a82a43}
+body{margin:0;color:var(--ink);background:#f3f8fc;font:16px/1.48 "Helvetica Neue",Arial,sans-serif}
+main{width:min(1060px,94%);margin:auto;padding-bottom:45px}
+header,.hero,.controls,.bar,.brand,.tools,.result{display:flex;align-items:center;gap:12px}
+header,.hero,.bar,.result{justify-content:space-between}
+header{padding:16px 0;border-bottom:1px solid var(--line)}
+.brand{font-size:20px;font-weight:750;letter-spacing:-.6px;gap:8px}
+.brand small{font-size:15px;color:var(--mute);font-weight:500;letter-spacing:0;border-left:1px solid #adc2d5;padding-left:14px;margin-left:6px}
+button,select,summary,label{font:inherit;font-size:15px;font-weight:600}
+button,select,summary{cursor:pointer}
+button,select{background:white;border:1px solid #aebfd1;color:var(--ink);border-radius:8px;padding:8px 13px;min-height:42px}
+button:hover:enabled,select:hover{background:#e7efff;border-color:var(--blue)}
+button:disabled{opacity:.45;cursor:default}
+:focus-visible{outline:3px solid #416cd6;outline-offset:3px}
+#save{color:var(--blue);display:flex;align-items:center;gap:7px}
+.hero{padding:24px 0 20px}
+.hero svg{width:24%;max-width:222px;flex:none}
+h1,h2,p{margin:0}
+h1{font-size:clamp(30px,3.65vw,46px);line-height:1.08;letter-spacing:-.045em}
+.hero p{max-width:65ch;font-size:18px;color:var(--mute);margin-top:12px}
+.controls{gap:22px;flex-wrap:wrap}
+label{display:flex;gap:10px;align-items:center}
+select{font-size:16px;color:var(--blue)}
+#question{margin:15px 0 22px}
+.panel{background:white;border:1px solid #b6cadb;border-radius:16px;overflow:hidden}
+.bar{background:var(--ink);color:white;padding:12px 20px}
+h2{font-size:19px;letter-spacing:-.3px}
+.tools{gap:7px}
+.tools button{color:white;border-color:#698198;background:transparent;padding:6px 11px;min-height:36px}
+.tools button:hover:enabled{background:#365574;border-color:white}
+#progress{font-size:14px;font-variant-numeric:tabular-nums;margin-right:8px}
+.row{display:grid;grid-template-columns:134px 1fr 1fr}
+.row>*{min-width:0;padding:14px 20px;border-bottom:1px solid #dfebf2}
+.row>:nth-child(n+2){border-left:1px solid #dfebf2}
+.row:last-child>*{border-bottom:0}
+.stamp{font-size:14px;color:var(--mute);font-variant-numeric:tabular-nums;background:#f7fafc}
+.stamp strong{display:block;color:var(--ink);font-size:15px}
+.head{background:#f7fafc}
+.head>*{padding-top:18px;padding-bottom:18px;border-bottom:2px solid #bed0e0}
+.result{font-size:19px;font-weight:700;gap:5px;flex-wrap:wrap;letter-spacing:-.4px}
+.status{font-size:14px;letter-spacing:0;border-radius:6px;padding:4px 9px;color:#234374;background:#e1eaff}
+.good{color:var(--sea);background:#d9f5ef}
+.bad{color:var(--berry);background:#ffe7eb}
+.counts{font-size:14px;color:var(--mute);margin-top:5px}
+#insight{padding:12px 20px;background:#e7efff;color:#193f84;font-weight:500}
+.common{grid-column:2 / 4}
+.event{position:relative;padding-left:16px}
+.event:before{content:"";width:7px;height:7px;position:absolute;left:0;top:.48em;background:#69819b;border-radius:50%}
+.event+.event{margin-top:6px}
+.event[data-kind=met],.event[data-kind=receipt],.event[data-kind=resume]{color:var(--sea);font-weight:600}
+.event[data-kind=missed],.event[data-kind=empty],.event[data-kind=too_late]{color:var(--berry);font-weight:600}
+.event:is([data-kind=met],[data-kind=missed],[data-kind=receipt],[data-kind=resume],[data-kind=empty],[data-kind=too_late]):before{background:currentColor}
+.none{color:var(--mute);font-style:italic}
+.current{background:#ecf3ff}
+.current .stamp{box-shadow:inset 4px 0 var(--blue);background:#deebff}
+#hint{font-size:15px;max-width:90ch;color:var(--mute);margin:14px 0}
+details{border-top:1px solid var(--line);margin-top:20px;padding:16px 0;color:var(--mute)}
+details p{margin-top:10px;max-width:85ch}
+summary{color:var(--blue)}
+@media(max-width:870px){
+ .hero svg{width:18%}.row{grid-template-columns:100px 1fr 1fr}.row>*{padding:12px}
+ .hero p{font-size:16px}.controls{gap:12px}.result{font-size:17px}
+}
+@media(max-width:710px){
+ main{width:94%}.brand small,.hero svg{display:none}.bar{flex-wrap:wrap;gap:8px;padding:12px}
+ .tools{width:100%;justify-content:space-between;gap:4px}.tools button{padding:5px 9px}
+ .controls,label,select{width:100%}label{display:grid;grid-template-columns:76px 1fr}
+ select{min-width:0;font-size:15px}button,select,.tools button{min-height:44px}
+ .row{grid-template-columns:repeat(2,minmax(0,1fr));font-size:14px}
+ .stamp,.common{grid-column:1/-1}.stamp{padding:5px 10px;display:flex;gap:8px;align-items:center}
+ .head .stamp{display:none}.row>*:nth-child(2){border-left:0}
+ .event{padding-left:0}.event:before{display:none}.result{font-size:16px;align-items:flex-start;flex-direction:column}
+ .counts{font-size:13px}.status{font-size:13px}.hero{padding:20px 0 16px}
+ .row>*:not(.stamp){padding:10px}#save{font-size:14px;padding:7px}#progress{margin:0;font-size:13px}
+ #question{font-size:15px;margin:12px 0 18px}
+}
+@media(max-width:385px){.tools button{font-size:13px;padding:3px 6px}.brand{font-size:17px}.brand img{width:30px;height:auto}}
+</style>
+</head>
+<body>
+<main>
+<header>
+<div class="brand"><img alt="" width="38" height="38" src="data:image/png;base64,@ICON@">Winnilab<small>Insurance simulation</small></div>
+<button id="save" title="Save both complete runs as JSON"><svg width="17" height="17" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M10 1v12m-5-5 5 5 5-5M2 13v5h16v-5"/></svg>Save both runs</button>
+</header>
+<section class="hero">
+<div><h1>Will Maya keep her car insurance?</h1>
+<p>In this simulation, the broker asks for a photo of Maya’s car on day 7. If she misses the deadline, the broker cancels her policy.</p></div>
+<svg viewBox="0 0 240 134" aria-hidden="true">
+<g stroke="#183850" stroke-width="2.7" stroke-linejoin="round" stroke-linecap="round">
+<g transform="rotate(9 174 50)">
+<path fill="#fff" d="M136 8h62l19 19v80h-81z"/><path fill="#cfe2ff" d="M198 8v20h19z"/>
+<path d="M149 25h28m-28 12h50m-50 11h34" stroke="#6685ad"/>
+<path fill="#70dcc1" d="m193 54 18 6q0 24-18 31-18-7-18-31z"/>
+<path d="m185 70 6 6 10-13" fill="none"/>
+</g>
+<path d="M6 119h221" stroke="#83a4bc"/>
+<path d="M12 107V82q1-9 15-12l21-24q5-6 16-6h47q11 0 17 6l25 24 26 6q11 3 11 15v16z" fill="#4c7ae1"/>
+<path d="m42 69 16-19q3-3 9-3h18v22zm51-22h17q7 0 12 5l18 17H93z" fill="#e1f4ff"/>
+<path fill="#f8cd61" d="M171 82h16l3 11h-13z"/><path d="M13 81h10v10H13" fill="#ffc4b3"/>
+<path d="M88 76v24m-23-22h10m27 0h10M8 100h184v7H8z" fill="#dceeff"/>
+<g fill="#23405b"><circle cx="45" cy="104" r="16"/><circle cx="153" cy="104" r="16"/></g>
+<g fill="#e6f1ff"><circle cx="45" cy="104" r="7"/><circle cx="153" cy="104" r="7"/></g>
+</g></svg>
+</section>
+<div class="controls">
+<label>Scenario<select id="case"></select></label>
+<label>Time limit<select id="hours"></select></label>
+</div>
+<p id="question"></p>
+<section class="panel" aria-label="Paired event history">
+<div class="bar"><h2 id="heading">14-day replay</h2>
+<div class="tools"><span id="progress" aria-live="polite"></span>
+<button id="start">Restart</button><button id="prev">Back</button><button id="next">Next</button><button id="end">End</button></div>
+</div>
+<div id="summary" class="row head" aria-live="polite"></div>
+<div id="insight" role="status"></div>
+<div id="history"></div>
+</section>
+<p id="hint">Newest events appear first. Select Restart to step through the story from day 1. A 202 response means the endpoint accepted the push. Maya may still be unaware of the request.</p>
+<details><summary>How the simulation works</summary>
+<p>These are saved runs of a fictional model using Winnilab’s clock. No personal data, insurance service or live agent is involved. Each push points to a record. The agent needs a signed-in Session to learn what the broker wants.</p>
+<p>When asked, Maya takes four hours to respond unless the scenario says she stays silent. She must approve each submission. The broker accepts a photo immediately if it arrives strictly before the deadline. No other channel or background check intervenes.</p>
+<p>The model explores selected behaviors from the <a href="https://github.com/personal-agent-protocol/personal-agent-protocol/issues/22">Poppy push notification proposal</a>. It skips transport, encryption, authentication and individual network retries. The 24-hour push lifetime and the broker’s time limit are separate. Save both runs to verify the full event history with the <a href="https://github.com/ArielSmoliar/Winnilab/tree/main/labs/notifications">Python simulator</a>.</p>
+</details>
+</main>
+<script>
+const cases = @DATA@;
+const byId = id => document.getElementById(id);
+const scenario = byId("case"), hours = byId("hours");
+for (const [name,c] of Object.entries(cases)) scenario.add(new Option(c.title,name));
+scenario.value = "crash";
+for (const h of Object.keys(cases.crash.windows)) hours.add(new Option(h+" hours",h));
+hours.value = "72";
+let pair, times, step;
+function node(tag,cls,text=""){
+  const n=document.createElement(tag);
+  n.className=cls; n.textContent=text;
+  return n;
+}
+function stamp(ms){
+  const minute=ms/60000, pad=n=>String(n).padStart(2,"0");
+  return ["Day "+(1+Math.floor(minute/1440)), pad(Math.floor(minute/60)%24)+":"+pad(minute%60)];
+}
+function show(index){
+  step=index;
+  const final=step===times.length-1;
+  byId("progress").textContent=(step+1)+" of "+times.length;
+  byId("prev").disabled=byId("start").disabled=step===0;
+  byId("next").disabled=byId("end").disabled=final;
+  const summary=byId("summary"), history=byId("history");
+  summary.replaceChildren(node("div","stamp","Virtual time"));
+  history.replaceChildren();
+  const events=pair.runs.map(run=>run.events.filter(e=>e.at_ms<=times[step]));
+  events.forEach((list,i)=>{
+    const count=kind=>list.filter(e=>e.kind===kind).length;
+    const status=count("met")?"Active":count("missed")?"Cancelled":count("receipt")?"Proof received":count("request")?"Pending":"Purchased";
+    const head=node("div",""), result=node("div","result",pair.runs[i].label);
+    result.append(node("span","status"+(count("missed")?" bad":count("receipt")?" good":""),status));
+    const alerts=count("alert"), photos=count("receipt");
+    const checks=[count("accepted")?"202 returned":"No 202", alerts+(alerts===1?" alert":" alerts"), photos+(photos===1?" photo":" photos")];
+    head.append(result,node("div","counts",checks.join(" · ")));
+    summary.append(head);
+  });
+  for(const t of times.slice(0,step+1)){
+    const [day,time]=stamp(t);
+    const row=node("div","row"+(!final&&t===times[step]?" current":""));
+    const when=node("div","stamp");
+    when.append(node("strong","",day),time);
+    row.append(when);
+    const columns=events.map(list=>list.filter(e=>e.at_ms===t));
+    const same=JSON.stringify(columns[0])===JSON.stringify(columns[1]);
+    for (const list of same?[columns[0]]:columns){
+      const cell=node("div",same?"common":"");
+      if (!list.length) cell.append(node("span","none","No activity"));
+      for(const e of list){
+        const line=node("div","event",e.text);
+        line.dataset.kind=e.kind;
+        cell.append(line);
+      }
+      row.append(cell);
+    }
+    history.prepend(row);
+  }
+  byId("heading").textContent=final?"14-day replay":stamp(times[step]).join(" at ");
+  byId("insight").hidden=!final;
+  if(final){
+    const alert=events[1].find(e=>e.kind==="alert");
+    let note="Maya has already sent proof in the second run. Checking the broker’s record prevents a second submission.";
+    if(alert){
+      const minutes=(pair.deadline_ms-alert.at_ms)/60000;
+      const lead=Math.floor(minutes/60)+" hours"+(minutes%60?" "+(minutes%60)+" minutes":"");
+      note="In the second run, Maya has "+lead+" to respond. ";
+      if(pair.case==="silence") note="Maya gets two alerts but never approves a submission. The agent sends nothing.";
+      else if(pair.case==="duplicate") note="The broker sends the same push twice in the second run. Maya gets one alert and the broker receives one photo.";
+      else note+=minutes<=240?"She needs four hours and misses the deadline by "+(240-minutes)+" minutes.":"She responds four hours later.";
+    }else if(pair.case==="signout") note="After sign-out, the agent stops. The photo is still missing when the deadline passes.";
+    else if(pair.case==="crash") note="The agent restarts one hour after the deadline. Even the saved task is too late.";
+    else if(pair.case==="outage") note="The deadline passes while the endpoint is still offline. The broker closes the request.";
+    byId("insight").textContent=note;
+  }
+}
+function load(){
+  const c=cases[scenario.value];
+  pair=c.windows[hours.value];
+  byId("question").textContent=c.question;
+  times=[...new Set(pair.runs.flatMap(r=>r.events.map(e=>e.at_ms)))].sort((a,b)=>a-b);
+  show(times.length-1);
+}
+scenario.onchange=hours.onchange=load;
+byId("start").onclick=()=>show(0);
+byId("prev").onclick=()=>show(step-1);
+byId("next").onclick=()=>show(step+1);
+byId("end").onclick=()=>show(times.length-1);
+byId("save").onclick=()=>{
+  const a=document.createElement("a");
+  a.download="insurance-"+pair.case+"-"+pair.hours+"h.json";
+  a.href=URL.createObjectURL(new Blob([JSON.stringify(pair,null,2)],{type:"application/json"}));
+  a.click();
+  setTimeout(()=>URL.revokeObjectURL(a.href),1000);
+};
+load();
+</script>
+</body>
+</html>

@@ -57,6 +57,14 @@ with sync_playwright() as pw:
             link.focus()
             assert link.bounding_box()["x"] + link.bounding_box()["width"] <= 375
 
+    visit("interop.html")
+    page.locator('a[href="insurance.html"]').click()
+    page.wait_for_url("**/insurance.html")
+    assert page.locator(".status").all_text_contents() == ["Cancelled", "Active"]
+    page.select_option("#case", "outage")
+    page.select_option("#hours", "40")
+    assert "10 minutes" in page.inner_text("#insight")
+    fits()
     check_profiles(page, visit, fits, ROOT)
     check_support(page, visit, fits)
     visit("index.html")
