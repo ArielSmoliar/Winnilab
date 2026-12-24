@@ -5,6 +5,8 @@ checkout of Winnilab and a new, operator-controlled directory. This tool
 has a fixed suggestion policy and no live integration. Keep every ticket
 with staff. No result grants access, authorizes a pilot or measures AI savings.
 
+For vendor histories, start with the [local importer guide](../../importers/README.md).
+
 ## Run both fictional samples
 
 From the repository root on Python 3.12 or 3.13, use a fresh output path.
