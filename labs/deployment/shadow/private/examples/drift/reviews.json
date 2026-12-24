@@ -1,0 +1,17 @@
+{"workspace": "lab-a", "cases": [
+  {"case_id": "c-000016", "review": "report-status"},
+  {"case_id": "c-000017", "review": "report-status"},
+  {"case_id": "c-000018", "review": "specialist-review"},
+  {"case_id": "c-000019", "review": "report-status"},
+  {"case_id": "c-000020", "review": "report-status"},
+  {"case_id": "c-000021", "review": "specialist-review"},
+  {"case_id": "c-000022", "review": "report-status"},
+  {"case_id": "c-000023", "review": "report-status"},
+  {"case_id": "c-000024", "review": "specialist-review"},
+  {"case_id": "c-000025", "review": "report-status"},
+  {"case_id": "c-000026", "review": "report-status"},
+  {"case_id": "c-000027", "review": "specialist-review"},
+  {"case_id": "c-000028", "review": "report-status"},
+  {"case_id": "c-000029", "review": "report-status"},
+  {"case_id": "c-000030", "review": "specialist-review"}
+]}

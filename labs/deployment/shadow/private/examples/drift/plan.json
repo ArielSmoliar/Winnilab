@@ -1,0 +1,56 @@
+{
+  "format": "winnilab-private-shadow/1",
+  "workspace": "lab-a",
+  "authorization": "approval-000001",
+  "expires": "2099-01-01",
+  "allowed_fields": [
+    "arrival",
+    "case_id",
+    "escalated",
+    "follow_up",
+    "person_requested",
+    "remedy_evidence",
+    "reopened",
+    "repeat",
+    "resolution_minutes",
+    "review",
+    "segment",
+    "staff_minutes",
+    "touches",
+    "wait_minutes",
+    "workers"
+  ],
+  "baseline": {
+    "format": "winnilab-support-calibration/1",
+    "source": "synthetic",
+    "authorized_use": "human-baseline-calibration",
+    "retention_days": 30,
+    "gaps": [],
+    "timezone": "+02:00",
+    "train_start": "2027-01-04",
+    "holdout_start": "2027-01-18",
+    "days": 5,
+    "minimum_cases": 5,
+    "workers": {
+      "general": 1,
+      "specialist": 1
+    },
+    "segments": [
+      "normal",
+      "specialist-exception"
+    ],
+    "tolerances": {
+      "throughput": 1,
+      "wait_p50": 3,
+      "wait_p95": 5,
+      "durable_percent": 5,
+      "staff_minutes": 10
+    }
+  },
+  "follow_up_days": 7,
+  "minimum_agreement_percent": 50,
+  "extra_tolerances": {
+    "repeat_bp": 500,
+    "service_miss_bp": 500
+  }
+}
