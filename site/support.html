@@ -54,12 +54,14 @@
 </div>
 <p><a href="support-report.html">Compare costs and replay two failures →</a><br>The report uses the original team of one generalist and one specialist.</p>
 <details class="method"><summary>How the simulation works</summary>
+<p>When a customer asks for a person, the agent stops even if a reviewer just approved its reply. The new owner gets the ticket and any existing refund receipt. <a href="https://github.com/ArielSmoliar/Winnilab/blob/7d4bcbda549aa254fcf57abaec63fefbcfcc07e0/labs/deployment/HANDOFF.md">See how handoffs prevent a second refund ↗</a></p>
 <p>Winnilab runs the same 100 fictional problems through three workflows. People handle everything in the first. In the second, AI drafts routine answers and a person checks each one. In the third, AI can send order updates or open shipment investigations on its own. Customers can always ask for a person.</p>
 <p>Generalists handle routine service and refunds. Specialists handle policy conflicts and exceptions. Each team works weekdays from 8 am to 6 pm over the same fictional week. Staff time includes reviews, corrections and repeat work. Wait time includes customers who left.</p>
 <p>The AI uses a simulated confidence score. It asks for help below 95 for Often, 80 for Sometimes and 60 for Rarely. These scores are scripted. Lowering the threshold gives AI more work without modeling additional mistakes.</p>
 <p>Every ninth case has a repeat contact by design. The same request can miss multiple targets. Opening a shipment investigation counts as the intended action even if delivery is unknown. Customer satisfaction isn’t measured.</p>
+<p>For the original team of one generalist and one specialist, <a href="https://github.com/ArielSmoliar/Winnilab/blob/7d4bcbda549aa254fcf57abaec63fefbcfcc07e0/labs/deployment/examples/expected-support.md">compare waits and backlogs by role ↗</a> under normal demand, a rush and an outage. A request counts toward the backlog only once it arrives.</p>
 <p>The browser switches between 54 results computed by Winnilab’s Python simulator. No live AI or customer data is involved. Check your own service history and run a supervised trial before making staffing decisions.</p>
-<p><a href="https://github.com/ArielSmoliar/Winnilab/blob/7251fc04ff275f373111942d29fd0d563f1b917e/labs/deployment/SIMULATION.md">See the assumptions and reproduce the example on GitHub ↗</a></p>
+<p><a href="https://github.com/ArielSmoliar/Winnilab/blob/7d4bcbda549aa254fcf57abaec63fefbcfcc07e0/labs/deployment/SIMULATION.md">See the assumptions and reproduce the example on GitHub ↗</a></p>
 </details>
 </div>
 <script id="support-data" type="application/json">{{support_data}}</script>
