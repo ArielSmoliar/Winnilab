@@ -196,3 +196,16 @@ select {display:block;max-width:100%;width:100%;margin-top:.35rem;border-radius:
 @media (max-width:820px), (pointer:coarse) {
   button,summary,select {min-height:44px}
 }
+
+@media(max-width:1000px) {
+  .top {gap:.85rem}
+  .top nav {gap:.15rem .85rem}
+}
+@media(max-width:740px) {
+  .top {flex-wrap:wrap;padding:.55rem 0;gap:.28rem}
+  .top nav {order:3;width:100%;justify-content:space-between;gap:.15rem .4rem}
+  .top nav a {font-size:.82rem}
+}
+@media(max-width:360px) {
+  .top nav a {font-size:.74rem}
+}

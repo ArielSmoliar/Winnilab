@@ -1,4 +1,4 @@
-# Winnilab tutorials on GitHub Pages
+# Winnilab on GitHub Pages
 
 The [live site](https://arielsmoliar.github.io/Winnilab/) includes the [tester brief](https://arielsmoliar.github.io/Winnilab/test.html), the [M24 preview](https://arielsmoliar.github.io/Winnilab/grok-bot.html) and the [agent comparison](https://arielsmoliar.github.io/Winnilab/benchmark.html). Main includes all 27 tutorials and the camera exercise from [#45](https://github.com/ArielSmoliar/Winnilab/pull/45).
 
@@ -14,6 +14,12 @@ python3 -m http.server --directory dist/site --bind 127.0.0.1 8080
 Visit [the preview](http://127.0.0.1:8080/), or open `dist/site/index.html` directly. Edit the exercises in `site/lessons.py`. When refreshing lab examples, regenerate the corresponding demo in `docs/demos` and verify each lesson against its saved run. The hotel comparison reads room counts and receipts from the release and handoff fixtures. The retry exercise reads all six cases from the comparison report.
 
 The final build step in `site/hosted.py` applies shared colors, keyboard focus, mobile target sizes and accessible markup to the website copies of the labs. It runs after packaging the offline starter. Each standalone page keeps its own styles and scripts. When updating a lab template, check the corresponding markup in the build step and run the browser checks below.
+
+## Homepage paths
+
+The [homepage](paths.html) leads enterprises to `support.html` and developers to `index.html#checkout`. The demand buttons use the same normal and rush results as the simulator for one generalist, one specialist and threshold 80. The selected demand follows the visitor into the simulator. The cost report has its own example settings.
+
+The agent and store views show the first three calls from the verified camera replay. The tester link `index.html?brief=1` bypasses these previews so the store record stays hidden until the tester makes a choice. [Browser checks](check_paths.py) cover the two paths on mobile and desktop.
 
 ## Customer support simulator
 

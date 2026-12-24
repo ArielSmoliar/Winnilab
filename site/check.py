@@ -15,6 +15,7 @@ import camera_guide
 from check_links import check
 from check_support import check_support
 from check_profiles import check_profiles
+from check_paths import check_paths
 from lessons import LESSONS
 
 ROOT = Path(__file__).resolve().parents[1] / "dist/site"
@@ -66,6 +67,7 @@ with sync_playwright() as pw:
     assert "10 minutes" in page.inner_text("#insight")
     fits()
     check_profiles(page, visit, fits, ROOT)
+    check_paths(page, visit, fits)
     check_support(page, visit, fits)
     visit("index.html")
     page.locator('.start a[href="benchmark.html"]').press("Enter")
@@ -100,6 +102,7 @@ with sync_playwright() as pw:
         trial.set_default_timeout(8000)
         trial.wait_for_url(urljoin(url, "index.html?brief=1"))
         assert trial.inner_text("#store-total") == "Purchase unconfirmed"
+        assert trial.locator("#paths").is_hidden()
         prompt = trial.locator("#task-prompt")
         assert "Predict" in prompt.inner_text()
         trial.locator("a.skip").press("Enter")
@@ -137,6 +140,11 @@ with sync_playwright() as pw:
         assert pair.nth(first).get_attribute("aria-pressed") == "true"
         trial.close()
 
+    def visit_checkout():
+        visit("index.html")
+        page.locator('header a[href="#checkout"]').press("Enter")
+        page.wait_for_url("**/index.html#checkout")
+
     # A 640 px window at 200% has a 320 CSS pixel layout viewport.
     # Apply zoom before fragment navigation, so moving to the callback
     # section has to work without manually scrolling it back into view.
@@ -146,7 +154,7 @@ with sync_playwright() as pw:
     for width, zoom in ((320, 1), (640, 2)):
         page.set_viewport_size({"width": width, "height": 800})
         for label in ("Run in Python", "Test my agent"):
-            visit("index.html")
+            visit_checkout()
             if page.locator("#reset-choice").is_visible():
                 page.locator("#reset-choice").press("Enter")
             page.evaluate("zoom => document.documentElement.style.zoom = zoom", zoom)
@@ -178,12 +186,12 @@ with sync_playwright() as pw:
             if url.startswith("file:"):
                 page.screenshot(path=ROOT.parent / "camera-evidence" / f"{route}-{width}-{zoom}x.png")
 
-    visit("index.html")
+    visit_checkout()
     page.locator("#reset-choice").press("Enter")
 
     for width, height in ((1366, 768), (1440, 900), (1920, 1080)):
         page.set_viewport_size({"width": width, "height": height})
-        visit("index.html")
+        visit_checkout()
         assert page.locator("#next-example").is_visible()
         assert page.locator("#task-prompt").is_hidden()
         assert page.locator('.next-test a[href="connect.html#own-reservation"]').is_visible()
@@ -213,7 +221,7 @@ with sync_playwright() as pw:
     # Returning from the next exercise can leave the button visible above a scrolled-away receipt.
     for width, height in ((320, 568), (375, 667), (390, 844)):
         page.set_viewport_size({"width": width, "height": height})
-        visit("index.html")
+        visit_checkout()
         other = page.get_by_role("link", name="Other examples · Email and orders")
         assert other.is_visible()
         if height >= 844:
@@ -305,7 +313,7 @@ with sync_playwright() as pw:
 
     for width in (1360, 390, 320, 820, 1024):
         page.set_viewport_size({"width": width, "height": 920})
-        visit("index.html")
+        visit_checkout()
         fits()
         # Both tester paths share the same downloadable camera regression.
         case = json.loads((ROOT / "demos/camera-replay.json").read_bytes())
@@ -912,4 +920,4 @@ with sync_playwright() as pw:
             page.get_by_text("Could not open this report", exact=False).wait_for()
     browser.close()
 assert not errors, errors
-print("Passed: 54 support setups, camera decisions and Python shortcuts, 5 viewport sizes, 27 tutorials, 12 retry checks, 28 standalone demo pages, M24 preview, forks and downloads")
+print("Passed: enterprise and developer paths, 54 support setups, camera decisions and Python shortcuts, 5 viewport sizes, 27 tutorials, 12 retry checks, 28 standalone demo pages, M24 preview, forks and downloads")

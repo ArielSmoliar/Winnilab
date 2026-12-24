@@ -45,7 +45,7 @@ def snapshot(plan, config, load):
     return rows
 
 
-def render():
+def snapshot_data():
     plan = pilot.read(pilot.HERE / "examples/support.json")
     defaults = pilot.read(pilot.HERE / "examples/operations.json")
     rules = plan["support"]["rules"]
@@ -59,6 +59,10 @@ def render():
         config = dict(defaults, workers=dict(general=general, specialist=specialist),
                       confidence_threshold=threshold)
         runs[f"{load}-{general}-{specialist}-{threshold}"] = snapshot(plan, config, load)
-    data = json.dumps(dict(types=types, runs=runs), allow_nan=False, separators=(",", ":"))
+    return dict(types=types, runs=runs)
+
+
+def render(dataset):
+    data = json.dumps(dataset, allow_nan=False, separators=(",", ":"))
     template = Path(__file__).with_name("support.html").read_text(encoding="utf-8")
     return template.replace("{{support_data}}", data.replace("<", "\\u003c"))

@@ -44,6 +44,10 @@
   };
   let step = "start";
   if (guided) {
+    const skip = document.querySelector(".skip");
+    skip.href = "#choices";
+    skip.textContent = "Skip to the camera choices";
+    get("first-title").setAttribute("aria-level", "1");
     try { step = sessionStorage.getItem(taskKey) || "start"; } catch { /* Same-page guidance still works. */ }
   }
   function guide(event) {

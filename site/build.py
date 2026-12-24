@@ -23,7 +23,7 @@ GIT = "https://github.com/ArielSmoliar/Winnilab"
 URL = "https://arielsmoliar.github.io/Winnilab/"
 FEEDBACK_API = "https://winnilab-feedback.ariel-smoliar.chatgpt.site/api/feedback"
 ISSUE = GIT + "/issues/new?template=field-test.yml"
-SUMMARY = "Simulate weeks of AI agent activity, replay a failure and compare a fix. Try twenty-seven hands-on browser tutorials with fictional data."
+SUMMARY = "Simulate AI deployments with Winnilab. Compare support staffing, service and costs, or replay agent failures and test fixes before release."
 LOGO = '<img src="winni.png" width="48" height="48" alt="">'
 GROUPS = ("Investigation", "Experiment", "Debugger", "Debugger", "Debugger",
           "Google ADK", "Experiment Studio", "Living Worlds", "Regression", "Evidence Lab", "Agent lab", "Regression Studio", "Agent Connect", "Service Lab", "Test Runner", "Living Worlds 2.0", "Incident Lab", "Fork Lab", "Team Lab", "Adoption pilot", "Workspace",
@@ -41,7 +41,7 @@ def assets():
     shutil.copy(ROOT / "docs/demos/insurance.html", OUT)
     shutil.copy(ROOT / "docs/images/insurance.png", OUT)
     for name in ("site.css", "support.css", "support.js", "benchmark.css", "site.js",
-                 "play.css", "play.js", "first.css", "first.js", "test.html"):
+                 "play.css", "play.js", "first.css", "first.js", "paths.css", "paths.js", "test.html"):
         shutil.copy(HERE / name, OUT)
     shutil.copy(ROOT / "src/winnilab/viewer/winni.png", OUT / "winni.png")
     shutil.copy(ROOT / "docs/images/winni.png", OUT / "winni-large.png")
@@ -72,21 +72,16 @@ def page(name, title, body, desc=SUMMARY, preview="winnilab"):
     extras = '<link rel="stylesheet" href="play.css">' if name == "play" else ""
     skip = ('<a href="#try" class="skip">Skip to exercise</a>' if name == "play"
             else '<a href="#main" class="skip">Skip to content</a>')
-    if name == "index":
-        skip = '<a href="#choices" class="skip">Skip to the camera choices</a>'
     if name == "benchmark":
         extras = '<link rel="stylesheet" href="benchmark.css">'
     if name == "profiles-v1":
         extras = '<link rel="stylesheet" href="profiles.css">'
     if name == "support":
         extras = '<link rel="stylesheet" href="support.css"><script defer src="support.js"></script>'
-    coverage = feature = '<a href="demos/m6-matrix.html">Test coverage</a>'
-    if name in ("index", "benchmark"):
-        feature = '<a href="support.html">Support simulator</a>'
-    extra_link = coverage if feature != coverage else ""
     home_path = "" if name == "index" else "index.html"
     if name == "index":
-        extras = '<link rel="stylesheet" href="first.css">'
+        extras = """<link rel="stylesheet" href="first.css"><link rel="stylesheet" href="paths.css">
+<script>if (new URLSearchParams(location.search).get("brief") === "1") document.documentElement.classList.add("guided")</script>"""
     write(name + ".html", f"""<!doctype html>
 <html lang="en"><head>
 <meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
@@ -101,13 +96,14 @@ def page(name, title, body, desc=SUMMARY, preview="winnilab"):
 </head><body>{skip}
 <header><div class="wrap top">
 <a class="brand" href="index.html">{LOGO}Winnilab</a>
-<nav aria-label="Main"><a href="{home_path}#tutorials">Tutorials</a>
-{feature}
+<nav aria-label="Main"><a href="support.html">Enterprises</a>
+<a href="{home_path}#checkout">Developers</a>
+<a href="{home_path}#tutorials">Tutorials</a>
 <a href="{home_path}#contribute">Contribute</a></nav>
 <a class="git" href="{GIT}">GitHub ↗</a></div></header>
 <main id="main" class="wrap">{body}</main>
 <footer><div class="wrap"><span>Winnilab · <a href="{GIT}/blob/main/LICENSE">Apache 2.0</a></span>
-<a href="benchmark.html">Agent results</a>{extra_link}
+<a href="benchmark.html">Agent results</a><a href="demos/m6-matrix.html">Test coverage</a>
 <a href="{GIT}/blob/main/ROADMAP.md">Roadmap</a>
 <a href="{GIT}/blob/main/CONTRIBUTING.md">Contribution guide ↗</a></div></footer>
 </body></html>""")
@@ -147,9 +143,38 @@ def screenshot_size(name):
     return f'width="{width}" height="{height}"'
 
 
-def first_test():
-    case = forks.regression("camera")
-    forks.verify(case)
+def paths(runs, case):
+    charts = []
+    for load in ("peak", "ordinary"):
+        setup = f"{load}-1-1-80"
+        columns = []
+        for label, row in zip(("People only", "AI drafts", "AI first"), runs[setup], strict=True):
+            count = row["total"]["resolved"]
+            full, rest = divmod(count, 10)
+            columns.append(f'<div><span class="dots" aria-hidden="true" '
+                           f'style="--full:{full * 10}%;--rest:{rest * 10}%"></span>'
+                           f'<b>{count}</b> {label}</div>')
+        hidden = "" if load == "peak" else " hidden"
+        charts.append(f'<div class="resolutions" id="{load}" data-setup="{setup}"{hidden}>'
+                      f'{"".join(columns)}</div>')
+
+    # Stop at the decision point, before either retry policy runs.
+    agent, store = [], []
+    for call in case["parent"]["trace"][:3]:
+        reply, ledger = call["reply"], call["service"]["ledger"]
+        tool = f'<code>{escape(call["tool"])}</code>'
+        result = reply.get("status") or reply["receipt"] or "No match"
+        receipt = f'Receipt {ledger[-1]["receipt"]}' if ledger else "No orders"
+        agent.append(f'<li>{tool}<span>{escape(result)}</span></li>')
+        store.append(f'<li>{tool}<span>{escape(receipt)}</span></li>')
+    views = (f'<ol id="agent-view" aria-label="Agent replies">{"".join(agent)}</ol>'
+             f'<ol id="store-view" aria-label="Store records" hidden>{"".join(store)}</ol>')
+    return ((HERE / "paths.html").read_text(encoding="utf-8")
+            .replace("{{support-preview}}", "".join(charts))
+            .replace("{{checkout-preview}}", views))
+
+
+def first_test(case):
     # The embedded text doubles as an offline download for file:// browsers.
     data = json.dumps(case, indent=2, ensure_ascii=False, allow_nan=False).replace("<", r"\u003c") + "\n"
     write("demos/first-camera.json", data)  # Existing shared links.
@@ -165,12 +190,15 @@ def first_test():
             .replace("{{first-runs}}", data))
 
 
-def home():
+def home(runs):
+    case = forks.regression("camera")
+    forks.verify(case)
     links = "".join(f"""<a class="row" href="{slug}.html"><span class="num">{n:02}</span>
 <strong>{title}</strong><span class="topic">{GROUPS[n-1]}</span><span>{time}</span>
 <span aria-hidden="true">→</span></a>""" for n, (slug, title, time, *_) in enumerate(LESSONS, 1))
-    page("index", "AI agent simulation and replay", f"""
-{first_test()}
+    page("index", "Simulate before you deploy", f"""
+{paths(runs, case)}
+{first_test(case)}
 <section class="hero"><div>
 <div class="eyebrow">AI agent simulation &amp; replay</div>
 <h2>One receipt.<br><em id="room-count">Two rooms.</em></h2>
@@ -446,7 +474,7 @@ def retry():
     path = OUT / "demos/retry.html"
     # Keep local navigation, assets and anchors relative when opened from a ZIP.
     html = path.read_text()
-    for name in ("site.css", "benchmark.html", "site.js", "winni.png", "index.html", "retry.html", "demos/m6-matrix.html"):
+    for name in ("site.css", "benchmark.html", "support.html", "site.js", "winni.png", "index.html", "retry.html", "demos/m6-matrix.html"):
         html = html.replace(f'="{name}', f'="../{name}')
     path.write_text(html)
 
@@ -482,7 +510,8 @@ def checkout():
 
 if __name__ == "__main__":
     assets()
-    home()
+    dataset = support.snapshot_data()
+    home(dataset["runs"])
     checkout()
     for asset in ("profiles.css", "profiles.js"):
         shutil.copy(profiles.HERE / asset, OUT)
@@ -490,7 +519,7 @@ if __name__ == "__main__":
          "Explore ten measures across 50 fictional tasks and replay a duplicate purchase.")
     page("benchmark", "Did the agent buy just one camera?", benchmark.render(ROOT, OUT),
          "Explore 84 fictional orders across Grok Bot, GPT-5.4 mini, GPT-6.3 Astra, Gemini 4 Neon, Muse, Claude Sonnet 5.5 and Claude Opus 5.5. See who checked again after an empty lookup.")
-    page("support", "Customer support simulator", support.render(),
+    page("support", "Enterprise AI support simulator", support.render(dataset),
          "Try three ways to handle 100 fictional support requests. Change staffing, demand and how often AI calls for help.",
          preview="winni-large")
     for name, contents in support_report.files().items():
