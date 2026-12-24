@@ -1,0 +1,80 @@
+{
+  "format": "winnilab-field-review/1",
+  "queue": "fictional-queue",
+  "revision": "0000000000000000000000000000000000000000",
+  "roles": {
+    "approver": "fictional-lead",
+    "operator": "fictional-operator",
+    "reviewer": "fictional-reviewer",
+    "escalation_backup": "fictional-backup"
+  },
+  "references": {
+    "access_retention_deletion": "fictional-access",
+    "eligibility_and_deduplication": "fictional-scope",
+    "staffing_and_deadlines": "fictional-shifts",
+    "uncertainty_and_missing_evidence": "fictional-analysis",
+    "holdout_custody": "fictional-custody",
+    "blind_suggestion_review": "fictional-review",
+    "read_only_controls": "fictional-controls",
+    "rollback_drill": "fictional-drill"
+  },
+  "approved_on": "2026-12-20",
+  "drilled_on": "2026-12-21",
+  "sampling": "all-eligible",
+  "plan": {
+    "format": "winnilab-private-shadow/1",
+    "workspace": "lab-a",
+    "authorization": "approval-000001",
+    "expires": "2099-01-01",
+    "allowed_fields": [
+      "arrival",
+      "case_id",
+      "escalated",
+      "follow_up",
+      "person_requested",
+      "remedy_evidence",
+      "reopened",
+      "repeat",
+      "resolution_minutes",
+      "review",
+      "segment",
+      "staff_minutes",
+      "touches",
+      "wait_minutes",
+      "workers"
+    ],
+    "baseline": {
+      "format": "winnilab-support-calibration/1",
+      "source": "synthetic",
+      "authorized_use": "human-baseline-calibration",
+      "retention_days": 30,
+      "gaps": [],
+      "timezone": "+02:00",
+      "train_start": "2027-01-04",
+      "holdout_start": "2027-01-18",
+      "days": 5,
+      "minimum_cases": 5,
+      "workers": {
+        "general": 1,
+        "specialist": 1
+      },
+      "segments": [
+        "normal",
+        "specialist-exception"
+      ],
+      "tolerances": {
+        "throughput": 1,
+        "wait_p50": 3,
+        "wait_p95": 5,
+        "durable_percent": 5,
+        "staff_minutes": 10
+      }
+    },
+    "follow_up_days": 7,
+    "minimum_agreement_percent": 50,
+    "extra_tolerances": {
+      "repeat_bp": 500,
+      "service_miss_bp": 500
+    }
+  }
+}
