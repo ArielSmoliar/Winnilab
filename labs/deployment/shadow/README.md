@@ -9,6 +9,9 @@ This exercise uses fictional records and an independent scripted answer key.
 No partner has approved or reviewed it. [Field validation](https://github.com/ArielSmoliar/Winnilab/issues/76)
 remains open. There is no field connector, upload, live mode or provider call.
 
+For a new local export, use the separate [private export guide](private/README.md).
+The commands below remain limited to the bundled rehearsal.
+
 ## Reproduce the decision
 
 Run from the checkout root on Python 3.12 or 3.13. Pick a new directory for
