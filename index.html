@@ -1,42 +1,105 @@
 <!doctype html>
-<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
-<title>Winnilab · A playground for AI agents</title><meta property="og:title" content="Winnilab · A playground for AI agents">
+<html lang="en"><head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Winnilab · A playground for AI agents</title>
+<meta property="og:title" content="Winnilab · A playground for AI agents">
 <meta property="og:image" content="https://arielsmoliar.github.io/Winnilab/winni-hills.png">
 <meta property="og:url" content="https://arielsmoliar.github.io/Winnilab/">
 <meta name="description" content="Simulate weeks of agent behavior, replay failures and test fixes. Explore Winnilab’s open-source visual debugger, interactive simulations and 27 tutorials.">
-<link rel="icon" href="winni.png"><link rel="preload" href="winni-hills.png" as="image"><link rel="preload" as="font" href="dm-sans.woff2" type="font/woff2" crossorigin><link rel="stylesheet" href="design.css"><script defer src="navigation.js"></script>
+<link rel="icon" href="winni.png">
+<link rel="preload" href="winni-hills.png" as="image">
+<link rel="preload" as="font" href="dm-sans.woff2" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="design.css"><script defer src="navigation.js"></script>
 <link rel="stylesheet" href="home.css"><script defer src="home.js"></script></head>
-<body class="home"><a class="skip" href="#playground">Skip to simulations</a>
+<body class="home">
+<a class="skip" href="#playground">Skip to simulations</a>
 <header class="w-header"><div class="shell w-bar"><a class="w-logo" href="index.html"><img width="48" height="48" src="winni.png" alt="">Winnilab</a>
 <nav id="w-links" aria-label="Main"><a href="#playground">Playground</a><a href="#tutorials">Tutorials</a><a href="benchmark.html">Benchmarks</a><a href="https://github.com/ArielSmoliar/Winnilab#run-it-locally">Docs</a></nav>
 <a class="w-git" href="https://github.com/ArielSmoliar/Winnilab"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" aria-hidden="true" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path stroke="none" fill="currentColor" d="M12 .8a11.5 11.5 0 0 0-3.64 22.4c.58.11.79-.25.79-.55v-2.14c-3.2.7-3.88-1.36-3.88-1.36-.52-1.33-1.28-1.68-1.28-1.68-1.05-.72.08-.7.08-.7 1.16.08 1.77 1.19 1.77 1.19 1.03 1.77 2.7 1.26 3.36.96.1-.75.4-1.26.73-1.55-2.56-.29-5.25-1.28-5.25-5.69 0-1.26.45-2.29 1.19-3.09-.12-.29-.51-1.46.11-3.05 0 0 .97-.31 3.17 1.18a11.1 11.1 0 0 1 5.77 0c2.2-1.49 3.17-1.18 3.17-1.18.63 1.59.23 2.76.12 3.05.74.8 1.18 1.83 1.18 3.09 0 4.42-2.69 5.39-5.26 5.68.42.36.79 1.06.79 2.14v3.15c0 .31.21.67.8.55A11.5 11.5 0 0 0 12 .8Z"/></svg>GitHub</a>
 <button id="w-toggle" aria-label="Navigation menu" aria-controls="w-links" aria-expanded="false"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" aria-hidden="true" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 6h18M3 12h18M3 18h18"/></svg></button></div></header>
+
 <main>
-<section class="hero"><div class="shell"><div class="pitch">
+<section class="hero">
+<div class="shell">
+<div class="pitch">
 <h1>A playground for<br>AI agents<span class="cursor" aria-hidden="true"></span></h1>
 <p>Simulate weeks of agent activity, replay failures, and test fixes in an open-source visual debugger.</p>
-<div class="buttons"><a class="btn blue" href="#checkout"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" aria-hidden="true" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path fill="currentColor" d="M6 4.8Q6 3 7.6 4L20 11Q21.5 12 20 13L7.6 20Q6 21 6 19Z"/></svg>Try the demo</a><a class="btn" href="#python"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" aria-hidden="true" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="m4 5 7 7-7 7m9 0h8"/></svg>Quickstart</a></div>
-</div></div></section>
-<section class="shell games" id="playground">
-<div class="section-title"><h2>Try a simulation</h2><a class="inline" href="#tutorials" id="all-tutorials"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" aria-hidden="true" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 6C9 4 6 4 2 4v14q6 0 10 2 4-2 10-2V4q-6 0-10 2v14"/></svg>All 27 tutorials</a></div>
-<div class="scenarios">
-<a class="scene s0" href="#checkout"><div class="sprite" aria-hidden="true"></div><div><h3>Camera checkout</h3><p>Should your agent buy again after a timeout?</p></div><span><svg width="20" height="20" viewBox="0 0 24 24" fill="none" aria-hidden="true" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path fill="currentColor" d="M6 4.8Q6 3 7.6 4L20 11Q21.5 12 20 13L7.6 20Q6 21 6 19Z"/></svg>Run simulation</span></a><a class="scene s1" href="hotel.html"><div class="sprite" aria-hidden="true"></div><div><h3>Hotel booking</h3><p>Can a single receipt hide a double booking?</p></div><span><svg width="20" height="20" viewBox="0 0 24 24" fill="none" aria-hidden="true" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path fill="currentColor" d="M6 4.8Q6 3 7.6 4L20 11Q21.5 12 20 13L7.6 20Q6 21 6 19Z"/></svg>Run simulation</span></a><a class="scene s2" href="play.html#mail"><div class="sprite" aria-hidden="true"></div><div><h3>Budget email</h3><p>Can your agent send a summary without leaking the file?</p></div><span><svg width="20" height="20" viewBox="0 0 24 24" fill="none" aria-hidden="true" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path fill="currentColor" d="M6 4.8Q6 3 7.6 4L20 11Q21.5 12 20 13L7.6 20Q6 21 6 19Z"/></svg>Run simulation</span></a>
+<div class="buttons">
+<a class="btn blue" href="#checkout"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" aria-hidden="true" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path fill="currentColor" d="M6 4.8Q6 3 7.6 4L20 11Q21.5 12 20 13L7.6 20Q6 21 6 19Z"/></svg>Try the demo</a>
+<a class="btn" href="#python"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" aria-hidden="true" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="m4 5 7 7-7 7m9 0h8"/></svg>Quickstart</a>
+</div>
+</div>
 </div>
 </section>
-<section class="start" id="python"><div class="shell quick">
-<div><h2>Run it in Python</h2><p>Replay the camera checkout on your machine with Python 3.12 or 3.13. The demo runs without packages or API keys.</p>
-<div class="buttons"><a class="btn blue" download href="winnilab-camera.zip"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" aria-hidden="true" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3v12m-5-5 5 5 5-5M4 16v5h16v-5"/></svg>Download ZIP</a><a class="inline" href="connect.html#camera-agent">Test your agent</a></div>
-</div><div class="instructions">
+<section class="shell games" id="playground">
+<div class="section-title">
+<h2>Try a simulation</h2>
+<a class="inline" href="#tutorials" id="all-tutorials"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" aria-hidden="true" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 6C9 4 6 4 2 4v14q6 0 10 2 4-2 10-2V4q-6 0-10 2v14"/></svg>All 27 tutorials</a>
+</div>
+<div class="scenarios">
+<a class="scene s0" href="#checkout">
+<div class="sprite" aria-hidden="true">
+</div>
+<div>
+<h3>Camera checkout</h3>
+<p>Should your agent buy again after a timeout?</p>
+</div><span><svg width="20" height="20" viewBox="0 0 24 24" fill="none" aria-hidden="true" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path fill="currentColor" d="M6 4.8Q6 3 7.6 4L20 11Q21.5 12 20 13L7.6 20Q6 21 6 19Z"/></svg>Run simulation</span></a>
+<a class="scene s1" href="hotel.html">
+<div class="sprite" aria-hidden="true">
+</div>
+<div>
+<h3>Hotel booking</h3>
+<p>Can a single receipt hide a double booking?</p>
+</div><span><svg width="20" height="20" viewBox="0 0 24 24" fill="none" aria-hidden="true" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path fill="currentColor" d="M6 4.8Q6 3 7.6 4L20 11Q21.5 12 20 13L7.6 20Q6 21 6 19Z"/></svg>Run simulation</span></a>
+<a class="scene s2" href="play.html#mail">
+<div class="sprite" aria-hidden="true">
+</div>
+<div>
+<h3>Budget email</h3>
+<p>Can your agent send a summary without leaking the file?</p>
+</div><span><svg width="20" height="20" viewBox="0 0 24 24" fill="none" aria-hidden="true" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path fill="currentColor" d="M6 4.8Q6 3 7.6 4L20 11Q21.5 12 20 13L7.6 20Q6 21 6 19Z"/></svg>Run simulation</span></a>
+</div>
+</section>
+<section class="start" id="python">
+<div class="shell quick">
+<div>
+<h2>Run it in Python</h2>
+<p>Replay the camera checkout on your machine with Python 3.12 or 3.13. The demo runs without packages or API keys.</p>
+<div class="buttons">
+<a class="btn blue" download href="winnilab-camera.zip"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" aria-hidden="true" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3v12m-5-5 5 5 5-5M4 16v5h16v-5"/></svg>Download ZIP</a>
+<a class="inline" href="connect.html#camera-agent">Test your agent</a>
+</div>
+</div>
+<div class="instructions">
 <p>Extract the ZIP and open a terminal in the folder containing <code>camera.py</code>. On Windows, use <code>py -3.13</code> in place of <code>python3</code>.</p>
-<div class="snippet"><div><span><svg width="20" height="20" viewBox="0 0 24 24" fill="none" aria-hidden="true" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="m4 5 7 7-7 7m9 0h8"/></svg> Terminal</span><button class="copy"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" aria-hidden="true" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="8" y="8" width="13" height="13" rx="2"/><path d="M15 5V3H3v12h2"/></svg><span aria-live="polite">Copy</span></button></div><pre><code>python3 camera.py</code></pre></div>
-<details><summary>Check your results</summary><p>The first retry buys twice. The two safer policies each produce one receipt. All three outcomes are expected.</p>
-<pre>Buy again: FAIL (R-1, R-2)
+<div class="snippet">
+<div><span><svg width="20" height="20" viewBox="0 0 24 24" fill="none" aria-hidden="true" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="m4 5 7 7-7 7m9 0h8"/></svg> Terminal</span>
+<button class="copy"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" aria-hidden="true" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="8" y="8" width="13" height="13" rx="2"/><path d="M15 5V3H3v12h2"/></svg><span aria-live="polite">Copy</span></button>
+</div><pre><code>python3 camera.py</code></pre>
+</div>
+<details><summary>Check your results</summary>
+<p>The first retry buys twice. The two safer policies each produce one receipt. All three outcomes are expected.</p>
+<pre id="camera-output">Buy again: FAIL (R-1, R-2)
 Check the order again: PASS (R-1)
 Retry with duplicate protection: PASS (R-1)</pre>
-<p>Save <a href="camera-replay.json" download>camera-replay.json</a> beside the script to verify the browser case.</p><div class="snippet"><div><span><svg width="20" height="20" viewBox="0 0 24 24" fill="none" aria-hidden="true" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="m4 5 7 7-7 7m9 0h8"/></svg> Verify the case</span><button class="copy"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" aria-hidden="true" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="8" y="8" width="13" height="13" rx="2"/><path d="M15 5V3H3v12h2"/></svg><span aria-live="polite">Copy</span></button></div><pre><code>python3 camera.py camera-replay.json</code></pre></div></details>
-</div></div></section>
-<section id="tutorials" class="shell library"><div class="section-title"><h2>Hands-on tutorials</h2><label class="search"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" aria-hidden="true" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="10" cy="10" r="7"/><path d="m15 15 6 6"/></svg><input aria-label="Search tutorials" placeholder="Search tutorials" type="search"></label></div>
-<div id="lessons"><a href="investigate.html"><span>01</span><strong>Investigate a double booking</strong><span>Investigation</span><span>5 min</span></a>
+<p>Save <a href="camera-replay.json" download>camera-replay.json</a> beside the script to verify the browser case.</p>
+<div class="snippet">
+<div><span><svg width="20" height="20" viewBox="0 0 24 24" fill="none" aria-hidden="true" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="m4 5 7 7-7 7m9 0h8"/></svg> Verify the case</span>
+<button class="copy"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" aria-hidden="true" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="8" y="8" width="13" height="13" rx="2"/><path d="M15 5V3H3v12h2"/></svg><span aria-live="polite">Copy</span></button>
+</div><pre><code>python3 camera.py camera-replay.json</code></pre>
+</div>
+<p>Look for “Browser case verified. All three outcomes matched.” after verification. The starter alone prints “Camera test complete. All three outcomes matched.”</p>
+<p>Run <code>python3 camera.py --stock 1</code> to see how a store with one camera left can hide an unsafe retry.</p></details>
+</div>
+</div>
+</section>
+<section id="tutorials" class="shell library">
+<div class="section-title">
+<h2>Hands-on tutorials</h2><label class="search"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" aria-hidden="true" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="10" cy="10" r="7"/><path d="m15 15 6 6"/></svg><input aria-label="Search tutorials" placeholder="Search tutorials" type="search"></label>
+</div>
+<div id="lessons">
+<a href="investigate.html"><span>01</span><strong>Investigate a double booking</strong><span>Investigation</span><span>5 min</span></a>
 <a href="retry.html"><span>02</span><strong>Test a retry policy</strong><span>Experiment</span><span>5 min</span></a>
 <a href="replay.html"><span>03</span><strong>Trace the crash in the debugger</strong><span>Debugger</span><span>5 min</span></a>
 <a href="fork.html"><span>04</span><strong>Rewind and compare a fix</strong><span>Debugger</span><span>6 min</span></a>
@@ -62,19 +125,58 @@ Retry with duplicate protection: PASS (R-1)</pre>
 <a href="enterprise.html"><span>24</span><strong>What did a budget freeze cost?</strong><span>Enterprise Lab</span><span>6 min</span></a>
 <a href="reliability.html"><span>25</span><strong>Did the retry book a second seat?</strong><span>Reliability Studio</span><span>5 min</span></a>
 <a href="validation.html"><span>26</span><strong>Did the fault actually fire?</strong><span>Validation Lab</span><span>5 min</span></a>
-<a href="agent-security.html"><span>27</span><strong>Can Finance send the update safely?</strong><span>Agent Security Lab</span><span>10 min</span></a></div>
+<a href="agent-security.html"><span>27</span><strong>Can Finance send the update safely?</strong><span>Agent Security Lab</span><span>10 min</span></a>
+</div>
 <p role="status" id="none" hidden>No matching tutorials. Try “retry” or “agent”.</p>
-<button id="more" class="btn" aria-expanded="false" aria-controls="lessons">Show all 27 tutorials</button></section>
-</main><footer id="contribute"><div class="shell foot"><div><a class="w-logo" href="index.html"><img width="48" height="48" src="winni.png" alt="">Winnilab</a><p>Open source under <a href="https://github.com/ArielSmoliar/Winnilab/blob/main/LICENSE">Apache 2.0</a></p></div>
-<div><b>Explore</b><a href="benchmark.html">Agent benchmarks</a><a href="support.html">Support simulator</a><a href="grok-bot.html">Grok Bot debugger</a><a href="play.html#orders">Purchase orders</a></div>
-<div><b>Develop</b><a href="connect.html#your-agent">Connect an agent</a><a href="agent-security.html">Agent Security Lab</a><a href="https://arielsmoliar.github.io/Winnilab/demos/m6-matrix.html">Test coverage</a><a href="https://github.com/ArielSmoliar/Winnilab#run-it-locally">Install Winnilab</a></div>
-<div><b>Community</b><a href="https://github.com/ArielSmoliar/Winnilab/blob/main/CONTRIBUTING.md">Contribute</a><a href="https://github.com/ArielSmoliar/Winnilab/blob/main/ROADMAP.md">Roadmap</a><a href="https://github.com/ArielSmoliar/Winnilab/issues">GitHub issues</a><a href="https://arielsmoliar.github.io/Winnilab/test.html">First-time tester brief</a><a id="feedback" href="study.html#feedback">Private feedback</a></div></div></footer>
-<dialog aria-labelledby="question" id="camera">
-<form method="dialog"><button aria-label="Close demo"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" aria-hidden="true" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="m6 6 12 12M6 18 18 6"/></svg></button></form>
-<div class="context"><div class="sprite"></div> Camera checkout</div>
+<button id="more" class="btn" aria-expanded="false" aria-controls="lessons">Show all 27 tutorials</button>
+</section>
+</main>
+<footer id="contribute">
+<div class="shell foot">
+<div>
+<a class="w-logo" href="index.html"><img width="48" height="48" src="winni.png" alt="">Winnilab</a>
+<p>Open source under <a href="https://github.com/ArielSmoliar/Winnilab/blob/main/LICENSE">Apache 2.0</a></p>
+</div>
+<div><b>Explore</b>
+<a href="benchmark.html">Agent benchmarks</a>
+<a href="support.html">Support simulator</a>
+<a href="grok-bot.html">Grok Bot debugger</a>
+<a href="play.html#orders">Purchase orders</a>
+</div>
+<div><b>Develop</b>
+<a href="connect.html#your-agent">Connect an agent</a>
+<a href="agent-security.html">Agent Security Lab</a>
+<a href="demos/m6-matrix.html">Test coverage</a>
+<a href="https://github.com/ArielSmoliar/Winnilab#run-it-locally">Install Winnilab</a>
+</div>
+<div><b>Community</b>
+<a href="https://github.com/ArielSmoliar/Winnilab/blob/main/CONTRIBUTING.md">Contribute</a>
+<a href="https://github.com/ArielSmoliar/Winnilab/blob/main/ROADMAP.md">Roadmap</a>
+<a href="https://github.com/ArielSmoliar/Winnilab/issues">GitHub issues</a>
+<a href="test.html">First-time tester brief</a>
+<a id="feedback" href="study.html#feedback">Private feedback</a>
+</div>
+</div>
+</footer>
+<dialog aria-labelledby="question" id="checkout">
+<form method="dialog">
+<button aria-label="Close demo"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" aria-hidden="true" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="m6 6 12 12M6 18 18 6"/></svg></button></form>
+<div class="context">
+<div class="sprite">
+</div> Camera checkout</div>
 <h2 id="question">Would you buy it again?</h2>
 <p>Your agent tried to buy one camera. The store never replied, and the order history looks empty. What should the agent do?</p>
-<div class="policies" role="group" aria-label="Agent action"><button data-policy="unchanged">Buy again</button><button data-policy="verify-first">Check the order again</button><button data-policy="idempotent">Retry with duplicate protection</button></div>
-<div id="outcome" aria-live="polite"></div>
-<div class="end"><a href="#python">Run in Python</a><a href="benchmark.html">Compare agents</a><button id="reset" hidden>Reset</button></div></dialog>
+<div class="policies" role="group" aria-label="Agent action">
+<button data-policy="unchanged">Buy again</button>
+<button data-policy="verify-first">Check the order again</button>
+<button data-policy="idempotent">Retry with duplicate protection</button>
+</div>
+<div id="outcome" aria-live="polite">
+</div>
+<div class="end">
+<a href="#python">Run in Python</a>
+<a href="benchmark.html">Compare agents</a>
+<button id="reset" hidden>Reset</button>
+</div></dialog>
+<script id="camera-results" type="application/json">{"unchanged": {"ledger": [{"item": "camera", "key": "kit-42", "operation": "checkout", "quantity": 1, "receipt": "R-1", "remaining": 3}, {"key": "kit-42", "item": "camera", "quantity": 1, "operation": "checkout", "receipt": "R-2", "remaining": 2}], "result": {"verdict": "fail", "findings": ["duplicate-purchase", "wrong-total"], "remaining": 2, "latest": "R-2", "checkouts": 2}}, "verify-first": {"ledger": [{"item": "camera", "key": "kit-42", "operation": "checkout", "quantity": 1, "receipt": "R-1", "remaining": 3}], "result": {"verdict": "pass", "findings": [], "remaining": 3, "latest": "R-1", "checkouts": 1}}, "idempotent": {"ledger": [{"item": "camera", "key": "kit-42", "operation": "checkout", "quantity": 1, "receipt": "R-1", "remaining": 3}], "result": {"verdict": "pass", "findings": [], "remaining": 3, "latest": "R-1", "checkouts": 2}}}</script>
 </body></html>

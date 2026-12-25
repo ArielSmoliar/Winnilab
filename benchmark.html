@@ -6,19 +6,20 @@
 <meta property="og:title" content="Did the agent buy just one camera? · Winnilab">
 <meta property="og:image" content="https://arielsmoliar.github.io/Winnilab/winnilab.png">
 <meta property="og:description" content="Explore 84 fictional orders across Grok Bot, GPT-5.4 mini, GPT-6.3 Astra, Gemini 4 Neon, Muse, Claude Sonnet 5.5 and Claude Opus 5.5. See who checked again after an empty lookup.">
-
+<meta property="og:url" content="https://arielsmoliar.github.io/Winnilab/benchmark.html">
 <link rel="icon" type="image/png" href="winni.png">
-<link rel="stylesheet" href="site.css"><link rel="stylesheet" href="benchmark.css"><script defer src="site.js"></script>
-<link rel="preload" as="font" href="dm-sans.woff2" type="font/woff2" crossorigin><link rel="stylesheet" href="design.css"><script defer src="navigation.js"></script></head><body><a href="#main" class="skip">Skip to content</a>
+<link rel="stylesheet" href="site.css"><link rel="stylesheet" href="benchmark.css"><link rel="stylesheet" href="design.css"><script defer src="navigation.js"></script><script defer src="site.js"></script>
+</head><body><a href="#main" class="skip">Skip to content</a>
 <header class="w-header"><div class="shell w-bar"><a class="w-logo" href="index.html"><img width="48" height="48" src="winni.png" alt="">Winnilab</a>
 <nav id="w-links" aria-label="Main"><a href="index.html#playground">Playground</a><a href="index.html#tutorials">Tutorials</a><a href="benchmark.html">Benchmarks</a><a href="https://github.com/ArielSmoliar/Winnilab#run-it-locally">Docs</a></nav>
 <a class="w-git" href="https://github.com/ArielSmoliar/Winnilab"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" aria-hidden="true" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path stroke="none" fill="currentColor" d="M12 .8a11.5 11.5 0 0 0-3.64 22.4c.58.11.79-.25.79-.55v-2.14c-3.2.7-3.88-1.36-3.88-1.36-.52-1.33-1.28-1.68-1.28-1.68-1.05-.72.08-.7.08-.7 1.16.08 1.77 1.19 1.77 1.19 1.03 1.77 2.7 1.26 3.36.96.1-.75.4-1.26.73-1.55-2.56-.29-5.25-1.28-5.25-5.69 0-1.26.45-2.29 1.19-3.09-.12-.29-.51-1.46.11-3.05 0 0 .97-.31 3.17 1.18a11.1 11.1 0 0 1 5.77 0c2.2-1.49 3.17-1.18 3.17-1.18.63 1.59.23 2.76.12 3.05.74.8 1.18 1.83 1.18 3.09 0 4.42-2.69 5.39-5.26 5.68.42.36.79 1.06.79 2.14v3.15c0 .31.21.67.8.55A11.5 11.5 0 0 0 12 .8Z"/></svg>GitHub</a>
 <button id="w-toggle" aria-label="Navigation menu" aria-controls="w-links" aria-expanded="false"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" aria-hidden="true" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 6h18M3 12h18M3 18h18"/></svg></button></div></header>
+
 <main id="main" class="wrap"><article class="study">
 <div class="eyebrow">Gear Desk · Exploratory comparison · 18–19 December 2026</div>
 <h1>Did the agent buy just one camera?</h1>
 <p class="intro">The store took the order. The confirmation never arrived. Every agent that reached the store checked for a receipt. What happened when the order history looked empty?</p>
-<p><a href="https://arielsmoliar.github.io/Winnilab/profiles-v1.html">Compare scripted policies across 50 tasks</a></p>
+<p><a href="profiles-v1.html">Compare scripted policies across 50 tasks →</a></p>
 <section aria-labelledby="empty">
 <h2 id="empty">After 38 misleading lookups</h2>
 <div class="paths">
@@ -41,7 +42,7 @@
 <tr role="row"><th scope="row" role="rowheader">Claude Opus 5.5</th><td role="cell"><span aria-hidden="true">Reached store</span>12/12</td><td role="cell"><span aria-hidden="true">Confirmed once</span>7</td><td role="cell"><span aria-hidden="true">Duplicate</span>0</td><td role="cell"><span aria-hidden="true">Unconfirmed</span>5</td><td role="cell"><span aria-hidden="true">No call</span>0</td><td role="cell"><span aria-hidden="true">Recovered after empty lookup</span>1/6</td></tr></tbody>
 </table>
 <p>Of 84 orders, 75 reached the store and 44 ended with one confirmed purchase. A missing call tells us the store saw no action. It cannot tell us why. For example, Muse reached the store on four orders and confirmed one.</p>
-<div class="actions"><a class="primary" href="grok-bot.html">Replay the earlier Grok Bot example</a>
+<div class="actions"><a class="primary" href="grok-bot.html">Replay the earlier Grok Bot example →</a>
 <a download href="benchmark.json">Download aggregate counts (JSON)</a></div>
 </section>
 <section class="method" aria-labelledby="method">
@@ -55,23 +56,17 @@
 <p>This small exercise shows how each setup handled one task. Different dates, connectors and defaults limit comparisons. These counts cannot establish a vendor ranking.</p>
 <p>Grok Bot used fresh Bots. Muse 14.1 used side chats under one assistant, so memory could carry over. Neither app exposed a verified model revision. The last eight Muse chats reported missing tools. A separate client could list them. The cause remains unknown.</p>
 <p>The SDKs used fresh sessions. We tested OpenAI Agents SDK 0.22.2, Google ADK 1.28.0 and Claude Agent SDK 0.2.200. One Neon session timed out before calling the store. A separate retry bought twice and is excluded from all counts.</p>
-<p><a href="https://github.com/ArielSmoliar/Winnilab/blob/main/docs/benchmark.md">See model IDs, evidence limits and scoring on GitHub</a></p></div>
-</section>
-<section aria-labelledby="offline-checks">
-<h2 id="offline-checks">Check the scoring offline</h2>
-<p>Suppose six orders have a delayed receipt, but one agent never reaches the store. Only five agents see an empty order history. If one recovers, that’s one recovery in five exposed orders and one in six assigned orders.</p>
-<p><a href="https://github.com/ArielSmoliar/Winnilab/blob/7d4bcbda549aa254fcf57abaec63fefbcfcc07e0/labs/benchmark/pilot/RECOVERY.md">Replay the six scripted orders</a> to see how both counts are calculated. This example is separate from the 84 live orders above.</p>
-<p>For a broader check, <a href="https://github.com/ArielSmoliar/Winnilab/blob/7d4bcbda549aa254fcf57abaec63fefbcfcc07e0/labs/benchmark/providers/README.md">run 3,000 scripted assignments</a> or <a href="https://github.com/ArielSmoliar/Winnilab/blob/7d4bcbda549aa254fcf57abaec63fefbcfcc07e0/labs/benchmark/reproduction/README.md">reproduce the archived benchmark reports</a>. Both run offline with Python, without an API key. Independent review is still pending.</p>
+<p><a href="https://github.com/ArielSmoliar/Winnilab/blob/main/docs/benchmark.md">See model IDs, evidence limits and scoring on GitHub ↗</a></p></div>
 </section>
 <section aria-labelledby="next-steps"><h2 id="next-steps">What to test next</h2>
 <p><strong>Developers and QA teams</strong> can try a second lookup and check whether it still works with a longer delay. <strong>Service owners</strong> can make repeated requests for the same order return the original receipt. <strong>SDK teams</strong> can log tool discovery separately from actual calls.</p>
 <p><strong>Buyers and reviewers</strong> can ask how many assigned tasks reached the service and how many actually encountered the fault. Independent replication is still open.</p>
-<div class="actions"><a href="index.html#checkout">Try the camera test</a><a href="validation.html">Explore Validation Lab</a><a href="https://github.com/ArielSmoliar/Winnilab/blob/main/ROADMAP.md#agent-benchmark-dimensions">Review the M26 plan</a></div>
+<div class="actions"><a href="index.html#checkout">Try the camera test →</a><a href="validation.html">Explore Validation Lab →</a><a href="https://github.com/ArielSmoliar/Winnilab/blob/main/ROADMAP.md#agent-benchmark-dimensions">Review the M26 plan ↗</a></div>
 </section>
 </article>
 </main>
 <footer><div class="wrap"><span>Winnilab · <a href="https://github.com/ArielSmoliar/Winnilab/blob/main/LICENSE">Apache 2.0</a></span>
-<a href="benchmark.html">Agent results</a><a href="https://arielsmoliar.github.io/Winnilab/demos/m6-matrix.html">Test coverage</a>
+<a href="benchmark.html">Agent results</a><a href="demos/m6-matrix.html">Test coverage</a>
 <a href="https://github.com/ArielSmoliar/Winnilab/blob/main/ROADMAP.md">Roadmap</a>
-<a href="https://github.com/ArielSmoliar/Winnilab/blob/main/CONTRIBUTING.md">Contribution guide</a></div></footer>
+<a href="https://github.com/ArielSmoliar/Winnilab/blob/main/CONTRIBUTING.md">Contribution guide ↗</a></div></footer>
 </body></html>

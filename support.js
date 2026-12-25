@@ -3,7 +3,7 @@
   const {types, runs} = JSON.parse(byId("support-data").textContent);
   const form = byId("settings");
   const group = byId("group");
-  const publicURL = location.origin + location.pathname;
+  const publicURL = document.querySelector('meta[property="og:url"]').content;
   let shareURL;
   const fields = ["load", "general", "specialist", "threshold"];
   const modes = ["People only", "AI drafts", "AI first"];

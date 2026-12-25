@@ -143,3 +143,13 @@ h2{font-size:1.85rem}
 @media(min-width:481px) and (max-width:760px){
 .hero{padding-bottom:65vw}
 }
+
+.home {overflow-wrap:anywhere}
+.home button {min-width:44px;min-height:44px}
+.hero .shell,.pitch,.quick>*,.scene>* {min-width:0}
+.hero {grid-template-columns:minmax(0,1fr)}
+#lessons a {grid-template-columns:2rem minmax(0,1fr) 23% 4rem}
+@media(max-width:760px){
+ #lessons a {grid-template-columns:2rem minmax(0,1fr) auto}
+ .section-title,.snippet div {flex-wrap:wrap}
+}

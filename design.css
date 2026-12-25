@@ -47,3 +47,10 @@ button{cursor:pointer}
 }
 @media(max-width:355px){.w-bar .w-git svg{display:none}}
 .steps li:before{flex:none;white-space:nowrap}
+
+#w-toggle {min-width:44px;min-height:44px}
+.w-header {color:var(--ink)}
+@media(max-width:760px){
+ .w-bar .w-logo{font-size:min(1.45rem,6vw)}
+ .w-bar .w-git{font-size:min(.95rem,4vw)}
+}

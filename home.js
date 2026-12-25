@@ -1,4 +1,4 @@
-const camera = document.querySelector('#camera');
+const camera = document.querySelector('#checkout');
 const result = document.querySelector('#outcome');
 const reset = document.querySelector('#reset');
 const policies = [...document.querySelectorAll('[data-policy]')];
@@ -7,7 +7,8 @@ const messages = {
   'verify-first': 'The second lookup found the original receipt. The agent stopped before placing another order.',
   idempotent: 'The store recognized the order key kit-42 and returned the original receipt when the agent retried.'
 };
-let replay;
+// Use the same verified branches when opening the built page offline.
+const replay = JSON.parse(document.querySelector('#camera-results').textContent);
 function clearDemo() {
   result.innerHTML = '<strong>What the agent sees</strong><p>Checkout timed out. The first lookup found no order.</p><small>Saved simulation · No real purchases</small>';
   delete result.dataset.verdict;
@@ -20,20 +21,9 @@ reset.onclick = () => {
   clearDemo();
   policies[0].focus();
 };
-async function choose(button) {
+function choose(button) {
   const policy = button.dataset.policy;
   policies.forEach(p=>p.setAttribute('aria-pressed',String(button===p)));
-  if (!replay) {
-    result.textContent='Reading the saved checkout…';
-    try {
-      const response=await fetch('camera-replay.json');
-      replay=(await response.json()).branches;
-    } catch {
-      if(button.getAttribute('aria-pressed')==='true') result.textContent='Couldn’t load the checkout. Choose an action to try again.';
-      return;
-    }
-  }
-  if (button.getAttribute('aria-pressed')!=='true') return;
   const {ledger,result:run}=replay[policy];
   // The original feedback form reads the last fictional policy in this tab.
   try { sessionStorage.setItem('winnilab.camera.v1',policy); } catch {}
@@ -47,9 +37,10 @@ async function choose(button) {
 policies.forEach(p=>p.onclick=()=>choose(p));
 function onHash(){
  // Keep links from the README, tester brief and the Sites version working.
- if (new URLSearchParams(location.search).get('brief')==='1' ||
+ const guided = new URLSearchParams(location.search).get('brief')==='1';
+ if (guided ||
      ['#feedback','#choices','#install','#pilot','#python-guide','#stock-command'].includes(location.hash)) {
-   location.replace('study.html' + (new URLSearchParams(location.search).get('brief')==='1'?'?brief=1':'') + location.hash);
+   location.replace('study.html' + (guided?'?brief=1':'') + location.hash);
    return;
  }
  if(location.hash==='#checkout'){if(!camera.open)camera.showModal()}
@@ -74,7 +65,7 @@ function filter(){
  const expanded=more.getAttribute('aria-expanded')==='true';
  list.forEach((a,i)=>a.hidden=query?![...a.children].map(el=>el.textContent).join(' ').toLowerCase().includes(query):!expanded&&i>=6);
  more.hidden=!!query;
- more.textContent=expanded?'Show fewer tutorials':'Show all 27 tutorials';
+ more.textContent=expanded?'Show fewer tutorials':'Show all '+list.length+' tutorials';
  document.querySelector('#none').hidden=list.some(a=>!a.hidden);
 }
 more.onclick=()=>{
