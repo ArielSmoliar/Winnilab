@@ -185,8 +185,8 @@ function share() {
     '<p>The code matches this version. Ask one person to open the link, try a different request and tell you what they expected. Mention the model download and simulated checkout.</p>',
     '<a class="address" id="public-link" target="_blank" rel="noopener noreferrer" href="' + publicURL() + '">' + publicURL() + '</a>' +
     '<button id="copy">Copy site link</button><p>Keep a copy of this working index.html. Write down the request and the expected result so you can repeat the check after an update.</p>',
-    "Test again",
-    '<h2>After launch</h2><details open><summary>Update or roll back</summary><p>Test your change first. Upload the new index.html to the same folder, commit and check the published version. If something breaks, upload your last working file and commit again.</p></details>' +
+    "Monitor and improve",
+    '<h2>After launch</h2><p><a href="monitor.html">Learn to monitor this version</a> using optional feedback codes.</p><details open><summary>Update or roll back</summary><p>Test your change first. Upload the new index.html to the same folder, commit and check the published version. If something breaks, upload your last working file and commit again.</p></details>' +
     '<details><summary>Take the site offline</summary><p>In ' + external(state.repo + "/settings/pages","Pages settings") +
     ', use the menu beside the live URL and select <b>Unpublish site</b>. To stop future deployments, set the source branch to <b>None</b> and save. Check the link in a private window. The repository and its history remain public.</p>' +
     '<p>' + external("https://docs.github.com/en/pages/getting-started-with-github-pages/unpublishing-a-github-pages-site","GitHub’s unpublishing guide") + '</p></details>');
@@ -246,7 +246,7 @@ next.onclick = () => {
       if (el("code").value.trim().toUpperCase() !== state.release + "-R1")
         return warn("code","That code doesn’t match your file. Check the version on the live page and repeat the Travel test.");
       break;
-    case 6: location.href = "llm.html#test"; return;
+    case 6: location.href = "monitor.html"; return;
   }
   show(state.step + 1);
 };
