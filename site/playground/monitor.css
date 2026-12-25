@@ -1,0 +1,34 @@
+.monitor-label{margin:0 0 12px;font-weight:700;color:#174dcd}
+#controls textarea{display:block;width:100%;font:1rem/1.45 var(--mono);padding:12px;border:1px solid #afc1d8;color:inherit;border-radius:12px;resize:vertical;min-height:95px}
+#controls .minor{color:#174dcd;background:#e4efff;padding:10px 16px;margin-top:12px}
+#controls .minor:hover{background:#cee0ff}
+#controls .choice small{font-weight:450;margin:3px 0 0}
+#controls .choice{align-items:flex-start}
+#controls .choice input{margin-top:3px}
+#controls select{margin-bottom:12px}
+#controls a{font-weight:680}
+#controls .practice{margin-top:12px;color:#174dcd;text-decoration:underline;text-underline-offset:4px}
+#preview .metric{font-size:2.35rem;letter-spacing:-.06em;font-weight:800;line-height:1.2;margin:18px 0 2px}
+#preview .meter{height:11px;border-radius:7px;background:#e6eef9;overflow:hidden}
+#preview .meter span{display:block;height:100%;background:var(--blue);border-radius:inherit}
+#preview .helpful span{background:#118767}
+#preview .line{border:0;gap:10px;margin-top:6px;padding-block:7px}
+#preview .line b{flex:none}
+#preview .log{font:1rem/1.55 "DM Sans",sans-serif}
+#preview .log li{padding-block:10px;border-bottom:1px solid var(--line)}
+#preview .log button{font-size:.92rem;color:#174dcd}
+#preview .log{max-height:300px;overflow:auto}
+#preview .small{font-size:.96rem}
+#preview .version{font:600 .95rem var(--mono);color:#174dcd}
+#preview .check{padding:12px 0;border-bottom:1px solid var(--line)}
+#preview .check .tag{margin-right:10px}
+#preview .quote{font-size:1.05rem;font-weight:500}
+#controls .file{margin-top:18px}
+#save-note .practice-label{font-weight:750;color:#80351a}
+#preview .sample-flag{background:#fff1d6;border-radius:10px;padding:8px 14px;margin-bottom:14px;font-weight:700;color:#693708}
+#controls :focus-visible{outline-offset:3px}
+@media(max-width:760px){
+ #preview .metric{font-size:2rem}
+ #lesson[data-step="0"] aside{margin-top:6px}
+ #controls .file{gap:15px}
+}

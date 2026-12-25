@@ -47,6 +47,14 @@ The [deployment guide](playground/deploy.js) only embeds the public display name
 
 Run [deployment checks](check_deploy.py) through the site suite. Also open the exported file over HTTP and run Travel, Lost reply and Approve simulation with the real model. Look for Pocket, R-1 and one order. The code shown on success identifies the version and test result. It is a learner-reported check, not an independent uptime check. Use a private browser window to confirm the public link before sharing it.
 
+## Monitor and improve your agent
+
+[Lesson five](https://arielsmoliar.github.io/Winnilab/monitor.html) uses a voluntary feedback code. The shopper never sends it automatically. The visitor picks a rating and can privately copy the version, a random run identifier, outcome, elapsed seconds and rating. The wait includes the first model download. Each run can contribute once per version. Treat the codes as unverified observations. There is no traffic count, visitor tracking, or uptime measurement.
+
+The [monitor](playground/monitor.js) retains the active comparison in local browser storage. Start over removes it. The handoff uses the deployment lesson’s tab or reads only validated settings from an exported index.html. Owners with an older deployment can replace their file with a feedback-enabled build in the Collect step. Practice data is separate. The download summarizes counts and median wait times by version, excluding individual codes.
+
+Match, cost, checkout and speed feedback lead to different changes in the [shopper](playground/agent.js). Each preview shares the original spending and receipt checks. Feedback is excluded from the exported site. Keep a backup before publishing. Run [the browser tests](check_monitor.py) for all four changes, then try the real model with Travel and Lost reply. Rate checkout as unclear and try the new explanation. Check the original and updated codes against their respective versions.
+
 ## Customer support simulator
 
 [Try a rush of requests](https://arielsmoliar.github.io/Winnilab/support.html). Change the number of generalists from one to two, then compare resolutions, staff time and how many people left. Choose a single request type to check its service targets. Copy link always uses the public simulator address with the settings and request type. Local file paths and query parameters stay private. The CSV covers all five types and totals for the selected setup.

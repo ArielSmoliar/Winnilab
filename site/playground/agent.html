@@ -31,6 +31,10 @@ a{color:#174dcd}
 #decision{border-top:1px solid #cbd7e8;padding-top:20px;margin-top:20px}
 #result:empty{display:none}
 #stamp{padding:16px;border-radius:14px;background:#d9f9eb;color:#09634b}
+#feedback{border-top:1px solid #dbe4ef;margin-top:24px}
+#feedback small{display:block;color:#354a68;margin:10px 0}
+#note{font:1rem/1.5 monospace;background:#edf4ff;padding:12px;border-radius:10px;user-select:all}
+#route{padding:16px;background:#eff5ff;border-radius:12px}
 </style>
 </head>
 <body>
@@ -41,17 +45,30 @@ a{color:#174dcd}
 <label for="request">What do you want to photograph?</label>
 <textarea id="request" maxlength="240" rows="2" autocomplete="off"></textarea>
 <div class="row"><button id="travel">Travel</button><button id="wildlife">Wildlife</button></div>
+<div id="route" hidden><b>Prefer to skip the model download?</b>
+<div class="row"><button id="compact">Choose Pocket for travel</button><button id="distance">Choose Zoom for distance</button></div></div>
 <p id="notice">SmolLM2 runs on this device. The first run downloads about 400 MB from Hugging Face and jsDelivr. Use Wi-Fi and a recent desktop browser. Keep private details out.</p>
 <button class="primary" id="run">Load model and ask</button>
 <button id="cancel" hidden>Cancel</button>
 <p id="status" role="status"></p>
 <section id="decision" hidden>
 <h2 id="suggestion"></h2><p id="fit"></p>
+<button id="switch" hidden></button>
 <label for="delivery">Test a pretend checkout</label>
 <select id="delivery"><option value="normal">Receipt arrives</option><option value="lost">Lost reply</option><option value="unknown">History stays empty</option></select>
 <p><button id="approve">Approve simulation</button></p>
 <p id="result" role="status"></p>
 <p id="stamp" hidden></p>
+</section>
+<section id="feedback" hidden>
+<label for="rating">How did this go?</label>
+<select id="rating"><option value="">Choose a rating (optional)</option></select>
+<small>Give the person who shared this demo a code with your rating, version, result, wait time and a random run ID. Your request stays private. Nothing is sent automatically.</small>
+<div id="share" hidden>
+<p id="summary"></p><p id="note"></p>
+<button id="copy-note">Copy feedback code</button>
+<small id="copied" role="status">Paste this code into a private reply to the person who sent you the demo.</small>
+</div>
 </section>
 </main>
 <footer><a href="https://arielsmoliar.github.io/Winnilab/deploy.html">Built with Winnilab</a><span id="version"></span></footer>
@@ -59,6 +76,7 @@ a{color:#174dcd}
 <script>
 {{model}}
 {{shopper}}
+{{options}}
 const config = __PUBLIC_CONFIG__;
 {{app}}
 </script>
