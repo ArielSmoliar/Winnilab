@@ -10,6 +10,8 @@
 
 No setup or API key is required. After four checks pass, try your own prices and download a standalone Python agent with its own simulated shop. Use the planning worksheet to sketch your next project.
 
+Next, [connect your shopper to a real language model](https://arielsmoliar.github.io/Winnilab/llm.html). Use the shopper you just built, import its original Python file, or start with Scout. Ask for a travel camera, inspect the model’s reply, then see what happens when the store loses the receipt. The browser version downloads about 400 MB on request and runs locally without an API key. A separate optional Python project uses the paid OpenAI API.
+
 ## Would you buy it again?
 
 You ask an agent to buy one camera. The store never replies. Your order history looks empty.

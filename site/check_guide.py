@@ -77,6 +77,10 @@ def check_guide(page, visit, fits):
             output = subprocess.check_output([sys.executable, "-I", "-S", path], text=True, timeout=10)
             assert "Scout \"B\" <3 has a spending limit of $200" in output
             assert output.count("PASS") == 4
+        page.click('#finish a[href="llm.html"]')
+        assert 'Scout "B" <3 · $200' in page.inner_text("#profile")
+        assert "From your first lesson" in page.inner_text("#origin")
+        visit("build.html")
         page.locator("#finish summary").last.click()
         for field in page.locator("#plan textarea").all():
             field.fill("One test for " + field.get_attribute("name"))

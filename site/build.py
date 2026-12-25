@@ -41,7 +41,8 @@ def assets():
     demos.mkdir(parents=True, exist_ok=True)
     write(".nojekyll", "")
     for asset in ("design.css", "home.css", "home.js", "navigation.js",
-                  "guide.css", "guide.js", "shop.png", "items.png", "dm-sans.woff2", "dm-sans-license.txt"):
+                  "guide.css", "guide.js", "shopper.js", "llm.css", "llm.js",
+                  "model-shop.png", "shop.png", "items.png", "dm-sans.woff2", "dm-sans-license.txt"):
         shutil.copy(PLAYGROUND / asset, OUT)
     shutil.copy(ROOT / "docs/images/winni-hills.png", OUT)
     shutil.copy(ROOT / "docs/demos/insurance.html", OUT)
@@ -200,6 +201,13 @@ def guide():
     template = (PLAYGROUND / "guide.html").read_text(encoding="utf-8")
     python = (PLAYGROUND / "shopper.py").read_text(encoding="utf-8")
     write("build.html", template.replace("{{header}}", HEADER).replace("{{python}}", python))
+
+    lesson = (PLAYGROUND / "llm.html").read_text(encoding="utf-8")
+    worker = (PLAYGROUND / "model-worker.js").read_text(encoding="utf-8")
+    extension = (PLAYGROUND / "llm_extension.py").read_text(encoding="utf-8")
+    write("llm.html", lesson.replace("{{header}}", HEADER)
+          .replace("{{worker}}", worker).replace("{{python}}", python)
+          .replace("{{extension}}", extension))
 
 
 def study():

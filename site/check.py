@@ -14,6 +14,7 @@ from playwright.sync_api import sync_playwright
 import camera_guide
 from check_links import check
 from check_guide import check_guide
+from check_llm import check_llm
 from check_support import check_support
 from check_profiles import check_profiles
 from lessons import LESSONS
@@ -64,6 +65,7 @@ with sync_playwright() as pw:
         fits()
 
     check_guide(page, visit, fits)
+    check_llm(browser, url)
 
     # Stress text enlargement separately from viewport resizing.
     page.set_viewport_size({"width": 375, "height": 667})

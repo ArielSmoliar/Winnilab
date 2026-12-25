@@ -23,6 +23,14 @@ The [seven-step guide](https://arielsmoliar.github.io/Winnilab/build.html) runs 
 
 The builder embeds [shopper.py](playground/shopper.py) in the lesson. After all tests pass, the learner can export it with their chosen name and budget. Keep its rules in sync with the browser simulation. [The guide checks](check_guide.py) exercise mistakes, recovery, persistence, reset, and both downloads. They compare the downloaded program with the repository template before running it in isolated Python.
 
+## Connect your agent to an LLM
+
+[Lesson two](https://arielsmoliar.github.io/Winnilab/llm.html) uses the same [shopper](playground/shopper.js) with its verified receipt policy. It reads a completed first lesson from this origin or accepts the original export after matching its entire template. Learner files are never executed. Requests and replies stay in memory.
+
+Only the Load model button starts the [worker](playground/model-worker.js). It loads Transformers.js 3.8.1 from jsDelivr and the quantized SmolLM2-360M-Instruct weights from a pinned Hugging Face revision. Allow about 400 MB on first use. Serve over HTTP for local testing. The [browser tests](check_llm.py) replace the worker to exercise cancellation, retries, unexpected replies, shopper rules and exports offline. After changing the model or prompt, also use a real browser to check both example requests. Review the exact reply before approving. With Scout, a $90 Pocket should pass and a $170 Zoom should be skipped.
+
+The optional [Python extension](playground/llm_extension.py) is appended to the exported shopper in the browser. It sends a single approved request to the OpenAI Responses API using a key entered at a hidden terminal prompt. It may incur API charges. Keep real credentials out of the site and automated tests.
+
 ## Customer support simulator
 
 [Try a rush of requests](https://arielsmoliar.github.io/Winnilab/support.html). Change the number of generalists from one to two, then compare resolutions, staff time and how many people left. Choose a single request type to check its service targets. Copy link always uses the public simulator address with the settings and request type. Local file paths and query parameters stay private. The CSV covers all five types and totals for the selected setup.

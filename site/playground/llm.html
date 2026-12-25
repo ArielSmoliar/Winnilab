@@ -1,0 +1,79 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <title>Connect your agent to an LLM · Winnilab</title>
+  <meta name="description" content="Connect your first shopper to a real language model in six guided steps. Run it in your browser, inspect its reply and test your rules.">
+  <meta property="og:title" content="Connect your agent to an LLM with Winni">
+  <meta property="og:image" content="https://arielsmoliar.github.io/Winnilab/model-shop.png">
+  <link rel="icon" href="winni.png">
+  <link rel="preload" href="dm-sans.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="stylesheet" href="design.css">
+  <link rel="stylesheet" href="guide.css">
+  <link rel="stylesheet" href="llm.css">
+  <script defer src="navigation.js"></script>
+  <script defer src="shopper.js"></script>
+  <script defer src="llm.js"></script>
+</head>
+<body>
+<a href="#lesson" class="skip">Skip to lesson</a>
+{{header}}
+<main class="shell">
+  <noscript>Turn on JavaScript to run the language model in your browser.</noscript>
+  <div class="topline">
+    <span id="counter"></span>
+    <div id="path" role="group" aria-label="Lesson steps"></div>
+    <button id="restart">Start over</button>
+  </div>
+  <div id="lesson">
+    <section aria-labelledby="title" class="task">
+      <h1 id="title" tabindex="-1"></h1>
+      <div id="instructions"></div>
+      <div id="controls"></div>
+      <p id="hint" role="status"></p>
+    </section>
+    <aside aria-label="Inside the camera shop">
+      <img id="shop" src="model-shop.png" alt="Winni and a little robot comparing two cameras" width="1672" height="941">
+      <div id="preview"></div>
+    </aside>
+    <div id="actions">
+      <button id="back">Back</button>
+      <button id="next" class="primary"></button>
+      <span id="save-note"></span>
+    </div>
+  </div>
+  <details id="cloud" hidden>
+    <summary>Optional project · Connect the same shopper to OpenAI in Python</summary>
+    <p>Want to run your shopper outside the browser? An <b>API</b> is a way for one program to ask another for a result. This version sends your camera request to OpenAI over the internet. The shop still runs on your computer.</p>
+    <p class="rule"><b>This path can cost money.</b> OpenAI API billing is separate from ChatGPT. The browser lesson above is free and works without an account. Skip this project if you want to keep everything local.</p>
+    <ol>
+      <li><b>Get Python.</b> Python runs the file you’ll download. <a href="https://www.python.org/downloads/" target="_blank" rel="noopener">Install Python 3</a> using the installer for your computer. No extra packages are needed.</li>
+      <li><b>Save your shopper.</b> Download this version to your Downloads folder. It includes the original shop, your budget and the code that asks a model to choose a camera.
+        <a class="primary" id="download" download="my_llm_agent.py">Download my_llm_agent.py</a>
+        <details><summary>Read the complete file</summary><pre tabindex="0"><code id="source"></code></pre></details>
+      </li>
+      <li><b>Check the cost first.</b> Sign in to the <a href="https://platform.openai.com/" target="_blank" rel="noopener">OpenAI developer platform</a>. Review <a href="https://openai.com/api/pricing/" target="_blank" rel="noopener">API prices</a> and your project’s access to <a href="https://developers.openai.com/api/docs/models/gpt-6-luna" target="_blank" rel="noopener">GPT-6 Luna</a>. Set up API billing only if you accept the cost.</li>
+      <li><b>Create a key.</b> In your project, open <a href="https://platform.openai.com/api-keys" target="_blank" rel="noopener">API keys</a> and choose Create new secret key. Copy it and keep it private like a password. Never paste it into this page, a chat or your code.</li>
+      <li><b>Run your file.</b> Search your computer for Terminal on Mac or Linux, or PowerShell on Windows. Open it, type each line below and press Enter after each.
+        <p>Mac or Linux</p><pre>cd ~/Downloads
+python3 my_llm_agent.py</pre>
+        <p>Windows PowerShell</p><pre>cd ~/Downloads
+py -3 my_llm_agent.py</pre>
+      </li>
+      <li><b>Ask for a camera.</b> Type “I need a tiny camera for travel” and press Enter. Use fictional details. Type <code>YES</code> to approve one API call. Only at the hidden key prompt in your terminal, paste your key and press Enter. It’s normal for nothing to appear as you paste.</li>
+      <li><b>Review the answer.</b> The program asks for a camera name in a fixed format. It stops if the model is unsure. For a good match, type <code>YES</code> again to simulate three independent checkouts. Any other reply cancels. A typical first line for Pocket is <code>normal: R-1, purchases: 1</code>. A missing receipt should never produce two orders.</li>
+      <li><b>Clean up.</b> Revoke the lesson key on the API keys page when you’re done. Running the program again and approving a new request may incur another charge.</li>
+    </ol>
+    <details><summary>Help with the terminal or API</summary>
+      <p>If Python is missing, finish the installer and reopen your terminal. If the file can’t be found, check where your browser saved it and confirm the filename. For error 401, check the key. For 403 or 404, check the project’s model access. For 429, check usage and billing before trying again. See the <a href="https://developers.openai.com/api/docs/quickstart">API quickstart</a>.</p>
+    </details>
+  </details>
+</main>
+<dialog id="confirm"><h2>Restart this lesson?</h2><p>This clears your request and unloads the model. Your first lesson stays saved.</p>
+<form method="dialog"><button value="cancel">Keep going</button><button value="yes" class="primary">Start over</button></form></dialog>
+<script id="python-template" type="text/plain">{{python}}</script>
+<script id="extension" type="text/plain">{{extension}}</script>
+<script id="worker-source" type="text/plain">{{worker}}</script>
+</body>
+</html>

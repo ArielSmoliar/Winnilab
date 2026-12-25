@@ -56,3 +56,8 @@ button{cursor:pointer}
  .w-bar .w-logo{font-size:min(1.45rem,6vw)}
  .w-bar .w-git{font-size:min(.95rem,4vw)}
 }
+.follow-on{display:grid;grid-template-columns:35% 1fr;align-items:center;gap:clamp(24px,4vw,58px);background:#e5f2ff;border-radius:22px;padding:clamp(20px,3vw,38px);margin-bottom:48px}
+.follow-on img{display:block;width:100%;height:auto;border-radius:16px}
+.follow-on p{font-size:1.06rem;max-width:55ch;color:#354a68;margin:14px 0 20px}
+.follow-on a.btn{display:inline-flex}
+@media(max-width:760px){.follow-on{grid-template-columns:1fr;gap:20px}.follow-on img{max-height:220px;object-fit:cover}}
