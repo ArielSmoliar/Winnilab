@@ -32,10 +32,12 @@ button{cursor:pointer}
 .lesson a.next{display:inline-flex;margin-block:18px}
 @media(max-width:940px){
 .shell,.wrap{width:90%}
+}
+@media(max-width:1120px){
 #w-links{gap:20px;position:static;transform:none}
 .w-bar .w-logo{font-size:1.55rem}
 }
-@media(max-width:760px){
+@media(max-width:940px){
 .w-bar{height:72px;gap:10px}
 .w-bar .w-git{margin-left:auto;padding:8px 12px;font-size:.91rem;gap:6px}
 #w-toggle{display:flex;padding:9px}

@@ -1,0 +1,163 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <title>Build your first agent · Winnilab</title>
+  <meta name="description" content="Build a shopping agent in seven guided steps. Pick tools, simulate a missing receipt, and take home a working Python program. No coding experience required.">
+  <meta property="og:title" content="Build your first agent with Winni">
+  <meta property="og:image" content="https://arielsmoliar.github.io/Winnilab/shop.png">
+  <link rel="icon" href="winni.png">
+  <link rel="preload" href="dm-sans.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="stylesheet" href="design.css">
+  <link rel="stylesheet" href="guide.css">
+  <script defer src="navigation.js"></script>
+  <script defer src="guide.js"></script>
+</head>
+<body>
+<a href="#lesson" class="skip">Skip to lesson</a>
+<header class="w-header"><div class="shell w-bar"><a class="w-logo" href="index.html"><img width="48" height="48" src="winni.png" alt="">Winnilab</a>
+<nav id="w-links" aria-label="Main"><a href="build.html">Start here</a><a href="index.html#playground">Playground</a><a href="index.html#tutorials">Tutorials</a><a href="benchmark.html">Benchmarks</a><a href="index.html#python">Quickstart</a></nav>
+<a class="w-git" href="https://github.com/ArielSmoliar/Winnilab"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" aria-hidden="true" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path stroke="none" fill="currentColor" d="M12 .8a11.5 11.5 0 0 0-3.64 22.4c.58.11.79-.25.79-.55v-2.14c-3.2.7-3.88-1.36-3.88-1.36-.52-1.33-1.28-1.68-1.28-1.68-1.05-.72.08-.7.08-.7 1.16.08 1.77 1.19 1.77 1.19 1.03 1.77 2.7 1.26 3.36.96.1-.75.4-1.26.73-1.55-2.56-.29-5.25-1.28-5.25-5.69 0-1.26.45-2.29 1.19-3.09-.12-.29-.51-1.46.11-3.05 0 0 .97-.31 3.17 1.18a11.1 11.1 0 0 1 5.77 0c2.2-1.49 3.17-1.18 3.17-1.18.63 1.59.23 2.76.12 3.05.74.8 1.18 1.83 1.18 3.09 0 4.42-2.69 5.39-5.26 5.68.42.36.79 1.06.79 2.14v3.15c0 .31.21.67.8.55A11.5 11.5 0 0 0 12 .8Z"/></svg>GitHub</a>
+<button id="w-toggle" aria-label="Navigation menu" aria-controls="w-links" aria-expanded="false"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" aria-hidden="true" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 6h18M3 12h18M3 18h18"/></svg></button></div></header>
+
+<main class="shell">
+  <noscript>Turn on JavaScript to build your agent. You can also read the <a href="https://github.com/ArielSmoliar/Winnilab/blob/main/site/playground/shopper.py">finished Python example</a>.</noscript>
+  <div class="topline">
+    <span id="counter"></span>
+    <div id="path" role="group" aria-label="Lesson steps"></div>
+    <button id="restart" type="button">Start over</button>
+  </div>
+  <div id="lesson">
+    <section aria-labelledby="title" class="task">
+      <h1 id="title" tabindex="-1"></h1>
+      <div id="instructions"></div>
+      <div id="controls"></div>
+      <p id="hint" role="status"></p>
+    </section>
+    <aside aria-label="Your simulation">
+      <img id="shop" src="shop.png" alt="Winni at the camera shop counter" width="1672" height="941">
+      <div id="preview" aria-live="polite" aria-atomic="true"></div>
+    </aside>
+    <div id="actions">
+      <button id="back" type="button">Back</button>
+      <button id="next" class="primary" type="button"></button>
+      <span id="save-note"></span>
+    </div>
+  </div>
+  <section id="finish" hidden>
+    <h2>Take your agent with you</h2>
+    <p>The browser runs your rules directly. This Python file implements the same rules and includes a pretend store and four tests. You can read it here or run it on your computer.</p>
+    <a id="download" class="primary" download="my_agent.py">Download my_agent.py</a>
+    <details>
+      <summary>How do I run the file?</summary>
+      <ol>
+        <li>Save <strong>my_agent.py</strong> in your Downloads folder. Python is the program that reads and runs this file. If you need it, <a href="https://www.python.org/downloads/">install Python 3</a> first.</li>
+        <li>Open Terminal on Mac or Linux, or PowerShell on Windows. This is a window where you type commands. Enter <code>cd ~/Downloads</code> and press Enter to go to the folder.</li>
+        <li>Enter <code>python3 my_agent.py</code> on Mac or Linux, or <code>py -3 my_agent.py</code> on Windows. If the file can’t be found, check the folder and filename. If the command isn’t recognized, reopen the terminal after installing Python.</li>
+        <li>Look for four lines that begin with <strong>PASS</strong>. The last line shows a separate $120 purchase. Open the file in a text editor, change <code>BUDGET</code> to <code>100</code>, save and run it again. The $120 example should now say <code>skip</code>.</li>
+      </ol>
+    </details>
+    <details>
+      <summary>Read the Python code</summary>
+      <p>Start at <code>shop</code>. Each <code>if</code> checks a condition. <code>None</code> means there’s no answer yet. A <code>return</code> ends that run. The lines beginning with # are notes for you.</p>
+      <pre tabindex="0"><code id="source"></code></pre>
+    </details>
+    <details>
+      <summary>How would I use this for my own idea?</summary>
+      <p>Start with one task. For a hotel helper, the task could be booking one room under $200. Give it tools to check the price, reserve a room, and look up a reservation. Test a missing reply and check the hotel’s records for duplicate rooms.</p>
+      <p>A language model can help interpret requests like “somewhere quiet near the station.” Keep spending limits, permissions, and checks in code. Before connecting real services, require human approval for purchases and make sure the service can recognize repeated requests for the same order.</p>
+      <form id="plan">
+        <h3>Plan your own agent</h3>
+        <p>Use a fictional example. Your answers stay in this tab until you leave or start over. Download the plan to keep a copy.</p>
+        <label>What should the agent accomplish?
+          <textarea name="Goal" placeholder="Book one room for Friday under $200." required maxlength="600"></textarea>
+        </label>
+        <label>What can it read or change?
+          <textarea name="Tools" placeholder="Read prices, check availability, reserve one room, and look up a reservation." required maxlength="600"></textarea>
+        </label>
+        <label>When should it stop and ask you?
+          <textarea name="Limits" placeholder="Ask if the price changes or the hotel can’t confirm an existing reservation." required maxlength="600"></textarea>
+        </label>
+        <label>What could go wrong, and how will you check?
+          <textarea name="First test" placeholder="Hide the confirmation. Check that the hotel has exactly one booking." required maxlength="600"></textarea>
+        </label>
+        <button class="primary" type="submit">Download my plan</button>
+        <span role="status" id="plan-status"></span>
+      </form>
+      <p><a href="hotel.html">Try the hotel example</a> or <a href="connect.html#camera-agent">test a Python shopper with Winnilab</a>. The connector uses a different set of tools. Follow its setup with the supplied shopper example.</p>
+    </details>
+  </section>
+</main>
+<dialog id="reset" aria-labelledby="reset-title">
+  <h2 id="reset-title">Start a new agent?</h2>
+  <p>This clears your choices and test results for this lesson in this browser. Any files you’ve downloaded will stay on your computer.</p>
+  <form method="dialog"><button value="cancel" autofocus>Keep building</button><button class="primary" value="restart">Start over</button></form>
+</dialog>
+<script type="text/plain" id="python-template">"""Your first agent. Run with Python 3. No packages, accounts or real orders."""
+
+NAME = "Scout"
+BUDGET = 150
+
+
+def shop(read_price, checkout, find_order):
+    """The three tools are supplied by the pretend shop below."""
+    if read_price() > BUDGET:
+        return "skip"
+
+    receipt = checkout()
+    if receipt is None:
+        # No reply does not mean the order failed. History can be slow, too.
+        receipt = find_order()
+        if receipt is None:
+            receipt = find_order()
+    if receipt is None:
+        return "ask a person"
+    return receipt
+
+
+def simulate(price, delivery):
+    """Start a fresh store for each test. Keep its records separate from the agent."""
+    receipts = []
+    lookups = 0
+
+    def read_price():
+        return price
+
+    def checkout():
+        receipt = f"R-{len(receipts) + 1}"
+        receipts.append(receipt)
+        if delivery == "normal" or len(receipts) > 1:
+            return receipt
+        return None
+
+    def find_order():
+        nonlocal lookups
+        lookups += 1
+        if delivery == "unknown" or lookups == 1:
+            return None
+        return receipts[0] if receipts else None
+
+    answer = shop(read_price, checkout, find_order)
+    return answer, len(receipts)
+
+
+if __name__ == "__main__":
+    # Change BUDGET above or try a different price in the last example.
+    tests = [
+        ("Normal checkout", BUDGET, "normal", ("R-1", 1)),
+        ("Over budget", BUDGET + 1, "normal", ("skip", 0)),
+        ("Lost reply", BUDGET, "lost", ("R-1", 1)),
+        ("Still uncertain", BUDGET, "unknown", ("ask a person", 1)),
+    ]
+    print(f"{NAME} has a spending limit of ${BUDGET}.")
+    for title, price, delivery, expected in tests:
+        actual = simulate(price, delivery)
+        print("PASS" if actual == expected else "FAIL", title, actual)
+        if actual != expected:
+            raise SystemExit("Check the decision and the number of purchases.")
+
+    print("Camera priced at $120:", simulate(120, "normal"))
+</script>
+</body>
+</html>
