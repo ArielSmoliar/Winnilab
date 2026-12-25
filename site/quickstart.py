@@ -47,7 +47,7 @@ def starter(output):
                 archive.writestr(ZipInfo(name + "/" + dest), contents, compress_type=ZIP_DEFLATED)
 
             # Only the released starter retains the original JSON comparison.
-            include("debugger.html", debugger.render(compact=ROOT / "site/m24-compact.js").encode()
+            include("debugger.html", debugger.render(compact=ROOT / "site/m24-compact.js", released=True).encode()
                     if name == "winnilab-starter" else (output / "demos/m24-debugger.html").read_bytes())
             include("replay.html", (output / "demos/m24-fork.html").read_bytes())
             for path in paths + extra:
