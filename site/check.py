@@ -39,12 +39,35 @@ with sync_playwright() as pw:
         # The debugger redraws its chart after ResizeObserver fires.
         page.wait_for_function("document.documentElement.scrollWidth <= innerWidth", timeout=2500)
 
+    for width in (320, 390, 820, 1360):
+        page.set_viewport_size({"width": width, "height": 820})
+        visit("index.html")
+        fits()
+        assert "{{" not in page.inner_text("main")
+        page.locator(".pitch a[href='#checkout']").press("Enter")
+        for key, verdict, receipts in (("unchanged", "fail", "R-1, R-2"),
+                                        ("verify-first", "pass", "R-1"),
+                                        ("idempotent", "pass", "R-1")):
+            page.locator(f'button[data-policy="{key}"]').click()
+            assert page.locator("#outcome").get_attribute("data-verdict") == verdict
+            assert page.inner_text("#outcome small").endswith(receipts)
+        page.locator("#reset").click()
+        page.keyboard.press("Escape")
+        page.locator("#all-tutorials").click()
+        assert page.locator("#lessons a:visible").count() == len(LESSONS)
+        page.fill(".search input", "Google ADK")
+        assert page.locator("#lessons a:visible").get_attribute("href") == "adk.html"
+        page.locator(".s1").click()
+        page.select_option("select[name=policy]", "shared")
+        assert "only reservation" in page.inner_text("#ledger")
+        fits()
+
     # Stress text enlargement separately from viewport resizing.
     page.set_viewport_size({"width": 375, "height": 667})
-    for path in ("index.html", "play.html", "demos/m4.html", "demos/m5.html", "demos/m10.html",
+    for path in ("index.html", "study.html", "play.html", "demos/m4.html", "demos/m5.html", "demos/m10.html",
                  "demos/m11.html", "demos/m20.html", "grok-bot.html", "benchmark.html", "support.html"):
         visit(path)
-        if path == "index.html":
+        if path == "study.html":
             assert page.locator("#tutorials .task-links a").count() == 3
             assert page.locator('.task-links a[href="connect.html#your-agent"]').is_visible()
         for button in page.locator("button:visible").all():
@@ -52,7 +75,7 @@ with sync_playwright() as pw:
             assert min(rect["height"], rect["width"]) >= 44, (path, rect)
         page.evaluate("document.documentElement.style.fontSize = '200%'")
         fits()
-        if path == "index.html":
+        if path == "study.html":
             link = page.locator('nav a[href="#contribute"]')
             link.focus()
             assert link.bounding_box()["x"] + link.bounding_box()["width"] <= 375
@@ -67,7 +90,7 @@ with sync_playwright() as pw:
     fits()
     check_profiles(page, visit, fits, ROOT)
     check_support(page, visit, fits)
-    visit("index.html")
+    visit("study.html")
     page.locator('.start a[href="benchmark.html"]').press("Enter")
     assert page.url.endswith("/benchmark.html")
     assert page.locator("tbody tr").count() == 7
@@ -98,7 +121,7 @@ with sync_playwright() as pw:
             page.get_by_role("link", name="Open Winnilab").press("Enter")
         trial = start.value
         trial.set_default_timeout(8000)
-        trial.wait_for_url(urljoin(url, "index.html?brief=1"))
+        trial.wait_for_url(urljoin(url, "study.html?brief=1"))
         assert trial.inner_text("#store-total") == "Purchase unconfirmed"
         prompt = trial.locator("#task-prompt")
         assert "Predict" in prompt.inner_text()
@@ -146,7 +169,7 @@ with sync_playwright() as pw:
     for width, zoom in ((320, 1), (640, 2)):
         page.set_viewport_size({"width": width, "height": 800})
         for label in ("Run in Python", "Test my agent"):
-            visit("index.html")
+            visit("study.html")
             if page.locator("#reset-choice").is_visible():
                 page.locator("#reset-choice").press("Enter")
             page.evaluate("zoom => document.documentElement.style.zoom = zoom", zoom)
@@ -178,12 +201,12 @@ with sync_playwright() as pw:
             if url.startswith("file:"):
                 page.screenshot(path=ROOT.parent / "camera-evidence" / f"{route}-{width}-{zoom}x.png")
 
-    visit("index.html")
+    visit("study.html")
     page.locator("#reset-choice").press("Enter")
 
     for width, height in ((1366, 768), (1440, 900), (1920, 1080)):
         page.set_viewport_size({"width": width, "height": height})
-        visit("index.html")
+        visit("study.html")
         assert page.locator("#next-example").is_visible()
         assert page.locator("#task-prompt").is_hidden()
         assert page.locator('.next-test a[href="connect.html#own-reservation"]').is_visible()
@@ -203,7 +226,7 @@ with sync_playwright() as pw:
         page.click("#reset-choice")
         assert not page.locator("#adapter-scope").is_visible()
         assert abs(page.locator(".choices").bounding_box()["y"] - first_y) < 1
-        visit("index.html#python")
+        visit("study.html#python")
         page.locator("#first-command").wait_for()
         page.locator("#python-guide > summary").press("Enter")
         assert page.locator("#python").is_hidden()
@@ -213,7 +236,7 @@ with sync_playwright() as pw:
     # Returning from the next exercise can leave the button visible above a scrolled-away receipt.
     for width, height in ((320, 568), (375, 667), (390, 844)):
         page.set_viewport_size({"width": width, "height": height})
-        visit("index.html")
+        visit("study.html")
         other = page.get_by_role("link", name="Other examples · Email and orders")
         assert other.is_visible()
         if height >= 844:
@@ -305,7 +328,7 @@ with sync_playwright() as pw:
 
     for width in (1360, 390, 320, 820, 1024):
         page.set_viewport_size({"width": width, "height": 920})
-        visit("index.html")
+        visit("study.html")
         fits()
         # Both tester paths share the same downloadable camera regression.
         case = json.loads((ROOT / "demos/camera-replay.json").read_bytes())
@@ -485,7 +508,7 @@ with sync_playwright() as pw:
                 fits()
     for width in (1360, 390, 320, 820, 1024):
         page.set_viewport_size({"width": width, "height": 920})
-        visit("index.html")
+        visit("study.html")
         page.locator('.hero a[href="play.html"]').press("Enter")
         page.locator("#result").get_by_text("Workbook delivered").wait_for()
         fits()
@@ -547,7 +570,7 @@ with sync_playwright() as pw:
             page.select_option("#case", key)
             assert json.loads(page.text_content("#record"))["case"] == key
             fits()
-        visit("index.html")
+        visit("study.html")
         page.locator('.start a[href="grok-bot.html"]').click()
         assert page.url.endswith("/grok-bot.html")
         assert page.locator('meta[name="twitter:card"]').get_attribute("content") == "summary_large_image"
@@ -556,7 +579,7 @@ with sync_playwright() as pw:
         assert page.inner_text("#title") == "Why did Grok Bot order twice?"
         assert "E-13" in page.inner_text("#evidence")
         fits()
-        visit("index.html")
+        visit("study.html")
         page.locator('.start a[href="demos/m24-fork.html"]').click()
         for name, outcomes in (
             ("camera", ["Duplicate purchase", "One camera checked out", "One camera checked out"]),

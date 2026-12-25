@@ -17,6 +17,8 @@ from labs.benchmark import profiles
 from labs.deployment import report as support_report
 
 HERE = Path(__file__).resolve().parent
+PLAYGROUND = HERE / "playground"
+HEADER = (PLAYGROUND / "header.html").read_text(encoding="utf-8")
 ROOT = HERE.parent
 OUT = ROOT / "dist/site"
 GIT = "https://github.com/ArielSmoliar/Winnilab"
@@ -38,6 +40,10 @@ def assets():
     demos = OUT / "demos"
     demos.mkdir(parents=True, exist_ok=True)
     write(".nojekyll", "")
+    for asset in ("design.css", "home.css", "home.js", "navigation.js",
+                  "items.png", "dm-sans.woff2", "dm-sans-license.txt"):
+        shutil.copy(PLAYGROUND / asset, OUT)
+    shutil.copy(ROOT / "docs/images/winni-hills.png", OUT)
     shutil.copy(ROOT / "docs/demos/insurance.html", OUT)
     shutil.copy(ROOT / "docs/images/insurance.png", OUT)
     for name in ("site.css", "support.css", "support.js", "benchmark.css", "site.js",
@@ -72,7 +78,7 @@ def page(name, title, body, desc=SUMMARY, preview="winnilab"):
     extras = '<link rel="stylesheet" href="play.css">' if name == "play" else ""
     skip = ('<a href="#try" class="skip">Skip to exercise</a>' if name == "play"
             else '<a href="#main" class="skip">Skip to content</a>')
-    if name == "index":
+    if name == "study":
         skip = '<a href="#choices" class="skip">Skip to the camera choices</a>'
     if name == "benchmark":
         extras = '<link rel="stylesheet" href="benchmark.css">'
@@ -81,12 +87,23 @@ def page(name, title, body, desc=SUMMARY, preview="winnilab"):
     if name == "support":
         extras = '<link rel="stylesheet" href="support.css"><script defer src="support.js"></script>'
     coverage = feature = '<a href="demos/m6-matrix.html">Test coverage</a>'
-    if name in ("index", "benchmark"):
+    if name in ("study", "benchmark"):
         feature = '<a href="support.html">Support simulator</a>'
     extra_link = coverage if feature != coverage else ""
-    home_path = "" if name == "index" else "index.html"
-    if name == "index":
+    home_path = "" if name == "study" else "index.html"
+    if name == "study":
         extras = '<link rel="stylesheet" href="first.css">'
+    if name == "study" or name.startswith("demos/"):
+        header = f"""<header><div class="wrap top">
+<a class="brand" href="index.html">{LOGO}Winnilab</a>
+<nav aria-label="Main"><a href="{home_path}#tutorials">Tutorials</a>
+{feature}
+<a href="{home_path}#contribute">Contribute</a></nav>
+<a class="git" href="{GIT}">GitHub ↗</a></div></header>"""
+    else:
+        header = HEADER
+        extras += ('<link rel="stylesheet" href="design.css">'
+                   '<script defer src="navigation.js"></script>')
     write(name + ".html", f"""<!doctype html>
 <html lang="en"><head>
 <meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
@@ -95,16 +112,11 @@ def page(name, title, body, desc=SUMMARY, preview="winnilab"):
 <meta property="og:title" content="{escape(title)} · Winnilab">
 <meta property="og:image" content="{URL}{preview}.png">
 <meta property="og:description" content="{escape(desc)}">
-<meta property="og:url" content="{URL}{'' if name == 'index' else name + '.html'}">
+<meta property="og:url" content="{URL}{name}.html">
 <link rel="icon" type="image/png" href="winni.png">
 <link rel="stylesheet" href="site.css">{extras}<script defer src="site.js"></script>
 </head><body>{skip}
-<header><div class="wrap top">
-<a class="brand" href="index.html">{LOGO}Winnilab</a>
-<nav aria-label="Main"><a href="{home_path}#tutorials">Tutorials</a>
-{feature}
-<a href="{home_path}#contribute">Contribute</a></nav>
-<a class="git" href="{GIT}">GitHub ↗</a></div></header>
+{header}
 <main id="main" class="wrap">{body}</main>
 <footer><div class="wrap"><span>Winnilab · <a href="{GIT}/blob/main/LICENSE">Apache 2.0</a></span>
 <a href="benchmark.html">Agent results</a>{extra_link}
@@ -154,6 +166,7 @@ def first_test():
     data = json.dumps(case, indent=2, ensure_ascii=False, allow_nan=False).replace("<", r"\u003c") + "\n"
     write("demos/first-camera.json", data)  # Existing shared links.
     write("demos/camera-replay.json", data)
+    write("camera-replay.json", data)
     intro = ("Send the Winnilab owner a private note. No sign-in required." if FEEDBACK_API else
              "Save notes without signing in. Direct guest delivery is not available yet.")
     privacy = ("Your note and the choice shown above go to the private feedback inbox." if FEEDBACK_API else
@@ -166,10 +179,28 @@ def first_test():
 
 
 def home():
+    """Build the directory and offline replay from the same sources as the study."""
+    links = "\n".join(
+        f'<a href="{slug}.html"><span>{i:02}</span><strong>{escape(title)}</strong>'
+        f'<span>{escape(GROUPS[i-1])}</span><span>{time}</span></a>'
+        for i, (slug, title, time, *_) in enumerate(LESSONS, 1)
+    )
+    case = json.loads((OUT / "camera-replay.json").read_text(encoding="utf-8"))
+    results = {key: {"ledger": branch["ledger"], "result": branch["result"]}
+               for key, branch in case["branches"].items()}
+    template = (PLAYGROUND / "home.html").read_text(encoding="utf-8")
+    write("index.html", camera_guide.render(template)
+          .replace("{{header}}", HEADER.replace('href="index.html#', 'href="#'))
+          .replace("{{lessons}}", links)
+          .replace("{{count}}", str(len(LESSONS)))
+          .replace("{{results}}", json.dumps(results).replace("<", r"\u003c")))
+
+
+def study():
     links = "".join(f"""<a class="row" href="{slug}.html"><span class="num">{n:02}</span>
 <strong>{title}</strong><span class="topic">{GROUPS[n-1]}</span><span>{time}</span>
 <span aria-hidden="true">→</span></a>""" for n, (slug, title, time, *_) in enumerate(LESSONS, 1))
-    page("index", "AI agent simulation and replay", f"""
+    page("study", "Camera field study", f"""
 {first_test()}
 <section class="hero"><div>
 <div class="eyebrow">AI agent simulation &amp; replay</div>
@@ -436,13 +467,15 @@ def retry():
     for name, label, options in form:
         choices = "".join(f'<option value="{val}">{text}</option>' for val, text in options)
         fields += f'<label>{label}<select name="{name}">{choices}</select></label>'
-    page("demos/retry", "Retry experiment", f"""<article><a href="retry.html">← Tutorial 02</a>
+    body = f"""<article><a href="retry.html">← Tutorial 02</a>
 <div class="eyebrow">Harbor House · Six recorded cases</div>
 <h1>Did the retry work?</h1><p>Change one setting at a time. The hotel ledger shows the actual rooms held.</p>
 <form id="retry" data-cases="{escape(json.dumps(cases))}">{fields}</form>
 <section class="answer" aria-live="polite"><h2 id="verdict">Test result</h2>
 <p id="summary"></p><strong>Hotel ledger</strong><p id="ledger"></p></section>
-<a href="{GIT}/blob/main/docs/demos/comparison.md">See all recorded outcomes ↗</a></article>""")
+<a href="{GIT}/blob/main/docs/demos/comparison.md">See all recorded outcomes ↗</a></article>"""
+    page("demos/retry", "Retry experiment", body)
+    page("hotel", "Hotel booking", body)
     path = OUT / "demos/retry.html"
     # Keep local navigation, assets and anchors relative when opened from a ZIP.
     html = path.read_text()
@@ -482,6 +515,7 @@ def checkout():
 
 if __name__ == "__main__":
     assets()
+    study()
     home()
     checkout()
     for asset in ("profiles.css", "profiles.js"):

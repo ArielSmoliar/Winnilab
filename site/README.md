@@ -1,8 +1,10 @@
-# Winnilab tutorials on GitHub Pages
+# Winnilab playground and tutorials
 
-The [live site](https://arielsmoliar.github.io/Winnilab/) includes the [tester brief](https://arielsmoliar.github.io/Winnilab/test.html), the [M24 preview](https://arielsmoliar.github.io/Winnilab/grok-bot.html) and the [agent comparison](https://arielsmoliar.github.io/Winnilab/benchmark.html). Main includes all 27 tutorials and the camera exercise from [#45](https://github.com/ArielSmoliar/Winnilab/pull/45).
+[GitHub Pages](https://arielsmoliar.github.io/Winnilab/) and [Sites](https://winnilab.ariel-smoliar.chatgpt.site/) are public. GitHub Pages serves the web build of this repository. Sites has a separate deployment. Publishing one does not update the other.
 
-[Open the site](https://arielsmoliar.github.io/Winnilab/) · [Report a tutorial problem](https://github.com/ArielSmoliar/Winnilab/issues/new?template=field-test.yml)
+The homepage offers a [camera checkout](https://arielsmoliar.github.io/Winnilab/#checkout), [hotel booking](https://arielsmoliar.github.io/Winnilab/hotel.html), [budget email](https://arielsmoliar.github.io/Winnilab/play.html#mail), and [searchable tutorial directory](https://arielsmoliar.github.io/Winnilab/#tutorials). The [tester brief](https://arielsmoliar.github.io/Winnilab/test.html) opens a separate guided study.
+
+## Build the website
 
 Use Python 3.12 or 3.13 from the repository root. The builder reads all twenty-seven lessons, demos and fictional records from the current checkout. A shallow clone or extracted source archive works offline with the Python standard library. The labs are optional.
 
@@ -11,7 +13,7 @@ python3 site/build.py
 python3 -m http.server --directory dist/site --bind 127.0.0.1 8080
 ```
 
-Visit [the preview](http://127.0.0.1:8080/), or open `dist/site/index.html` directly. Edit the exercises in `site/lessons.py`. When refreshing lab examples, regenerate the corresponding demo in `docs/demos` and verify each lesson against its saved run. The hotel comparison reads room counts and receipts from the release and handoff fixtures. The retry exercise reads all six cases from the comparison report.
+Visit [the preview](http://127.0.0.1:8080/), or open `dist/site/index.html` directly. Edit the homepage, shared navigation, styles, and browser interactions in [playground/](playground/). The builder generates the directory from the same [lessons](lessons.py) as the tutorial pages. Both hotel entry points use the same six cases. When refreshing lab examples, regenerate the corresponding demo in `docs/demos` and verify each lesson against its saved run. The hotel comparison reads room counts and receipts from the release and handoff fixtures. The retry exercise reads all six cases from the comparison report.
 
 The final build step in `site/hosted.py` applies shared colors, keyboard focus, mobile target sizes and accessible markup to the website copies of the labs. It runs after packaging the offline starter. Each standalone page keeps its own styles and scripts. When updating a lab template, check the corresponding markup in the build step and run the browser checks below.
 
@@ -33,7 +35,9 @@ Share the [first-time tester brief](https://arielsmoliar.github.io/Winnilab/test
 
 ## First test
 
-The [browser test](https://arielsmoliar.github.io/Winnilab/#checkout) starts with one camera and a missing reply. [Run in Python](https://arielsmoliar.github.io/Winnilab/#python) opens the starter directly. The walkthrough stays closed until requested so the expected results do not give away the first choice. The build generates `demos/camera-replay.json` with the same fork simulator used by the debugger, verifies it and embeds the same JSON for offline downloads. The downloadable file contains all three branches. The homepage keeps only the fictional choice in session storage so it survives navigation in that tab. Start over clears the choice. While `FEEDBACK_API` is empty, the send button is hidden and the form explicitly offers local notes. With the write-only service configured, sending a note requires an explicit action on the public page. Each submission contains the camera scenario, the choice (or none), a note up to 1,000 characters and a random retry ID. Saving a text file is local. Opening a public GitHub issue is a separate action.
+The [browser test](https://arielsmoliar.github.io/Winnilab/#checkout) starts with one camera and a missing reply. [Run in Python](https://arielsmoliar.github.io/Winnilab/#python) opens the starter directly. Open **Check your results** to see the Python output and verification command. The builder verifies all three branches, embeds their receipts and results in the homepage, and writes the full case to both `camera-replay.json` and `demos/camera-replay.json`. The demo works offline. **Reset** clears the selected policy in the current tab.
+
+The [study page](https://arielsmoliar.github.io/Winnilab/study.html) preserves the longer walkthrough and the feedback form. Links ending in `#feedback` and `?brief=1` still work from the homepage. While `FEEDBACK_API` is empty, the send button is hidden and the form explicitly offers local notes. With the write-only service configured, sending a note requires an explicit action on the public page. Each submission contains the camera scenario, the choice (or none), a note up to 1,000 characters and a random retry ID. Saving a text file is local. Opening a public GitHub issue is a separate action.
 
 For a fresh check, download the camera ZIP and JSON from the Python section. Save `camera-replay.json` beside the extracted `camera.py`. Run `python3 camera.py` and `python3 camera.py camera-replay.json`. Expect two receipts for the failing retry and one for each repair. Run `python3 camera.py --stock 1` to distinguish a blocked retry from a safe decision. Compare with `--stock 4`. The older `winnilab-starter.zip` remains unchanged for M24 release verification.
 
@@ -61,6 +65,6 @@ GitHub Pages serves the root of `gh-pages`. Build into a fresh `dist/site` and c
 
 After the Pages deployment succeeds, run `python site/check.py https://arielsmoliar.github.io/Winnilab/`. The site and Python release have independent publication steps.
 
-The GitHub banner uses `banner.svg` and the transparent illustration of Winni in `docs/images/winni.png`. Render it in a browser at 1440 × 372 CSS pixels with a scale factor of 1.75 to refresh `docs/images/winnilab.png`.
+Render [the GitHub banner](playground/banner.html) at 1440 × 599 CSS pixels with a scale factor of 1 after the font loads to refresh `docs/images/winnilab.png`. It uses the same `docs/images/winni-hills.png` as the homepage. Keep `banner.svg` for the booking comparison in the study.
 
 The debugger and lab headers use a 96 px copy of the same illustration in `src/winnilab/viewer/winni.png`. The local servers serve this packaged file. The offline exporters embed it in both the header and browser icon. When changing the portrait, refresh both sizes, rebuild the packages, regenerate the demos and recapture the screenshots before publishing. The browser check compares every standalone demo with the packaged PNG.

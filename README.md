@@ -1,12 +1,16 @@
-<p align="center">
-  <img src="docs/images/winnilab.png" width="100%" alt="Winnilab · AI agent simulation. Replay a failure. Fork the timeline. Test a fix.">
-</p>
+[![Winnilab · A playground for AI agents](docs/images/winnilab.png)](https://arielsmoliar.github.io/Winnilab/)
+
+**Winnilab is an open-source simulator and visual debugger for AI agents.** Run weeks of activity on a virtual clock, trace a failure back to an earlier decision, then test a change against the same events.
+
+[Open the playground](https://arielsmoliar.github.io/Winnilab/) · [Browse 27 tutorials](https://arielsmoliar.github.io/Winnilab/#tutorials) · [Test your agent](https://arielsmoliar.github.io/Winnilab/connect.html#camera-agent) · [Compare agent results](https://arielsmoliar.github.io/Winnilab/benchmark.html) · [Open in Sites](https://winnilab.ariel-smoliar.chatgpt.site/)
 
 ## Would you buy it again?
 
 You ask an agent to buy one camera. The store never replies. Your order history looks empty.
 
-**[Try it in your browser](https://arielsmoliar.github.io/Winnilab/#checkout)** · Choose **Buy again**, then **Check the order again**. Compare the receipts. **Compare buying with protection** repeats the checkout with a store that recognizes the order. **Compare without protection** shows the duplicate again. Each choice starts from the same moment in a saved simulation. No sign-in, coding or payment needed.
+[Try the camera checkout](https://arielsmoliar.github.io/Winnilab/#checkout). Choose **Buy again**, then **Check the order again**. Compare the receipts. Choose **Retry with duplicate protection** to see what changes when the store recognizes the original order. Each choice starts at the same point in a saved simulation. No sign-in, code, or payment is needed.
+
+Try another failure in the [hotel booking simulator](https://arielsmoliar.github.io/Winnilab/hotel.html) or [budget email exercise](https://arielsmoliar.github.io/Winnilab/play.html#mail).
 
 ### Run the same test in Python
 
@@ -46,11 +50,9 @@ If the starter itself changed, extract a fresh ZIP into a new folder. For a modi
 
 ## Keep testing
 
-Winnilab is an open-source simulator and visual debugger for AI agents. Run weeks of activity on a virtual clock, trace a failure back to an earlier decision, then test a change against the same events.
-
 **[M24 · Agent Security Lab](https://github.com/ArielSmoliar/Winnilab/releases/tag/m24) is available.** [Download the offline starter](https://github.com/ArielSmoliar/Winnilab/releases/download/m24/winnilab-starter.zip) or follow the [Finance walkthrough](https://arielsmoliar.github.io/Winnilab/agent-security.html). [Independent validation](https://github.com/ArielSmoliar/Winnilab/issues/28) remains open.
 
-[Private study worksheet](docs/camera-first-use.md) · [First-time tester brief](https://arielsmoliar.github.io/Winnilab/test.html) · [Private feedback](https://arielsmoliar.github.io/Winnilab/#feedback) · [Grok Bot debugger](https://arielsmoliar.github.io/Winnilab/grok-bot.html) · [Tutorial 27](https://arielsmoliar.github.io/Winnilab/agent-security.html)
+[Private study worksheet](docs/camera-first-use.md) · [First-time tester brief](https://arielsmoliar.github.io/Winnilab/test.html) · [Private feedback](https://arielsmoliar.github.io/Winnilab/study.html#feedback) · [Grok Bot debugger](https://arielsmoliar.github.io/Winnilab/grok-bot.html) · [Tutorial 27](https://arielsmoliar.github.io/Winnilab/agent-security.html)
 
 ## What did seven agent configurations do after a timeout?
 

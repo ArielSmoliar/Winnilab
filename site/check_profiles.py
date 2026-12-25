@@ -69,4 +69,5 @@ def check_profiles(page, visit, fits, root):
     visit("profiles-v1.html")
     page.locator('a[href="index.html#python"]').press("Enter")
     page.wait_for_url("**/index.html#python")
+    page.locator("#python details summary").press("Enter")
     assert "PASS (R-1)" in page.inner_text("#camera-output")
