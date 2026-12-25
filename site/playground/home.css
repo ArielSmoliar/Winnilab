@@ -153,3 +153,11 @@ h2{font-size:1.85rem}
  #lessons a {grid-template-columns:2rem minmax(0,1fr) auto}
  .section-title,.snippet div {flex-wrap:wrap}
 }
+@media(max-width:1000px){
+ .pitch .buttons{gap:9px}
+ .pitch .btn{padding-inline:13px}
+}
+@media(max-width:480px){
+ .pitch .btn{padding-inline:10px;font-size:.9rem}
+ .pitch .btn svg{display:none}
+}

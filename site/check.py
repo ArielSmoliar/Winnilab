@@ -13,6 +13,7 @@ from playwright.sync_api import sync_playwright
 
 import camera_guide
 from check_links import check
+from check_guide import check_guide
 from check_support import check_support
 from check_profiles import check_profiles
 from lessons import LESSONS
@@ -61,6 +62,8 @@ with sync_playwright() as pw:
         page.select_option("select[name=policy]", "shared")
         assert "only reservation" in page.inner_text("#ledger")
         fits()
+
+    check_guide(page, visit, fits)
 
     # Stress text enlargement separately from viewport resizing.
     page.set_viewport_size({"width": 375, "height": 667})

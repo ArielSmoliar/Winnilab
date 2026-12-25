@@ -17,6 +17,12 @@ Visit [the preview](http://127.0.0.1:8080/), or open `dist/site/index.html` dire
 
 The final build step in `site/hosted.py` applies shared colors, keyboard focus, mobile target sizes and accessible markup to the website copies of the labs. It runs after packaging the offline starter. Each standalone page keeps its own styles and scripts. When updating a lab template, check the corresponding markup in the build step and run the browser checks below.
 
+## Build your first agent
+
+The [seven-step guide](https://arielsmoliar.github.io/Winnilab/build.html) runs locally in the browser. The [lesson](playground/guide.js) simulates a fictional store and keeps its receipts separate from what the shopper sees. Only the learner’s choices and progress are saved to local storage on that website. The optional planning worksheet stays in the open page unless downloaded.
+
+The builder embeds [shopper.py](playground/shopper.py) in the lesson. After all tests pass, the learner can export it with their chosen name and budget. Keep its rules in sync with the browser simulation. [The guide checks](check_guide.py) exercise mistakes, recovery, persistence, reset, and both downloads. They compare the downloaded program with the repository template before running it in isolated Python.
+
 ## Customer support simulator
 
 [Try a rush of requests](https://arielsmoliar.github.io/Winnilab/support.html). Change the number of generalists from one to two, then compare resolutions, staff time and how many people left. Choose a single request type to check its service targets. Copy link always uses the public simulator address with the settings and request type. Local file paths and query parameters stay private. The CSV covers all five types and totals for the selected setup.

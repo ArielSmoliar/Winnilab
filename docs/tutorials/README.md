@@ -1,5 +1,7 @@
 # Winnilab tutorials
 
+**First time working with agents?** [Build your first agent](https://arielsmoliar.github.io/Winnilab/build.html) before choosing a tutorial. You’ll make decisions in a simulated camera shop, test the results, and get a Python example you can change.
+
 Start in the [playground](https://arielsmoliar.github.io/Winnilab/). [Try the camera](https://arielsmoliar.github.io/Winnilab/#checkout) or [use Python](https://arielsmoliar.github.io/Winnilab/#python). Then [inspect the Agent Security Lab preview](https://arielsmoliar.github.io/Winnilab/agent-security.html) and [compare seven configurations](../benchmark.md).
 
 Maya received one hotel confirmation. The hotel held two rooms. Follow the same incident from a paper investigation through a controlled experiment.

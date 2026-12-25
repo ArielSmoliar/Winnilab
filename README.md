@@ -4,6 +4,12 @@
 
 [Open the playground](https://arielsmoliar.github.io/Winnilab/) · [Browse 27 tutorials](https://arielsmoliar.github.io/Winnilab/#tutorials) · [Test your agent](https://arielsmoliar.github.io/Winnilab/connect.html#camera-agent) · [Compare agent results](https://arielsmoliar.github.io/Winnilab/benchmark.html) · [Open in Sites](https://winnilab.ariel-smoliar.chatgpt.site/)
 
+## New to agents?
+
+[Build your first agent](https://arielsmoliar.github.io/Winnilab/build.html) in seven browser steps. Teach a shopper to buy one camera within a budget. Choose its tools, watch a checkout, and fix a rule that can buy twice when a receipt goes missing.
+
+No setup or API key is required. After four checks pass, try your own prices and download a standalone Python agent with its own simulated shop. Use the planning worksheet to sketch your next project.
+
 ## Would you buy it again?
 
 You ask an agent to buy one camera. The store never replies. Your order history looks empty.
