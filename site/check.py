@@ -16,6 +16,7 @@ from check_links import check
 from check_guide import check_guide
 from check_llm import check_llm
 from check_monitor import check_monitor
+from check_review import check_review
 from check_support import check_support
 from check_profiles import check_profiles
 from lessons import LESSONS
@@ -69,6 +70,7 @@ with sync_playwright() as pw:
     check_guide(page, visit, fits)
     check_llm(browser, url)
     check_monitor(browser, url)
+    check_review(browser, url)
 
     # Stress text enlargement separately from viewport resizing.
     page.set_viewport_size({"width": 375, "height": 667})

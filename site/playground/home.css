@@ -24,7 +24,10 @@ h2{font-size:clamp(2rem,3vw,2.75rem)}
 .games{padding-top:clamp(38px,3.75vw,66px)}
 .section-title{justify-content:space-between;margin-bottom:28px}
 .inline{gap:9px;letter-spacing:-.015em}
-.scenarios{display:grid;grid-template-columns:repeat(3,1fr);gap:22px}
+.scenarios{display:grid;grid-template-columns:repeat(4,1fr);gap:18px}
+@media(min-width:761px) and (max-width:1090px){.scenarios{grid-template-columns:repeat(2,1fr)}}
+.s3.scene{background:#def7ec}
+.s3 .sprite{background:url(review-lab.png) 84% center/cover;border-radius:50%}
 .scene{display:flex;align-items:start;flex-direction:column;background:#e7f3ff;border-radius:22px;color:var(--ink);padding:24px 28px 28px;transition:transform .2s;box-shadow:inset 0 0 0 1px #1f36620b}
 .scene:hover{text-decoration:none;transform:translateY(-4px)}
 .s1{background:#f3edff}

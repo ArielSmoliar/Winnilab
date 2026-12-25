@@ -10,6 +10,8 @@ Then [test your agent in Winnilab](https://arielsmoliar.github.io/Winnilab/llm.h
 
 After launch, [monitor and improve your shopper](https://arielsmoliar.github.io/Winnilab/monitor.html). Ask for feedback, pick one change, verify the checkout rules and compare two versions. The practice path uses fictional replies and needs no deployment.
 
+For coding teams, the independent [PR Review Lab](https://arielsmoliar.github.io/Winnilab/pr-review.html) walks through a swarm’s review queue. Choose a team and workload, measure a baseline, change the handoff and review order, then inspect individual PRs and export the comparison.
+
 Start in the [playground](https://arielsmoliar.github.io/Winnilab/). [Try the camera](https://arielsmoliar.github.io/Winnilab/#checkout) or [use Python](https://arielsmoliar.github.io/Winnilab/#python). Then [inspect the Agent Security Lab preview](https://arielsmoliar.github.io/Winnilab/agent-security.html) and [compare seven configurations](../benchmark.md).
 
 Maya received one hotel confirmation. The hotel held two rooms. Follow the same incident from a paper investigation through a controlled experiment.

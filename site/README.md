@@ -106,3 +106,16 @@ After the Pages deployment succeeds, run `python site/check.py https://arielsmol
 Render [the GitHub banner](playground/banner.html) at 1440 × 599 CSS pixels with a scale factor of 1 after the font loads to refresh `docs/images/winnilab.png`. It uses the same `docs/images/winni-hills.png` as the homepage. Keep `banner.svg` for the booking comparison in the study.
 
 The debugger and lab headers use a 96 px copy of the same illustration in `src/winnilab/viewer/winni.png`. The local servers serve this packaged file. The offline exporters embed it in both the header and browser icon. When changing the portrait, refresh both sizes, rebuild the packages, regenerate the demos and recapture the screenshots before publishing. The browser check compares every standalone demo with the packaged PNG.
+
+## PR Review Lab
+
+[Run the guided lab](https://arielsmoliar.github.io/Winnilab/pr-review.html) or inspect the [queue model](playground/review-model.js). The page uses memory in the current tab. It never reads a repository. The optional JSON export contains the input rows and all four runs.
+
+Use one row per PR without a header, e.g. `Cart,30,12` for 30 minutes of coding and 12 minutes checking code. Use consistent, anonymous area names of up to 24 characters, whole minutes from 1 through 1440 and up to 100 rows. Exclude time spent waiting, reading context and switching areas from the check duration.
+
+- The next free agent takes the next row. Coding and note preparation occupy that agent. A human can start as soon as the PR is ready and a reviewer is free.
+- Baseline uses code only and oldest first. The other runs change just the note, just the ordering, or both. Context savings are capped at the baseline context time. Changing code areas adds a separate cost. Shortest first assumes known check durations. The priority threshold promotes the oldest waiting PR at the next opportunity.
+- Wait runs from ready to review start. The 90th percentile uses nearest rank. Elapsed time ends with the last review. Total reviewer minutes add up context, switching and checks across all reviewers.
+- The model assumes independent PRs, continuous availability and one human check per change. It does not model dependencies, test pipelines, rework, defects or release time. Calibrate assumptions before drawing conclusions.
+
+[Browser checks](check_review.py) exercise the default replay, custom timings, queue ordering, priority threshold, exports and reset. Run them with the rest of the site via `python site/check.py`.

@@ -1,0 +1,54 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <title>PR Review Lab · Winnilab</title>
+  <meta name="description" content="Simulate a swarm of coding agents, test context handoffs and see how review strategies change the queue.">
+  <meta property="og:title" content="PR Review Lab with Winni">
+  <meta property="og:image" content="https://arielsmoliar.github.io/Winnilab/review-lab.png">
+  <link rel="icon" href="winni.png">
+  <link rel="preload" href="dm-sans.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="stylesheet" href="design.css">
+  <link rel="stylesheet" href="guide.css">
+  <link rel="stylesheet" href="pr-review.css">
+  <script defer src="navigation.js"></script>
+  <script defer src="review-model.js"></script>
+  <script defer src="pr-review.js"></script>
+</head>
+<body>
+<a href="#lesson" class="skip">Skip to lesson</a>
+{{header}}
+<main class="shell">
+  <noscript>Turn on JavaScript to simulate the PR queue.</noscript>
+  <div class="topline">
+    <span id="counter"></span>
+    <div id="path" role="group" aria-label="Lesson steps"></div>
+    <button id="restart">Start over</button>
+  </div>
+  <div id="lesson">
+    <section aria-labelledby="title" class="task">
+      <div id="kicker"></div>
+      <h1 id="title" tabindex="-1"></h1>
+      <div id="instructions"></div>
+      <div id="controls"></div>
+      <p id="hint" role="status"></p>
+    </section>
+    <aside aria-label="Simulation results">
+      <img id="shop" src="review-lab.png" alt="Winni reviewing changes from three coding agents" width="1672" height="941">
+      <div id="preview"></div>
+    </aside>
+    <div id="actions">
+      <button id="back">Back</button>
+      <button id="next" class="primary"></button>
+      <span id="save-note"></span>
+    </div>
+  </div>
+</main>
+<dialog id="confirm">
+  <h2>Reset the review lab?</h2>
+  <p>This clears the settings and any rows you entered in this tab.</p>
+  <form method="dialog"><button value="cancel">Keep going</button><button value="yes" class="primary">Reset lab</button></form>
+</dialog>
+</body>
+</html>
