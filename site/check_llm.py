@@ -1,4 +1,5 @@
 """Keep routine CI offline. Exercise worker responses without downloading model weights."""
+import json
 from pathlib import Path
 from urllib.parse import urljoin
 
@@ -94,8 +95,86 @@ def check_llm(browser, root):
         advance(5)
         advance(5)
         assert "No orders" in page.inner_text("#trace")
+        advance(6)
+        page.click("#begin-tests")
+
+        def trial(n):
+            page.get_by_text(f"Step {n} of 7", exact=True).wait_for()
+            assert page.evaluate("document.documentElement.scrollWidth <= innerWidth")
+
+        def test_next(n):
+            page.click("#next")
+            trial(n)
+
+        trial(1)
+        assert 'Bee $& · $120' in page.inner_text("#profile")
+        connections = page.evaluate("calls.filter(c => c.type === 'connect').length")
+        test_next(2)
+        assert page.input_value("#expect") == "Zoom"
+        assert "birds" in page.input_value("#case")
+        page.evaluate("window.reply = '<b>bad</b>'")
+        test_next(3)
+        assert page.inner_text("#trial-reply") == "<b>bad</b>"
+        with page.expect_download() as mismatch:
+            page.click("#save-report")
+        failed = json.loads(mismatch.value.path().read_bytes())
+        assert failed["orders"] == 0 and failed["actual"] is None and "bad" not in str(failed)
+        test_next(2)
+        page.evaluate("window.reply = 'Zoom.'")
+        test_next(3)
+        assert "$120" in page.inner_text("#hint")
+        test_next(4)
+        assert "$121" in page.inner_text("#preview")
+        test_next(5)
+        assert "R-2" in page.inner_text(".ticket")
+        assert page.locator(".choice").first.bounding_box()["height"] < 125
+        for fix in ("0", "2"):
+            page.check(f'[name="fix"][value="{fix}"]')
+            test_next(5)
+            assert page.inner_text("#hint")
+        page.check('[name="fix"][value="1"]')
+        test_next(6)
+        assert "R-2" not in page.inner_text(".ticket")
+        test_next(7)
+        assert "4 of 4" in page.inner_text("#title")
+        assert page.evaluate("calls.filter(c => c.type === 'connect').length") == connections
+        with page.expect_download() as saved_report:
+            page.click("#save-report")
+        data = json.loads(saved_report.value.path().read_bytes())
+        assert data["mode"] == "live" and data["budget"] == 120 and data["actual"] == "Zoom"
+        assert "Bee" not in str(data) and "birds" not in str(data)
+        assert data["blocked"]["calls"] == []
+        for key, count in (("normal", 1), ("repaired", 1), ("comparison", 2)):
+            result = data[key]
+            assert result["orders"] == count and result["price"] == 120
+            assert result["pass"] is (count == 1)
+            assert result["calls"][-1]["reply"]["receipt"] == result["answer"]
+        test_next(2)
+        assert page.input_value("#expect") == "Pocket"
+        page.go_back()
+        step(6)
         page.click("#restart")
         page.click('#confirm button[value="yes"]')
         step(1)
+    page.goto(urljoin(root, "index.html"))
+    page.click('.follow-on a[href="llm.html#test"]')
+    trial(1)
+    page.evaluate("window.fail = true")
+    test_next(1)
+    assert "Couldn’t run" in page.inner_text("#hint")
+    page.click("#example")
+    trial(2)
+    for label, sample in (("Pocket", "first"), ("Zoom", "last")):
+        page.click(f".samples button:{sample}-child")
+        test_next(3)
+        assert page.inner_text("#trial-reply") == label
+        for n in (4, 5):
+            test_next(n)
+        page.check('[name="fix"][value="1"]')
+        test_next(6)
+        test_next(7)
+        assert "Recorded suggestion" in page.inner_text("#preview")
+        test_next(2)
+    assert page.evaluate("calls.length") == 1
     page.close()
     assert not errors, errors

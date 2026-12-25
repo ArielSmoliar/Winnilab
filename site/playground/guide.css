@@ -41,7 +41,7 @@ aside{grid-area:1/2/3/3;overflow:hidden;background:white;border:1px solid #d9e4f
 #preview .quote{font-size:1.28rem;color:var(--ink);font-weight:650}
 #controls:not(:empty){margin-top:24px}
 #controls>label,legend{display:block;font-weight:710;margin-bottom:9px;letter-spacing:-.02em}
-#controls input:not([name=choice]),select{border:1px solid #afc1d8;border-radius:11px;padding:13px 16px;background:white;width:100%;font-size:1.06rem}
+#controls input:not([type=radio],[type=checkbox]),select{border:1px solid #afc1d8;border-radius:11px;padding:13px 16px;background:white;width:100%;font-size:1.06rem}
 select{appearance:none;padding-right:36px;background:white url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='20' height='20' viewBox='0 0 20 20'%3E%3Cpath d='m5 7 5 5 5-5' stroke='%230d1f40' stroke-width='2' fill='none'/%3E%3C/svg%3E") right 12px center no-repeat}
 #controls>input+label{margin-top:18px}
 fieldset,legend{border:0;margin-inline:0;padding:0;min-width:0}

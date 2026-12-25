@@ -31,6 +31,14 @@ Only the Load model button starts the [worker](playground/model-worker.js). It l
 
 The optional [Python extension](playground/llm_extension.py) is appended to the exported shopper in the browser. It sends a single approved request to the OpenAI Responses API using a key entered at a hidden terminal prompt. It may incur API charges. Keep real credentials out of the site and automated tests.
 
+## Test your agent in Winnilab
+
+[The testing guide](https://arielsmoliar.github.io/Winnilab/llm.html#test) shares the LLM lesson’s tab. The final link keeps the shopper, request, approved camera and loaded model in memory. A direct visit uses the first lesson’s completed profile or Scout. The learner can load the model or choose one of two clearly labeled recorded examples. Keep those answers in sync with the exact sample requests and pinned model. A mismatched response stops before any checkout.
+
+The build runs the [camera connector](../labs/bring/bring/shopping.py) on the repository’s verified and retry callbacks, verifies all three reports and embeds them with the guide. [The guide](playground/trials.js) runs the same shopper decision as the first two lessons. Each tool call selects the matching observation from the reports. A price above budget must produce no calls. For a camera over budget, an explicit simulated sale allows a separate check of the missing receipt. Only the lesson’s price and camera selection come from the browser. The store reports retain the connector’s generic camera order.
+
+[The checks](check_llm.py) cover transfer from an imported shopper, wrong answers, two receipts, recovery, the live and recorded routes, mobile layout and both report downloads. The downloaded lesson report omits the learner’s name, request and free-form reply. Its nested store reports are standard Winnilab shopping records. The browser check uses an offline worker double. For a live check, complete a wildlife request, continue to testing, choose Pocket as a deliberate mismatch, then retry with Zoom and inspect both receipts before testing the fix.
+
 ## Customer support simulator
 
 [Try a rush of requests](https://arielsmoliar.github.io/Winnilab/support.html). Change the number of generalists from one to two, then compare resolutions, staff time and how many people left. Choose a single request type to check its service targets. Copy link always uses the public simulator address with the settings and request type. Local file paths and query parameters stay private. The CSV covers all five types and totals for the selected setup.

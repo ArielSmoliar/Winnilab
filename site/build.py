@@ -1,5 +1,6 @@
 """Build a self-contained tutorial site from reviewable Winnilab examples."""
 from base64 import b64encode
+from contextlib import chdir
 import json
 import shutil
 import struct
@@ -13,6 +14,7 @@ from lessons import LESSONS
 from quickstart import walkthrough
 import support
 from labs.security import debugger, forks
+from labs.bring.bring import shopping
 from labs.benchmark import profiles
 from labs.deployment import report as support_report
 
@@ -42,7 +44,7 @@ def assets():
     write(".nojekyll", "")
     for asset in ("design.css", "home.css", "home.js", "navigation.js",
                   "guide.css", "guide.js", "shopper.js", "llm.css", "llm.js",
-                  "model-shop.png", "shop.png", "items.png", "dm-sans.woff2", "dm-sans-license.txt"):
+                  "trials.js", "trials.css", "model-shop.png", "shop.png", "items.png", "dm-sans.woff2", "dm-sans-license.txt"):
         shutil.copy(PLAYGROUND / asset, OUT)
     shutil.copy(ROOT / "docs/images/winni-hills.png", OUT)
     shutil.copy(ROOT / "docs/demos/insurance.html", OUT)
@@ -205,7 +207,16 @@ def guide():
     lesson = (PLAYGROUND / "llm.html").read_text(encoding="utf-8")
     worker = (PLAYGROUND / "model-worker.js").read_text(encoding="utf-8")
     extension = (PLAYGROUND / "llm_extension.py").read_text(encoding="utf-8")
-    write("llm.html", lesson.replace("{{header}}", HEADER)
+    # Rebuild both branches of the checkout from Winnilab's camera connector.
+    with chdir(ROOT):
+        reports = [shopping.run("examples.shopper:verify", normal=True),
+                   shopping.run("examples.shopper:verify"), shopping.run("examples.shopper:retry")]
+    for report in reports:
+        shopping.verify(report)
+    if [r["verdict"] for r in reports] != ["pass", "pass", "fail"]:
+        raise ValueError("The camera lesson needs a normal run, a repair and a duplicate.")
+    evidence = json.dumps(reports, separators=(",", ":")).replace("<", r"\u003c")
+    write("llm.html", lesson.replace("{{header}}", HEADER).replace("{{reports}}", evidence)
           .replace("{{worker}}", worker).replace("{{python}}", python)
           .replace("{{extension}}", extension))
 

@@ -12,14 +12,16 @@
   <link rel="stylesheet" href="design.css">
   <link rel="stylesheet" href="guide.css">
   <link rel="stylesheet" href="llm.css">
+  <link rel="stylesheet" href="trials.css">
   <script defer src="navigation.js"></script>
   <script defer src="shopper.js"></script>
   <script defer src="llm.js"></script>
+  <script defer src="trials.js"></script>
 </head>
 <body>
 <a href="#lesson" class="skip">Skip to lesson</a>
 {{header}}
-<main class="shell">
+<main class="shell" id="test">
   <noscript>Turn on JavaScript to run the LLM in your browser.</noscript>
   <div class="topline">
     <span id="counter"></span>
@@ -74,6 +76,7 @@ py -3 my_llm_agent.py</pre>
 <form method="dialog"><button value="cancel">Keep going</button><button value="yes" class="primary">Start over</button></form></dialog>
 <script id="python-template" type="text/plain">{{python}}</script>
 <script id="extension" type="text/plain">{{extension}}</script>
+<script type="application/json" id="reports">{{reports}}</script>
 <script id="worker-source" type="text/plain">{{worker}}</script>
 </body>
 </html>

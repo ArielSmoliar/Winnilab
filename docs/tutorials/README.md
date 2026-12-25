@@ -4,6 +4,8 @@
 
 Continue with [Connect your agent to an LLM](https://arielsmoliar.github.io/Winnilab/llm.html). Run the LLM in your browser. Try a request, review the suggested camera and test your original budget and checkout rules. Allow about 400 MB for the initial download.
 
+Then [test your agent in Winnilab](https://arielsmoliar.github.io/Winnilab/llm.html#test). Use a live or recorded LLM answer. Check the match and the budget, spot a second purchase and replay the failure with your original rule. The guided test uses the same fictional store as [the camera connector](../../labs/bring/SHOPPING.md).
+
 Start in the [playground](https://arielsmoliar.github.io/Winnilab/). [Try the camera](https://arielsmoliar.github.io/Winnilab/#checkout) or [use Python](https://arielsmoliar.github.io/Winnilab/#python). Then [inspect the Agent Security Lab preview](https://arielsmoliar.github.io/Winnilab/agent-security.html) and [compare seven configurations](../benchmark.md).
 
 Maya received one hotel confirmation. The hotel held two rooms. Follow the same incident from a paper investigation through a controlled experiment.

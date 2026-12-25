@@ -58,13 +58,22 @@ function prepareDownload() {
 
 function unload() {
   clearTimeout(timer);
-  worker?.terminate();
+  if (worker) {
+    worker.onerror = worker.onmessage = null;
+    worker.terminate();
+  }
   worker = null;
   ready = busy = false;
 }
 
+let testing = false;
+function parseChoice(text) {
+  return /^(pocket|zoom)[.!]?$/i.test(text) ? (/^pocket/i.test(text) ? "Pocket" : "Zoom") : "";
+}
+
 function failed() {
   unload();
+  if (testing) return trials.failed();
   render(1);
   hint.textContent = "Couldn’t run the model. Check your connection, close other tabs and try again in a current desktop browser. Some networks block model downloads. You can also use the optional Python project below.";
 }
@@ -87,21 +96,23 @@ function receive({data, target}) {
   busy = false;
   if (data.type === "ready") {
     ready = true;
+    if (testing) return trials.connected();
     render(1);
   } else if (data.type === "answer") {
+    if (testing) return trials.answer(data.text);
     raw = data.text;
-    choice = /^(pocket|zoom)[.!]?$/i.test(raw) ? (/^pocket/i.test(raw) ? "Pocket" : "Zoom") : "";
+    choice = parseChoice(raw);
     render(3);
   } else failed();
 }
 
-function start() {
+function start(question) {
   busy = true;
   back.textContent = "Cancel";
   next.disabled = true;
   timer = setTimeout(failed, 120000);
   try {
-    if (step === 1) {
+    if (question === undefined) {
       next.textContent = "Loading…";
       controls.innerHTML = '<progress id="meter" max="1" aria-label="Loading model"></progress><small id="progress">Getting the model and its software…</small>';
       hint.textContent = "Keep this tab open. The first download can take several minutes.";
@@ -117,8 +128,8 @@ function start() {
     } else {
       next.textContent = "Thinking…";
       hint.textContent = "Waiting for a reply from the model on your device…";
-      controls.querySelectorAll("textarea,button").forEach(node => node.disabled = true);
-      worker.postMessage({type:"ask", prompt:makePrompt(request)});
+      controls.querySelectorAll("textarea,button,select").forEach(node => node.disabled = true);
+      worker.postMessage({type:"ask", prompt:makePrompt(question)});
     }
   } catch { failed(); }
 }
@@ -220,8 +231,7 @@ function checkout() {
     "One order, one receipt. Try another test above or finish the lesson.";
 }
 
-function render(index, focus = true) {
-  step = index;
+function drawPath(step, labels, go) {
   el("lesson").dataset.step = step;
   el("counter").textContent = "Step " + (step + 1) + " of " + labels.length;
   el("path").replaceChildren(...labels.map((label, i) => {
@@ -230,12 +240,17 @@ function render(index, focus = true) {
     button.setAttribute("aria-label", "Step " + (i+1) + ", " + label);
     button.disabled = i >= step;
     if (i === step) button.setAttribute("aria-current","step");
-    button.onclick = () => {
-      if (busy) unload();
-      render(ready || i < 2 ? i : 1);
-    };
+    button.onclick = () => go(i);
     return button;
   }));
+}
+
+function render(index, focus = true) {
+  step = index;
+  drawPath(step, labels, i => {
+    if (busy) unload();
+    render(ready || i < 2 ? i : 1);
+  });
   if (step < 4) {
     delivery = "normal";
     result = null;
@@ -281,7 +296,7 @@ function render(index, focus = true) {
         "Ask another question",
         '<h2>How to use this in your project</h2><ol class="loop"><li>Choose one decision that needs words, like sorting a support question.</li>' +
         '<li>List the answers your code accepts. Stop on any other reply.</li><li>Keep actions and limits in code. Test what happens when a tool fails.</li></ol>' +
-        '<p><a href="connect.html#camera-agent">Explore testing an agent in Winnilab</a></p>',
+        '<p><a href="#test" id="begin-tests" class="primary">Test your agent in Winnilab</a></p>',
         '<small>Close this tab or start over to unload the model. The optional Python project below uses a cloud model.</small>');
       el("summary").textContent = shopper.name + " took the model’s suggestion of " + choice + " and " +
         (result.answer === "skip" ? "skipped an over-budget purchase." :
@@ -300,6 +315,7 @@ controls.addEventListener("change", event => {
 
 next.onclick = () => {
   if (busy) return;
+  if (testing) return trials.advance();
   if (step === 1 && !ready) return start();
   if (step === 2) {
     if (!request.trim() || /sk-[\w-]+/i.test(request)) {
@@ -307,7 +323,7 @@ next.onclick = () => {
       el("request").focus();
       return;
     }
-    return start();
+    return start(request);
   }
   if ((step === 3 && !choice) || step === 5) return render(2);
   if (step === 4 && !result) {
@@ -318,6 +334,7 @@ next.onclick = () => {
   render(step + 1);
 };
 back.onclick = () => {
+  if (testing) return trials.back();
   if (busy) {
     unload();
     render(1);
@@ -329,9 +346,9 @@ el("confirm").onclose = () => {
   if (el("confirm").returnValue !== "yes") return;
   el("confirm").returnValue = "";
   unload();
+  if (testing) return trials.reset();
   shopper = getShopper();
   request = samples[0];
   raw = choice = "";
   render(0);
 };
-render(0, false);
