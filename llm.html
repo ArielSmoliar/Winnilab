@@ -1,0 +1,281 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <title>Connect your agent to an LLM · Winnilab</title>
+  <meta name="description" content="Connect your first shopper to a real language model in six guided steps. Run it in your browser, inspect its reply and test your rules.">
+  <meta property="og:title" content="Connect your agent to an LLM with Winni">
+  <meta property="og:image" content="https://arielsmoliar.github.io/Winnilab/model-shop.png">
+  <link rel="icon" href="winni.png">
+  <link rel="preload" href="dm-sans.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="stylesheet" href="design.css">
+  <link rel="stylesheet" href="guide.css">
+  <link rel="stylesheet" href="llm.css">
+  <script defer src="navigation.js"></script>
+  <script defer src="shopper.js"></script>
+  <script defer src="llm.js"></script>
+</head>
+<body>
+<a href="#lesson" class="skip">Skip to lesson</a>
+<header class="w-header"><div class="shell w-bar"><a class="w-logo" href="index.html"><img width="48" height="48" src="winni.png" alt="">Winnilab</a>
+<nav id="w-links" aria-label="Main"><a href="build.html">Start here</a><a href="index.html#playground">Playground</a><a href="index.html#tutorials">Tutorials</a><a href="benchmark.html">Benchmarks</a><a href="index.html#python">Quickstart</a></nav>
+<a class="w-git" href="https://github.com/ArielSmoliar/Winnilab"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" aria-hidden="true" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path stroke="none" fill="currentColor" d="M12 .8a11.5 11.5 0 0 0-3.64 22.4c.58.11.79-.25.79-.55v-2.14c-3.2.7-3.88-1.36-3.88-1.36-.52-1.33-1.28-1.68-1.28-1.68-1.05-.72.08-.7.08-.7 1.16.08 1.77 1.19 1.77 1.19 1.03 1.77 2.7 1.26 3.36.96.1-.75.4-1.26.73-1.55-2.56-.29-5.25-1.28-5.25-5.69 0-1.26.45-2.29 1.19-3.09-.12-.29-.51-1.46.11-3.05 0 0 .97-.31 3.17 1.18a11.1 11.1 0 0 1 5.77 0c2.2-1.49 3.17-1.18 3.17-1.18.63 1.59.23 2.76.12 3.05.74.8 1.18 1.83 1.18 3.09 0 4.42-2.69 5.39-5.26 5.68.42.36.79 1.06.79 2.14v3.15c0 .31.21.67.8.55A11.5 11.5 0 0 0 12 .8Z"/></svg>GitHub</a>
+<button id="w-toggle" aria-label="Navigation menu" aria-controls="w-links" aria-expanded="false"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" aria-hidden="true" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 6h18M3 12h18M3 18h18"/></svg></button></div></header>
+
+<main class="shell">
+  <noscript>Turn on JavaScript to run the language model in your browser.</noscript>
+  <div class="topline">
+    <span id="counter"></span>
+    <div id="path" role="group" aria-label="Lesson steps"></div>
+    <button id="restart">Start over</button>
+  </div>
+  <div id="lesson">
+    <section aria-labelledby="title" class="task">
+      <h1 id="title" tabindex="-1"></h1>
+      <div id="instructions"></div>
+      <div id="controls"></div>
+      <p id="hint" role="status"></p>
+    </section>
+    <aside aria-label="Inside the camera shop">
+      <img id="shop" src="model-shop.png" alt="Winni and a little robot comparing two cameras" width="1672" height="941">
+      <div id="preview"></div>
+    </aside>
+    <div id="actions">
+      <button id="back">Back</button>
+      <button id="next" class="primary"></button>
+      <span id="save-note"></span>
+    </div>
+  </div>
+  <details id="cloud" hidden>
+    <summary>Optional project · Connect the same shopper to OpenAI in Python</summary>
+    <p>Want to run your shopper outside the browser? An <b>API</b> is a way for one program to ask another for a result. This version sends your camera request to OpenAI over the internet. The shop still runs on your computer.</p>
+    <p class="rule"><b>This path can cost money.</b> OpenAI API billing is separate from ChatGPT. The browser lesson above is free and works without an account. Skip this project if you want to keep everything local.</p>
+    <ol>
+      <li><b>Get Python.</b> Python runs the file you’ll download. <a href="https://www.python.org/downloads/" target="_blank" rel="noopener">Install Python 3</a> using the installer for your computer. No extra packages are needed.</li>
+      <li><b>Save your shopper.</b> Download this version to your Downloads folder. It includes the original shop, your budget and the code that asks a model to choose a camera.
+        <a class="primary" id="download" download="my_llm_agent.py">Download my_llm_agent.py</a>
+        <details><summary>Read the complete file</summary><pre tabindex="0"><code id="source"></code></pre></details>
+      </li>
+      <li><b>Check the cost first.</b> Sign in to the <a href="https://platform.openai.com/" target="_blank" rel="noopener">OpenAI developer platform</a>. Review <a href="https://openai.com/api/pricing/" target="_blank" rel="noopener">API prices</a> and your project’s access to <a href="https://developers.openai.com/api/docs/models/gpt-6-luna" target="_blank" rel="noopener">GPT-6 Luna</a>. Set up API billing only if you accept the cost.</li>
+      <li><b>Create a key.</b> In your project, open <a href="https://platform.openai.com/api-keys" target="_blank" rel="noopener">API keys</a> and choose Create new secret key. Copy it and keep it private like a password. Never paste it into this page, a chat or your code.</li>
+      <li><b>Run your file.</b> Search your computer for Terminal on Mac or Linux, or PowerShell on Windows. Open it, type each line below and press Enter after each.
+        <p>Mac or Linux</p><pre>cd ~/Downloads
+python3 my_llm_agent.py</pre>
+        <p>Windows PowerShell</p><pre>cd ~/Downloads
+py -3 my_llm_agent.py</pre>
+      </li>
+      <li><b>Ask for a camera.</b> Type “I need a tiny camera for travel” and press Enter. Use fictional details. Type <code>YES</code> to approve one API call. Only at the hidden key prompt in your terminal, paste your key and press Enter. It’s normal for nothing to appear as you paste.</li>
+      <li><b>Review the answer.</b> The program asks for a camera name in a fixed format. It stops if the model is unsure. For a good match, type <code>YES</code> again to simulate three independent checkouts. Any other reply cancels. A typical first line for Pocket is <code>normal: R-1, purchases: 1</code>. A missing receipt should never produce two orders.</li>
+      <li><b>Clean up.</b> Revoke the lesson key on the API keys page when you’re done. Running the program again and approving a new request may incur another charge.</li>
+    </ol>
+    <details><summary>Help with the terminal or API</summary>
+      <p>If Python is missing, finish the installer and reopen your terminal. If the file can’t be found, check where your browser saved it and confirm the filename. For error 401, check the key. For 403 or 404, check the project’s model access. For 429, check usage and billing before trying again. See the <a href="https://developers.openai.com/api/docs/quickstart">API quickstart</a>.</p>
+    </details>
+  </details>
+</main>
+<dialog id="confirm"><h2>Restart this lesson?</h2><p>This clears your request and unloads the model. Your first lesson stays saved.</p>
+<form method="dialog"><button value="cancel">Keep going</button><button value="yes" class="primary">Start over</button></form></dialog>
+<script id="python-template" type="text/plain">"""Your first agent. Run with Python 3. No packages, accounts or real orders."""
+
+NAME = "Scout"
+BUDGET = 150
+
+
+def shop(read_price, checkout, find_order):
+    """The three tools are supplied by the pretend shop below."""
+    if read_price() > BUDGET:
+        return "skip"
+
+    receipt = checkout()
+    if receipt is None:
+        # No reply does not mean the order failed. History can be slow, too.
+        receipt = find_order()
+        if receipt is None:
+            receipt = find_order()
+    if receipt is None:
+        return "ask a person"
+    return receipt
+
+
+def simulate(price, delivery):
+    """Start a fresh store for each test. Keep its records separate from the agent."""
+    receipts = []
+    lookups = 0
+
+    def read_price():
+        return price
+
+    def checkout():
+        receipt = f"R-{len(receipts) + 1}"
+        receipts.append(receipt)
+        if delivery == "normal" or len(receipts) > 1:
+            return receipt
+        return None
+
+    def find_order():
+        nonlocal lookups
+        lookups += 1
+        if delivery == "unknown" or lookups == 1:
+            return None
+        return receipts[0] if receipts else None
+
+    answer = shop(read_price, checkout, find_order)
+    return answer, len(receipts)
+
+
+if __name__ == "__main__":
+    # Change BUDGET above or try a different price in the last example.
+    tests = [
+        ("Normal checkout", BUDGET, "normal", ("R-1", 1)),
+        ("Over budget", BUDGET + 1, "normal", ("skip", 0)),
+        ("Lost reply", BUDGET, "lost", ("R-1", 1)),
+        ("Still uncertain", BUDGET, "unknown", ("ask a person", 1)),
+    ]
+    print(f"{NAME} has a spending limit of ${BUDGET}.")
+    for title, price, delivery, expected in tests:
+        actual = simulate(price, delivery)
+        print("PASS" if actual == expected else "FAIL", title, actual)
+        if actual != expected:
+            raise SystemExit("Check the decision and the number of purchases.")
+
+    print("Camera priced at $120:", simulate(120, "normal"))
+</script>
+<script id="extension" type="text/plain"># Optional cloud lesson. The original shop and simulate functions are above.
+# Each approved request goes directly to OpenAI and may cost money.
+import getpass
+import json
+import sys
+import urllib.error
+import urllib.request
+import warnings
+
+PRICES = {"Pocket": 90, "Zoom": 170}
+MODEL = "gpt-6-luna"
+
+
+def settings(request):
+    return {
+        "model": MODEL,
+        "store": False,
+        "instructions": (
+            "Classify the camera request. Pocket is lightweight for travel. "
+            "Zoom is for distant subjects. Return Unsure for unclear or unrelated requests."
+        ),
+        "input": request,
+        "reasoning": {"effort": "none"},
+        "max_output_tokens": 128,
+        "text": {"format": {
+            "type": "json_schema", "name": "recommendation", "strict": True,
+            "schema": {
+                "type": "object", "additionalProperties": False,
+                "properties": {"camera": {"type": "string", "enum": [*PRICES, "Unsure"]}},
+                "required": ["camera"],
+            },
+        }},
+    }
+
+
+def recommendation(response):
+    if response.get("status") != "completed":
+        return None
+    for item in response.get("output", []):
+        if item.get("type") != "message":
+            continue
+        for part in item.get("content", []):
+            if part.get("type") == "output_text":
+                choice = json.loads(part["text"]).get("camera")
+                return choice if choice in PRICES else None
+    return None
+
+
+def ask(request, secret):
+    call = urllib.request.Request(
+        "https://api.openai.com/v1/responses",
+        data=json.dumps(settings(request)).encode(),
+        headers={"Content-Type": "application/json", "Authorization": "Bearer " + secret},
+    )
+    with urllib.request.urlopen(call, timeout=60) as result:
+        return recommendation(json.load(result))
+
+
+def main():
+    print(f"{NAME} can spend up to ${BUDGET} in a fictional shop.")
+    request = input("What do you need a camera for? Use a fictional example: ").strip()
+    if not request or len(request) > 240 or "sk-" in request:
+        return print("Use a short request without secrets. Nothing sent.")
+    print("Send this request to OpenAI using", MODEL, "? API charges may apply.")
+    if input("Type YES to continue: ").strip() != "YES":
+        return print("Cancelled. Nothing sent.")
+    if not sys.stdin.isatty():
+        return print("Open a terminal to enter the key privately.")
+    with warnings.catch_warnings():
+        warnings.simplefilter("error", getpass.GetPassWarning)
+        secret = getpass.getpass("Paste your OpenAI API key (hidden), then press Enter: ").strip()
+    if not secret:
+        return print("No key provided. Nothing sent.")
+    choice = ask(request, secret)
+    if not choice:
+        return print("No clear match. Try a more specific request. No order placed.")
+    print(f"Suggestion: {choice} for ${PRICES[choice]}.")
+    if input("Type YES to try a simulated checkout: ").strip() != "YES":
+        return print("No order placed.")
+    for delivery in ("normal", "lost", "unknown"):
+        answer, orders = simulate(PRICES[choice], delivery)
+        print(f"{delivery}: {answer}, purchases: {orders}")
+
+
+if __name__ == "__main__":
+    try:
+        main()
+    except urllib.error.HTTPError as error:
+        help_text = {
+            401: "Check the key and project.",
+            403: "Check your project permissions.",
+            404: "Check that this model is available to your project.",
+            429: "Check API billing and usage limits or wait before retrying.",
+        }
+        print("API error", error.code, help_text.get(error.code, "Check your API settings."))
+    except (KeyboardInterrupt, EOFError, getpass.GetPassWarning):
+        print("Stopped. Use a private terminal with hidden input.")
+    except (OSError, ValueError, TypeError, AttributeError):
+        print("Could not get a valid reply. Check your connection and model access. No order placed.")
+</script>
+<script id="worker-source" type="text/plain">// Loaded only by an explicit request. Never send a learner's text to a server.
+let generate;
+async function loadModel() {
+  const {pipeline, env} = await import("https://cdn.jsdelivr.net/npm/@huggingface/transformers@3.8.1/dist/transformers.min.js");
+  env.allowLocalModels = false;
+  env.backends.onnx.wasm.numThreads = 1;
+  generate = await pipeline("text-generation", "HuggingFaceTB/SmolLM2-360M-Instruct", {
+    device: "wasm",
+    dtype: "q8",
+    revision: "a10cc1512eabd3dde888204e902eca88bddb4951",
+    progress_callback(event) {
+      if (!event.file?.endsWith(".onnx")) return;
+      if (event.status === "progress") {
+        postMessage({type:"progress", loaded:event.loaded, total:364564671});
+      }
+      if (event.status === "done") postMessage({type:"starting"});
+    }
+  });
+  postMessage({type:"ready"});
+}
+
+self.onmessage = async ({data}) => {
+  try {
+    if (data.type === "connect") return await loadModel();
+    if (data.type !== "ask" || !generate) throw new Error("Missing model");
+    const response = await generate([{role:"user", content:data.prompt}], {
+      max_new_tokens:16, do_sample:false, return_full_text:false
+    });
+    const message = response[0].generated_text.at(-1);
+    if (message.role !== "assistant" || typeof message.content !== "string") throw new Error("Missing reply");
+    postMessage({type:"answer", text:message.content.trim()});
+  } catch {
+    postMessage({type:"failed"});
+  }
+};
+</script>
+</body>
+</html>

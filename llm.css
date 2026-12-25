@@ -1,0 +1,36 @@
+#lesson{column-gap:6%}
+#shop{background:#d5eaff}
+#lesson:not([data-step="0"]) #shop{max-height:198px;object-fit:cover;object-position:center 55%}
+#lesson[data-step="4"] #shop{display:none}
+#controls details{margin-top:18px;padding-bottom:0}
+#controls summary{font-size:1rem;color:#174dcd}
+#controls input[type=file]{margin-block:12px;font-size:.94rem}
+#controls textarea{display:block;resize:vertical;font:inherit;color:var(--ink);padding:14px;border:1px solid #afc1d8;border-radius:12px;width:100%;min-height:106px}
+#controls small{margin:8px 0}
+.samples{display:flex;gap:8px;flex-wrap:wrap;margin-top:12px}
+.samples button{border:1px solid #b3c9eb;background:#fff;color:#174dcd;padding:7px 15px;border-radius:24px}
+#controls .prompt,#preview .quote{font-size:1.03rem;line-height:1.55;white-space:pre-wrap}
+#preview .quote{background:var(--paper);padding:16px;border-radius:12px;font-weight:550}
+#preview h2{font-size:1.45rem}
+#preview .offer{padding-block:9px;margin-top:8px}
+#preview .offer+.offer{border-top:1px solid var(--line)}
+#preview .offer strong{font-size:1.2rem}
+#preview .trace li{padding-block:6px}
+#controls .profile{margin-top:16px;padding:16px 18px;background:white;border:1px solid #ccdbef;border-radius:14px}
+#controls .profile small{margin:3px 0 0}
+#actions :disabled{cursor:wait;opacity:.68}
+#save-note:empty{display:none}
+progress{display:block;width:100%;margin:20px 0 8px;height:13px;accent-color:var(--blue)}
+#cloud{margin-top:44px;background:white;border:1px solid var(--line);border-radius:18px;padding:clamp(15px,3vw,34px)}
+#cloud ol{padding-left:24px;max-width:78ch}
+#cloud pre{white-space:pre-wrap;overflow-wrap:anywhere}
+#download{display:flex;width:fit-content;padding-inline:12px}
+@media(max-width:760px){
+ #lesson:not([data-step="0"]) #shop{display:none}
+ #lesson[data-step="1"] #actions,#lesson[data-step="2"] #actions{grid-area:2/1}
+ #lesson[data-step="1"] aside,#lesson[data-step="2"] aside{grid-area:3/1}
+ #actions{gap:8px}
+ #actions button{padding-inline:14px}
+ #cloud ol{padding-left:18px}
+ #download{font-size:.92rem}
+}
