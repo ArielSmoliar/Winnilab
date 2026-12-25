@@ -39,6 +39,14 @@ The build runs the [camera connector](../labs/bring/bring/shopping.py) on the re
 
 [The checks](check_llm.py) cover transfer from an imported shopper, wrong answers, two receipts, recovery, the live and recorded routes, mobile layout and both report downloads. The downloaded lesson report omits the learner’s name, request and free-form reply. Its nested store reports are standard Winnilab shopping records. The browser check uses an offline worker double. For a live check, complete a wildlife request, continue to testing, choose Pocket as a deliberate mismatch, then retry with Zoom and inspect both receipts before testing the fix.
 
+## Deploy your agent
+
+[Lesson four](https://arielsmoliar.github.io/Winnilab/deploy.html) builds a personal GitHub Pages demo from the browser shopper. The passing report and display name transfer through session storage in the same tab. A learner who switches hosts can import the original JSON. The import compares the store records with the build’s three verified scenarios and checks the budget, match and outcomes. This is a compatibility check. A report does not authenticate the learner or prove which code ran.
+
+The [deployment guide](playground/deploy.js) only embeds the public display name, budget and a version label into the prepared HTML template. The [standalone shopper](playground/agent.html) shares the model worker, [prompt and reply validator](playground/camera-model.js) and checkout rules. The live [example](https://arielsmoliar.github.io/Winnilab/shopper.html) uses Scout at $150. Browser inference requires an initial network download. No API credential or real checkout is involved. Publishing happens in the learner’s own GitHub account.
+
+Run [deployment checks](check_deploy.py) through the site suite. Also open the exported file over HTTP and run Travel, Lost reply and Approve simulation with the real model. Look for Pocket, R-1 and one order. The code shown on success identifies the version and test result. It is a learner-reported check, not an independent uptime check. Use a private browser window to confirm the public link before sharing it.
+
 ## Customer support simulator
 
 [Try a rush of requests](https://arielsmoliar.github.io/Winnilab/support.html). Change the number of generalists from one to two, then compare resolutions, staff time and how many people left. Choose a single request type to check its service targets. Copy link always uses the public simulator address with the settings and request type. Local file paths and query parameters stay private. The CSV covers all five types and totals for the selected setup.

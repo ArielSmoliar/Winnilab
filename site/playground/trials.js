@@ -185,6 +185,12 @@ const trials = (() => {
       budget:shopper.budget, expected, actual:actual || null, ...results};
     reportUrl = URL.createObjectURL(new Blob([JSON.stringify(data, null, 2)], {type:"application/json"}));
     el("save-report").href = reportUrl;
+    if (results.repaired) {
+      try {
+        sessionStorage.setItem("winnilab.passed.v1", JSON.stringify({name:shopper.name, report:data}));
+        sessionStorage.removeItem("winnilab.deployment.v1");
+      } catch { /* The downloaded report can be imported on the next page. */ }
+    }
   }
 
   function finish() {
@@ -200,7 +206,8 @@ const trials = (() => {
       "Test another request",
       '<h2>Your test report</h2>' + checks.map(([name,detail,pass]) => '<div class="line"><div><b>' + name +
         '</b><small>' + detail + '</small></div>' + tag(pass) + '</div>').join("") +
-      '<p>The risky copy failed as expected. Its two orders are excluded from your score.</p>',
+      '<p>The risky copy failed as expected. Its two orders are excluded from your score.</p>' +
+      '<p><a id="begin-deploy" class="primary" href="deploy.html">Deploy your agent</a></p>',
       '<a id="save-report" class="primary" download="winnilab-test.json">Download report</a>' +
       '<small>Open the JSON file in a text editor to see each action and receipt. Your name and request are left out.</small>' +
       '<p><a href="connect.html#camera-agent">Try the camera test in Python</a></p>');

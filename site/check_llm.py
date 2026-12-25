@@ -3,6 +3,8 @@ import json
 from pathlib import Path
 from urllib.parse import urljoin
 
+from check_deploy import check_deploy
+
 
 def check_llm(browser, root):
     page = browser.new_page(offline=root.startswith("file:"), reduced_motion="reduce")
@@ -149,6 +151,7 @@ def check_llm(browser, root):
             assert result["orders"] == count and result["price"] == 120
             assert result["pass"] is (count == 1)
             assert result["calls"][-1]["reply"]["receipt"] == result["answer"]
+        assert page.locator("#begin-deploy").get_attribute("href") == "deploy.html"
         test_next(2)
         assert page.input_value("#expect") == "Pocket"
         page.go_back()
@@ -176,5 +179,8 @@ def check_llm(browser, root):
         assert "Recorded suggestion" in page.inner_text("#preview")
         test_next(2)
     assert page.evaluate("calls.length") == 1
+    page.goto(urljoin(root, "deploy.html"))
+    assert "Recorded answer" in page.inner_text("#source")
     page.close()
+    check_deploy(browser, root, data)
     assert not errors, errors

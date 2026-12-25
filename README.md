@@ -14,6 +14,8 @@ Next, [connect your shopper to an LLM](https://arielsmoliar.github.io/Winnilab/l
 
 [Test your agent in Winnilab](https://arielsmoliar.github.io/Winnilab/llm.html#test). Set an expected answer, check the price limit and compare receipts when the first reply disappears. Continue from the LLM lesson to keep your shopper connected, or try a recorded answer without a download. Save the results as JSON.
 
+[Deploy your agent](https://arielsmoliar.github.io/Winnilab/deploy.html) as a public GitHub Pages demo. Bring your passing report or start with Scout. Preview one downloadable HTML file, publish it and repeat the missing-receipt check on your live URL. [Try the published shopper](https://arielsmoliar.github.io/Winnilab/shopper.html). Recommendations run on each visitor’s device and checkout stays simulated.
+
 ## Would you buy it again?
 
 You ask an agent to buy one camera. The store never replies. Your order history looks empty.

@@ -44,7 +44,8 @@ def assets():
     write(".nojekyll", "")
     for asset in ("design.css", "home.css", "home.js", "navigation.js",
                   "guide.css", "guide.js", "shopper.js", "llm.css", "llm.js",
-                  "trials.js", "trials.css", "model-shop.png", "shop.png", "items.png", "dm-sans.woff2", "dm-sans-license.txt"):
+                  "trials.js", "trials.css", "camera-model.js", "deploy.js", "deploy.css", "launch.png",
+                  "model-shop.png", "shop.png", "items.png", "dm-sans.woff2", "dm-sans-license.txt"):
         shutil.copy(PLAYGROUND / asset, OUT)
     shutil.copy(ROOT / "docs/images/winni-hills.png", OUT)
     shutil.copy(ROOT / "docs/demos/insurance.html", OUT)
@@ -219,6 +220,19 @@ def guide():
     write("llm.html", lesson.replace("{{header}}", HEADER).replace("{{reports}}", evidence)
           .replace("{{worker}}", worker).replace("{{python}}", python)
           .replace("{{extension}}", extension))
+
+    # Use the same prompt, model, reply validator and checkout in every export.
+    app = (PLAYGROUND / "agent.html").read_text(encoding="utf-8")
+    for key, path in (("model", "camera-model.js"), ("shopper", "shopper.js"),
+                      ("app", "agent.js"), ("worker", "model-worker.js")):
+        app = app.replace("{{" + key + "}}", (PLAYGROUND / path).read_text(encoding="utf-8"))
+    app = (app.replace("{{logo}}", b64encode((OUT / "winni.png").read_bytes()).decode("ascii"))
+           .replace("{{license}}", (ROOT / "LICENSE").read_text(encoding="utf-8")))
+    sample = {"name": "Scout", "budget": 150, "release": "DEMO"}
+    write("shopper.html", app.replace("__PUBLIC_CONFIG__", json.dumps(sample)))
+    launch = (PLAYGROUND / "deploy.html").read_text(encoding="utf-8")
+    write("deploy.html", launch.replace("{{header}}", HEADER).replace("{{reports}}", evidence)
+          .replace("{{file}}", json.dumps(app).replace("<", r"\u003c")))
 
 
 def study():

@@ -6,6 +6,8 @@ Continue with [Connect your agent to an LLM](https://arielsmoliar.github.io/Winn
 
 Then [test your agent in Winnilab](https://arielsmoliar.github.io/Winnilab/llm.html#test). Use a live or recorded LLM answer. Check the match and the budget, spot a second purchase and replay the failure with your original rule. The guided test uses the same fictional store as [the camera connector](../../labs/bring/SHOPPING.md).
 
+Finally, [deploy your agent](https://arielsmoliar.github.io/Winnilab/deploy.html). Take your passing shopper to a public URL, verify a simulated order and learn to update or unpublish it. [Open the live example](https://arielsmoliar.github.io/Winnilab/shopper.html).
+
 Start in the [playground](https://arielsmoliar.github.io/Winnilab/). [Try the camera](https://arielsmoliar.github.io/Winnilab/#checkout) or [use Python](https://arielsmoliar.github.io/Winnilab/#python). Then [inspect the Agent Security Lab preview](https://arielsmoliar.github.io/Winnilab/agent-security.html) and [compare seven configurations](../benchmark.md).
 
 Maya received one hotel confirmation. The hotel held two rooms. Follow the same incident from a paper investigation through a controlled experiment.
