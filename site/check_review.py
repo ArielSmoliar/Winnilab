@@ -16,7 +16,8 @@ def check_review(browser, root):
 
     page.goto(urljoin(root, "index.html"))
     page.locator('a[href="pr-review.html"]').first.click()
-    assert page.inner_text("h1") == "PR Review Lab"
+    page.wait_for_load_state("load")
+    page.get_by_role("heading", name="PR Review Lab", exact=True).wait_for()
     assert page.locator("#shop").evaluate("img => img.naturalWidth > 0")
     for step in range(5):
         for width in (320, 390, 820, 1360):
