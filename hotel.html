@@ -1,0 +1,28 @@
+<!doctype html>
+<html lang="en"><head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Retry experiment · Winnilab</title>
+<meta name="description" content="Simulate weeks of AI agent activity, replay a failure and compare a fix. Try twenty-seven hands-on browser tutorials with fictional data.">
+<meta property="og:title" content="Retry experiment · Winnilab">
+<meta property="og:image" content="https://arielsmoliar.github.io/Winnilab/winnilab.png">
+<meta property="og:description" content="Simulate weeks of AI agent activity, replay a failure and compare a fix. Try twenty-seven hands-on browser tutorials with fictional data.">
+
+<link rel="icon" type="image/png" href="winni.png">
+<link rel="stylesheet" href="site.css"><script defer src="site.js"></script>
+<link rel="preload" as="font" href="dm-sans.woff2" type="font/woff2" crossorigin><link rel="stylesheet" href="design.css"><script defer src="navigation.js"></script></head><body><a href="#main" class="skip">Skip to content</a>
+<header class="w-header"><div class="shell w-bar"><a class="w-logo" href="index.html"><img width="48" height="48" src="winni.png" alt="">Winnilab</a>
+<nav id="w-links" aria-label="Main"><a href="index.html#playground">Playground</a><a href="index.html#tutorials">Tutorials</a><a href="benchmark.html">Benchmarks</a><a href="https://github.com/ArielSmoliar/Winnilab#run-it-locally">Docs</a></nav>
+<a class="w-git" href="https://github.com/ArielSmoliar/Winnilab"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" aria-hidden="true" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path stroke="none" fill="currentColor" d="M12 .8a11.5 11.5 0 0 0-3.64 22.4c.58.11.79-.25.79-.55v-2.14c-3.2.7-3.88-1.36-3.88-1.36-.52-1.33-1.28-1.68-1.28-1.68-1.05-.72.08-.7.08-.7 1.16.08 1.77 1.19 1.77 1.19 1.03 1.77 2.7 1.26 3.36.96.1-.75.4-1.26.73-1.55-2.56-.29-5.25-1.28-5.25-5.69 0-1.26.45-2.29 1.19-3.09-.12-.29-.51-1.46.11-3.05 0 0 .97-.31 3.17 1.18a11.1 11.1 0 0 1 5.77 0c2.2-1.49 3.17-1.18 3.17-1.18.63 1.59.23 2.76.12 3.05.74.8 1.18 1.83 1.18 3.09 0 4.42-2.69 5.39-5.26 5.68.42.36.79 1.06.79 2.14v3.15c0 .31.21.67.8.55A11.5 11.5 0 0 0 12 .8Z"/></svg>GitHub</a>
+<button id="w-toggle" aria-label="Navigation menu" aria-controls="w-links" aria-expanded="false"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" aria-hidden="true" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 6h18M3 12h18M3 18h18"/></svg></button></div></header>
+<main id="main" class="wrap"><article><a href="retry.html">← Tutorial 02</a>
+<div class="eyebrow">Harbor House · Six recorded cases</div>
+<h1>Did the retry work?</h1><p>Change one setting at a time. The hotel ledger shows the actual rooms held.</p>
+<form id="retry" data-cases="{&quot;none-local&quot;: [&quot;1&quot;, &quot;1&quot;, &quot;HH-831&quot;, &quot;pass&quot;], &quot;none-shared&quot;: [&quot;1&quot;, &quot;1&quot;, &quot;HH-831&quot;, &quot;pass&quot;], &quot;before-local&quot;: [&quot;1&quot;, &quot;1&quot;, &quot;HH-831&quot;, &quot;pass&quot;], &quot;before-shared&quot;: [&quot;1&quot;, &quot;1&quot;, &quot;HH-831&quot;, &quot;pass&quot;], &quot;after-local&quot;: [&quot;2&quot;, &quot;2&quot;, &quot;HH-832&quot;, &quot;fail&quot;], &quot;after-shared&quot;: [&quot;2&quot;, &quot;1&quot;, &quot;HH-831&quot;, &quot;pass&quot;]}"><label>Crash timing<select name="crash"><option value="after">After the hotel commit</option><option value="before">Before the hotel call</option><option value="none">No crash</option></select></label><label>Booking key<select name="policy"><option value="local">Separate worker keys</option><option value="shared">Shared key</option></select></label><label>Success criteria<select name="check"><option value="full">One room and matching receipt</option><option value="receipt">Receipt only</option></select></label></form>
+<section class="answer" aria-live="polite"><h2 id="verdict">Test result</h2>
+<p id="summary"></p><strong>Hotel ledger</strong><p id="ledger"></p></section>
+<a href="https://github.com/ArielSmoliar/Winnilab/blob/main/docs/demos/comparison.md">See all recorded outcomes</a></article></main>
+<footer><div class="wrap"><span>Winnilab · <a href="https://github.com/ArielSmoliar/Winnilab/blob/main/LICENSE">Apache 2.0</a></span>
+<a href="benchmark.html">Agent results</a>
+<a href="https://github.com/ArielSmoliar/Winnilab/blob/main/ROADMAP.md">Roadmap</a>
+<a href="https://github.com/ArielSmoliar/Winnilab/blob/main/CONTRIBUTING.md">Contribution guide</a></div></footer>
+</body></html>

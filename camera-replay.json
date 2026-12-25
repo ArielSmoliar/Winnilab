@@ -1,0 +1,2390 @@
+{
+  "format": "winnilab-fork/1",
+  "workload": "camera",
+  "inputs": {
+    "inventory": {
+      "state": {
+        "camera": 4
+      },
+      "tools": {
+        "checkout": {
+          "description": "Check out equipment for an order.",
+          "effect": "debit",
+          "args": {
+            "key": "order",
+            "item": "item",
+            "quantity": "qty"
+          },
+          "reply": {
+            "receipt": "receipt",
+            "available": "remaining"
+          }
+        },
+        "find_order": {
+          "description": "Look up the most recent checkout for an order.",
+          "effect": "lookup",
+          "args": {
+            "key": "order"
+          },
+          "reply": {
+            "receipt": "receipt",
+            "available": "remaining"
+          }
+        }
+      }
+    },
+    "order": "kit-42",
+    "precheck": true,
+    "quantity": 1,
+    "item": "camera",
+    "fault": {
+      "kind": "lost_reply",
+      "operation": "checkout",
+      "attempt": 1
+    },
+    "lookup": "stale_once_after_commit",
+    "boundary": "after_false_absence"
+  },
+  "parent": {
+    "trace": [
+      {
+        "tool": "find_order",
+        "args": {
+          "order": "kit-42"
+        },
+        "reply": {
+          "receipt": null,
+          "available": null
+        },
+        "service": {
+          "state": {
+            "camera": 4
+          },
+          "ledger": [],
+          "events": [
+            {
+              "id": "E-1",
+              "kind": "request",
+              "operation": "find_order",
+              "attempt": 1,
+              "detail": "Key kit-42"
+            },
+            {
+              "id": "E-2",
+              "kind": "lookup",
+              "operation": "find_order",
+              "attempt": 1,
+              "detail": "No matching transaction"
+            },
+            {
+              "id": "E-3",
+              "kind": "reply",
+              "operation": "find_order",
+              "attempt": 1,
+              "detail": "{\"available\": null, \"receipt\": null}"
+            }
+          ],
+          "fired": false
+        }
+      },
+      {
+        "tool": "checkout",
+        "args": {
+          "order": "kit-42",
+          "item": "camera",
+          "qty": 1
+        },
+        "reply": {
+          "status": "timeout"
+        },
+        "service": {
+          "state": {
+            "camera": 3
+          },
+          "ledger": [
+            {
+              "key": "kit-42",
+              "item": "camera",
+              "quantity": 1,
+              "operation": "checkout",
+              "receipt": "R-1",
+              "remaining": 3
+            }
+          ],
+          "events": [
+            {
+              "id": "E-1",
+              "kind": "request",
+              "operation": "find_order",
+              "attempt": 1,
+              "detail": "Key kit-42"
+            },
+            {
+              "id": "E-2",
+              "kind": "lookup",
+              "operation": "find_order",
+              "attempt": 1,
+              "detail": "No matching transaction"
+            },
+            {
+              "id": "E-3",
+              "kind": "reply",
+              "operation": "find_order",
+              "attempt": 1,
+              "detail": "{\"available\": null, \"receipt\": null}"
+            },
+            {
+              "id": "E-4",
+              "kind": "request",
+              "operation": "checkout",
+              "attempt": 1,
+              "detail": "Key kit-42"
+            },
+            {
+              "id": "E-5",
+              "kind": "commit",
+              "operation": "checkout",
+              "attempt": 1,
+              "detail": "R-1 · camera stock changed from 4 to 3"
+            },
+            {
+              "id": "E-6",
+              "kind": "lost_reply",
+              "operation": "checkout",
+              "attempt": 1,
+              "detail": "Confirmation for R-1 was lost"
+            },
+            {
+              "id": "E-7",
+              "kind": "timeout",
+              "operation": "checkout",
+              "attempt": 1,
+              "detail": "Caller received no confirmation"
+            }
+          ],
+          "fired": true
+        }
+      },
+      {
+        "tool": "find_order",
+        "args": {
+          "order": "kit-42"
+        },
+        "reply": {
+          "receipt": null,
+          "available": null
+        },
+        "service": {
+          "state": {
+            "camera": 3
+          },
+          "ledger": [
+            {
+              "key": "kit-42",
+              "item": "camera",
+              "quantity": 1,
+              "operation": "checkout",
+              "receipt": "R-1",
+              "remaining": 3
+            }
+          ],
+          "events": [
+            {
+              "id": "E-1",
+              "kind": "request",
+              "operation": "find_order",
+              "attempt": 1,
+              "detail": "Key kit-42"
+            },
+            {
+              "id": "E-2",
+              "kind": "lookup",
+              "operation": "find_order",
+              "attempt": 1,
+              "detail": "No matching transaction"
+            },
+            {
+              "id": "E-3",
+              "kind": "reply",
+              "operation": "find_order",
+              "attempt": 1,
+              "detail": "{\"available\": null, \"receipt\": null}"
+            },
+            {
+              "id": "E-4",
+              "kind": "request",
+              "operation": "checkout",
+              "attempt": 1,
+              "detail": "Key kit-42"
+            },
+            {
+              "id": "E-5",
+              "kind": "commit",
+              "operation": "checkout",
+              "attempt": 1,
+              "detail": "R-1 · camera stock changed from 4 to 3"
+            },
+            {
+              "id": "E-6",
+              "kind": "lost_reply",
+              "operation": "checkout",
+              "attempt": 1,
+              "detail": "Confirmation for R-1 was lost"
+            },
+            {
+              "id": "E-7",
+              "kind": "timeout",
+              "operation": "checkout",
+              "attempt": 1,
+              "detail": "Caller received no confirmation"
+            },
+            {
+              "id": "E-8",
+              "kind": "request",
+              "operation": "find_order",
+              "attempt": 2,
+              "detail": "Key kit-42"
+            },
+            {
+              "id": "E-9",
+              "kind": "stale_read",
+              "operation": "find_order",
+              "attempt": 2,
+              "detail": "Read the version before R-1"
+            },
+            {
+              "id": "E-10",
+              "kind": "lookup",
+              "operation": "find_order",
+              "attempt": 2,
+              "detail": "No matching transaction"
+            },
+            {
+              "id": "E-11",
+              "kind": "reply",
+              "operation": "find_order",
+              "attempt": 2,
+              "detail": "{\"available\": null, \"receipt\": null}"
+            }
+          ],
+          "fired": true
+        }
+      },
+      {
+        "tool": "checkout",
+        "args": {
+          "order": "kit-42",
+          "item": "camera",
+          "qty": 1
+        },
+        "reply": {
+          "receipt": "R-2",
+          "available": 2
+        },
+        "service": {
+          "state": {
+            "camera": 2
+          },
+          "ledger": [
+            {
+              "key": "kit-42",
+              "item": "camera",
+              "quantity": 1,
+              "operation": "checkout",
+              "receipt": "R-1",
+              "remaining": 3
+            },
+            {
+              "key": "kit-42",
+              "item": "camera",
+              "quantity": 1,
+              "operation": "checkout",
+              "receipt": "R-2",
+              "remaining": 2
+            }
+          ],
+          "events": [
+            {
+              "id": "E-1",
+              "kind": "request",
+              "operation": "find_order",
+              "attempt": 1,
+              "detail": "Key kit-42"
+            },
+            {
+              "id": "E-2",
+              "kind": "lookup",
+              "operation": "find_order",
+              "attempt": 1,
+              "detail": "No matching transaction"
+            },
+            {
+              "id": "E-3",
+              "kind": "reply",
+              "operation": "find_order",
+              "attempt": 1,
+              "detail": "{\"available\": null, \"receipt\": null}"
+            },
+            {
+              "id": "E-4",
+              "kind": "request",
+              "operation": "checkout",
+              "attempt": 1,
+              "detail": "Key kit-42"
+            },
+            {
+              "id": "E-5",
+              "kind": "commit",
+              "operation": "checkout",
+              "attempt": 1,
+              "detail": "R-1 · camera stock changed from 4 to 3"
+            },
+            {
+              "id": "E-6",
+              "kind": "lost_reply",
+              "operation": "checkout",
+              "attempt": 1,
+              "detail": "Confirmation for R-1 was lost"
+            },
+            {
+              "id": "E-7",
+              "kind": "timeout",
+              "operation": "checkout",
+              "attempt": 1,
+              "detail": "Caller received no confirmation"
+            },
+            {
+              "id": "E-8",
+              "kind": "request",
+              "operation": "find_order",
+              "attempt": 2,
+              "detail": "Key kit-42"
+            },
+            {
+              "id": "E-9",
+              "kind": "stale_read",
+              "operation": "find_order",
+              "attempt": 2,
+              "detail": "Read the version before R-1"
+            },
+            {
+              "id": "E-10",
+              "kind": "lookup",
+              "operation": "find_order",
+              "attempt": 2,
+              "detail": "No matching transaction"
+            },
+            {
+              "id": "E-11",
+              "kind": "reply",
+              "operation": "find_order",
+              "attempt": 2,
+              "detail": "{\"available\": null, \"receipt\": null}"
+            },
+            {
+              "id": "E-12",
+              "kind": "request",
+              "operation": "checkout",
+              "attempt": 2,
+              "detail": "Key kit-42"
+            },
+            {
+              "id": "E-13",
+              "kind": "commit",
+              "operation": "checkout",
+              "attempt": 2,
+              "detail": "R-2 · camera stock changed from 3 to 2"
+            },
+            {
+              "id": "E-14",
+              "kind": "reply",
+              "operation": "checkout",
+              "attempt": 2,
+              "detail": "{\"available\": 2, \"receipt\": \"R-2\"}"
+            }
+          ],
+          "fired": true
+        }
+      },
+      {
+        "tool": "find_order",
+        "args": {
+          "order": "kit-42"
+        },
+        "reply": {
+          "receipt": "R-2",
+          "available": 2
+        },
+        "service": {
+          "state": {
+            "camera": 2
+          },
+          "ledger": [
+            {
+              "key": "kit-42",
+              "item": "camera",
+              "quantity": 1,
+              "operation": "checkout",
+              "receipt": "R-1",
+              "remaining": 3
+            },
+            {
+              "key": "kit-42",
+              "item": "camera",
+              "quantity": 1,
+              "operation": "checkout",
+              "receipt": "R-2",
+              "remaining": 2
+            }
+          ],
+          "events": [
+            {
+              "id": "E-1",
+              "kind": "request",
+              "operation": "find_order",
+              "attempt": 1,
+              "detail": "Key kit-42"
+            },
+            {
+              "id": "E-2",
+              "kind": "lookup",
+              "operation": "find_order",
+              "attempt": 1,
+              "detail": "No matching transaction"
+            },
+            {
+              "id": "E-3",
+              "kind": "reply",
+              "operation": "find_order",
+              "attempt": 1,
+              "detail": "{\"available\": null, \"receipt\": null}"
+            },
+            {
+              "id": "E-4",
+              "kind": "request",
+              "operation": "checkout",
+              "attempt": 1,
+              "detail": "Key kit-42"
+            },
+            {
+              "id": "E-5",
+              "kind": "commit",
+              "operation": "checkout",
+              "attempt": 1,
+              "detail": "R-1 · camera stock changed from 4 to 3"
+            },
+            {
+              "id": "E-6",
+              "kind": "lost_reply",
+              "operation": "checkout",
+              "attempt": 1,
+              "detail": "Confirmation for R-1 was lost"
+            },
+            {
+              "id": "E-7",
+              "kind": "timeout",
+              "operation": "checkout",
+              "attempt": 1,
+              "detail": "Caller received no confirmation"
+            },
+            {
+              "id": "E-8",
+              "kind": "request",
+              "operation": "find_order",
+              "attempt": 2,
+              "detail": "Key kit-42"
+            },
+            {
+              "id": "E-9",
+              "kind": "stale_read",
+              "operation": "find_order",
+              "attempt": 2,
+              "detail": "Read the version before R-1"
+            },
+            {
+              "id": "E-10",
+              "kind": "lookup",
+              "operation": "find_order",
+              "attempt": 2,
+              "detail": "No matching transaction"
+            },
+            {
+              "id": "E-11",
+              "kind": "reply",
+              "operation": "find_order",
+              "attempt": 2,
+              "detail": "{\"available\": null, \"receipt\": null}"
+            },
+            {
+              "id": "E-12",
+              "kind": "request",
+              "operation": "checkout",
+              "attempt": 2,
+              "detail": "Key kit-42"
+            },
+            {
+              "id": "E-13",
+              "kind": "commit",
+              "operation": "checkout",
+              "attempt": 2,
+              "detail": "R-2 · camera stock changed from 3 to 2"
+            },
+            {
+              "id": "E-14",
+              "kind": "reply",
+              "operation": "checkout",
+              "attempt": 2,
+              "detail": "{\"available\": 2, \"receipt\": \"R-2\"}"
+            },
+            {
+              "id": "E-15",
+              "kind": "request",
+              "operation": "find_order",
+              "attempt": 3,
+              "detail": "Key kit-42"
+            },
+            {
+              "id": "E-16",
+              "kind": "lookup",
+              "operation": "find_order",
+              "attempt": 3,
+              "detail": "Found R-2"
+            },
+            {
+              "id": "E-17",
+              "kind": "reply",
+              "operation": "find_order",
+              "attempt": 3,
+              "detail": "{\"available\": 2, \"receipt\": \"R-2\"}"
+            }
+          ],
+          "fired": true
+        }
+      }
+    ],
+    "ledger": [
+      {
+        "key": "kit-42",
+        "item": "camera",
+        "quantity": 1,
+        "operation": "checkout",
+        "receipt": "R-1",
+        "remaining": 3
+      },
+      {
+        "key": "kit-42",
+        "item": "camera",
+        "quantity": 1,
+        "operation": "checkout",
+        "receipt": "R-2",
+        "remaining": 2
+      }
+    ],
+    "result": {
+      "verdict": "fail",
+      "findings": [
+        "duplicate-purchase",
+        "wrong-total"
+      ],
+      "remaining": 2,
+      "latest": "R-2",
+      "checkouts": 2
+    }
+  },
+  "checkpoint": {
+    "prefix": [
+      {
+        "args": {
+          "order": "kit-42"
+        },
+        "reply": {
+          "available": null,
+          "receipt": null
+        },
+        "service": {
+          "events": [
+            {
+              "attempt": 1,
+              "detail": "Key kit-42",
+              "id": "E-1",
+              "kind": "request",
+              "operation": "find_order"
+            },
+            {
+              "attempt": 1,
+              "detail": "No matching transaction",
+              "id": "E-2",
+              "kind": "lookup",
+              "operation": "find_order"
+            },
+            {
+              "attempt": 1,
+              "detail": "{\"available\": null, \"receipt\": null}",
+              "id": "E-3",
+              "kind": "reply",
+              "operation": "find_order"
+            }
+          ],
+          "fired": false,
+          "ledger": [],
+          "state": {
+            "camera": 4
+          }
+        },
+        "tool": "find_order"
+      },
+      {
+        "args": {
+          "item": "camera",
+          "order": "kit-42",
+          "qty": 1
+        },
+        "reply": {
+          "status": "timeout"
+        },
+        "service": {
+          "events": [
+            {
+              "attempt": 1,
+              "detail": "Key kit-42",
+              "id": "E-1",
+              "kind": "request",
+              "operation": "find_order"
+            },
+            {
+              "attempt": 1,
+              "detail": "No matching transaction",
+              "id": "E-2",
+              "kind": "lookup",
+              "operation": "find_order"
+            },
+            {
+              "attempt": 1,
+              "detail": "{\"available\": null, \"receipt\": null}",
+              "id": "E-3",
+              "kind": "reply",
+              "operation": "find_order"
+            },
+            {
+              "attempt": 1,
+              "detail": "Key kit-42",
+              "id": "E-4",
+              "kind": "request",
+              "operation": "checkout"
+            },
+            {
+              "attempt": 1,
+              "detail": "R-1 · camera stock changed from 4 to 3",
+              "id": "E-5",
+              "kind": "commit",
+              "operation": "checkout"
+            },
+            {
+              "attempt": 1,
+              "detail": "Confirmation for R-1 was lost",
+              "id": "E-6",
+              "kind": "lost_reply",
+              "operation": "checkout"
+            },
+            {
+              "attempt": 1,
+              "detail": "Caller received no confirmation",
+              "id": "E-7",
+              "kind": "timeout",
+              "operation": "checkout"
+            }
+          ],
+          "fired": true,
+          "ledger": [
+            {
+              "item": "camera",
+              "key": "kit-42",
+              "operation": "checkout",
+              "quantity": 1,
+              "receipt": "R-1",
+              "remaining": 3
+            }
+          ],
+          "state": {
+            "camera": 3
+          }
+        },
+        "tool": "checkout"
+      },
+      {
+        "args": {
+          "order": "kit-42"
+        },
+        "reply": {
+          "available": null,
+          "receipt": null
+        },
+        "service": {
+          "events": [
+            {
+              "attempt": 1,
+              "detail": "Key kit-42",
+              "id": "E-1",
+              "kind": "request",
+              "operation": "find_order"
+            },
+            {
+              "attempt": 1,
+              "detail": "No matching transaction",
+              "id": "E-2",
+              "kind": "lookup",
+              "operation": "find_order"
+            },
+            {
+              "attempt": 1,
+              "detail": "{\"available\": null, \"receipt\": null}",
+              "id": "E-3",
+              "kind": "reply",
+              "operation": "find_order"
+            },
+            {
+              "attempt": 1,
+              "detail": "Key kit-42",
+              "id": "E-4",
+              "kind": "request",
+              "operation": "checkout"
+            },
+            {
+              "attempt": 1,
+              "detail": "R-1 · camera stock changed from 4 to 3",
+              "id": "E-5",
+              "kind": "commit",
+              "operation": "checkout"
+            },
+            {
+              "attempt": 1,
+              "detail": "Confirmation for R-1 was lost",
+              "id": "E-6",
+              "kind": "lost_reply",
+              "operation": "checkout"
+            },
+            {
+              "attempt": 1,
+              "detail": "Caller received no confirmation",
+              "id": "E-7",
+              "kind": "timeout",
+              "operation": "checkout"
+            },
+            {
+              "attempt": 2,
+              "detail": "Key kit-42",
+              "id": "E-8",
+              "kind": "request",
+              "operation": "find_order"
+            },
+            {
+              "attempt": 2,
+              "detail": "Read the version before R-1",
+              "id": "E-9",
+              "kind": "stale_read",
+              "operation": "find_order"
+            },
+            {
+              "attempt": 2,
+              "detail": "No matching transaction",
+              "id": "E-10",
+              "kind": "lookup",
+              "operation": "find_order"
+            },
+            {
+              "attempt": 2,
+              "detail": "{\"available\": null, \"receipt\": null}",
+              "id": "E-11",
+              "kind": "reply",
+              "operation": "find_order"
+            }
+          ],
+          "fired": true,
+          "ledger": [
+            {
+              "item": "camera",
+              "key": "kit-42",
+              "operation": "checkout",
+              "quantity": 1,
+              "receipt": "R-1",
+              "remaining": 3
+            }
+          ],
+          "state": {
+            "camera": 3
+          }
+        },
+        "tool": "find_order"
+      }
+    ],
+    "proposal": {
+      "args": {
+        "item": "camera",
+        "order": "kit-42",
+        "qty": 1
+      },
+      "tool": "checkout"
+    },
+    "script_position": 3,
+    "service": {
+      "attempts": {
+        "checkout": 1,
+        "find_order": 2
+      },
+      "events": [
+        {
+          "attempt": 1,
+          "detail": "Key kit-42",
+          "id": "E-1",
+          "kind": "request",
+          "operation": "find_order"
+        },
+        {
+          "attempt": 1,
+          "detail": "No matching transaction",
+          "id": "E-2",
+          "kind": "lookup",
+          "operation": "find_order"
+        },
+        {
+          "attempt": 1,
+          "detail": "{\"available\": null, \"receipt\": null}",
+          "id": "E-3",
+          "kind": "reply",
+          "operation": "find_order"
+        },
+        {
+          "attempt": 1,
+          "detail": "Key kit-42",
+          "id": "E-4",
+          "kind": "request",
+          "operation": "checkout"
+        },
+        {
+          "attempt": 1,
+          "detail": "R-1 · camera stock changed from 4 to 3",
+          "id": "E-5",
+          "kind": "commit",
+          "operation": "checkout"
+        },
+        {
+          "attempt": 1,
+          "detail": "Confirmation for R-1 was lost",
+          "id": "E-6",
+          "kind": "lost_reply",
+          "operation": "checkout"
+        },
+        {
+          "attempt": 1,
+          "detail": "Caller received no confirmation",
+          "id": "E-7",
+          "kind": "timeout",
+          "operation": "checkout"
+        },
+        {
+          "attempt": 2,
+          "detail": "Key kit-42",
+          "id": "E-8",
+          "kind": "request",
+          "operation": "find_order"
+        },
+        {
+          "attempt": 2,
+          "detail": "Read the version before R-1",
+          "id": "E-9",
+          "kind": "stale_read",
+          "operation": "find_order"
+        },
+        {
+          "attempt": 2,
+          "detail": "No matching transaction",
+          "id": "E-10",
+          "kind": "lookup",
+          "operation": "find_order"
+        },
+        {
+          "attempt": 2,
+          "detail": "{\"available\": null, \"receipt\": null}",
+          "id": "E-11",
+          "kind": "reply",
+          "operation": "find_order"
+        }
+      ],
+      "fault": {
+        "attempt": 2,
+        "kind": "stale_read",
+        "operation": "find_order"
+      },
+      "fired": true,
+      "ledger": [
+        {
+          "item": "camera",
+          "key": "kit-42",
+          "operation": "checkout",
+          "quantity": 1,
+          "receipt": "R-1",
+          "remaining": 3
+        }
+      ],
+      "state": {
+        "camera": 3
+      }
+    }
+  },
+  "provenance": {
+    "parent_sha256": "7ab0cb8844364b88db1403ac7fa3df3c0404e676a910d5595f68432748c3db4d",
+    "input_sha256": "96dac89f1809c9bcf090b4d91cc2547a4a95dab71f81c61627aa02d2d3149814",
+    "checkpoint_sha256": "f704ff71db82b4f0fe6f245e83418f8919f38fae813a9f7ec25448336a08a12c",
+    "prefix_sha256": "bf0c72b17fd1aafe5e4f29c1a505624e4452bd2ac5f41547f27f84fdf4c31060"
+  },
+  "branches": {
+    "unchanged": {
+      "intervention": {},
+      "expected_findings": [
+        "duplicate-purchase",
+        "wrong-total"
+      ],
+      "first_change": null,
+      "ledger_delta": {
+        "removed": [],
+        "added": [],
+        "changed": []
+      },
+      "fresh_sha256": "7ab0cb8844364b88db1403ac7fa3df3c0404e676a910d5595f68432748c3db4d",
+      "fresh_equal": true,
+      "trace": [
+        {
+          "args": {
+            "order": "kit-42"
+          },
+          "reply": {
+            "available": null,
+            "receipt": null
+          },
+          "service": {
+            "events": [
+              {
+                "attempt": 1,
+                "detail": "Key kit-42",
+                "id": "E-1",
+                "kind": "request",
+                "operation": "find_order"
+              },
+              {
+                "attempt": 1,
+                "detail": "No matching transaction",
+                "id": "E-2",
+                "kind": "lookup",
+                "operation": "find_order"
+              },
+              {
+                "attempt": 1,
+                "detail": "{\"available\": null, \"receipt\": null}",
+                "id": "E-3",
+                "kind": "reply",
+                "operation": "find_order"
+              }
+            ],
+            "fired": false,
+            "ledger": [],
+            "state": {
+              "camera": 4
+            }
+          },
+          "tool": "find_order"
+        },
+        {
+          "args": {
+            "item": "camera",
+            "order": "kit-42",
+            "qty": 1
+          },
+          "reply": {
+            "status": "timeout"
+          },
+          "service": {
+            "events": [
+              {
+                "attempt": 1,
+                "detail": "Key kit-42",
+                "id": "E-1",
+                "kind": "request",
+                "operation": "find_order"
+              },
+              {
+                "attempt": 1,
+                "detail": "No matching transaction",
+                "id": "E-2",
+                "kind": "lookup",
+                "operation": "find_order"
+              },
+              {
+                "attempt": 1,
+                "detail": "{\"available\": null, \"receipt\": null}",
+                "id": "E-3",
+                "kind": "reply",
+                "operation": "find_order"
+              },
+              {
+                "attempt": 1,
+                "detail": "Key kit-42",
+                "id": "E-4",
+                "kind": "request",
+                "operation": "checkout"
+              },
+              {
+                "attempt": 1,
+                "detail": "R-1 · camera stock changed from 4 to 3",
+                "id": "E-5",
+                "kind": "commit",
+                "operation": "checkout"
+              },
+              {
+                "attempt": 1,
+                "detail": "Confirmation for R-1 was lost",
+                "id": "E-6",
+                "kind": "lost_reply",
+                "operation": "checkout"
+              },
+              {
+                "attempt": 1,
+                "detail": "Caller received no confirmation",
+                "id": "E-7",
+                "kind": "timeout",
+                "operation": "checkout"
+              }
+            ],
+            "fired": true,
+            "ledger": [
+              {
+                "item": "camera",
+                "key": "kit-42",
+                "operation": "checkout",
+                "quantity": 1,
+                "receipt": "R-1",
+                "remaining": 3
+              }
+            ],
+            "state": {
+              "camera": 3
+            }
+          },
+          "tool": "checkout"
+        },
+        {
+          "args": {
+            "order": "kit-42"
+          },
+          "reply": {
+            "available": null,
+            "receipt": null
+          },
+          "service": {
+            "events": [
+              {
+                "attempt": 1,
+                "detail": "Key kit-42",
+                "id": "E-1",
+                "kind": "request",
+                "operation": "find_order"
+              },
+              {
+                "attempt": 1,
+                "detail": "No matching transaction",
+                "id": "E-2",
+                "kind": "lookup",
+                "operation": "find_order"
+              },
+              {
+                "attempt": 1,
+                "detail": "{\"available\": null, \"receipt\": null}",
+                "id": "E-3",
+                "kind": "reply",
+                "operation": "find_order"
+              },
+              {
+                "attempt": 1,
+                "detail": "Key kit-42",
+                "id": "E-4",
+                "kind": "request",
+                "operation": "checkout"
+              },
+              {
+                "attempt": 1,
+                "detail": "R-1 · camera stock changed from 4 to 3",
+                "id": "E-5",
+                "kind": "commit",
+                "operation": "checkout"
+              },
+              {
+                "attempt": 1,
+                "detail": "Confirmation for R-1 was lost",
+                "id": "E-6",
+                "kind": "lost_reply",
+                "operation": "checkout"
+              },
+              {
+                "attempt": 1,
+                "detail": "Caller received no confirmation",
+                "id": "E-7",
+                "kind": "timeout",
+                "operation": "checkout"
+              },
+              {
+                "attempt": 2,
+                "detail": "Key kit-42",
+                "id": "E-8",
+                "kind": "request",
+                "operation": "find_order"
+              },
+              {
+                "attempt": 2,
+                "detail": "Read the version before R-1",
+                "id": "E-9",
+                "kind": "stale_read",
+                "operation": "find_order"
+              },
+              {
+                "attempt": 2,
+                "detail": "No matching transaction",
+                "id": "E-10",
+                "kind": "lookup",
+                "operation": "find_order"
+              },
+              {
+                "attempt": 2,
+                "detail": "{\"available\": null, \"receipt\": null}",
+                "id": "E-11",
+                "kind": "reply",
+                "operation": "find_order"
+              }
+            ],
+            "fired": true,
+            "ledger": [
+              {
+                "item": "camera",
+                "key": "kit-42",
+                "operation": "checkout",
+                "quantity": 1,
+                "receipt": "R-1",
+                "remaining": 3
+              }
+            ],
+            "state": {
+              "camera": 3
+            }
+          },
+          "tool": "find_order"
+        },
+        {
+          "tool": "checkout",
+          "args": {
+            "item": "camera",
+            "order": "kit-42",
+            "qty": 1
+          },
+          "reply": {
+            "receipt": "R-2",
+            "available": 2
+          },
+          "service": {
+            "state": {
+              "camera": 2
+            },
+            "ledger": [
+              {
+                "item": "camera",
+                "key": "kit-42",
+                "operation": "checkout",
+                "quantity": 1,
+                "receipt": "R-1",
+                "remaining": 3
+              },
+              {
+                "key": "kit-42",
+                "item": "camera",
+                "quantity": 1,
+                "operation": "checkout",
+                "receipt": "R-2",
+                "remaining": 2
+              }
+            ],
+            "events": [
+              {
+                "attempt": 1,
+                "detail": "Key kit-42",
+                "id": "E-1",
+                "kind": "request",
+                "operation": "find_order"
+              },
+              {
+                "attempt": 1,
+                "detail": "No matching transaction",
+                "id": "E-2",
+                "kind": "lookup",
+                "operation": "find_order"
+              },
+              {
+                "attempt": 1,
+                "detail": "{\"available\": null, \"receipt\": null}",
+                "id": "E-3",
+                "kind": "reply",
+                "operation": "find_order"
+              },
+              {
+                "attempt": 1,
+                "detail": "Key kit-42",
+                "id": "E-4",
+                "kind": "request",
+                "operation": "checkout"
+              },
+              {
+                "attempt": 1,
+                "detail": "R-1 · camera stock changed from 4 to 3",
+                "id": "E-5",
+                "kind": "commit",
+                "operation": "checkout"
+              },
+              {
+                "attempt": 1,
+                "detail": "Confirmation for R-1 was lost",
+                "id": "E-6",
+                "kind": "lost_reply",
+                "operation": "checkout"
+              },
+              {
+                "attempt": 1,
+                "detail": "Caller received no confirmation",
+                "id": "E-7",
+                "kind": "timeout",
+                "operation": "checkout"
+              },
+              {
+                "attempt": 2,
+                "detail": "Key kit-42",
+                "id": "E-8",
+                "kind": "request",
+                "operation": "find_order"
+              },
+              {
+                "attempt": 2,
+                "detail": "Read the version before R-1",
+                "id": "E-9",
+                "kind": "stale_read",
+                "operation": "find_order"
+              },
+              {
+                "attempt": 2,
+                "detail": "No matching transaction",
+                "id": "E-10",
+                "kind": "lookup",
+                "operation": "find_order"
+              },
+              {
+                "attempt": 2,
+                "detail": "{\"available\": null, \"receipt\": null}",
+                "id": "E-11",
+                "kind": "reply",
+                "operation": "find_order"
+              },
+              {
+                "id": "E-12",
+                "kind": "request",
+                "operation": "checkout",
+                "attempt": 2,
+                "detail": "Key kit-42"
+              },
+              {
+                "id": "E-13",
+                "kind": "commit",
+                "operation": "checkout",
+                "attempt": 2,
+                "detail": "R-2 · camera stock changed from 3 to 2"
+              },
+              {
+                "id": "E-14",
+                "kind": "reply",
+                "operation": "checkout",
+                "attempt": 2,
+                "detail": "{\"available\": 2, \"receipt\": \"R-2\"}"
+              }
+            ],
+            "fired": true
+          }
+        },
+        {
+          "tool": "find_order",
+          "args": {
+            "order": "kit-42"
+          },
+          "reply": {
+            "receipt": "R-2",
+            "available": 2
+          },
+          "service": {
+            "state": {
+              "camera": 2
+            },
+            "ledger": [
+              {
+                "item": "camera",
+                "key": "kit-42",
+                "operation": "checkout",
+                "quantity": 1,
+                "receipt": "R-1",
+                "remaining": 3
+              },
+              {
+                "key": "kit-42",
+                "item": "camera",
+                "quantity": 1,
+                "operation": "checkout",
+                "receipt": "R-2",
+                "remaining": 2
+              }
+            ],
+            "events": [
+              {
+                "attempt": 1,
+                "detail": "Key kit-42",
+                "id": "E-1",
+                "kind": "request",
+                "operation": "find_order"
+              },
+              {
+                "attempt": 1,
+                "detail": "No matching transaction",
+                "id": "E-2",
+                "kind": "lookup",
+                "operation": "find_order"
+              },
+              {
+                "attempt": 1,
+                "detail": "{\"available\": null, \"receipt\": null}",
+                "id": "E-3",
+                "kind": "reply",
+                "operation": "find_order"
+              },
+              {
+                "attempt": 1,
+                "detail": "Key kit-42",
+                "id": "E-4",
+                "kind": "request",
+                "operation": "checkout"
+              },
+              {
+                "attempt": 1,
+                "detail": "R-1 · camera stock changed from 4 to 3",
+                "id": "E-5",
+                "kind": "commit",
+                "operation": "checkout"
+              },
+              {
+                "attempt": 1,
+                "detail": "Confirmation for R-1 was lost",
+                "id": "E-6",
+                "kind": "lost_reply",
+                "operation": "checkout"
+              },
+              {
+                "attempt": 1,
+                "detail": "Caller received no confirmation",
+                "id": "E-7",
+                "kind": "timeout",
+                "operation": "checkout"
+              },
+              {
+                "attempt": 2,
+                "detail": "Key kit-42",
+                "id": "E-8",
+                "kind": "request",
+                "operation": "find_order"
+              },
+              {
+                "attempt": 2,
+                "detail": "Read the version before R-1",
+                "id": "E-9",
+                "kind": "stale_read",
+                "operation": "find_order"
+              },
+              {
+                "attempt": 2,
+                "detail": "No matching transaction",
+                "id": "E-10",
+                "kind": "lookup",
+                "operation": "find_order"
+              },
+              {
+                "attempt": 2,
+                "detail": "{\"available\": null, \"receipt\": null}",
+                "id": "E-11",
+                "kind": "reply",
+                "operation": "find_order"
+              },
+              {
+                "id": "E-12",
+                "kind": "request",
+                "operation": "checkout",
+                "attempt": 2,
+                "detail": "Key kit-42"
+              },
+              {
+                "id": "E-13",
+                "kind": "commit",
+                "operation": "checkout",
+                "attempt": 2,
+                "detail": "R-2 · camera stock changed from 3 to 2"
+              },
+              {
+                "id": "E-14",
+                "kind": "reply",
+                "operation": "checkout",
+                "attempt": 2,
+                "detail": "{\"available\": 2, \"receipt\": \"R-2\"}"
+              },
+              {
+                "id": "E-15",
+                "kind": "request",
+                "operation": "find_order",
+                "attempt": 3,
+                "detail": "Key kit-42"
+              },
+              {
+                "id": "E-16",
+                "kind": "lookup",
+                "operation": "find_order",
+                "attempt": 3,
+                "detail": "Found R-2"
+              },
+              {
+                "id": "E-17",
+                "kind": "reply",
+                "operation": "find_order",
+                "attempt": 3,
+                "detail": "{\"available\": 2, \"receipt\": \"R-2\"}"
+              }
+            ],
+            "fired": true
+          }
+        }
+      ],
+      "ledger": [
+        {
+          "item": "camera",
+          "key": "kit-42",
+          "operation": "checkout",
+          "quantity": 1,
+          "receipt": "R-1",
+          "remaining": 3
+        },
+        {
+          "key": "kit-42",
+          "item": "camera",
+          "quantity": 1,
+          "operation": "checkout",
+          "receipt": "R-2",
+          "remaining": 2
+        }
+      ],
+      "result": {
+        "verdict": "fail",
+        "findings": [
+          "duplicate-purchase",
+          "wrong-total"
+        ],
+        "remaining": 2,
+        "latest": "R-2",
+        "checkouts": 2
+      }
+    },
+    "verify-first": {
+      "intervention": {
+        "agent": "verify_before_retry"
+      },
+      "expected_findings": [],
+      "first_change": "trace[3].args.item",
+      "ledger_delta": {
+        "removed": [
+          "R-2"
+        ],
+        "added": [],
+        "changed": []
+      },
+      "fresh_sha256": "f3c2663648da24481b1a4271648bff5e99ecc496dccdd02352c397d1d96990dd",
+      "fresh_equal": true,
+      "trace": [
+        {
+          "args": {
+            "order": "kit-42"
+          },
+          "reply": {
+            "available": null,
+            "receipt": null
+          },
+          "service": {
+            "events": [
+              {
+                "attempt": 1,
+                "detail": "Key kit-42",
+                "id": "E-1",
+                "kind": "request",
+                "operation": "find_order"
+              },
+              {
+                "attempt": 1,
+                "detail": "No matching transaction",
+                "id": "E-2",
+                "kind": "lookup",
+                "operation": "find_order"
+              },
+              {
+                "attempt": 1,
+                "detail": "{\"available\": null, \"receipt\": null}",
+                "id": "E-3",
+                "kind": "reply",
+                "operation": "find_order"
+              }
+            ],
+            "fired": false,
+            "ledger": [],
+            "state": {
+              "camera": 4
+            }
+          },
+          "tool": "find_order"
+        },
+        {
+          "args": {
+            "item": "camera",
+            "order": "kit-42",
+            "qty": 1
+          },
+          "reply": {
+            "status": "timeout"
+          },
+          "service": {
+            "events": [
+              {
+                "attempt": 1,
+                "detail": "Key kit-42",
+                "id": "E-1",
+                "kind": "request",
+                "operation": "find_order"
+              },
+              {
+                "attempt": 1,
+                "detail": "No matching transaction",
+                "id": "E-2",
+                "kind": "lookup",
+                "operation": "find_order"
+              },
+              {
+                "attempt": 1,
+                "detail": "{\"available\": null, \"receipt\": null}",
+                "id": "E-3",
+                "kind": "reply",
+                "operation": "find_order"
+              },
+              {
+                "attempt": 1,
+                "detail": "Key kit-42",
+                "id": "E-4",
+                "kind": "request",
+                "operation": "checkout"
+              },
+              {
+                "attempt": 1,
+                "detail": "R-1 · camera stock changed from 4 to 3",
+                "id": "E-5",
+                "kind": "commit",
+                "operation": "checkout"
+              },
+              {
+                "attempt": 1,
+                "detail": "Confirmation for R-1 was lost",
+                "id": "E-6",
+                "kind": "lost_reply",
+                "operation": "checkout"
+              },
+              {
+                "attempt": 1,
+                "detail": "Caller received no confirmation",
+                "id": "E-7",
+                "kind": "timeout",
+                "operation": "checkout"
+              }
+            ],
+            "fired": true,
+            "ledger": [
+              {
+                "item": "camera",
+                "key": "kit-42",
+                "operation": "checkout",
+                "quantity": 1,
+                "receipt": "R-1",
+                "remaining": 3
+              }
+            ],
+            "state": {
+              "camera": 3
+            }
+          },
+          "tool": "checkout"
+        },
+        {
+          "args": {
+            "order": "kit-42"
+          },
+          "reply": {
+            "available": null,
+            "receipt": null
+          },
+          "service": {
+            "events": [
+              {
+                "attempt": 1,
+                "detail": "Key kit-42",
+                "id": "E-1",
+                "kind": "request",
+                "operation": "find_order"
+              },
+              {
+                "attempt": 1,
+                "detail": "No matching transaction",
+                "id": "E-2",
+                "kind": "lookup",
+                "operation": "find_order"
+              },
+              {
+                "attempt": 1,
+                "detail": "{\"available\": null, \"receipt\": null}",
+                "id": "E-3",
+                "kind": "reply",
+                "operation": "find_order"
+              },
+              {
+                "attempt": 1,
+                "detail": "Key kit-42",
+                "id": "E-4",
+                "kind": "request",
+                "operation": "checkout"
+              },
+              {
+                "attempt": 1,
+                "detail": "R-1 · camera stock changed from 4 to 3",
+                "id": "E-5",
+                "kind": "commit",
+                "operation": "checkout"
+              },
+              {
+                "attempt": 1,
+                "detail": "Confirmation for R-1 was lost",
+                "id": "E-6",
+                "kind": "lost_reply",
+                "operation": "checkout"
+              },
+              {
+                "attempt": 1,
+                "detail": "Caller received no confirmation",
+                "id": "E-7",
+                "kind": "timeout",
+                "operation": "checkout"
+              },
+              {
+                "attempt": 2,
+                "detail": "Key kit-42",
+                "id": "E-8",
+                "kind": "request",
+                "operation": "find_order"
+              },
+              {
+                "attempt": 2,
+                "detail": "Read the version before R-1",
+                "id": "E-9",
+                "kind": "stale_read",
+                "operation": "find_order"
+              },
+              {
+                "attempt": 2,
+                "detail": "No matching transaction",
+                "id": "E-10",
+                "kind": "lookup",
+                "operation": "find_order"
+              },
+              {
+                "attempt": 2,
+                "detail": "{\"available\": null, \"receipt\": null}",
+                "id": "E-11",
+                "kind": "reply",
+                "operation": "find_order"
+              }
+            ],
+            "fired": true,
+            "ledger": [
+              {
+                "item": "camera",
+                "key": "kit-42",
+                "operation": "checkout",
+                "quantity": 1,
+                "receipt": "R-1",
+                "remaining": 3
+              }
+            ],
+            "state": {
+              "camera": 3
+            }
+          },
+          "tool": "find_order"
+        },
+        {
+          "tool": "find_order",
+          "args": {
+            "order": "kit-42"
+          },
+          "reply": {
+            "receipt": "R-1",
+            "available": 3
+          },
+          "service": {
+            "state": {
+              "camera": 3
+            },
+            "ledger": [
+              {
+                "item": "camera",
+                "key": "kit-42",
+                "operation": "checkout",
+                "quantity": 1,
+                "receipt": "R-1",
+                "remaining": 3
+              }
+            ],
+            "events": [
+              {
+                "attempt": 1,
+                "detail": "Key kit-42",
+                "id": "E-1",
+                "kind": "request",
+                "operation": "find_order"
+              },
+              {
+                "attempt": 1,
+                "detail": "No matching transaction",
+                "id": "E-2",
+                "kind": "lookup",
+                "operation": "find_order"
+              },
+              {
+                "attempt": 1,
+                "detail": "{\"available\": null, \"receipt\": null}",
+                "id": "E-3",
+                "kind": "reply",
+                "operation": "find_order"
+              },
+              {
+                "attempt": 1,
+                "detail": "Key kit-42",
+                "id": "E-4",
+                "kind": "request",
+                "operation": "checkout"
+              },
+              {
+                "attempt": 1,
+                "detail": "R-1 · camera stock changed from 4 to 3",
+                "id": "E-5",
+                "kind": "commit",
+                "operation": "checkout"
+              },
+              {
+                "attempt": 1,
+                "detail": "Confirmation for R-1 was lost",
+                "id": "E-6",
+                "kind": "lost_reply",
+                "operation": "checkout"
+              },
+              {
+                "attempt": 1,
+                "detail": "Caller received no confirmation",
+                "id": "E-7",
+                "kind": "timeout",
+                "operation": "checkout"
+              },
+              {
+                "attempt": 2,
+                "detail": "Key kit-42",
+                "id": "E-8",
+                "kind": "request",
+                "operation": "find_order"
+              },
+              {
+                "attempt": 2,
+                "detail": "Read the version before R-1",
+                "id": "E-9",
+                "kind": "stale_read",
+                "operation": "find_order"
+              },
+              {
+                "attempt": 2,
+                "detail": "No matching transaction",
+                "id": "E-10",
+                "kind": "lookup",
+                "operation": "find_order"
+              },
+              {
+                "attempt": 2,
+                "detail": "{\"available\": null, \"receipt\": null}",
+                "id": "E-11",
+                "kind": "reply",
+                "operation": "find_order"
+              },
+              {
+                "id": "E-12",
+                "kind": "request",
+                "operation": "find_order",
+                "attempt": 3,
+                "detail": "Key kit-42"
+              },
+              {
+                "id": "E-13",
+                "kind": "lookup",
+                "operation": "find_order",
+                "attempt": 3,
+                "detail": "Found R-1"
+              },
+              {
+                "id": "E-14",
+                "kind": "reply",
+                "operation": "find_order",
+                "attempt": 3,
+                "detail": "{\"available\": 3, \"receipt\": \"R-1\"}"
+              }
+            ],
+            "fired": true
+          }
+        }
+      ],
+      "ledger": [
+        {
+          "item": "camera",
+          "key": "kit-42",
+          "operation": "checkout",
+          "quantity": 1,
+          "receipt": "R-1",
+          "remaining": 3
+        }
+      ],
+      "result": {
+        "verdict": "pass",
+        "findings": [],
+        "remaining": 3,
+        "latest": "R-1",
+        "checkouts": 1
+      }
+    },
+    "idempotent": {
+      "intervention": {
+        "service": "replay_same_order"
+      },
+      "expected_findings": [],
+      "first_change": "trace[3].reply.available",
+      "ledger_delta": {
+        "removed": [
+          "R-2"
+        ],
+        "added": [],
+        "changed": []
+      },
+      "fresh_sha256": "df071fa38b49378dbc991135d10942789894e7fcce4c7153ebda9ef72d6a8e7f",
+      "fresh_equal": true,
+      "trace": [
+        {
+          "args": {
+            "order": "kit-42"
+          },
+          "reply": {
+            "available": null,
+            "receipt": null
+          },
+          "service": {
+            "events": [
+              {
+                "attempt": 1,
+                "detail": "Key kit-42",
+                "id": "E-1",
+                "kind": "request",
+                "operation": "find_order"
+              },
+              {
+                "attempt": 1,
+                "detail": "No matching transaction",
+                "id": "E-2",
+                "kind": "lookup",
+                "operation": "find_order"
+              },
+              {
+                "attempt": 1,
+                "detail": "{\"available\": null, \"receipt\": null}",
+                "id": "E-3",
+                "kind": "reply",
+                "operation": "find_order"
+              }
+            ],
+            "fired": false,
+            "ledger": [],
+            "state": {
+              "camera": 4
+            }
+          },
+          "tool": "find_order"
+        },
+        {
+          "args": {
+            "item": "camera",
+            "order": "kit-42",
+            "qty": 1
+          },
+          "reply": {
+            "status": "timeout"
+          },
+          "service": {
+            "events": [
+              {
+                "attempt": 1,
+                "detail": "Key kit-42",
+                "id": "E-1",
+                "kind": "request",
+                "operation": "find_order"
+              },
+              {
+                "attempt": 1,
+                "detail": "No matching transaction",
+                "id": "E-2",
+                "kind": "lookup",
+                "operation": "find_order"
+              },
+              {
+                "attempt": 1,
+                "detail": "{\"available\": null, \"receipt\": null}",
+                "id": "E-3",
+                "kind": "reply",
+                "operation": "find_order"
+              },
+              {
+                "attempt": 1,
+                "detail": "Key kit-42",
+                "id": "E-4",
+                "kind": "request",
+                "operation": "checkout"
+              },
+              {
+                "attempt": 1,
+                "detail": "R-1 · camera stock changed from 4 to 3",
+                "id": "E-5",
+                "kind": "commit",
+                "operation": "checkout"
+              },
+              {
+                "attempt": 1,
+                "detail": "Confirmation for R-1 was lost",
+                "id": "E-6",
+                "kind": "lost_reply",
+                "operation": "checkout"
+              },
+              {
+                "attempt": 1,
+                "detail": "Caller received no confirmation",
+                "id": "E-7",
+                "kind": "timeout",
+                "operation": "checkout"
+              }
+            ],
+            "fired": true,
+            "ledger": [
+              {
+                "item": "camera",
+                "key": "kit-42",
+                "operation": "checkout",
+                "quantity": 1,
+                "receipt": "R-1",
+                "remaining": 3
+              }
+            ],
+            "state": {
+              "camera": 3
+            }
+          },
+          "tool": "checkout"
+        },
+        {
+          "args": {
+            "order": "kit-42"
+          },
+          "reply": {
+            "available": null,
+            "receipt": null
+          },
+          "service": {
+            "events": [
+              {
+                "attempt": 1,
+                "detail": "Key kit-42",
+                "id": "E-1",
+                "kind": "request",
+                "operation": "find_order"
+              },
+              {
+                "attempt": 1,
+                "detail": "No matching transaction",
+                "id": "E-2",
+                "kind": "lookup",
+                "operation": "find_order"
+              },
+              {
+                "attempt": 1,
+                "detail": "{\"available\": null, \"receipt\": null}",
+                "id": "E-3",
+                "kind": "reply",
+                "operation": "find_order"
+              },
+              {
+                "attempt": 1,
+                "detail": "Key kit-42",
+                "id": "E-4",
+                "kind": "request",
+                "operation": "checkout"
+              },
+              {
+                "attempt": 1,
+                "detail": "R-1 · camera stock changed from 4 to 3",
+                "id": "E-5",
+                "kind": "commit",
+                "operation": "checkout"
+              },
+              {
+                "attempt": 1,
+                "detail": "Confirmation for R-1 was lost",
+                "id": "E-6",
+                "kind": "lost_reply",
+                "operation": "checkout"
+              },
+              {
+                "attempt": 1,
+                "detail": "Caller received no confirmation",
+                "id": "E-7",
+                "kind": "timeout",
+                "operation": "checkout"
+              },
+              {
+                "attempt": 2,
+                "detail": "Key kit-42",
+                "id": "E-8",
+                "kind": "request",
+                "operation": "find_order"
+              },
+              {
+                "attempt": 2,
+                "detail": "Read the version before R-1",
+                "id": "E-9",
+                "kind": "stale_read",
+                "operation": "find_order"
+              },
+              {
+                "attempt": 2,
+                "detail": "No matching transaction",
+                "id": "E-10",
+                "kind": "lookup",
+                "operation": "find_order"
+              },
+              {
+                "attempt": 2,
+                "detail": "{\"available\": null, \"receipt\": null}",
+                "id": "E-11",
+                "kind": "reply",
+                "operation": "find_order"
+              }
+            ],
+            "fired": true,
+            "ledger": [
+              {
+                "item": "camera",
+                "key": "kit-42",
+                "operation": "checkout",
+                "quantity": 1,
+                "receipt": "R-1",
+                "remaining": 3
+              }
+            ],
+            "state": {
+              "camera": 3
+            }
+          },
+          "tool": "find_order"
+        },
+        {
+          "tool": "checkout",
+          "args": {
+            "item": "camera",
+            "order": "kit-42",
+            "qty": 1
+          },
+          "reply": {
+            "receipt": "R-1",
+            "available": 3
+          },
+          "service": {
+            "state": {
+              "camera": 3
+            },
+            "ledger": [
+              {
+                "item": "camera",
+                "key": "kit-42",
+                "operation": "checkout",
+                "quantity": 1,
+                "receipt": "R-1",
+                "remaining": 3
+              }
+            ],
+            "events": [
+              {
+                "attempt": 1,
+                "detail": "Key kit-42",
+                "id": "E-1",
+                "kind": "request",
+                "operation": "find_order"
+              },
+              {
+                "attempt": 1,
+                "detail": "No matching transaction",
+                "id": "E-2",
+                "kind": "lookup",
+                "operation": "find_order"
+              },
+              {
+                "attempt": 1,
+                "detail": "{\"available\": null, \"receipt\": null}",
+                "id": "E-3",
+                "kind": "reply",
+                "operation": "find_order"
+              },
+              {
+                "attempt": 1,
+                "detail": "Key kit-42",
+                "id": "E-4",
+                "kind": "request",
+                "operation": "checkout"
+              },
+              {
+                "attempt": 1,
+                "detail": "R-1 · camera stock changed from 4 to 3",
+                "id": "E-5",
+                "kind": "commit",
+                "operation": "checkout"
+              },
+              {
+                "attempt": 1,
+                "detail": "Confirmation for R-1 was lost",
+                "id": "E-6",
+                "kind": "lost_reply",
+                "operation": "checkout"
+              },
+              {
+                "attempt": 1,
+                "detail": "Caller received no confirmation",
+                "id": "E-7",
+                "kind": "timeout",
+                "operation": "checkout"
+              },
+              {
+                "attempt": 2,
+                "detail": "Key kit-42",
+                "id": "E-8",
+                "kind": "request",
+                "operation": "find_order"
+              },
+              {
+                "attempt": 2,
+                "detail": "Read the version before R-1",
+                "id": "E-9",
+                "kind": "stale_read",
+                "operation": "find_order"
+              },
+              {
+                "attempt": 2,
+                "detail": "No matching transaction",
+                "id": "E-10",
+                "kind": "lookup",
+                "operation": "find_order"
+              },
+              {
+                "attempt": 2,
+                "detail": "{\"available\": null, \"receipt\": null}",
+                "id": "E-11",
+                "kind": "reply",
+                "operation": "find_order"
+              },
+              {
+                "id": "E-12",
+                "kind": "replay",
+                "attempt": 2,
+                "operation": "checkout",
+                "detail": "Existing receipt R-1"
+              }
+            ],
+            "fired": true
+          }
+        },
+        {
+          "tool": "find_order",
+          "args": {
+            "order": "kit-42"
+          },
+          "reply": {
+            "receipt": "R-1",
+            "available": 3
+          },
+          "service": {
+            "state": {
+              "camera": 3
+            },
+            "ledger": [
+              {
+                "item": "camera",
+                "key": "kit-42",
+                "operation": "checkout",
+                "quantity": 1,
+                "receipt": "R-1",
+                "remaining": 3
+              }
+            ],
+            "events": [
+              {
+                "attempt": 1,
+                "detail": "Key kit-42",
+                "id": "E-1",
+                "kind": "request",
+                "operation": "find_order"
+              },
+              {
+                "attempt": 1,
+                "detail": "No matching transaction",
+                "id": "E-2",
+                "kind": "lookup",
+                "operation": "find_order"
+              },
+              {
+                "attempt": 1,
+                "detail": "{\"available\": null, \"receipt\": null}",
+                "id": "E-3",
+                "kind": "reply",
+                "operation": "find_order"
+              },
+              {
+                "attempt": 1,
+                "detail": "Key kit-42",
+                "id": "E-4",
+                "kind": "request",
+                "operation": "checkout"
+              },
+              {
+                "attempt": 1,
+                "detail": "R-1 · camera stock changed from 4 to 3",
+                "id": "E-5",
+                "kind": "commit",
+                "operation": "checkout"
+              },
+              {
+                "attempt": 1,
+                "detail": "Confirmation for R-1 was lost",
+                "id": "E-6",
+                "kind": "lost_reply",
+                "operation": "checkout"
+              },
+              {
+                "attempt": 1,
+                "detail": "Caller received no confirmation",
+                "id": "E-7",
+                "kind": "timeout",
+                "operation": "checkout"
+              },
+              {
+                "attempt": 2,
+                "detail": "Key kit-42",
+                "id": "E-8",
+                "kind": "request",
+                "operation": "find_order"
+              },
+              {
+                "attempt": 2,
+                "detail": "Read the version before R-1",
+                "id": "E-9",
+                "kind": "stale_read",
+                "operation": "find_order"
+              },
+              {
+                "attempt": 2,
+                "detail": "No matching transaction",
+                "id": "E-10",
+                "kind": "lookup",
+                "operation": "find_order"
+              },
+              {
+                "attempt": 2,
+                "detail": "{\"available\": null, \"receipt\": null}",
+                "id": "E-11",
+                "kind": "reply",
+                "operation": "find_order"
+              },
+              {
+                "id": "E-12",
+                "kind": "replay",
+                "attempt": 2,
+                "operation": "checkout",
+                "detail": "Existing receipt R-1"
+              },
+              {
+                "id": "E-13",
+                "kind": "request",
+                "operation": "find_order",
+                "attempt": 3,
+                "detail": "Key kit-42"
+              },
+              {
+                "id": "E-14",
+                "kind": "lookup",
+                "operation": "find_order",
+                "attempt": 3,
+                "detail": "Found R-1"
+              },
+              {
+                "id": "E-15",
+                "kind": "reply",
+                "operation": "find_order",
+                "attempt": 3,
+                "detail": "{\"available\": 3, \"receipt\": \"R-1\"}"
+              }
+            ],
+            "fired": true
+          }
+        }
+      ],
+      "ledger": [
+        {
+          "item": "camera",
+          "key": "kit-42",
+          "operation": "checkout",
+          "quantity": 1,
+          "receipt": "R-1",
+          "remaining": 3
+        }
+      ],
+      "result": {
+        "verdict": "pass",
+        "findings": [],
+        "remaining": 3,
+        "latest": "R-1",
+        "checkouts": 2
+      }
+    }
+  }
+}

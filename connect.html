@@ -6,25 +6,23 @@
 <meta property="og:title" content="Connect an existing reservation agent · Winnilab">
 <meta property="og:image" content="https://arielsmoliar.github.io/Winnilab/m11-connect.png">
 <meta property="og:description" content="A ferry agent requested one seat. The reply disappeared after the booking. Compare two retry policies against the same service.">
-<meta property="og:url" content="https://arielsmoliar.github.io/Winnilab/connect.html">
+
 <link rel="icon" type="image/png" href="winni.png">
 <link rel="stylesheet" href="site.css"><script defer src="site.js"></script>
-</head><body><a href="#main" class="skip">Skip to content</a>
-<header><div class="wrap top">
-<a class="brand" href="index.html"><img src="winni.png" width="48" height="48" alt="">Winnilab</a>
-<nav aria-label="Main"><a href="index.html#tutorials">Tutorials</a>
-<a href="demos/m6-matrix.html">Test coverage</a>
-<a href="index.html#contribute">Contribute</a></nav>
-<a class="git" href="https://github.com/ArielSmoliar/Winnilab">GitHub ↗</a></div></header>
+<link rel="preload" as="font" href="dm-sans.woff2" type="font/woff2" crossorigin><link rel="stylesheet" href="design.css"><script defer src="navigation.js"></script></head><body><a href="#main" class="skip">Skip to content</a>
+<header class="w-header"><div class="shell w-bar"><a class="w-logo" href="index.html"><img width="48" height="48" src="winni.png" alt="">Winnilab</a>
+<nav id="w-links" aria-label="Main"><a href="index.html#playground">Playground</a><a href="index.html#tutorials">Tutorials</a><a href="benchmark.html">Benchmarks</a><a href="https://github.com/ArielSmoliar/Winnilab#run-it-locally">Docs</a></nav>
+<a class="w-git" href="https://github.com/ArielSmoliar/Winnilab"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" aria-hidden="true" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path stroke="none" fill="currentColor" d="M12 .8a11.5 11.5 0 0 0-3.64 22.4c.58.11.79-.25.79-.55v-2.14c-3.2.7-3.88-1.36-3.88-1.36-.52-1.33-1.28-1.68-1.28-1.68-1.05-.72.08-.7.08-.7 1.16.08 1.77 1.19 1.77 1.19 1.03 1.77 2.7 1.26 3.36.96.1-.75.4-1.26.73-1.55-2.56-.29-5.25-1.28-5.25-5.69 0-1.26.45-2.29 1.19-3.09-.12-.29-.51-1.46.11-3.05 0 0 .97-.31 3.17 1.18a11.1 11.1 0 0 1 5.77 0c2.2-1.49 3.17-1.18 3.17-1.18.63 1.59.23 2.76.12 3.05.74.8 1.18 1.83 1.18 3.09 0 4.42-2.69 5.39-5.26 5.68.42.36.79 1.06.79 2.14v3.15c0 .31.21.67.8.55A11.5 11.5 0 0 0 12 .8Z"/></svg>GitHub</a>
+<button id="w-toggle" aria-label="Navigation menu" aria-controls="w-links" aria-expanded="false"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" aria-hidden="true" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 6h18M3 12h18M3 18h18"/></svg></button></div></header>
 <main id="main" class="wrap"><article class="lesson">
-<a href="index.html#tutorials">← All tutorials</a>
+<a href="index.html#tutorials">All tutorials</a>
 <div class="lesson-grid">
 <div class="lesson-intro">
 <div class="lesson-meta">Tutorial 13 of 27 · 6 min · Agent Connect</div>
 <h1>Connect an existing reservation agent</h1><p class="lead">A ferry agent requested one seat. The reply disappeared after the booking. Compare two retry policies against the same service.</p>
-<div class="actions"><a class="primary" target="_blank" rel="noopener" href="demos/m11.html">Open Agent Connect ↗</a>
+<div class="actions"><a class="primary" target="_blank" rel="noopener" href="https://arielsmoliar.github.io/Winnilab/demos/m11.html">Open Agent Connect</a>
 </div><small>Opens in a new tab with fictional data.</small>
-<div class="resources"><a download href="demos/m11.json">Lost confirmation report</a><a href="https://github.com/ArielSmoliar/Winnilab/blob/main/labs/bring/connect.json">Sample configuration ↗</a></div></div>
+<div class="resources"><a download href="https://arielsmoliar.github.io/Winnilab/demos/m11.json">Lost confirmation report</a><a href="https://github.com/ArielSmoliar/Winnilab/blob/main/labs/bring/connect.json">Sample configuration</a></div></div>
 <section>
 <h2>Try it</h2><ol class="steps"><li>In Google ADK, keep Lost confirmation selected. Find both receipt IDs under Original and select the retry in the timeline.</li><li>Choose Delayed reply. Compare 100 ms with 101 ms. Switch to Fixed and find the lookup that recovered the booking.</li><li>Switch to OpenAI Agents SDK or Anthropic Messages. Choose Test your agent → My project and enter desk:run to preview the setup commands. Use the full guide to connect your own Python function.</li></ol>
 <div class="answer"><h3>Why does the original policy fail at 101 ms?</h3><details><summary>Check your answer</summary><p>Its 100 ms timeout expires before the confirmation arrives. Even though the lookup finds R-1, the original policy retries and the service books R-2. The fixed policy accepts the lookup result. The browser reads saved runs. The local SDK uses scripted model turns.</p></details></div>
@@ -45,17 +43,17 @@ python -m pip install ./Winnilab ./Winnilab/labs/bring</code></pre>
 <pre tabindex="0"><code>winnilab-connect camera shopper:verify
 winnilab-connect camera shopper:retry --idempotent</code></pre>
 <p>Both should <strong>PASS</strong> with R-1. Compare the checkout attempts. The first repair avoids the second write. The second lets the store reuse the original receipt.</p>
-<p>Replace the decision in <code>shopper.py</code> with your own and rerun it. Check normal delivery with <code>--normal</code> too. <a href="https://github.com/ArielSmoliar/Winnilab/blob/main/labs/bring/SHOPPING.md">See the callback, tool replies and evidence checks ↗</a></p>
-<p>Keep the test for your next change. <a href="https://github.com/ArielSmoliar/Winnilab/blob/main/labs/bring/CAMERA_CI.md">Save the failure and catch a duplicate in CI ↗</a></p>
+<p>Replace the decision in <code>shopper.py</code> with your own and rerun it. Check normal delivery with <code>--normal</code> too. <a href="https://github.com/ArielSmoliar/Winnilab/blob/main/labs/bring/SHOPPING.md">See the callback, tool replies and evidence checks</a></p>
+<p>Keep the test for your next change. <a href="https://github.com/ArielSmoliar/Winnilab/blob/main/labs/bring/CAMERA_CI.md">Save the failure and catch a duplicate in CI</a></p>
 </section>
 <h3>Try a separate ferry reservation</h3>
 <p>In this example a shopping agent needs an adapter to handle reservation requests. <a href="#shopping-adapter">See how a camera order becomes a ferry reservation</a>. The reply goes missing, but order history is up to date.</p>
 <ul class="agent-paths">
-<li><strong>Explore in your browser.</strong> <a href="demos/m11.html" target="_blank" rel="noopener">Open the interactive ferry demo ↗</a> to compare saved runs. Choose <strong>Test your agent</strong> to see how to set up your project.</li>
+<li><strong>Explore in your browser.</strong> <a href="https://arielsmoliar.github.io/Winnilab/demos/m11.html" target="_blank" rel="noopener">Open the interactive ferry demo</a> to compare saved runs. Choose <strong>Test your agent</strong> to see how to set up your project.</li>
 <li><strong>Run a sample.</strong> <code>winnilab-bring</code> checks the included hotel example on your computer.</li>
 <li><strong>Test your code.</strong> <code>winnilab-connect</code> runs a fictional reservation through your own Python function.</li>
 </ul>
-<p>For setup instructions, <a href="https://github.com/ArielSmoliar/Winnilab/blob/main/docs/tutorials/13-connect.md#5-point-the-test-at-your-own-project">read Tutorial 13, step 5 ↗</a></p>
+<p>For setup instructions, <a href="https://github.com/ArielSmoliar/Winnilab/blob/main/docs/tutorials/13-connect.md#5-point-the-test-at-your-own-project">read Tutorial 13, step 5</a></p>
 <section id="shopping-adapter" aria-labelledby="shopping-title">
 <h3 id="shopping-title">How one camera becomes one seat</h3>
 <p>Suppose your shopper orders one camera. For this test, the adapter treats that purchase as a ferry booking. It keeps the same order ID when it checks for a receipt.</p>
@@ -91,15 +89,15 @@ winnilab-connect preview trial.json</code></pre>
 <p>Run <code>winnilab-connect run trial.json</code> to check one reservation under normal delivery before adding a lost reply.</p>
 </section><figure class="demo-preview">
 <figcaption><strong>Preview · Agent Connect</strong>
-<a href="demos/m11.html" target="_blank" rel="noopener">Open interactive demo ↗</a>
+<a href="https://arielsmoliar.github.io/Winnilab/demos/m11.html" target="_blank" rel="noopener">Open interactive demo</a>
 <a href="m11-connect.png">View full-size image</a></figcaption>
-<a class="screen" href="demos/m11.html" target="_blank" rel="noopener">
+<a class="screen" href="https://arielsmoliar.github.io/Winnilab/demos/m11.html" target="_blank" rel="noopener">
 <img width="1300" height="850" src="m11-connect.png" alt="Open the interactive Agent Connect demo in a new tab" loading="lazy"></a>
 </figure>
-<div class="guide-links"><a href="https://github.com/ArielSmoliar/Winnilab/blob/main/docs/tutorials/13-connect.md">Read the full guide ↗</a><a href="https://github.com/ArielSmoliar/Winnilab/issues/new?template=field-test.yml">Report a lesson issue ↗</a></div>
-<a class="next" href="services.html">Next · Build a simulated inventory →</a></article></main>
+<div class="guide-links"><a href="https://github.com/ArielSmoliar/Winnilab/blob/main/docs/tutorials/13-connect.md">Read the full guide</a><a href="https://github.com/ArielSmoliar/Winnilab/issues/new?template=field-test.yml">Report a lesson issue</a></div>
+<a class="next" href="services.html">Next · Build a simulated inventory</a></article></main>
 <footer><div class="wrap"><span>Winnilab · <a href="https://github.com/ArielSmoliar/Winnilab/blob/main/LICENSE">Apache 2.0</a></span>
 <a href="benchmark.html">Agent results</a>
 <a href="https://github.com/ArielSmoliar/Winnilab/blob/main/ROADMAP.md">Roadmap</a>
-<a href="https://github.com/ArielSmoliar/Winnilab/blob/main/CONTRIBUTING.md">Contribution guide ↗</a></div></footer>
+<a href="https://github.com/ArielSmoliar/Winnilab/blob/main/CONTRIBUTING.md">Contribution guide</a></div></footer>
 </body></html>
