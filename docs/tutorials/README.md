@@ -2,7 +2,7 @@
 
 **First time working with agents?** [Build your first agent](https://arielsmoliar.github.io/Winnilab/build.html) before choosing a tutorial. You’ll make decisions in a simulated camera shop, test the results, and get a Python example you can change.
 
-Continue with [Connect your agent to an LLM](https://arielsmoliar.github.io/Winnilab/llm.html). The six steps use a real language model in your browser. Try a request, review the suggested camera and test your original budget and checkout rules. Allow about 400 MB for the initial download.
+Continue with [Connect your agent to an LLM](https://arielsmoliar.github.io/Winnilab/llm.html). Run the LLM in your browser. Try a request, review the suggested camera and test your original budget and checkout rules. Allow about 400 MB for the initial download.
 
 Start in the [playground](https://arielsmoliar.github.io/Winnilab/). [Try the camera](https://arielsmoliar.github.io/Winnilab/#checkout) or [use Python](https://arielsmoliar.github.io/Winnilab/#python). Then [inspect the Agent Security Lab preview](https://arielsmoliar.github.io/Winnilab/agent-security.html) and [compare seven configurations](../benchmark.md).
 

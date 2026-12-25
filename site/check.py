@@ -60,6 +60,7 @@ with sync_playwright() as pw:
         page.fill(".search input", "Google ADK")
         assert page.locator("#lessons a:visible").get_attribute("href") == "adk.html"
         page.locator(".s1").click()
+        page.wait_for_load_state("load")
         page.select_option("select[name=policy]", "shared")
         assert "only reservation" in page.inner_text("#ledger")
         fits()

@@ -251,10 +251,10 @@ function render(index, focus = true) {
   switch (step) {
     case 0:
       setup("Connect your agent to an LLM",
-        '<p>Your shopper can check a price. Can it tell which camera to pick when someone says “I want to photograph distant birds”?</p>' +
-        '<p>A <b>large language model</b> (LLM) learns patterns in text and predicts what words come next. You’ll use one to suggest a camera. Your shopper keeps control of the budget.</p>',
+        '<p>“I want to photograph distant birds.”</p>' +
+        '<p>Let the LLM suggest a camera. Your shopper still checks the budget.</p>',
         ready ? "Continue" : "Set up the model",
-        '<h2>Back at Winni’s shop</h2><p>Give your shopper a request, check the model’s reply and test a pretend purchase.</p>' +
+        '<h2>Back at Winni’s shop</h2><p>Review the suggestion before testing a pretend purchase.</p>' +
         '<p><b>No account or coding needed.</b> The first model download is about 400 MB.</p>',
         '<div class="profile"><b id="profile"></b><small id="origin"></small></div>' +
         '<details><summary>Use a different shopper</summary><p><a href="build.html">Build your first agent</a> here or choose the original <b>my_agent.py</b> you downloaded in lesson one. We read its name and budget on this device. The file never runs or uploads.</p>' +
@@ -264,7 +264,7 @@ function render(index, focus = true) {
       break;
     case 1:
       setup(ready ? "Your model is ready" : "Load a model here",
-        '<p>Meet <b>SmolLM2</b>, a small language model that can run on your device. Connecting it gives your shopper a new tool. It can send the model a question and read the text it gets back.</p>' +
+        '<p><b>SmolLM2</b> runs in your browser. No API key needed.</p>' +
         '<p>Select <b>Load model</b> below. The first download is about <b>400 MB</b>. Use Wi-Fi and a recent desktop browser. Your browser may save the files for next time.</p>',
         ready ? "Write a request" : "Load model · 400 MB",
         '<h2>What stays on your device?</h2><p>Your request, the model’s reply and the pretend orders stay in this tab.</p>' +
