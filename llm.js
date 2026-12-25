@@ -1,9 +1,6 @@
 "use strict";
 const el = id => document.getElementById(id);
 const labels = ["Your shopper", "Connect", "Ask", "Review", "Checkout", "Finish"];
-const samples = ["I prefer a tiny lightweight camera for travel.", "I want to take photos of birds very far away."];
-const prices = {Pocket: 90, Zoom: 170};
-const makePrompt = request => "Classify the customer request as Pocket or Zoom. Write one word. Examples: Small camera for traveling => Pocket. Lightweight camera to carry in my handbag => Pocket. Photograph distant wildlife => Zoom. Pictures of birds far away => Zoom. Request: REQUEST =>".replace("REQUEST", () => request.trim());
 const instructions = el("instructions"), controls = el("controls"), preview = el("preview");
 const next = el("next"), back = el("back"), hint = el("hint");
 const template = el("python-template").textContent;
@@ -67,10 +64,6 @@ function unload() {
 }
 
 let testing = false;
-function parseChoice(text) {
-  return /^(pocket|zoom)[.!]?$/i.test(text) ? (/^pocket/i.test(text) ? "Pocket" : "Zoom") : "";
-}
-
 function failed() {
   unload();
   if (testing) return trials.failed();
