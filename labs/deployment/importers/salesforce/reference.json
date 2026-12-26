@@ -1,0 +1,24 @@
+{
+  "timeline": [
+    {"case_id":"c-000016","at":"2027-01-18T08:00:00+02:00","kind":"opened"},
+    {"case_id":"c-000016","at":"2027-01-18T08:02:00+02:00","kind":"updated"},
+    {"case_id":"c-000016","at":"2027-01-18T08:05:00+02:00","kind":"transfer"},
+    {"case_id":"c-000016","at":"2027-01-18T08:09:00+02:00","kind":"assigned"},
+    {"case_id":"c-000016","at":"2027-01-18T08:10:00+02:00","kind":"milestone"},
+    {"case_id":"c-000016","at":"2027-01-18T08:30:00+02:00","kind":"closed"},
+    {"case_id":"c-000016","at":"2027-01-19T08:00:00+02:00","kind":"linked"},
+    {"case_id":"c-000016","at":"2027-01-19T08:02:00+02:00","kind":"reopened"}
+  ],
+  "reconciliation": {
+    "source":9, "accepted":8, "excluded":1, "incomplete":0, "duplicates":0,
+    "problems":1, "repeats":1, "transfers":1, "unknown":0
+  },
+  "assignment": {
+    "case_id":"c-000016", "segment":"normal", "arrival":"2027-01-18T08:00+02:00", "person_requested":false
+  },
+  "outcome": {
+    "case_id":"c-000016", "workers":1, "staff_minutes":15, "touches":2, "wait_minutes":2,
+    "resolution_minutes":25, "remedy_evidence":"service-ledger", "follow_up":"complete",
+    "escalated":true, "repeat":true, "reopened":true
+  }
+}

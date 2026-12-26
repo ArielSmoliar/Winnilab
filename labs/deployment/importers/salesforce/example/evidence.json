@@ -1,0 +1,9 @@
+{
+  "workspace": "lab-a",
+  "cases": [
+    {"ticket": "case-a", "case_id": "c-000016", "segment": "normal",
+     "person_requested": false, "workers": 1, "staff_minutes": 15, "touches": 2,
+     "wait_minutes": 2, "resolution_minutes": 25, "remedy_evidence": "service-ledger",
+     "follow_up": "complete", "review": "report-status"}
+  ]
+}
