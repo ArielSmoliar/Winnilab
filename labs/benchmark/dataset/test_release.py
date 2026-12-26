@@ -29,13 +29,13 @@ class TestDatasetRelease(unittest.TestCase):
         tmp = TemporaryDirectory()
         cls.addClassCleanup(tmp.cleanup)
         cls.folder = Path(tmp.name)
-        build(cls.folder, "v1.2", "a" * 40)
+        build(cls.folder, "v1.3", "a" * 40)
 
     def test_public_files(self):
         paths = [str(p.relative_to(self.folder)) for p in self.folder.rglob("*") if p.is_file()]
         self.assertCountEqual(paths, FILES)
         card = (self.folder / "README.md").read_text()
-        self.assertIn('revision="v1.2"', card)
+        self.assertIn('revision="v1.3"', card)
         self.assertIn("a" * 40, card)
         for name in FILES[2:]:
             for line in (self.folder / name).read_text().splitlines():
@@ -53,6 +53,19 @@ class TestDatasetRelease(unittest.TestCase):
         }
         for name, digest in hashes.items():
             self.assertEqual(sha256((self.folder / f"data/{name}.jsonl").read_bytes()).hexdigest(), digest)
+
+    def test_comparison_subset(self):
+        from labs.benchmark.comparisons import public
+        data = (self.folder / public.TABLE).read_bytes()
+        rows = list(map(json.loads, data.splitlines()))
+        self.assertEqual(rows, public.rows())
+        self.assertEqual(len(rows), 100)
+        cases = {(r["scenario_id"], r["scenario_version"], r["simulator_revision"]) for r in
+                 map(json.loads, (self.folder / "data/cases.jsonl").read_bytes().splitlines())}
+        self.assertEqual({(r["comparison"], r["scenario_id"], r["scenario_version"], r["simulator_revision"])
+                          for r in rows}, {(k, *c) for k in public.VARIANTS for c in cases})
+        self.assertEqual(sum(bool(r["coverage_reason"]) for r in rows), 8)
+        self.assertIn("path: " + public.TABLE, (self.folder / "README.md").read_text())
 
     def test_evaluator_subset(self):
         from winnilab.benchmark import DIGEST
@@ -75,7 +88,7 @@ class TestDatasetRelease(unittest.TestCase):
         files = {name: (self.folder / name).read_bytes() for name in FILES}
         verify_files(files.__getitem__)
         card = files["README.md"].decode()
-        self.assertEqual(card.count("  - config_name: "), 5)
+        self.assertEqual(card.count("  - config_name: "), 6)
         self.assertIn("path: " + TABLE, card)
         self.assertEqual(card.count("default: true"), 1)
         cases = {(r["scenario_id"], r["scenario_version"], r["simulator_revision"])

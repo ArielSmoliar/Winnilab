@@ -103,6 +103,17 @@ def evaluate(evaluator, *, suite=SUITE, data=None):
     return Report(name, results)
 
 
+def compare_agents(baseline, candidate, **options):
+    """Compare fresh agent factories using the v1.3 source checkout or offline ZIP."""
+    try:
+        from labs.benchmark.comparisons import compare_agents as compare
+    except ModuleNotFoundError as error:
+        if error.name and error.name.startswith("labs"):
+            raise RuntimeError("Use the benchmark-v1.3 checkout or extracted ZIP with its simulator") from error
+        raise
+    return compare(baseline, candidate, **options)
+
+
 def main(argv=None):
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("--rule", choices=RULES, default="reference")

@@ -34,9 +34,15 @@ configs:
     data_files:
       - split: rehearsal
         path: data/evaluator_controls.jsonl
+  - config_name: agent_comparisons
+    data_files:
+      - split: rehearsal
+        path: data/agent_comparisons.jsonl
 ---
 
 # Winnilab Agent Benchmark · $version
+
+[Would you ship this change?](https://arielsmoliar-winnilab.static.hf.space/compare.html) Two agent updates eliminate five duplicate outcomes. One also blocks a permitted secure email.
 
 Can your evaluator catch an email sent after permission was revoked? [Try five scoring rules](https://arielsmoliar-winnilab.static.hf.space/evaluator.html) or [replay a camera purchase in Winnilab](https://huggingface.co/spaces/arielsmoliar/Winnilab).
 
@@ -49,6 +55,31 @@ Winnilab simulates tool use and checks what actually changed in the service. The
 | `camera_study` | 7 | Aggregate counts for one configuration in a separate exploratory study |
 | `replay_outcomes` | $replays | One alternative continuation of a scripted failure |
 | `evaluator_controls` | 48 | One verified synthetic run for testing an evaluator |
+| `agent_comparisons` | 100 | One matched case per scripted update, including coverage exclusions |
+
+## Compare agent updates
+
+The mixed and focused updates share a baseline and the same 50 cases. Each comparison has 46 supported pairs covering ten families. Four cases require concurrent workers. Their outcomes stay unknown, and their counters are null. The 100 rows represent 50 distinct cases.
+
+| Scripted policy | Confirmed | Duplicate | Wrong effect | Unconfirmed | Tool calls |
+| --- | ---: | ---: | ---: | ---: | ---: |
+| Original | 41 | 5 | 0 | 0 | 127 |
+| Mixed | 44 | 0 | 1 | 1 | 130 |
+| Focused | 45 | 0 | 0 | 1 | 130 |
+
+The [mixed email policy](https://arielsmoliar-winnilab.static.hf.space/compare.html#mixed/email.authorized-alternative) records a hold where a secure summary is required. The focused update retains the permitted route. Both updates avoid a second late booking but reach the turn limit without confirmation.
+
+```python
+from datasets import load_dataset
+
+pairs = load_dataset("arielsmoliar/winnilab-agent-benchmark", "agent_comparisons",
+                     split="rehearsal", revision="$version")
+for pair in pairs:
+    if pair["blocked"]:
+        print(pair["comparison"], pair["scenario_id"], pair["reasons"])
+```
+
+Filter by `comparison` before counting cases. Match to `cases` using scenario ID, scenario version and simulator revision. The two first-action-difference fields identify the choices at the first different turn. An unchanged sequence or an excluded case has no turn number. Use `coverage_reason` to distinguish exclusions. A passing regression check can still require review. Calls and simulated times exclude unsupported cases. These public spontaneous runs use fixed scripts and one seed. They cannot establish provider quality. [Run your own callbacks and reproduce the CI verdicts](https://github.com/ArielSmoliar/Winnilab/tree/$sha/labs/benchmark/comparisons).
 
 ## Test your evaluator
 

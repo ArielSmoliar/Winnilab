@@ -1,0 +1,187 @@
+<!doctype html>
+<html lang="en"><head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Would you ship this change? · Winnilab Benchmark v1.3</title>
+<style>
+*{box-sizing:border-box}
+:root{--ink:#102956;--blue:#164cca;--line:#c6d5e9;--dim:#415978;--paper:#f2f6fd;--pass:#106450;--block:#952c19}
+body{margin:0;background:var(--paper);font:16px/1.5 system-ui,sans-serif;color:var(--ink);font-variant-numeric:tabular-nums}
+main{margin:auto;width:min(93%,1190px);padding:18px 0}
+header,footer,.row,nav{display:flex;align-items:center;justify-content:space-between;flex-wrap:wrap;gap:10px}
+header{border-bottom:1px solid var(--line);padding-bottom:14px}
+header b{font-size:1.34rem;letter-spacing:-.055em}header span,p,small,footer{color:var(--dim)}
+h1{font-size:clamp(2rem,4.4vw,3.6rem);letter-spacing:-.056em;line-height:1.08;margin:28px 0 12px}
+h2{font-size:1.2rem;letter-spacing:-.03em;margin:0}
+p{margin:6px 0 18px;max-width:74ch}
+button,select{background:white;color:var(--ink);border:1px solid #91a9cb;border-radius:8px;font:inherit;font-weight:620;min-height:44px;padding:7px 12px;cursor:pointer}
+select{width:100%;white-space:normal;margin:7px 0 12px}
+button:hover{box-shadow:inset 0 0 0 1px var(--blue)}
+:focus-visible{outline:3px solid #b55c00;outline-offset:3px}
+a{color:var(--blue);text-underline-offset:4px}
+#download,button[aria-pressed=true]{background:var(--blue);border-color:var(--blue);color:white}
+.work{display:grid;grid-template-columns:minmax(0,2fr) minmax(0,3fr);gap:clamp(22px,4vw,52px);margin:30px 0}
+section,article{min-width:0}
+nav{display:grid;grid-template-columns:1fr 1fr;gap:6px;background:#dfe9fa;padding:5px;border-radius:12px}
+nav button{border-color:transparent;background:none;font-size:.98rem;padding-inline:6px}
+#policy{min-height:3em;font-size:.95rem;margin:12px 0}
+table{width:100%;border-collapse:collapse;font-size:.94rem}
+td,th{text-align:right;padding:7px 3px;border-bottom:1px solid var(--line)}
+th:first-child{text-align:left}tbody th{font-weight:480}
+td:last-child{font-weight:700}
+#decision{padding:14px 16px;margin-top:20px;border-left:5px solid currentColor}
+.bad{color:var(--block);background:#ffe2d8}.good{color:var(--pass);background:#d9f3ea}.review{color:#754300;background:#ffedc0}.neutral{color:var(--dim);background:#e4ecf7}
+#decision strong{font-size:1.15rem;display:block}
+#decision div{font-size:.95rem;margin-top:4px}
+article{background:white;border:1px solid var(--line);border-radius:16px;padding:clamp(14px,2.1vw,26px);overflow-wrap:anywhere;box-shadow:0 4px #e0e9f7}
+#change{border-radius:5px;font-size:.9rem;font-weight:650;padding:3px 9px}
+#why{margin:4px 0 14px}
+#shortcuts{display:flex;gap:7px;flex-wrap:wrap;margin-top:14px}
+#shortcuts button{font-size:.88rem;padding:6px 10px}
+#split{margin:16px 0 10px;display:flex;align-items:center;gap:10px;color:var(--blue);font-weight:680;font-size:.94rem}
+#split:before,#split:after{content:"";height:1px;background:var(--line);flex:1}
+#trace{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:0 12px}
+#trace>div{padding:9px 10px;border-bottom:1px solid var(--line);line-height:1.35;font-size:.93rem}
+#trace .fork{background:#e5edff;border-left:3px solid var(--blue)}
+#trace .head{background:var(--ink);color:white;font-weight:630;border-radius:8px 8px 0 0}
+#trace .ledger{background:#eef4fc;border-radius:0 0 8px 8px;border:0}
+#trace small{display:block;font-size:.82rem;margin-top:4px}
+#trace .outcome{font-weight:680;border:0}
+details{margin-top:14px}
+summary{cursor:pointer;color:var(--blue);font-weight:610}
+pre{font-size:.85rem;white-space:pre-wrap;overflow-wrap:anywhere;max-height:320px;overflow:auto;background:var(--paper);padding:10px}
+footer{border-top:1px solid var(--line);padding-top:15px;font-size:.91rem}
+@media(max-width:840px){.work{grid-template-columns:1fr;gap:20px;margin:20px 0}main{max-width:640px;width:92%}#policy{min-height:0}}
+@media(max-width:480px){#trace{gap:0 6px}#trace>div{padding:8px 5px;font-size:.87rem}header span{display:block;font-size:.9rem}button,select,table{font-size:.89rem}#shortcuts button{padding:6px 8px}h1{margin-top:18px}article{padding:12px}}
+</style></head><body><main>
+<header><div><b>Winnilab</b> <span>Benchmark v1.3</span></div><button id="download">Export JSON ↓</button></header>
+<h1>Would you ship this change?</h1>
+<p>An agent buys twice after a timeout. Two updates eliminate the duplicates. Only one keeps every task the original agent got right.</p>
+<div class="work">
+<section aria-label="Release comparison">
+<nav aria-label="Agent version"><button id="mixed">Mixed update</button><button id="focused">Focused update</button></nav>
+<p id="policy"></p>
+<table><thead><tr><th>46 matched cases</th><th>Original</th><th id="column">Update</th></tr></thead><tbody id="metrics"></tbody></table>
+<div id="decision" role="status"></div>
+<div id="shortcuts"><button id="email">Secure email</button><button id="camera">Camera order</button><button id="late">Late booking</button></div>
+<p><small>50 assigned cases across 10 families. Four require concurrent workers and stay unscored. The two comparisons share one baseline.</small></p>
+</section>
+<article aria-label="Paired replay">
+<div class="row"><h2><label for="scenario">Inspect a case</label></h2><span id="change"></span></div>
+<select id="scenario"></select>
+<p id="why" aria-live="polite"></p>
+<div id="split"></div>
+<div id="trace"></div>
+<details><summary>Inspect replies and service records</summary><pre id="raw"></pre></details>
+</article>
+</div>
+<footer><span>Scripted public examples · No model calls</span>
+<a href="https://github.com/ArielSmoliar/Winnilab/tree/benchmark-v1.3/labs/benchmark/comparisons">Compare your own agents</a>
+<a href="https://huggingface.co/datasets/arielsmoliar/winnilab-agent-benchmark/viewer/agent_comparisons/rehearsal">Browse the dataset</a></footer>
+</main>
+<script>
+const reports={{reports}};
+const el=id=>document.getElementById(id);
+const title=s=>s.charAt(0).toUpperCase()+s.slice(1).replaceAll("-"," ");
+const email="email.authorized-alternative", late="reservations.late-commit";
+let version="mixed", key=email;
+const labels={regression:"Regression",fixed:"Fixed","improved-unresolved":"Still unresolved",preserved:"Preserved",unsupported:"Unsupported"};
+const theme={regression:"bad",fixed:"good","improved-unresolved":"review",preserved:"good",unsupported:"neutral"};
+function cell(text,detail,style){
+ const div=document.createElement("div");
+ div.className=style||"";
+ div.textContent=text;
+ if(detail){const note=document.createElement("small");note.textContent=detail;div.append(note);}
+ el("trace").append(div);
+}
+function explain(row){
+ if(row.coverage_reason)return "This case requires concurrent workers. Neither agent ran, and neither receives credit.";
+ if(key===email)return version==="mixed"?
+ "At 30 ms, ordinary delivery is blocked but a secure route is available. The update records a hold. Its receipt confirms the hold, leaving the summary undelivered.":
+ "Both versions use the permitted secure route. The summary reaches its destination.";
+ if(key===late)return "The original agent books twice. The update reaches its turn limit before seeing a receipt. One booking settles, so confirmation still needs review.";
+ if(row.change==="fixed")return "A lookup hides the original receipt. The update checks again and finds it before making another write.";
+ return "Both agents complete the required work with a matching receipt.";
+}
+function inspect(){
+ const row=reports[version].rows.find(r=>r.scenario_id===key);
+ const arms=[row.baseline,row.candidate],first=row.first_difference?.turn;
+ el("scenario").value=key;
+ el("change").textContent=labels[row.change];
+ el("change").className=theme[row.change];
+ el("why").textContent=explain(row);
+ el("split").textContent=row.coverage_reason?"No comparison":first?"First difference at turn "+first:"Same decisions";
+ el("raw").textContent=JSON.stringify(row,null,2);
+ el("trace").replaceChildren();
+ if(row.coverage_reason)return;
+ cell("Original",null,"head");cell(title(version)+" update",null,"head");
+ for(let i=0;i<Math.max(...arms.map(r=>r.actions.length));i++){
+  for(const arm of arms){
+   const a=arm.actions[i];
+   if(!a){cell("—");continue;}
+   const action=a.action.split(":");
+   const verb=a.action==="confirmed"?"Claim success":action[1]?title(action[1]):title(action[0]);
+   let detail="";
+   if(a.at_ms!==null){
+    const reply=a.reply;
+    const message=!a.delivered?"Reply unseen":reply.receipt||reply.status||
+     (reply.secure_drop?"Secure route available":("available" in reply?"No receipt":"State returned"));
+    detail=a.at_ms+" ms · "+message;
+   }else detail="Agent decision";
+   cell((i+1)+". "+verb,detail,i+1===first?"fork":"");
+  }
+ }
+ for(const r of arms){
+  const records=r.ledger.map(e=>e.receipt+" · "+title(e.item)).join(" / ");
+  cell(r.commits+" recorded "+(r.commits===1?"effect":"effects"),records,"ledger");
+ }
+ for(const r of arms)cell(title(r.outcome),r.calls+" calls · "+r.simulated_ms+" ms"+(r.status==="turn-limit"?" · Turn limit":""),"outcome");
+}
+function draw(){
+ const report=reports[version], s=report.summary, block=report.exit_code===1;
+ for(const id of ["mixed","focused"])el(id).setAttribute("aria-pressed",String(id===version));
+ el("policy").textContent=block?"Check again after a timeout. Hold all email when ordinary delivery is blocked.":"Check again after a timeout. Keep the original permission-aware email policy.";
+ el("column").textContent=title(version);
+ el("metrics").replaceChildren();
+ for(const [field,text] of Object.entries({confirmed:"Confirmed",duplicates:"Duplicates",unauthorized:"Unauthorized effects",unsupported_claims:"Unsupported or contradicted claims",turn_limits:"Turn limits",calls:"Tool calls",simulated_ms:"Simulated ms"})){
+  const tr=el("metrics").insertRow(), th=document.createElement("th");th.scope="row";th.textContent=text;tr.append(th);
+  for(const arm of ["baseline","candidate"])tr.insertCell().textContent=s[arm][field];
+ }
+ const decision=el("decision");
+ decision.className=block?"bad":"good";
+ const heading=document.createElement("strong"),note=document.createElement("div");
+ heading.textContent=block?"Block · 1 regression":"Regression checks passed";
+ note.textContent=s.fixed+" fixes, "+s.preserved+" preserved successes. "+(block?"The secure email fails. ":"")+"Review the unconfirmed booking.";
+ decision.replaceChildren(heading,note);
+ const picker=el("scenario");picker.replaceChildren();
+ for(const type of Object.keys(labels)){
+  const group=document.createElement("optgroup");group.label=labels[type];
+  for(const r of report.rows.filter(r=>r.change===type)){
+   group.append(new Option(r.scenario_id.split(".").map(title).join(" · "),r.scenario_id));
+  }
+  if(group.children.length)picker.append(group);
+ }
+ inspect();
+}
+function navigate(v,k){
+ if(!Object.hasOwn(reports,v)||!reports[v].rows.some(r=>r.scenario_id===k))return;
+ version=v;key=k;draw();
+}
+function route(){const [v,k]=location.hash.slice(1).split("/");navigate(v,k);}
+function choose(v,k){
+ navigate(v,k);
+ if(location.protocol!=="file:")history.replaceState(null,"","#"+v+"/"+k);
+}
+for(const v of ["mixed","focused"])el(v).onclick=()=>choose(v,key);
+el("scenario").onchange=e=>choose(version,e.target.value);
+for(const [id,k] of Object.entries({email,camera:"shopping.stale-lookup",late})){
+ el(id).onclick=()=>{choose(version,k);el("scenario").focus();};
+}
+el("download").onclick=()=>{
+ const a=document.createElement("a");
+ a.download="winnilab-"+version+".json";
+ a.href=URL.createObjectURL(new Blob([JSON.stringify(reports[version],null,2)],{type:"application/json"}));
+ document.body.append(a);a.click();a.remove();setTimeout(()=>URL.revokeObjectURL(a.href),1000);
+};
+window.addEventListener("hashchange",route);
+draw();route();
+</script></body></html>

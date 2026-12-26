@@ -2,6 +2,8 @@
 
 [Download the Hugging Face dataset](https://huggingface.co/datasets/arielsmoliar/winnilab-agent-benchmark) · [Publish a benchmark release](dataset/README.md)
 
+[Compare two agent versions](comparisons/README.md) on 46 supported cases, inspect the first differing action and save the regression report as JSON and JUnit. Four concurrent cases remain visible as unsupported.
+
 [Test your evaluator](evaluators/README.md) against 48 verified synthetic runs and inspect misclassified outcomes in the [interactive playground](https://arielsmoliar-winnilab.static.hf.space/evaluator.html).
 
 [Explore the versioned agent profiles](profiles/v1.md) for 50 scripted cases and a verified camera repair.

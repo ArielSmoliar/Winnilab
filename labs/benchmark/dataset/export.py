@@ -7,6 +7,7 @@ from pathlib import Path
 from string import Template
 
 from labs.benchmark import evaluators
+from labs.benchmark.comparisons import public as comparisons
 from .replays import FIXTURES, TABLE, write_fixtures
 from benchmark import read_counts  # site/benchmark.py
 from labs.benchmark.profiles import HERE as PROFILE_DIR, approved
@@ -16,7 +17,7 @@ from labs.benchmark.protocol.registration import catalog, compile_matrix, digest
 HERE = Path(__file__).resolve().parent
 ROOT = HERE.parents[2]
 FILES = ("README.md", "LICENSE", "data/cases.jsonl", "data/scripted_profiles.jsonl",
-         "data/camera_study.jsonl", TABLE, evaluators.TABLE, *FIXTURES.values())
+         "data/camera_study.jsonl", TABLE, evaluators.TABLE, comparisons.TABLE, *FIXTURES.values())
 
 
 def public_cases(registration, versions):
@@ -118,7 +119,7 @@ def build(output, version, commit):
     (output / "README.md").write_text(card, encoding="utf-8")
     (output / "LICENSE").write_bytes((ROOT / "LICENSE").read_bytes())
     for name, rows in (("cases", cases), ("scripted_profiles", profiles), ("camera_study", study),
-                       ("replay_outcomes", outcomes)):
+                       ("replay_outcomes", outcomes), ("agent_comparisons", comparisons.rows())):
         if not rows:
             raise ValueError(f"Empty table: {name}")
         with (output / f"data/{name}.jsonl").open("w", encoding="utf-8") as stream:

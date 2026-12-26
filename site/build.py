@@ -16,6 +16,7 @@ import support
 from labs.security import debugger, forks
 from labs.bring.bring import shopping
 from labs.benchmark import evaluators, profiles
+from labs.benchmark.comparisons import public as comparisons
 from labs.benchmark.replay import case as replay, timing, viewer
 from labs.deployment import report as support_report
 
@@ -634,3 +635,4 @@ if __name__ == "__main__":
         write(f"replays/{family}.html", viewer.render(replay.export(family)))
     write("replays/timing.html", timing.render())
     write("evaluator.html", evaluators.render())
+    write("compare.html", comparisons.render())
