@@ -7,7 +7,7 @@ sdk: static
 app_file: index.html
 fullWidth: true
 license: apache-2.0
-short_description: Replay a lost receipt and stop an AI agent from buying twice.
+short_description: Can you stop an AI agent from buying the same camera twice?
 tags:
   - agents
   - evaluation
