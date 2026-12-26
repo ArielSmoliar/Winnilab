@@ -1,6 +1,7 @@
 [![Winnilab · A playground for AI agents](docs/images/winnilab.png)](https://arielsmoliar.github.io/Winnilab/)
 
 [![Open Winnilab in Hugging Face Spaces](https://huggingface.co/datasets/huggingface/badges/resolve/main/open-in-hf-spaces-md.svg)](https://huggingface.co/spaces/arielsmoliar/Winnilab)
+[![View the Winnilab dataset on Hugging Face](https://huggingface.co/datasets/huggingface/badges/resolve/main/dataset-on-hf-md.svg)](https://huggingface.co/datasets/arielsmoliar/winnilab-agent-benchmark)
 
 **Winnilab is an open-source simulator and visual debugger for AI agents.** Run weeks of activity on a virtual clock, trace a failure back to an earlier decision, then test a change against the same events.
 
@@ -97,6 +98,8 @@ If the starter itself changed, extract a fresh ZIP into a new folder. For a modi
 ## What did seven agent configurations do after a timeout?
 
 Across 84 fictional orders, 38 returned a misleading empty lookup. Of those, 10 ended in a second purchase, 21 stopped without confirmation and 7 recovered the original receipt. Compare Grok Bot, GPT-5.4 mini, GPT-6.3 Astra, Gemini 4 Neon, Muse, Claude Sonnet 5.5 and Claude Opus 5.5. The results describe these configurations on one task.
+
+The [Winnilab Agent Benchmark on Hugging Face](https://huggingface.co/datasets/arielsmoliar/winnilab-agent-benchmark) includes aggregate counts for the seven configurations. Two separate tables pair 50 public simulation cases with 130 scripted results.
 
 [Explore the results](https://arielsmoliar.github.io/Winnilab/benchmark.html) · [Read the method and limitations](docs/benchmark.md) · [Review the four M26 measures](ROADMAP.md#agent-benchmark-dimensions)
 

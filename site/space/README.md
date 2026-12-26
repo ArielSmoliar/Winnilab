@@ -19,6 +19,8 @@ tags:
   - agent-benchmark
   - discrete-event-simulation
   - transformers.js
+datasets:
+  - arielsmoliar/winnilab-agent-benchmark
 models:
   - HuggingFaceTB/SmolLM2-360M-Instruct
 ---
@@ -30,6 +32,8 @@ An agent orders one camera. Checkout times out. Order history looks empty. What 
 Try **Buy again** and count the receipts. Then choose **Check the order again** or **Retry with duplicate protection**. Each choice starts at the same point in a saved simulation. Compare the number of checkout attempts with the number of purchases.
 
 Select **Run in Python** to reproduce all three outcomes, or **Compare agents** to explore an experiment with 84 fictional orders. The results describe seven configurations on a single task. The [method and limitations](https://github.com/ArielSmoliar/Winnilab/blob/main/docs/benchmark.md) explain why they cannot establish a model ranking.
+
+Explore the [Winnilab Agent Benchmark on Hugging Face](https://huggingface.co/datasets/arielsmoliar/winnilab-agent-benchmark) to compare scripted policies across 50 public cases. The separate `camera_study` table summarizes the 84 orders by configuration.
 
 ## How it runs
 
