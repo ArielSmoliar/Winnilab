@@ -35,6 +35,10 @@ Select **Run in Python** to reproduce all three outcomes, or **Compare agents** 
 
 Explore the [Winnilab Agent Benchmark on Hugging Face](https://huggingface.co/datasets/arielsmoliar/winnilab-agent-benchmark) to compare scripted policies across 50 public cases. The separate `camera_study` table summarizes the 84 orders by configuration.
 
+## Test your evaluator
+
+[Try the v1.2 playground](https://arielsmoliar-winnilab.static.hf.space/evaluator.html). Test five rules across 48 scripted runs, compare a double refund with a serialized repair, and inspect what happens when a sender trusts a revoked permission. Export JSON or [check your own Python evaluator](https://github.com/ArielSmoliar/Winnilab/tree/main/labs/benchmark/evaluators).
+
 ## Replay a failure
 
 [Camera checkout](https://arielsmoliar-winnilab.static.hf.space/replays/shopping.html) · [Room reservation](https://arielsmoliar-winnilab.static.hf.space/replays/reservations.html) · [Late bookings and expired keys](https://arielsmoliar-winnilab.static.hf.space/replays/timing.html)

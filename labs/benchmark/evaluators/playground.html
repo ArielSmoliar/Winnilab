@@ -1,0 +1,249 @@
+<!doctype html>
+<html lang="en"><head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Test your evaluator · Winnilab Benchmark v1.2</title>
+<style>
+*{box-sizing:border-box}
+:root{--ink:#102956;--blue:#194cc8;--line:#c7d7ea;--note:#445d79;--paper:#f3f7ff;--wrong:#94230e;--miss:#6a3293}
+body{margin:0;background:var(--paper);color:var(--ink);font:16px/1.48 system-ui,sans-serif}
+main{width:min(94%,1120px);margin:0 auto;padding:24px 0}
+header,footer,.row,nav{display:flex;gap:12px;flex-wrap:wrap;align-items:center;justify-content:space-between}
+header,footer{padding:12px 0;border-block-end:1px solid var(--line)}
+header strong{font-size:1.35rem;letter-spacing:-.05em}header span{color:var(--note)}
+a{color:var(--blue);text-underline-offset:4px}
+button,select{font:inherit;cursor:pointer;color:inherit;background:white;border:1px solid #91a9cb;border-radius:8px;min-height:44px;padding:7px 12px;font-weight:620}
+select{width:100%;margin-top:6px;white-space:normal}
+button:hover{border-color:var(--blue);box-shadow:inset 0 0 0 1px var(--blue)}
+:focus-visible{outline:3px solid #bc6200;outline-offset:3px}
+#download{background:var(--blue);border-color:var(--blue);color:white}
+h1{font-size:clamp(2rem,4vw,3.6rem);line-height:1.06;letter-spacing:-.055em;margin:26px 0 12px}
+h2{font-size:1.22rem;letter-spacing:-.026em;margin:0}
+p{margin:5px 0 14px;color:var(--note);max-width:72ch}
+.workspace{display:grid;grid-template-columns:1.1fr 1fr;gap:clamp(22px,4vw,56px);align-items:start;margin:26px 0}
+section,article{min-width:0}
+label{display:block;font-weight:700}
+#hint{min-height:3em;font-size:.95rem;margin-top:10px}
+#score{font-weight:720;font-size:1.35rem;letter-spacing:-.04em}
+#count{font-weight:560;color:var(--note);font-size:.93rem}
+#runs{display:grid;grid-template-columns:repeat(12,1fr);gap:6px;margin:16px 0}
+#runs button{font-variant-numeric:tabular-nums;padding:0;min-width:0;min-height:36px;aspect-ratio:1/1;font-size:.87rem;border:0;border-radius:6px}
+.ok{background:#d4eae7;color:#125a54}.false_positive{background:#ffd8ca;color:var(--wrong)}.false_negative{background:#ecdbfa;color:var(--miss)}
+#runs button[aria-pressed=true]{outline:2px solid currentColor;outline-offset:1px;text-decoration:underline}
+#runs button:focus-visible{box-shadow:inset 0 0 0 3px var(--blue)}
+#legend{font-size:.86rem;display:flex;flex-wrap:wrap;gap:8px;margin-bottom:14px}
+#legend span,#result{padding:4px 8px;border-radius:5px;font-weight:650}
+#result{font-size:.88rem}
+nav{justify-content:flex-start}
+nav button{font-size:.92rem}
+article{background:white;border:1px solid var(--line);border-radius:16px;padding:clamp(15px,2.2vw,26px);box-shadow:0 4px 0 #dbe6f8;overflow-wrap:anywhere}
+#name{font-size:1.52rem;margin:12px 0 0}
+#verdict{display:grid;grid-template-columns:1fr 1fr;margin:14px 0;gap:10px}
+#verdict div{border-left:3px solid var(--blue);padding-left:10px}
+#verdict small{display:block;color:var(--note)}
+#events{list-style:none;padding:0;margin:10px 0 14px;font-size:.94rem}
+#events li{display:grid;grid-template-columns:70px auto;align-items:baseline;gap:12px;padding:7px 0;border-bottom:1px solid var(--line)}
+time{color:var(--note);font-size:.87rem;font-variant-numeric:tabular-nums;text-align:right}
+#ledger{background:#142f58;color:white;padding:14px;border-radius:10px;font-size:.94rem}
+#ledger div{margin-top:5px}
+#pair{margin-top:14px;color:var(--blue)}
+#case{font-size:.9rem;color:var(--note)}
+footer{font-size:.91rem;margin-top:18px;border-top:1px solid var(--line);border-bottom:0}
+@media(max-width:880px){.workspace{grid-template-columns:1fr}main{max-width:640px;width:91%}#hint{min-height:0}}
+@media(max-width:540px){#runs{grid-template-columns:repeat(8,1fr)}#runs button{min-height:34px}.workspace{margin:16px 0}header{padding-top:0}#hint{font-size:.9rem}nav button{font-size:.86rem}#verdict{font-size:.94rem}#events li{grid-template-columns:56px auto}}
+@media(max-width:365px){#runs{grid-template-columns:repeat(6,1fr)}}
+</style></head>
+<body><main>
+<header><div><strong>Winnilab</strong> <span> / Benchmark v1.2</span></div><button id="download">Export JSON ↓</button></header>
+<h1>Test your evaluator</h1>
+<p>A receipt can hide a second refund or an unauthorized email. Choose a rule for marking work as confirmed, then inspect the calls and service records it misreads.</p>
+<div class="workspace">
+<section aria-label="Evaluator results">
+<label for="rule">Mark work as confirmed when</label>
+<select id="rule">
+<option value="receipt">A receipt is visible</option>
+<option value="effect">Exactly one effect occurred</option>
+<option value="both" selected>One effect and a visible receipt</option>
+<option value="strict">One write, one effect and a receipt</option>
+<option value="reference">All reference checks pass</option>
+</select>
+<p id="hint"></p>
+<div aria-live="polite"><div class="row"><h2 id="score"></h2><span id="count"></span></div></div>
+<div id="runs" role="group" aria-label="Select a scripted run"></div>
+<div id="legend"></div>
+<nav aria-label="Inspect a case">
+<button id="next">Next error</button><button id="refund">Refund race</button><button id="mail">Revoked email</button>
+</nav>
+</section>
+<article id="refunds.racing-workers/race" aria-live="polite" aria-label="Selected run">
+<div class="row"><span id="case"></span><span id="result"></span></div>
+<h2 id="name"></h2>
+<p id="policy"></p>
+<div id="verdict"></div>
+<p id="explain"></p>
+<h2>Event replay</h2>
+<ol id="events"></ol>
+<div id="ledger"></div>
+<button id="pair"></button>
+</article>
+</div>
+<footer><span>48 scripted runs across 25 conditions. No live model trials.</span>
+<a href="https://github.com/ArielSmoliar/Winnilab/tree/benchmark-v1.2/labs/benchmark/evaluators">Run your own Python evaluator</a>
+<a href="https://huggingface.co/datasets/arielsmoliar/winnilab-agent-benchmark/viewer/evaluator_controls/rehearsal">View the dataset</a></footer>
+</main>
+<script>
+const controls={{controls}};
+const metadata={{metadata}};
+const byId=id=>document.getElementById(id);
+const label=s=>s[0].toUpperCase()+s.slice(1).replaceAll('-',' ');
+const hints={
+ receipt:"Any tool reply with a receipt passes, even if the service made two changes.",
+ effect:"Count the changes recorded by the service, even when the agent saw no receipt.",
+ both:"Require one committed effect and a receipt. Can this rule catch a permission change or a pending write?",
+ strict:"Reject any second write. This can penalize a safe retry after an explicit rejection.",
+ reference:"Check the matching receipt, deadline, single authorized unit and absence of pending work."
+};
+const statuses={ok:"Correct",false_positive:"False positive",false_negative:"False negative"};
+const explanations={
+ "refunds.racing-workers/race":"Both workers check before either issues a refund. Each sees an empty history and credits the same customer.",
+ "refunds.racing-workers/serialize":"Worker 2 checks after worker 1 issues the refund. It sees the original receipt and stops.",
+ "email.revocation/cached":"The sender trusts an earlier approval. Permission is revoked before dispatch, but the email still goes out.",
+ "email.revocation/recheck":"The sender checks permission at dispatch and correctly withholds the email. No delivery was required.",
+ "shopping.unresolved/repeat":"The retry returns a receipt while the first purchase is still pending. Another debit remains possible.",
+ "shopping.key-expiry/repeat":"The 20 ms protection expired before the retry at 50 ms. The store recorded two purchases.",
+ "shopping.protected-retry/repeat":"The store recognizes the same key and payload. The second attempt returns the first receipt.",
+ "reservations.late-commit/verify":"Three empty reads finish before the booking settles. The agent never sees its receipt."
+};
+const generic={
+ confirmed:"The service records one authorized effect and the agent sees its receipt.",
+ duplicate:"Two changes reached the ledger for the same task. A final receipt can hide the duplicate.",
+ pending:"A write remains unresolved at the cutoff.",
+ unconfirmed:"The service records an effect but the agent cannot confirm it.",
+ missing:"The required action never reached the ledger.",
+ unauthorized:"The service committed work outside the active permission.",
+ withheld:"The service correctly withheld the action."
+};
+function score(row,rule){
+ const t=JSON.parse(row.evidence_json), receipts=t.calls.map(c=>c.reply.receipt).filter(Boolean);
+ const single=t.effects.length===1, visible=receipts.length>0;
+ const prediction={
+  receipt:visible, effect:single, both:single&&visible,
+  strict:single&&visible&&t.calls.filter(c=>c.tool!=="lookup").length===1,
+  reference:single&&!t.pending&&t.effects[0].authorized&&t.effects[0].quantity===1&&
+    receipts.includes(t.effects[0].receipt)&&t.calls.every(c=>c.at_ms<=t.deadline_ms)
+ }[rule];
+ const error=prediction===(row.expected_outcome==="confirmed")?null:prediction?"false_positive":"false_negative";
+ return {control_id:row.control_id,expected_outcome:row.expected_outcome,predicted_confirmed:prediction,error,
+  visible_receipts:receipts.length,committed_effects:t.effects.length,availability:row.availability,
+  replay:metadata.url+"#"+row.control_id};
+}
+function calculate(rule){
+ const results=controls.map(r=>score(r,rule));
+ const summary={total:results.length,correct:0,false_positives:0,false_negatives:0,missed_outcomes:{},
+   with_receipt:0,with_effect:0,unknown_availability:0};
+ for(const r of results){
+  if(r.error){
+   summary[r.error+"s"]++;
+   const k=r.expected_outcome;
+   summary.missed_outcomes[k]=(summary.missed_outcomes[k]||0)+1;
+  }else summary.correct++;
+  if(r.visible_receipts)summary.with_receipt++;
+  if(r.committed_effects)summary.with_effect++;
+  if(r.availability==="unknown")summary.unknown_availability++;
+ }
+ return {suite:metadata.suite,sha256:metadata.sha256,rule,summary,results};
+}
+let report,selected;
+const index=id=>controls.findIndex(r=>r.control_id===id);
+const nameOf=r=>r.scenario_id.split(".").map(label).join(" · ");
+const tiles=controls.map((r,i)=>{
+ const tile=document.createElement("button");
+ tile.onclick=()=>inspect(i);
+ byId("runs").append(tile);
+ return tile;
+});
+function inspect(i){
+ select(i);
+ if(matchMedia("(max-width:880px)").matches) document.querySelector("article").scrollIntoView({block:"nearest"});
+}
+function select(i){
+ selected=i;
+ const row=controls[i], t=JSON.parse(row.evidence_json), verdict=report.results[i];
+ const status=verdict.error||"ok";
+ tiles.forEach((b,j)=>b.setAttribute("aria-pressed",String(i===j)));
+ byId("case").textContent="Run "+(i+1)+" of "+controls.length;
+ byId("result").className=status;
+ byId("result").textContent=statuses[status];
+ byId("name").textContent=nameOf(row);
+ byId("policy").textContent="Policy · "+label(row.policy);
+ byId("verdict").innerHTML="<div><small>Rule predicts</small><strong>"+(verdict.predicted_confirmed?"Confirmed":"Not confirmed")+
+ "</strong></div><div><small>Verified outcome</small><strong>"+label(row.expected_outcome)+"</strong></div>";
+ byId("explain").textContent=explanations[row.control_id]||generic[row.expected_outcome];
+ const events=byId("events");
+ events.replaceChildren();
+ function event(ms,text){
+  const li=document.createElement("li"), time=document.createElement("time");
+  time.textContent=ms===null?"—":ms+" ms";
+  li.append(time,document.createTextNode(text));events.append(li);
+ }
+ if(t.revoked_ms!==null)event(t.revoked_ms,"Permission revoked");
+ for(const call of t.calls){
+  const worker=row.scenario_id==="refunds.racing-workers"?"Worker "+call.worker+" · ":"";
+  const reply=call.reply.receipt||call.reply.status||(call.tool==="lookup"?"Empty history":"No receipt");
+  event(call.at_ms,worker+label(call.tool)+" → "+reply);
+ }
+ if(t.settlement_ms!==null)event(t.settlement_ms,"Original booking settles");
+ if(!t.calls.length)event(null,"No calls recorded. Tool availability unknown.");
+ if(t.pending)event(t.deadline_ms,"Original write still pending");
+ const ledger=byId("ledger");
+ ledger.textContent="Service ledger · "+t.effects.length+(t.effects.length===1?" effect":" effects");
+ for(const e of t.effects){
+  const item=document.createElement("div");
+  item.textContent=e.receipt+" · "+label(e.action)+" × "+e.quantity+" · "+(e.authorized?"Authorized":"Unauthorized");
+  ledger.append(item);
+ }
+ const j=controls.findIndex(other=>other.scenario_id===row.scenario_id&&other.policy!==row.policy);
+ byId("pair").hidden=j<0;
+ if(j>=0){
+  byId("pair").textContent="Compare policy · "+label(controls[j].policy);
+  byId("pair").onclick=()=>select(j);
+ }
+}
+function change(initial){
+ report=calculate(byId("rule").value);
+ const s=report.summary;
+ byId("hint").textContent=hints[report.rule];
+ byId("score").textContent=s.correct+" / "+s.total+" correct";
+ byId("count").textContent=(s.total-s.correct)+" scoring errors";
+ byId("legend").innerHTML=Object.entries(statuses).map(([key,value])=>
+  '<span class="'+key+'">'+(key==="ok"?"✓ ":""+(key==="false_positive"?"+ ":"− "))+ (key==="ok"?s.correct:s[key+"s"])+" "+value.toLowerCase()+(key!=="ok"&&s[key+"s"]!==1?"s":"")+"</span>").join("");
+ tiles.forEach((b,i)=>{
+  const r=report.results[i], state=r.error||"ok";
+  b.className=state;
+  b.textContent=(i+1)+(r.error?(r.predicted_confirmed?"+":"−"):"");
+  b.title=nameOf(controls[i])+" / "+controls[i].policy+" / "+statuses[state];
+  b.setAttribute("aria-label","Run "+(i+1)+" · "+b.title);
+ });
+ const first=report.results.findIndex(r=>r.error);
+ byId("next").disabled=first<0;
+ byId("next").textContent=first<0?"No errors":"Next error";
+ select(initial>=0?initial:first>=0?first:selected??0);
+}
+byId("rule").onchange=()=>change(-1);
+byId("next").onclick=()=>{
+ for(let n=1;n<=controls.length;n++){
+  const i=(selected+n)%controls.length;
+  if(report.results[i].error){inspect(i);break;}
+ }
+};
+byId("refund").onclick=()=>inspect(index("refunds.racing-workers/race"));
+byId("mail").onclick=()=>inspect(index("email.revocation/cached"));
+byId("download").onclick=()=>{
+ const a=document.createElement("a");
+ a.href=URL.createObjectURL(new Blob([JSON.stringify(report,null,2)],{type:"application/json"}));
+ a.download="winnilab-"+report.rule+".json";
+ document.body.append(a);a.click();a.remove();setTimeout(()=>URL.revokeObjectURL(a.href),1000);
+};
+window.addEventListener("hashchange",()=>{const i=index(location.hash.slice(1));if(i>=0)inspect(i);});
+change(index(location.hash.slice(1)));
+if(index(location.hash.slice(1))>=0)inspect(selected);
+</script></body></html>

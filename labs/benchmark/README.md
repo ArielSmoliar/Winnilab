@@ -2,6 +2,8 @@
 
 [Download the Hugging Face dataset](https://huggingface.co/datasets/arielsmoliar/winnilab-agent-benchmark) · [Publish a benchmark release](dataset/README.md)
 
+[Test your evaluator](evaluators/README.md) against 48 verified synthetic runs and inspect misclassified outcomes in the [interactive playground](https://arielsmoliar-winnilab.static.hf.space/evaluator.html).
+
 [Explore the versioned agent profiles](profiles/v1.md) for 50 scripted cases and a verified camera repair.
 
 [Reproduce the agent and tool reports](reproduction/README.md) from pinned synthetic evidence. Independent review is pending.

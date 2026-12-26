@@ -5,3 +5,4 @@ include examples/booking/scenario.json examples/booking/recordings.json examples
 include docs/demos/parent.json docs/demos/release.json
 recursive-include src/winnilab/viewer *.html *.css *.js
 include src/winnilab/viewer/winni.png
+include src/winnilab/evaluator_controls.jsonl

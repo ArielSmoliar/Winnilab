@@ -29,13 +29,13 @@ class TestDatasetRelease(unittest.TestCase):
         tmp = TemporaryDirectory()
         cls.addClassCleanup(tmp.cleanup)
         cls.folder = Path(tmp.name)
-        build(cls.folder, "v1.1", "a" * 40)
+        build(cls.folder, "v1.2", "a" * 40)
 
     def test_public_files(self):
         paths = [str(p.relative_to(self.folder)) for p in self.folder.rglob("*") if p.is_file()]
         self.assertCountEqual(paths, FILES)
         card = (self.folder / "README.md").read_text()
-        self.assertIn('revision="v1.1"', card)
+        self.assertIn('revision="v1.2"', card)
         self.assertIn("a" * 40, card)
         for name in FILES[2:]:
             for line in (self.folder / name).read_text().splitlines():
@@ -44,8 +44,9 @@ class TestDatasetRelease(unittest.TestCase):
                     self.assertNotIn(banned, line)
 
     def test_preserve_v1_tables(self):
-        # SHA-256 of the three original JSONL assets at Hub tag v1.0.
+        # Preserve the original three tables and the v1.1 outcome table byte for byte.
         hashes = {
+            "replay_outcomes": "0909e260eda0606c331f26901649d63944472e9c8dfad7d9a4f074e1daebabd1",
             "cases": "87a8e295d28f6b7204b04173ef1cca323b8e7100b5e3118e91756b764dfe081a",
             "scripted_profiles": "c603f2a5ba9648770f656f7aed165f0a7030fef226379184ac9c9b4b6906ee46",
             "camera_study": "53ab6b462a50d3c9ff718b8cbfa4d8a3d3557b53feb95ca46ce8389e7ab0a451",
@@ -53,11 +54,28 @@ class TestDatasetRelease(unittest.TestCase):
         for name, digest in hashes.items():
             self.assertEqual(sha256((self.folder / f"data/{name}.jsonl").read_bytes()).hexdigest(), digest)
 
+    def test_evaluator_subset(self):
+        from winnilab.benchmark import DIGEST
+
+        data = (self.folder / "data/evaluator_controls.jsonl").read_bytes()
+        self.assertEqual(sha256(data).hexdigest(), DIGEST)
+        rows = list(map(json.loads, data.splitlines()))
+        self.assertEqual(len(rows), 48)
+        self.assertEqual(len({r["family"] for r in rows}), 5)
+        cases = {r["scenario_id"]: r["scenario_version"] for r in
+                 map(json.loads, (self.folder / "data/cases.jsonl").read_bytes().splitlines())}
+        controls = {r["scenario_id"]: r["scenario_version"] for r in rows}
+        self.assertEqual(len(controls.keys() - cases.keys()), 7)
+        self.assertEqual({k for k in controls.keys() & cases.keys() if controls[k] != cases[k]},
+                         {"email.revocation", "email.authorized-alternative", "procurement.racing-workers"})
+        card = (self.folder / "README.md").read_text()
+        self.assertIn("path: data/evaluator_controls.jsonl", card)
+
     def test_replays_and_fixture_integrity(self):
         files = {name: (self.folder / name).read_bytes() for name in FILES}
         verify_files(files.__getitem__)
         card = files["README.md"].decode()
-        self.assertEqual(card.count("  - config_name: "), 4)
+        self.assertEqual(card.count("  - config_name: "), 5)
         self.assertIn("path: " + TABLE, card)
         self.assertEqual(card.count("default: true"), 1)
         cases = {(r["scenario_id"], r["scenario_version"], r["simulator_revision"])

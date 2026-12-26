@@ -2,14 +2,20 @@
 
 [Dataset on Hugging Face](https://huggingface.co/datasets/arielsmoliar/winnilab-agent-benchmark) · [GitHub Actions runs](https://github.com/ArielSmoliar/Winnilab/actions/workflows/benchmark-dataset.yml)
 
-Publishing a **stable GitHub Release** tagged `benchmark-v1.1` publishes dataset revision `v1.1`. Use `benchmark-vMAJOR.MINOR` or `benchmark-vMAJOR.MINOR.PATCH`. A tag push alone, an ordinary commit, a package release, a draft or a prerelease leaves the dataset unchanged. The [Space](../../../site/README.md#publish-to-hugging-face-spaces) updates separately.
+Publishing a **stable GitHub Release** tagged `benchmark-v1.2` publishes dataset revision `v1.2`. Use `benchmark-vMAJOR.MINOR` or `benchmark-vMAJOR.MINOR.PATCH`. A tag push alone, an ordinary commit, a package release, a draft or a prerelease leaves the dataset unchanged. The [Space](../../../site/README.md#publish-to-hugging-face-spaces) updates separately.
 
 1. Prepare the reviewed benchmark sources on the release commit. Follow the [profile release rules](../profiles/README.md#keep-old-reports-available) and preserve older revisions. Update the [card template](card.md) when the interpretation, example or study changes.
 2. Optionally use **Run workflow** on the intended branch with the proposed tag. This runs the tests and rebuilds the data, checks the dataset card and reads the Hub version history. Manual runs cannot publish.
-3. [Publish a GitHub Release](https://github.com/ArielSmoliar/Winnilab/releases/new) with that tag on the reviewed commit. The [workflow](../../../.github/workflows/benchmark-dataset.yml) checks out the exact release SHA, verifies the registration and replays the approved scripted profiles. It uploads only the card, license, four JSONL tables and two public replay fixtures, checks the bytes on the Hub and tags the verified commit.
-4. Check the workflow summary and the [Hub revisions](https://huggingface.co/datasets/arielsmoliar/winnilab-agent-benchmark/commits/main). Pass the matching `revision` to `load_dataset` to reproduce a release. The original dataset remains available as `v1.0`.
+3. [Publish a GitHub Release](https://github.com/ArielSmoliar/Winnilab/releases/new) with that tag on the reviewed commit. The [workflow](../../../.github/workflows/benchmark-dataset.yml) checks out the exact release SHA, verifies the registration and replays the approved scripted profiles. It uploads only the card, license, five JSONL tables and two public replay fixtures, checks the bytes on the Hub and tags the verified commit.
+4. Check the workflow summary and the [Hub revisions](https://huggingface.co/datasets/arielsmoliar/winnilab-agent-benchmark/commits/main). Pass the matching `revision` to `load_dataset` to reproduce a release. Earlier snapshots remain available as `v1.0` and `v1.1`.
 
 The release number versions the dataset snapshot. The tagged code selects the registered protocol and reviewed profile digest. A new filename alone does not change that selection. The historical camera study remains aggregate-only. A change in schema or study design may require updating [the exporter](export.py) and its tests.
+
+## Verify evaluator controls
+
+[Rebuild all 48 controls](../evaluators/README.md) from the public simulation. The publisher compares the generated JSONL with the SDK snapshot and its pinned SHA-256 before upload. CI checks all five browser reports against Python. The public [v1.2 release notes](v1.2.md) include offline instructions.
+
+To reproduce the offline v1.2 ZIP from a clean checkout of `benchmark-v1.2`, run `PYTHONPATH=src:site python3.13 -S -m labs.benchmark.dataset.archive`. The ZIP and external SHA256SUMS appear in `dist/benchmark-v1.2/`.
 
 ## Verify a replay in CI
 

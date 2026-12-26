@@ -15,7 +15,7 @@ from quickstart import walkthrough
 import support
 from labs.security import debugger, forks
 from labs.bring.bring import shopping
-from labs.benchmark import profiles
+from labs.benchmark import evaluators, profiles
 from labs.benchmark.replay import case as replay, timing, viewer
 from labs.deployment import report as support_report
 
@@ -309,6 +309,7 @@ def study():
 <h2 id="start-title">Did the agent buy just one camera?</h2>
 <p>Compare seven agent configurations across 84 fictional orders. Then step through the earlier Grok Bot example and try two simulated fixes in the Agent Security Lab preview.</p>
 <div class="actions"><a class="primary" href="benchmark.html">Compare agent results</a>
+<a href="evaluator.html">Test your evaluator</a>
 <a href="grok-bot.html">Debug the Grok Bot checkout</a>
 <a href="agent-security.html">Follow Tutorial 27</a>
 <a href="demos/m24-fork.html">Quick replay</a>
@@ -632,3 +633,4 @@ if __name__ == "__main__":
     for family in replay.FAMILIES:
         write(f"replays/{family}.html", viewer.render(replay.export(family)))
     write("replays/timing.html", timing.render())
+    write("evaluator.html", evaluators.render())

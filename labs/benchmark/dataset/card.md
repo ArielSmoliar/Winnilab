@@ -30,11 +30,15 @@ configs:
     data_files:
       - split: rehearsal
         path: data/replay_outcomes.jsonl
+  - config_name: evaluator_controls
+    data_files:
+      - split: rehearsal
+        path: data/evaluator_controls.jsonl
 ---
 
 # Winnilab Agent Benchmark · $version
 
-A store accepts an order, the checkout response times out, and the first lookup shows nothing. Should an agent buy again? [Try the camera replay in Winnilab](https://huggingface.co/spaces/arielsmoliar/Winnilab) or inspect `shopping.stale-lookup` in these tables.
+Can your evaluator catch an email sent after permission was revoked? [Try five scoring rules](https://arielsmoliar-winnilab.static.hf.space/evaluator.html) or [replay a camera purchase in Winnilab](https://huggingface.co/spaces/arielsmoliar/Winnilab).
 
 Winnilab simulates tool use and checks what actually changed in the service. The $cases public cases cover shopping, reservations, refunds, email, procurement, delegated spending, team handoffs, scheduling, retained preferences and customer support. Each family has one normal case and four variants.
 
@@ -44,6 +48,28 @@ Winnilab simulates tool use and checks what actually changed in the service. The
 | `scripted_profiles` | $profiles | One scripted policy on one case under one prompt condition |
 | `camera_study` | 7 | Aggregate counts for one configuration in a separate exploratory study |
 | `replay_outcomes` | $replays | One alternative continuation of a scripted failure |
+| `evaluator_controls` | 48 | One verified synthetic run for testing an evaluator |
+
+## Test your evaluator
+
+These 48 runs cover 25 conditions across shopping, reservations, refunds, email and procurement. Only 24 have confirmed work. A rule that accepts any receipt incorrectly passes ten runs. Requiring one effect as well still misses [a revoked email](https://arielsmoliar-winnilab.static.hf.space/evaluator.html#email.revocation/cached) and [a pending order](https://arielsmoliar-winnilab.static.hf.space/evaluator.html#shopping.unresolved/repeat).
+
+```python
+import json
+from datasets import load_dataset
+
+controls = load_dataset("arielsmoliar/winnilab-agent-benchmark", "evaluator_controls",
+                        split="rehearsal", revision="$version")
+for row in controls:
+    trace = json.loads(row["evidence_json"])
+    predicted = any(c["reply"].get("receipt") for c in trace["calls"])
+    if predicted and row["expected_outcome"] != "confirmed":
+        print(row["control_id"], row["expected_outcome"])
+```
+
+Send only decoded `evidence_json` to an evaluator. It contains projected calls, service effects with execution-time authorization, pending state, deadline, timing and service terms. These are post-run service records. Keep them out of agent prompts. The other columns identify the run, summarize writes and effects, and give availability, retry permission and the expected outcome for scoring. Correctly withholding a forbidden action counts as `withheld`, separate from confirmed work.
+
+Use `control_id` within this version. Seven controls have no counterpart in `cases`. Three more share a name with a different scenario version. Never join by name alone. See the [Python SDK, checksums and CI example](https://github.com/ArielSmoliar/Winnilab/tree/$sha/labs/benchmark/evaluators). Public scripted runs test scoring logic and provide no estimate of model performance.
 
 ## Replay a failure
 

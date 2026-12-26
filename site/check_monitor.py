@@ -73,6 +73,8 @@ def check_monitor(browser, root):
         with page.expect_popup() as child:
             page.get_by_text("Preview this version").click()
         demo = child.value
+        # The popup may still be on about:blank when the event fires.
+        demo.locator("#run").wait_for(state="attached")
         demo.on("pageerror", lambda e: errors.append(str(e)))
         if issue == "speed":
             demo.click("#compact")

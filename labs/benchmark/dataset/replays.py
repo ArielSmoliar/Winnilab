@@ -72,7 +72,7 @@ def verify_files(read):
 def main():
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("--directory", type=Path, help="offline dataset root with data/ and replays/")
-    parser.add_argument("--revision", default="v1.1", help="Hub dataset release tag")
+    parser.add_argument("--revision", default="v1.2", help="Hub dataset release tag")
     args = parser.parse_args()
     if not re.fullmatch(r"v[0-9]+\.[0-9]+(?:\.[0-9]+)?", args.revision):
         parser.error("Expected a version tag such as v1.1")

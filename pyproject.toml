@@ -25,7 +25,7 @@ testpaths = ["tests"]
 winnilab = "winnilab.cli:main"
 
 [tool.setuptools.package-data]
-"winnilab" = ["data/*.json"]
+"winnilab" = ["data/*.json", "evaluator_controls.jsonl"]
 "winnilab.viewer" = ["*.html", "*.css", "*.js", "winni.png"]
 
 [tool.setuptools.package-dir]

@@ -101,6 +101,8 @@ Across 84 fictional orders, 38 returned a misleading empty lookup. Of those, 10 
 
 The [Winnilab Agent Benchmark on Hugging Face](https://huggingface.co/datasets/arielsmoliar/winnilab-agent-benchmark) includes aggregate counts for the seven configurations. Two separate tables pair 50 public simulation cases with 130 scripted results.
 
+**Benchmark v1.2 · Test your evaluator** · [Try five scoring rules](https://arielsmoliar-winnilab.static.hf.space/evaluator.html) · [Run your own Python evaluator](labs/benchmark/evaluators/README.md) · [48 verified controls](https://huggingface.co/datasets/arielsmoliar/winnilab-agent-benchmark/viewer/evaluator_controls/rehearsal) · [Offline release](https://github.com/ArielSmoliar/Winnilab/releases/tag/benchmark-v1.2)
+
 **Benchmark v1.1** · [Camera checkout](https://arielsmoliar-winnilab.static.hf.space/replays/shopping.html) · [Room reservation](https://arielsmoliar-winnilab.static.hf.space/replays/reservations.html) · [Late bookings and expired keys](https://arielsmoliar-winnilab.static.hf.space/replays/timing.html) · [Verify a replay in CI](labs/benchmark/dataset/README.md#verify-a-replay-in-ci)
 
 [Explore the results](https://arielsmoliar.github.io/Winnilab/benchmark.html) · [Read the method and limitations](docs/benchmark.md) · [Review the four M26 measures](ROADMAP.md#agent-benchmark-dimensions)
