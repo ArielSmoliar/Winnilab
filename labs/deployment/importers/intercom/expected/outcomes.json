@@ -1,0 +1,5 @@
+{"workspace": "lab-a", "cases": [
+  {"case_id": "c-000016", "workers": 1, "staff_minutes": 10, "touches": 1,
+   "wait_minutes": 3, "resolution_minutes": 20, "remedy_evidence": "service-ledger",
+   "follow_up": "complete", "repeat": true, "reopened": false, "escalated": true}
+]}

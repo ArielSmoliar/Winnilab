@@ -1,0 +1,21 @@
+{
+  "workspace": "lab-a",
+  "cases": [
+    {
+      "case_id": "c-000001",
+      "segment": "normal",
+      "arrival": "2027-01-04T08:00+02:00",
+      "workers": 1,
+      "touches": 1,
+      "staff_minutes": 10,
+      "wait_minutes": 0,
+      "resolution_minutes": 10,
+      "follow_up": "complete",
+      "reopened": false,
+      "repeat": false,
+      "escalated": false,
+      "person_requested": false,
+      "remedy_evidence": "service-ledger"
+    }
+  ]
+}

@@ -1,0 +1,36 @@
+{
+  "format": "winnilab-intercom/1",
+  "workspace": "lab-a",
+  "conversations": [
+    {
+      "id": "fictional-refund",
+      "created_at": 1800252000,
+      "linked_to": null,
+      "history_complete": true,
+      "expected_parts": 7,
+      "pages": [
+        {"conversation_parts": [
+          {"id": "p2", "created_at": 1800252120, "part_type": "assignment", "assigned_to": {"type": "team"}, "handoff": true},
+          {"id": "p1", "created_at": 1800252060, "part_type": "comment", "author": {"type": "bot"}, "turn_origin": "bot"},
+          {"id": "p3", "created_at": 1800252180, "part_type": "comment", "author": {"type": "admin"}, "turn_origin": "human"},
+          {"id": "p4", "created_at": 1800252240, "part_type": "snoozed"}
+        ]},
+        {"conversation_parts": [
+          {"id": "p4", "created_at": 1800252240, "part_type": "snoozed"},
+          {"id": "p5", "created_at": 1800252600, "part_type": "timer_unsnooze"},
+          {"id": "p6", "created_at": 1800252660, "part_type": "note"},
+          {"id": "p7", "created_at": 1800253200, "part_type": "close"}
+        ]}
+      ]
+    },
+    {
+      "id": "fictional-repeat",
+      "created_at": 1800338400,
+      "linked_to": "fictional-refund",
+      "link_verified": true,
+      "history_complete": true,
+      "expected_parts": 0,
+      "pages": []
+    }
+  ]
+}
