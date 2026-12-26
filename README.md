@@ -30,6 +30,12 @@ Change one setting, compare the two timelines and download both runs. The lab us
 
 For an enterprise exercise, pick invoice reconciliation, IT rollout or order fulfillment. Try up to 10,000 agents and 100,000 cases. Adjust arrival rates and staffing, inspect individual agents and export the results. The lab simulates work in your browser without connecting to any live business systems.
 
+## Production trace import
+
+[Replay a recorded run](https://arielsmoliar.github.io/Winnilab/trace.html). Follow a support agent through a timeout and a retry. Shorten one call, then see how the finish time depends on whether other calls wait for it. Save the experiment and reopen it in the same guide.
+
+Bring a **sanitized** export from OpenTelemetry, LangSmith, Langfuse or Winnilab Studio, or use CSV or JSON. The guide includes a [small Python recorder](site/playground/record_trace.py) for a local test. Files stay in the browser. The simulation changes timing only. Use independent service records to verify real effects such as refunds.
+
 ## Running a swarm of coding agents?
 
 [Open the PR Review Lab](https://arielsmoliar.github.io/Winnilab/pr-review.html). Set the number of coding agents and human reviewers. Replay 24 sample pull requests or enter your own anonymous timings. Compare code alone, a summary and a review brief. Try taking the oldest PR first, matching code areas or prioritizing shorter checks.

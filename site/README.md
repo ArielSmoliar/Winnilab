@@ -131,6 +131,27 @@ Open `dist/site/swarm.html` after building. The [seven-step guide](playground/sw
 
 The [browser checks](check_swarm.py) cover small hand-calculated cases, the maximum enterprise workload, individual lookups, input validation, comparisons, reset and export totals. Run them with `python site/check.py`.
 
+## Production trace import
+
+Open `dist/site/trace.html` after building. The [guided experience](playground/trace.js) works without a server. Start with the five-call example, or use a sanitized file you are authorized to examine. Remove secrets, identifiers and payloads before import. Choose a single run, confirm the timeline, step through starts and finishes, then change one duration and compare the results.
+
+### Accepted inputs
+
+The [timing importer](playground/trace-model.js) accepts up to 10 MiB and 20,000 rows across runs. Each run can span up to seven days. Use complete calls and one clock across the run. These are supported subsets of the formats.
+
+- **OpenTelemetry JSON** uses `resourceSpans[].scopeSpans[].spans[]` with hexadecimal trace and span IDs. Use quoted decimal nanoseconds for `startTimeUnixNano` and `endTimeUnixNano`. Include `parentSpanId` where available. Unsafe numeric timestamps are rejected.
+- **LangSmith** takes a `runs` array or individual rows with `trace_id`, `id`, `start_time` and `end_time`. Include `parent_run_id` or `parent_run_ids`. **Langfuse** takes a `data` or `observations` array or individual rows with `traceId`, `id`, `startTime`, `endTime` and optional `parentObservationId`. Use ISO timestamps with time zones.
+- **Winnilab Studio** reads `winnilab-studio-trace/1` attempt times and outcomes. Each operation is treated as a run. This view does not reconcile a ledger. See the [evidence guide](../labs/evidence/STUDIO.md) for that workflow.
+- **Simple CSV, JSON or JSON Lines** requires `name`, `start_ms` and `end_ms` relative to the same clock. Optional string `trace_id` groups calls. Use `status` of `ok`, `error` or `timeout`. Unrecognized statuses are shown as unknown. Use one CSV record per line. The optional [local Python recorder](playground/record_trace.py) writes a new JSON file in the current directory. Run it with Python 3.9 or later for a small offline example.
+
+### Reading results
+
+The recording window spans all imported rows in the selected group. The replay uses calls with no recorded children and measures from the earliest such start to the latest finish. Gaps count, concurrent time only counts once, and parent spans are excluded. Missing parents can indicate an incomplete export. Hidden names can be revealed locally. The guide never invokes a recorded action.
+
+In the experiment, either keep other start times fixed or move subsequent calls that started at or after the selected call’s recorded end by the duration difference. Overlapping calls keep their timing. Outcomes stay as recorded. The simulation cannot infer dependencies, prove business effects or predict whether changing a timeout would prevent a retry.
+
+The downloadable replay JSON stores relative timings, normalized statuses, the selected call index, settings and a summary. Reopening it recomputes results. Original names, IDs, metadata, payloads and absolute timestamps are excluded. Timing patterns can still identify a run, so inspect exports before sharing. [Browser tests](check_trace.py) cover local examples, invalid input, privacy, nanosecond precision, replay and comparisons in `python site/check.py`.
+
 ## PR Review Lab
 
 [Run the guided lab](https://arielsmoliar.github.io/Winnilab/pr-review.html) or inspect the [queue model](playground/review-model.js). The page uses memory in the current tab. It never reads a repository. The optional JSON export contains the input rows and all four runs.

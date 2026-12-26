@@ -14,6 +14,8 @@ Have a task of your own? [Bring your own workflow](https://arielsmoliar.github.i
 
 New to multi-agent systems? [Swarm Lab](https://arielsmoliar.github.io/Winnilab/swarm.html) introduces roles, delegation, parallel tasks and shared memory. Start with the four-agent customer support team. Follow one case from arrival to final answer, then change one rule. For a larger test, choose the enterprise invoice workload and check where work queues up.
 
+Already have an agent? [Production trace import](https://arielsmoliar.github.io/Winnilab/trace.html) shows how to bring in a recorded run, check overlapping calls and replay events. Try the built-in support example first, then use your own sanitized export. Compare two timing assumptions before drawing conclusions about a slow call.
+
 For coding teams, the independent [PR Review Lab](https://arielsmoliar.github.io/Winnilab/pr-review.html) walks through a swarm’s review queue. Choose a team and workload, measure a baseline, change the handoff and review order, then inspect individual PRs and export the comparison.
 
 Start in the [playground](https://arielsmoliar.github.io/Winnilab/). [Try the camera](https://arielsmoliar.github.io/Winnilab/#checkout) or [use Python](https://arielsmoliar.github.io/Winnilab/#python). Then [inspect the Agent Security Lab preview](https://arielsmoliar.github.io/Winnilab/agent-security.html) and [compare seven configurations](../benchmark.md).
