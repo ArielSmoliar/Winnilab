@@ -18,6 +18,12 @@ Next, [connect your shopper to an LLM](https://arielsmoliar.github.io/Winnilab/l
 
 [Monitor and improve your agent](https://arielsmoliar.github.io/Winnilab/monitor.html). Collect feedback codes visitors choose to share or practice with fictional replies. Compare ratings, wait times and errors, change one behavior, test the updated shopper and check whether the next group had a better experience.
 
+## Bring your own workflow
+
+[Start the guided lab](https://arielsmoliar.github.io/Winnilab/workflow.html). Describe what your agent does in plain English, review the steps and run a batch. Try “10 orders arrive. An agent checks stock in 1 minute, then a person packs each order in 4 minutes.” Follow one order through the queue. Would a second packer help?
+
+Change one setting, compare the two timelines and download both runs. The lab uses simple rules in your browser and needs no account or API key. The results depend on the times and assumptions you choose.
+
 ## Running a swarm of coding agents?
 
 [Open the PR Review Lab](https://arielsmoliar.github.io/Winnilab/pr-review.html). Set the number of coding agents and human reviewers. Replay 24 sample pull requests or enter your own anonymous timings. Compare code alone, a summary and a review brief. Try taking the oldest PR first, matching code areas or prioritizing shorter checks.

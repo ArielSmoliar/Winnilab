@@ -47,6 +47,7 @@ def assets():
                   "trials.js", "trials.css", "camera-model.js", "deploy.js", "deploy.css", "launch.png",
                   "monitor.js", "monitor.css", "monitor.png", "agent-options.js",
                   "pr-review.js", "review-model.js", "pr-review.css", "review-lab.png",
+                  "workflow.js", "workflow-model.js", "workflow-language.js", "workflow.css", "workflow.png",
                   "model-shop.png", "shop.png", "items.png", "dm-sans.woff2", "dm-sans-license.txt"):
         shutil.copy(PLAYGROUND / asset, OUT)
     shutil.copy(ROOT / "docs/images/winni-hills.png", OUT)
@@ -241,6 +242,8 @@ def guide():
           .replace("{{file}}", json.dumps(app).replace("<", r"\u003c")))
     lab = (PLAYGROUND / "pr-review.html").read_text(encoding="utf-8")
     write("pr-review.html", lab.replace("{{header}}", HEADER))
+    workflow = (PLAYGROUND / "workflow.html").read_text(encoding="utf-8")
+    write("workflow.html", workflow.replace("{{header}}", HEADER))
 
 
 def study():

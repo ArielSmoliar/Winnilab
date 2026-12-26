@@ -164,3 +164,18 @@ h2{font-size:1.85rem}
  .pitch .btn{padding-inline:10px;font-size:.9rem}
  .pitch .btn svg{display:none}
 }
+
+.workflow-link{display:grid;grid-template-columns:26% 1fr auto;align-items:center;gap:3%;padding-right:3%;background:#10264b;color:white;border-radius:22px;overflow:hidden;margin-bottom:18px}
+.workflow-link img{width:100%;height:100%;object-fit:cover}
+.workflow-link h3{font-size:clamp(1.35rem,2vw,1.8rem);margin:0;color:white}
+.workflow-link p{color:#dbeaff;font-weight:440;margin:6px 0 0;max-width:52ch;line-height:1.5}
+.workflow-link div{padding-block:22px}
+.workflow-link span{background:#fff;border-radius:12px;color:#123c9d;font-size:.98rem;padding:12px 18px;white-space:nowrap;font-weight:750}
+.workflow-link:hover{text-decoration:none}
+.workflow-link:hover span{background:#c8e5ff}
+@media(max-width:760px){
+ .workflow-link{grid-template-columns:1fr;justify-items:start;gap:0;padding:0 0 22px}
+ .workflow-link img{max-height:182px;object-position:50% 58%}
+ .workflow-link div{padding:18px 20px}
+ .workflow-link span{margin-left:20px}
+}

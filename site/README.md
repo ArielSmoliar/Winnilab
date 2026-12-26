@@ -107,6 +107,16 @@ Render [the GitHub banner](playground/banner.html) at 1440 × 599 CSS pixels wit
 
 The debugger and lab headers use a 96 px copy of the same illustration in `src/winnilab/viewer/winni.png`. The local servers serve this packaged file. The offline exporters embed it in both the header and browser icon. When changing the portrait, refresh both sizes, rebuild the packages, regenerate the demos and recapture the screenshots before publishing. The browser check compares every standalone demo with the packaged PNG.
 
+## Bring your own workflow
+
+Build the site and open `dist/site/workflow.html`. The [guide](playground/workflow.js) runs entirely in one tab. The [English parser](playground/workflow-language.js) uses rules to extract a sequence of up to 12 actions, worker types, batch size, timings and one disruption. Separate actions with “then” or a newline. Check the draft for inferred settings. Changing the unit in the editor keeps the numbers unchanged.
+
+The [event model](playground/workflow-model.js) schedules up to 100 items with up to 24 agents and 24 people. Each worker type shares a first-in, first-out queue. A timer occupies no worker. A frequency of 3 runs a step for items 3, 6, 9 and so on. Conditional branches, prices, model quality and real services are outside this simulation. Each experiment varies a single setting against the original run.
+
+A disruption affects the first attempt only. A lost reply records an effect, a failed action records none, and a slow action adds time. A retry runs once. A check takes one agent for one time unit, assumes a reliable record and retries only if the action never happened. Paused items stop without completing. An item meets the goal when it finishes without a duplicate and within its optional time limit, measured from its arrival. Batch time ends at the last finish or pause.
+
+The JSON export contains both plans, events, item histories and metrics, including any text used in action names. Opening the file loads the changed plan only and recomputes its results on the next run. Use fictional or anonymized inputs. Run `python site/check.py` for [browser and event tests](check_workflow.py).
+
 ## PR Review Lab
 
 [Run the guided lab](https://arielsmoliar.github.io/Winnilab/pr-review.html) or inspect the [queue model](playground/review-model.js). The page uses memory in the current tab. It never reads a repository. The optional JSON export contains the input rows and all four runs.
