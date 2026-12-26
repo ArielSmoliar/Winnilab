@@ -11,7 +11,7 @@
 <link rel="stylesheet" href="site.css"><link rel="stylesheet" href="benchmark.css"><link rel="stylesheet" href="design.css"><script defer src="navigation.js"></script><script defer src="site.js"></script>
 </head><body><a href="#main" class="skip">Skip to content</a>
 <header class="w-header"><div class="shell w-bar"><a class="w-logo" href="index.html"><img width="48" height="48" src="winni.png" alt="">Winnilab</a>
-<nav id="w-links" aria-label="Main"><a href="build.html">Start here</a><a href="index.html#playground">Playground</a><a href="index.html#tutorials">Tutorials</a><a href="benchmark.html">Benchmarks</a><a href="index.html#python">Quickstart</a></nav>
+<nav id="w-links" aria-label="Main"><a href="support.html">Enterprises</a><a href="index.html#developers">Developers</a><a href="build.html">Start here</a><a href="index.html#playground">Playground</a><a href="index.html#tutorials">Tutorials</a><a href="benchmark.html">Benchmarks</a><a href="index.html#python">Quickstart</a></nav>
 <a class="w-git" href="https://github.com/ArielSmoliar/Winnilab"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" aria-hidden="true" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path stroke="none" fill="currentColor" d="M12 .8a11.5 11.5 0 0 0-3.64 22.4c.58.11.79-.25.79-.55v-2.14c-3.2.7-3.88-1.36-3.88-1.36-.52-1.33-1.28-1.68-1.28-1.68-1.05-.72.08-.7.08-.7 1.16.08 1.77 1.19 1.77 1.19 1.03 1.77 2.7 1.26 3.36.96.1-.75.4-1.26.73-1.55-2.56-.29-5.25-1.28-5.25-5.69 0-1.26.45-2.29 1.19-3.09-.12-.29-.51-1.46.11-3.05 0 0 .97-.31 3.17 1.18a11.1 11.1 0 0 1 5.77 0c2.2-1.49 3.17-1.18 3.17-1.18.63 1.59.23 2.76.12 3.05.74.8 1.18 1.83 1.18 3.09 0 4.42-2.69 5.39-5.26 5.68.42.36.79 1.06.79 2.14v3.15c0 .31.21.67.8.55A11.5 11.5 0 0 0 12 .8Z"/></svg>GitHub</a>
 <button id="w-toggle" aria-label="Navigation menu" aria-controls="w-links" aria-expanded="false"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" aria-hidden="true" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 6h18M3 12h18M3 18h18"/></svg></button></div></header>
 
@@ -57,6 +57,31 @@
 <p>Grok Bot used fresh Bots. Muse 14.1 used side chats under one assistant, so memory could carry over. Neither app exposed a verified model revision. The last eight Muse chats reported missing tools. A separate client could list them. The cause remains unknown.</p>
 <p>The SDKs used fresh sessions. We tested OpenAI Agents SDK 0.22.2, Google ADK 1.28.0 and Claude Agent SDK 0.2.200. One Neon session timed out before calling the store. A separate retry bought twice and is excluded from all counts.</p>
 <p><a href="https://github.com/ArielSmoliar/Winnilab/blob/main/docs/benchmark.md">See model IDs, evidence limits and scoring on GitHub ↗</a></p></div>
+</section>
+<section aria-labelledby="offline-checks">
+<h2 id="offline-checks">Check the scoring offline</h2>
+<p>Suppose six orders have a delayed receipt, but one agent never reaches the store. Only five agents see an empty order history. If one recovers, that’s one recovery in five exposed orders and one in six assigned orders.</p>
+<p><a href="https://github.com/ArielSmoliar/Winnilab/blob/7d4bcbda549aa254fcf57abaec63fefbcfcc07e0/labs/benchmark/pilot/RECOVERY.md">Replay the six scripted orders ↗</a> to see how both counts are calculated. This example is separate from the 84 live orders above.</p>
+<p>For a broader check, <a href="https://github.com/ArielSmoliar/Winnilab/blob/7d4bcbda549aa254fcf57abaec63fefbcfcc07e0/labs/benchmark/providers/README.md">run 3,000 scripted assignments ↗</a> or <a href="https://github.com/ArielSmoliar/Winnilab/blob/7d4bcbda549aa254fcf57abaec63fefbcfcc07e0/labs/benchmark/reproduction/README.md">reproduce the archived benchmark reports ↗</a>. Both run offline with Python, without an API key. Independent review is still pending.</p>
+</section>
+<section aria-labelledby="updates">
+<h2 id="updates">Would you ship this change?</h2>
+<p>Compare two updates on 46 matched cases. Inspect the secure email that one update misses and the late booking that both leave unconfirmed.</p>
+<div class="actions"><a class="primary" href="compare.html">Compare agent updates</a></div>
+</section>
+<section aria-labelledby="evaluator">
+<h2 id="evaluator">Can your evaluator catch a revoked email?</h2>
+<p>A mail service returns a receipt for a message sent after permission was revoked. Try five scoring rules across 48 scripted runs and inspect the mistakes.</p>
+<div class="actions"><a class="primary" href="evaluator.html">Test your evaluator</a>
+<a href="evaluator.html#refunds.racing-workers/race">Replay a double refund</a></div>
+</section>
+<section aria-labelledby="repairs">
+<h2 id="repairs">Replay a failure and test a repair</h2>
+<p>Try these separate scripted cases. Compare the two receipts from a repeated write with the single receipt from checking again or reusing a protected key.</p>
+<div class="actions"><a class="primary" href="replays/shopping.html">Camera checkout</a>
+<a href="replays/reservations.html">Room reservation</a>
+<a href="replays/timing.html">Late bookings and expired keys</a></div>
+<p><a href="https://huggingface.co/datasets/arielsmoliar/winnilab-agent-benchmark">Get the benchmark data and CI checks on Hugging Face</a></p>
 </section>
 <section aria-labelledby="next-steps"><h2 id="next-steps">What to test next</h2>
 <p><strong>Developers and QA teams</strong> can try a second lookup and check whether it still works with a longer delay. <strong>Service owners</strong> can make repeated requests for the same order return the original receipt. <strong>SDK teams</strong> can log tool discovery separately from actual calls.</p>
