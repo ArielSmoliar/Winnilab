@@ -1,5 +1,5 @@
 ---
-title: Winnilab – Would you buy it again?
+title: Winnilab - Event-based simulator to test agents
 emoji: 📷
 colorFrom: blue
 colorTo: green
