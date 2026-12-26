@@ -35,6 +35,14 @@
 <p>The SDKs used fresh sessions. We tested OpenAI Agents SDK 0.22.2, Google ADK 1.28.0 and Claude Agent SDK 0.2.200. One Neon session timed out before calling the store. A separate retry bought twice and is excluded from all counts.</p>
 <p><a href="https://github.com/ArielSmoliar/Winnilab/blob/main/docs/benchmark.md">See model IDs, evidence limits and scoring on GitHub ↗</a></p></div>
 </section>
+<section aria-labelledby="repairs">
+<h2 id="repairs">Replay a failure and test a repair</h2>
+<p>Try these separate scripted cases. Compare the two receipts from a repeated write with the single receipt from checking again or reusing a protected key.</p>
+<div class="actions"><a class="primary" href="replays/shopping.html">Camera checkout</a>
+<a href="replays/reservations.html">Room reservation</a>
+<a href="replays/timing.html">Late bookings and expired keys</a></div>
+<p><a href="https://huggingface.co/datasets/arielsmoliar/winnilab-agent-benchmark">Get the benchmark data and CI checks on Hugging Face</a></p>
+</section>
 <section aria-labelledby="next-steps"><h2 id="next-steps">What to test next</h2>
 <p><strong>Developers and QA teams</strong> can try a second lookup and check whether it still works with a longer delay. <strong>Service owners</strong> can make repeated requests for the same order return the original receipt. <strong>SDK teams</strong> can log tool discovery separately from actual calls.</p>
 <p><strong>Buyers and reviewers</strong> can ask how many assigned tasks reached the service and how many actually encountered the fault. Independent replication is still open.</p>

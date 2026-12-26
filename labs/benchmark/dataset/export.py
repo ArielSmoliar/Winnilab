@@ -6,6 +6,7 @@ import json
 from pathlib import Path
 from string import Template
 
+from .replays import FIXTURES, TABLE, write_fixtures
 from benchmark import read_counts  # site/benchmark.py
 from labs.benchmark.profiles import HERE as PROFILE_DIR, approved
 from labs.benchmark.profiles.generate import encode
@@ -14,7 +15,7 @@ from labs.benchmark.protocol.registration import catalog, compile_matrix, digest
 HERE = Path(__file__).resolve().parent
 ROOT = HERE.parents[2]
 FILES = ("README.md", "LICENSE", "data/cases.jsonl", "data/scripted_profiles.jsonl",
-         "data/camera_study.jsonl")
+         "data/camera_study.jsonl", TABLE, *FIXTURES.values())
 
 
 def public_cases(registration, versions):
@@ -106,14 +107,16 @@ def build(output, version, commit):
     cases = public_cases(registration, report["versions"])
     profiles = public_profiles(report)
     study = camera_study()
+    (output / "data").mkdir(parents=True, exist_ok=False)
+    outcomes = write_fixtures(output, cases)
     card = Template((HERE / "card.md").read_text(encoding="utf-8")).substitute(
-        version=version, sha=commit, short=commit[:7], cases=len(cases), profiles=len(profiles),
+        version=version, sha=commit, short=commit[:7], cases=len(cases), profiles=len(profiles), replays=len(outcomes),
         prompts=len({c["prompt"] for c in cases}), protocol=report["protocol"],
         scoring=report["scoring"], format=report["format"])
-    (output / "data").mkdir(parents=True, exist_ok=False)
     (output / "README.md").write_text(card, encoding="utf-8")
     (output / "LICENSE").write_bytes((ROOT / "LICENSE").read_bytes())
-    for name, rows in (("cases", cases), ("scripted_profiles", profiles), ("camera_study", study)):
+    for name, rows in (("cases", cases), ("scripted_profiles", profiles), ("camera_study", study),
+                       ("replay_outcomes", outcomes)):
         if not rows:
             raise ValueError(f"Empty table: {name}")
         with (output / f"data/{name}.jsonl").open("w", encoding="utf-8") as stream:

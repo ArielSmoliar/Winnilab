@@ -118,3 +118,28 @@ def test_studio_tabs_and_export_offline(tmp_path):
             assert decode(download.value.path().read_bytes()) == data
         assert not errors
         browser.close()
+
+
+def test_timing_controls_offline(tmp_path):
+    from playwright.sync_api import sync_playwright
+    from labs.benchmark.replay import timing
+
+    path = tmp_path / "timing.html"
+    path.write_text(timing.render(), encoding="utf-8")
+    with sync_playwright() as pw:
+        browser = pw.chromium.launch(executable_path=os.getenv("WINNILAB_CHROMIUM"))
+        page = browser.new_page()
+        page.context.set_offline(True)
+        page.goto(path.as_uri())
+        for width in (320, 1280):
+            page.set_viewport_size({"width": width, "height": 820})
+            for scenario, boundary, result in (("Late booking", "125 ms", "unconfirmed"),
+                                               ("Expired key", "20 ms", "confirmed")):
+                page.locator("label", has_text=scenario).click()
+                for policy, status in (("Retry", "duplicate"), ("Check again", result)):
+                    page.locator("label", has_text=policy).click()
+                    assert page.locator("#verdict").get_attribute("data-state") == status
+                    assert page.locator("#receipts span").count() == (2 if policy == "Retry" else 1)
+                    assert boundary in page.locator("#timeline").inner_text()
+                    assert page.evaluate("document.documentElement.scrollWidth <= innerWidth")
+        browser.close()

@@ -5,8 +5,8 @@ import re
 from tempfile import TemporaryDirectory
 
 from .export import FILES, build
+from .replays import DATASET, verify_files
 
-DATASET = "arielsmoliar/winnilab-agent-benchmark"
 REPO = dict(repo_id=DATASET, repo_type="dataset")
 VERSION = re.compile(r"v(?:0|[1-9][0-9]*)(?:\.(?:0|[1-9][0-9]*)){1,2}")
 
@@ -75,6 +75,7 @@ def main():
     with TemporaryDirectory() as temp:
         folder = Path(temp)
         build(folder, version, os.environ["GITHUB_SHA"])
+        verify_files(lambda path: (folder / path).read_bytes())
         DatasetCard.load(folder / "README.md").validate()
         if publish:
             os.environ["HF_OIDC_RESOURCE"] = f"datasets/{DATASET}"

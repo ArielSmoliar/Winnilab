@@ -40,6 +40,11 @@ jobs:
           python-version: "3.13"
       - name: Check release and retry behavior
         run: python -m unittest labs.benchmark.dataset.test_release
+      - name: Verify replay forks, fault coverage and offline viewer exports
+        run: |
+          python -m pip install -r tools/test-requirements.txt
+          python -m playwright install --with-deps chromium --only-shell
+          python -m pytest -q labs/benchmark/replay
       - name: Install the Hub client
         run: python -m pip install huggingface_hub==2.8.0
       - name: Rebuild, validate and sync only on a published benchmark release
