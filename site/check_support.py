@@ -9,7 +9,7 @@ def open_shared_setup(browser, link):
     # Open the exact copied URL in a clean context, serving only local site files.
     site = Path(__file__).resolve().parents[1] / "dist/site"
     other = browser.new_page(offline=True, service_workers="block")
-    for name in ("support.html", "site.css", "support.css", "support.js", "site.js", "winni.png"):
+    for name in ("support.html", "site.css", "support.css", "support.js", "site.js", "design.css", "navigation.js", "dm-sans.woff2", "winni.png"):
         other.route("https://arielsmoliar.github.io/Winnilab/" + name,
                     lambda route: route.fulfill(path=site / route.request.url.rsplit("/", 1)[1]))
     other.goto(link)
@@ -22,7 +22,7 @@ def open_shared_setup(browser, link):
 def check_support(page, visit, fits):
     page.set_viewport_size({"width": 375, "height": 667})
     visit("index.html")
-    page.locator('nav a[href="support.html"]').press("Enter")
+    page.locator('footer a[href="support.html"]').press("Enter")
     page.wait_for_url("**/support.html#peak-1-1-80")
     assert page.locator("#quick").bounding_box()["y"] < 560
     runs = json.loads(page.text_content("#support-data"))["runs"]

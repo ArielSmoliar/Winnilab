@@ -206,9 +206,10 @@ function timeline(focus=false) {
   report.events.forEach((event,i)=>{
     const button=make("button",null,"event "+event.kind);
     button.setAttribute("aria-pressed",i===index);
-    button.setAttribute("aria-label",event.at_ms+" milliseconds, "+event.operation+" "+event.attempt+", "+event.detail);
-    button.append(make("span",event.at_ms+" ms","time"),make("span",null,"dot"),
-      make("em", event.kind==="request" ? event.operation==="reserve" ? event.attempt===2?"Retry":"Reserve" : "Lookup" : names[event.kind]));
+    const label=event.kind==="request" ? event.operation==="reserve" ? event.attempt===2?"Retry":"Reserve" : "Lookup" : names[event.kind];
+    const time=event.at_ms+" ms";
+    button.setAttribute("aria-label",time+" "+label+", "+event.operation+" "+event.attempt+", "+event.detail);
+    button.append(make("span",time,"time"),make("span",null,"dot"),make("em",label));
     button.onclick=()=>{index=i;timeline(true)};
     trace.append(button);
   });

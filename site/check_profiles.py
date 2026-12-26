@@ -67,6 +67,7 @@ def check_profiles(page, visit, fits, root):
     results = page.inner_text("#results")
     assert "2 bought" in results and "1 bought" in results and "Verify first" in results
     visit("profiles-v1.html")
-    page.locator('a[href="index.html#python"]').press("Enter")
+    page.locator('main a[href="index.html#python"]').press("Enter")
     page.wait_for_url("**/index.html#python")
+    page.locator("#python details summary").press("Enter")
     assert "PASS (R-1)" in page.inner_text("#camera-output")

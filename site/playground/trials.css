@@ -1,0 +1,30 @@
+.testing .line{display:flex;align-items:center;justify-content:space-between;gap:12px;padding-block:14px}
+.testing .line+.line{border-top:1px solid var(--line)}
+.testing .tag{font-weight:750;white-space:nowrap}
+#lesson.testing:not([data-step="0"]) #shop{display:none}
+.testing .text-action{color:#174dcd;text-decoration:underline;text-underline-offset:4px;padding-inline:0;margin-top:8px}
+.testing .samples+label{margin-top:20px}
+.testing .comparison{padding-inline:18px;background:white;border:1px solid var(--line);border-radius:16px}
+.testing .ticket{background:#eff5ff;padding:4px 20px 6px;border-radius:12px;border-top:2px dashed #b4c6de;position:relative}
+.testing .ticket .line:nth-child(n+2){font:1rem var(--mono);border-top:1px dashed #b4c6de}
+.testing .ticket strong{font-size:1.3rem}
+.testing #controls select{max-width:100%}
+.testing #controls textarea:read-only{background:#edf2fb}
+.testing .options .choice{justify-content:flex-start}
+.testing .choice input{flex-shrink:0}
+.testing #save-note a{font-size:1rem}
+#lesson.testing[data-step="2"] #actions{grid-area:2/1}
+@media(max-width:760px){
+ #lesson.testing[data-step="2"] #actions{grid-area:3/1}
+ #lesson.testing[data-step="2"] aside{grid-area:2/1}
+ #lesson.testing[data-step="4"] .task{display:contents}
+ #lesson.testing[data-step="4"]{grid-template-rows:auto}
+ #lesson.testing[data-step="4"] #title{grid-area:1/1}
+ #lesson.testing[data-step="4"] #instructions{grid-area:2/1}
+ #lesson.testing[data-step="4"] #instructions p:first-child{margin:0}
+ #lesson.testing[data-step="4"] aside{grid-area:3/1}
+ #lesson.testing[data-step="4"] #controls{grid-area:4/1;margin:0}
+ #lesson.testing[data-step="4"] #hint{grid-area:5/1;margin:0}
+ #lesson.testing[data-step="4"] #actions{grid-area:6/1}
+ .testing .ticket{padding-inline:12px}
+}

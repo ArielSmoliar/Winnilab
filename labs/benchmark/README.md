@@ -1,5 +1,7 @@
 # Benchmark protocol v1
 
+[Download the Hugging Face dataset](https://huggingface.co/datasets/arielsmoliar/winnilab-agent-benchmark) · [Publish a benchmark release](dataset/README.md)
+
 [Explore the versioned agent profiles](profiles/v1.md) for 50 scripted cases and a verified camera repair.
 
 [Reproduce the agent and tool reports](reproduction/README.md) from pinned synthetic evidence. Independent review is pending.

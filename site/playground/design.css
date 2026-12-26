@@ -1,0 +1,65 @@
+@font-face{font-family:"DM Sans";src:url(dm-sans.woff2) format("woff2");font-weight:100 1000;font-display:swap}
+:root{--ink:#0d1f40;--blue:#2059ed;--muted:#425470;--line:#dbe4ef;--paper:#f4f8ff;--focus:#8648c9;--focus-dark:#8648c9;--mono:ui-monospace,Menlo,monospace;font:100%/1.55 "DM Sans",sans-serif;color:var(--ink);background:white}
+*{box-sizing:border-box}
+body{margin:0}
+a{color:#174dcd;text-underline-offset:4px}
+button,input{font:inherit;color:inherit}
+button{cursor:pointer}
+:focus-visible,button:focus-visible{outline:3px solid var(--focus);outline-offset:4px}
+[hidden]{display:none!important}
+.shell,.wrap{width:min(86%,1200px);margin-inline:auto}
+.w-header{background:#e1f3ff;position:relative;z-index:3;border:none}
+.w-bar,.w-logo,.w-git,#w-links,#w-toggle{display:flex;align-items:center;justify-content:center}
+.w-bar{height:clamp(78px,6.6vw,104px);justify-content:space-between;position:relative}
+.w-bar a,.w-logo{color:var(--ink);text-decoration:none;font-weight:660;letter-spacing:-.025em;font-size:1rem}
+.w-bar .w-logo,.w-logo{gap:9px;letter-spacing:-.06em;font-weight:850;font-size:1.8rem}
+.w-logo img{width:1.6em;height:1.6em}
+#w-links{gap:clamp(12px,1.7vw,28px);flex-wrap:nowrap}
+#w-links a:hover,.w-bar .w-git:hover{color:var(--blue)}
+.w-bar .w-git,#w-toggle{border:1px solid #172e5429;border-radius:12px;gap:9px;padding:9px 18px;background:#ffffffb8;box-shadow:0 2px 2px #20396909}
+#w-toggle{display:none}
+.lesson-grid{gap:5%;margin:2.4rem 0}
+.lesson-grid>section{background:var(--paper);border:1px solid var(--line);padding:clamp(18px,2.4vw,38px);border-radius:22px}
+.lesson-grid>section h2:first-child{margin-top:0}
+.lesson-intro h1,.lesson h1{font-weight:800;letter-spacing:-.058em;margin:.65em 0 .4em}
+.lesson-intro .lead{color:var(--muted)}
+.lesson .answer{background:white;border-radius:14px}
+.lesson .actions .primary,.lesson .next{border-radius:12px}
+.lesson .actions a.primary{background:var(--blue);color:white}
+.lesson .actions a.primary:hover{background:#1743c7}
+.lesson-grid>*{min-width:0}
+.lesson{overflow-wrap:anywhere}
+.lesson a.next{display:inline-flex;margin-block:18px}
+@media(max-width:940px){
+.shell,.wrap{width:90%}
+}
+@media(min-width:941px) and (max-width:1120px){
+.w-bar{width:94%}
+#w-links{gap:12px}
+#w-links a{font-size:.9rem}
+.w-bar .w-logo{font-size:1.55rem}
+}
+@media(max-width:940px){
+.w-bar{height:72px;gap:10px}
+.w-bar .w-git{margin-left:auto;padding:8px 12px;font-size:.91rem;gap:6px}
+#w-toggle{display:flex;padding:9px}
+#w-links{display:none;position:absolute;top:calc(100% - 4px);left:0;background:white;padding:10px;width:100%;box-shadow:0 12px 50px #1020412b;border-radius:16px}
+#w-links.open{display:grid;gap:0;justify-content:stretch}
+#w-links a{padding:12px}
+.w-bar .w-logo{font-size:1.45rem;gap:5px}
+.lesson-grid>section{margin-top:24px}
+}
+@media(max-width:355px){.w-bar .w-git svg{display:none}}
+.steps li:before{flex:none;white-space:nowrap}
+
+#w-toggle {min-width:44px;min-height:44px}
+.w-header {color:var(--ink)}
+@media(max-width:760px){
+ .w-bar .w-logo{font-size:min(1.45rem,6vw)}
+ .w-bar .w-git{font-size:min(.95rem,4vw)}
+}
+.follow-on{display:grid;grid-template-columns:35% 1fr;align-items:center;gap:clamp(24px,4vw,58px);background:#e5f2ff;border-radius:22px;padding:clamp(20px,3vw,38px);margin-bottom:48px}
+.follow-on img{display:block;width:100%;height:auto;border-radius:16px}
+.follow-on p{font-size:1.06rem;max-width:55ch;color:#354a68;margin:14px 0 20px}
+.follow-on a.btn{display:inline-flex}
+@media(max-width:760px){.follow-on{grid-template-columns:1fr;gap:20px}.follow-on img{max-height:220px;object-fit:cover}}

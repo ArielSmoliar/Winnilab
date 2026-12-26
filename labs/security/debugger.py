@@ -46,11 +46,13 @@ def examples():
     return dict(regressions=regressions, mail={k: measured(v) for k, v in mail.items()}, orders=orders)
 
 
-def render(start="mail", *, compact=HERE / "debugger-compact.js"):
+def render(start="mail", *, compact=HERE / "debugger-compact.js", released=False):
     require(start in ("mail", "camera", "purchase"), "Unknown start view")
     template = (HERE / "debugger.html").read_text(encoding="utf-8")
     css = (HERE / "debugger.css").read_text(encoding="utf-8")
     js = (HERE / "debugger.js").read_text(encoding="utf-8")
+    # The published M24 archive must keep its original script and integrity hash.
+    js = js.replace("{{mail-label}}", "day 12 mail" if released else "mail · day 12")
     js = js.replace("// {{compact}}\n", compact.read_text(encoding="utf-8"))
     icon = b64encode((ROOT / "src/winnilab/viewer/winni.png").read_bytes()).decode()
     # Only the bundled script has permission to execute. JSON stays inert even

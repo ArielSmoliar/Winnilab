@@ -1,0 +1,48 @@
+name: Publish Winnilab benchmark dataset
+on:
+  release:
+    types: [published]
+  workflow_dispatch:
+    inputs:
+      tag:
+        description: Candidate benchmark tag to preview without publishing
+        required: true
+        type: string
+        default: benchmark-v1.1
+
+permissions:
+  contents: read
+
+jobs:
+  dataset:
+    if: >-
+      github.repository == 'ArielSmoliar/Winnilab' &&
+      (github.event_name == 'workflow_dispatch' ||
+       (!github.event.release.prerelease && !github.event.release.draft &&
+        startsWith(github.event.release.tag_name, 'benchmark-v')))
+    concurrency:
+      group: benchmark-dataset-${{ github.event_name }}
+      cancel-in-progress: false
+    runs-on: ubuntu-24.04
+    timeout-minutes: 10
+    permissions:
+      contents: read
+      id-token: write
+    env:
+      PYTHONPATH: src:site
+    steps:
+      - uses: actions/checkout@de0fac2e4500dabe0009e67214ff5f5447ce83dd
+        with:
+          ref: ${{ github.sha }}
+          persist-credentials: false
+      - uses: actions/setup-python@a309ff8b426b58ec0e2a45f0f869d46889d02405
+        with:
+          python-version: "3.13"
+      - name: Check release and retry behavior
+        run: python -m unittest labs.benchmark.dataset.test_release
+      - name: Install the Hub client
+        run: python -m pip install huggingface_hub==2.8.0
+      - name: Rebuild, validate and sync only on a published benchmark release
+        env:
+          BENCHMARK_TAG: ${{ github.event.release.tag_name || inputs.tag }}
+        run: python -m labs.benchmark.dataset.publish

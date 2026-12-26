@@ -1,5 +1,6 @@
 """Build a self-contained tutorial site from reviewable Winnilab examples."""
 from base64 import b64encode
+from contextlib import chdir
 import json
 import shutil
 import struct
@@ -13,10 +14,13 @@ from lessons import LESSONS
 from quickstart import walkthrough
 import support
 from labs.security import debugger, forks
+from labs.bring.bring import shopping
 from labs.benchmark import profiles
 from labs.deployment import report as support_report
 
 HERE = Path(__file__).resolve().parent
+PLAYGROUND = HERE / "playground"
+HEADER = (PLAYGROUND / "header.html").read_text(encoding="utf-8")
 ROOT = HERE.parent
 OUT = ROOT / "dist/site"
 GIT = "https://github.com/ArielSmoliar/Winnilab"
@@ -38,6 +42,17 @@ def assets():
     demos = OUT / "demos"
     demos.mkdir(parents=True, exist_ok=True)
     write(".nojekyll", "")
+    for asset in ("design.css", "home.css", "home.js", "navigation.js",
+                  "guide.css", "guide.js", "shopper.js", "llm.css", "llm.js",
+                  "trials.js", "trials.css", "camera-model.js", "deploy.js", "deploy.css", "launch.png",
+                  "monitor.js", "monitor.css", "monitor.png", "agent-options.js",
+                  "pr-review.js", "review-model.js", "pr-review.css", "review-lab.png",
+                  "trace.js", "trace-model.js", "trace.css", "trace.png",
+                  "swarm.js", "swarm-model.js", "swarm.css", "swarm.png",
+                  "workflow.js", "workflow-model.js", "workflow-language.js", "workflow.css", "workflow.png",
+                  "model-shop.png", "shop.png", "items.png", "dm-sans.woff2", "dm-sans-license.txt"):
+        shutil.copy(PLAYGROUND / asset, OUT)
+    shutil.copy(ROOT / "docs/images/winni-hills.png", OUT)
     shutil.copy(ROOT / "docs/demos/insurance.html", OUT)
     shutil.copy(ROOT / "docs/images/insurance.png", OUT)
     for name in ("site.css", "support.css", "support.js", "benchmark.css", "site.js",
@@ -72,16 +87,32 @@ def page(name, title, body, desc=SUMMARY, preview="winnilab"):
     extras = '<link rel="stylesheet" href="play.css">' if name == "play" else ""
     skip = ('<a href="#try" class="skip">Skip to exercise</a>' if name == "play"
             else '<a href="#main" class="skip">Skip to content</a>')
+    if name == "study":
+        skip = '<a href="#choices" class="skip">Skip to the camera choices</a>'
     if name == "benchmark":
         extras = '<link rel="stylesheet" href="benchmark.css">'
     if name == "profiles-v1":
         extras = '<link rel="stylesheet" href="profiles.css">'
     if name == "support":
         extras = '<link rel="stylesheet" href="support.css"><script defer src="support.js"></script>'
-    home_path = "" if name == "index" else "index.html"
-    if name == "index":
-        extras = """<link rel="stylesheet" href="first.css"><link rel="stylesheet" href="paths.css">
-<script>if (new URLSearchParams(location.search).get("brief") === "1") document.documentElement.classList.add("guided")</script>"""
+    coverage = feature = '<a href="demos/m6-matrix.html">Test coverage</a>'
+    if name in ("study", "benchmark"):
+        feature = '<a href="support.html">Support simulator</a>'
+    extra_link = coverage if feature != coverage else ""
+    home_path = "" if name == "study" else "index.html"
+    if name == "study":
+        extras = '<link rel="stylesheet" href="first.css">'
+    if name == "study" or name.startswith("demos/"):
+        header = f"""<header><div class="wrap top">
+<a class="brand" href="index.html">{LOGO}Winnilab</a>
+<nav aria-label="Main"><a href="{home_path}#tutorials">Tutorials</a>
+{feature}
+<a href="{home_path}#contribute">Contribute</a></nav>
+<a class="git" href="{GIT}">GitHub ↗</a></div></header>"""
+    else:
+        header = HEADER
+        extras += ('<link rel="stylesheet" href="design.css">'
+                   '<script defer src="navigation.js"></script>')
     write(name + ".html", f"""<!doctype html>
 <html lang="en"><head>
 <meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
@@ -90,20 +121,14 @@ def page(name, title, body, desc=SUMMARY, preview="winnilab"):
 <meta property="og:title" content="{escape(title)} · Winnilab">
 <meta property="og:image" content="{URL}{preview}.png">
 <meta property="og:description" content="{escape(desc)}">
-<meta property="og:url" content="{URL}{'' if name == 'index' else name + '.html'}">
+<meta property="og:url" content="{URL}{name}.html">
 <link rel="icon" type="image/png" href="winni.png">
 <link rel="stylesheet" href="site.css">{extras}<script defer src="site.js"></script>
 </head><body>{skip}
-<header><div class="wrap top">
-<a class="brand" href="index.html">{LOGO}Winnilab</a>
-<nav aria-label="Main"><a href="support.html">Enterprises</a>
-<a href="{home_path}#checkout">Developers</a>
-<a href="{home_path}#tutorials">Tutorials</a>
-<a href="{home_path}#contribute">Contribute</a></nav>
-<a class="git" href="{GIT}">GitHub ↗</a></div></header>
+{header}
 <main id="main" class="wrap">{body}</main>
 <footer><div class="wrap"><span>Winnilab · <a href="{GIT}/blob/main/LICENSE">Apache 2.0</a></span>
-<a href="benchmark.html">Agent results</a><a href="demos/m6-matrix.html">Test coverage</a>
+<a href="benchmark.html">Agent results</a>{extra_link}
 <a href="{GIT}/blob/main/ROADMAP.md">Roadmap</a>
 <a href="{GIT}/blob/main/CONTRIBUTING.md">Contribution guide ↗</a></div></footer>
 </body></html>""")
@@ -174,11 +199,14 @@ def paths(runs, case):
             .replace("{{checkout-preview}}", views))
 
 
-def first_test(case):
+def first_test():
+    case = forks.regression("camera")
+    forks.verify(case)
     # The embedded text doubles as an offline download for file:// browsers.
     data = json.dumps(case, indent=2, ensure_ascii=False, allow_nan=False).replace("<", r"\u003c") + "\n"
     write("demos/first-camera.json", data)  # Existing shared links.
     write("demos/camera-replay.json", data)
+    write("camera-replay.json", data)
     intro = ("Send the Winnilab owner a private note. No sign-in required." if FEEDBACK_API else
              "Save notes without signing in. Direct guest delivery is not available yet.")
     privacy = ("Your note and the choice shown above go to the private feedback inbox." if FEEDBACK_API else
@@ -191,14 +219,78 @@ def first_test(case):
 
 
 def home(runs):
-    case = forks.regression("camera")
-    forks.verify(case)
+    """Build the directory and offline replay from the same sources as the study."""
+    links = "\n".join(
+        f'<a href="{slug}.html"><span>{i:02}</span><strong>{escape(title)}</strong>'
+        f'<span>{escape(GROUPS[i-1])}</span><span>{time}</span></a>'
+        for i, (slug, title, time, *_) in enumerate(LESSONS, 1)
+    )
+    case = json.loads((OUT / "camera-replay.json").read_text(encoding="utf-8"))
+    results = {key: {"ledger": branch["ledger"], "result": branch["result"]}
+               for key, branch in case["branches"].items()}
+    template = (PLAYGROUND / "home.html").read_text(encoding="utf-8")
+    write("index.html", camera_guide.render(template)
+          .replace("{{header}}", HEADER.replace('href="index.html#', 'href="#'))
+          .replace("{{paths}}", paths(runs, case))
+          .replace("{{lessons}}", links)
+          .replace("{{count}}", str(len(LESSONS)))
+          .replace("{{results}}", json.dumps(results).replace("<", r"\u003c")))
+
+
+def guide():
+    template = (PLAYGROUND / "guide.html").read_text(encoding="utf-8")
+    python = (PLAYGROUND / "shopper.py").read_text(encoding="utf-8")
+    write("build.html", template.replace("{{header}}", HEADER).replace("{{python}}", python))
+
+    lesson = (PLAYGROUND / "llm.html").read_text(encoding="utf-8")
+    worker = (PLAYGROUND / "model-worker.js").read_text(encoding="utf-8")
+    extension = (PLAYGROUND / "llm_extension.py").read_text(encoding="utf-8")
+    # Rebuild both branches of the checkout from Winnilab's camera connector.
+    with chdir(ROOT):
+        reports = [shopping.run("examples.shopper:verify", normal=True),
+                   shopping.run("examples.shopper:verify"), shopping.run("examples.shopper:retry")]
+    for report in reports:
+        shopping.verify(report)
+    if [r["verdict"] for r in reports] != ["pass", "pass", "fail"]:
+        raise ValueError("The camera lesson needs a normal run, a repair and a duplicate.")
+    evidence = json.dumps(reports, separators=(",", ":")).replace("<", r"\u003c")
+    write("llm.html", lesson.replace("{{header}}", HEADER).replace("{{reports}}", evidence)
+          .replace("{{worker}}", worker).replace("{{python}}", python)
+          .replace("{{extension}}", extension))
+
+    # Use the same prompt, model, reply validator and checkout in every export.
+    app = (PLAYGROUND / "agent.html").read_text(encoding="utf-8")
+    for key, path in (("model", "camera-model.js"), ("shopper", "shopper.js"),
+                      ("options", "agent-options.js"), ("app", "agent.js"), ("worker", "model-worker.js")):
+        app = app.replace("{{" + key + "}}", (PLAYGROUND / path).read_text(encoding="utf-8"))
+    app = (app.replace("{{logo}}", b64encode((OUT / "winni.png").read_bytes()).decode("ascii"))
+           .replace("{{license}}", (ROOT / "LICENSE").read_text(encoding="utf-8")))
+    sample = {"name": "Scout", "budget": 150, "release": "DEMO"}
+    write("shopper.html", app.replace("__PUBLIC_CONFIG__", json.dumps(sample)))
+    launch = (PLAYGROUND / "deploy.html").read_text(encoding="utf-8")
+    write("deploy.html", launch.replace("{{header}}", HEADER).replace("{{reports}}", evidence)
+          .replace("{{file}}", json.dumps(app).replace("<", r"\u003c")))
+
+    monitor = (PLAYGROUND / "monitor.html").read_text(encoding="utf-8")
+    write("monitor.html", monitor.replace("{{header}}", HEADER)
+          .replace("{{file}}", json.dumps(app).replace("<", r"\u003c")))
+    lab = (PLAYGROUND / "pr-review.html").read_text(encoding="utf-8")
+    write("pr-review.html", lab.replace("{{header}}", HEADER))
+    workflow = (PLAYGROUND / "workflow.html").read_text(encoding="utf-8")
+    write("workflow.html", workflow.replace("{{header}}", HEADER))
+    swarm = (PLAYGROUND / "swarm.html").read_text(encoding="utf-8")
+    write("swarm.html", swarm.replace("{{header}}", HEADER))
+    trace = (PLAYGROUND / "trace.html").read_text(encoding="utf-8")
+    recorder = b64encode((PLAYGROUND / "record_trace.py").read_bytes()).decode()
+    write("trace.html", trace.replace("{{header}}", HEADER).replace("{{recorder}}", recorder))
+
+
+def study():
     links = "".join(f"""<a class="row" href="{slug}.html"><span class="num">{n:02}</span>
 <strong>{title}</strong><span class="topic">{GROUPS[n-1]}</span><span>{time}</span>
 <span aria-hidden="true">→</span></a>""" for n, (slug, title, time, *_) in enumerate(LESSONS, 1))
-    page("index", "Simulate before you deploy", f"""
-{paths(runs, case)}
-{first_test(case)}
+    page("study", "Camera field study", f"""
+{first_test()}
 <section class="hero"><div>
 <div class="eyebrow">AI agent simulation &amp; replay</div>
 <h2>One receipt.<br><em id="room-count">Two rooms.</em></h2>
@@ -464,17 +556,19 @@ def retry():
     for name, label, options in form:
         choices = "".join(f'<option value="{val}">{text}</option>' for val, text in options)
         fields += f'<label>{label}<select name="{name}">{choices}</select></label>'
-    page("demos/retry", "Retry experiment", f"""<article><a href="retry.html">← Tutorial 02</a>
+    body = f"""<article><a href="retry.html">← Tutorial 02</a>
 <div class="eyebrow">Harbor House · Six recorded cases</div>
 <h1>Did the retry work?</h1><p>Change one setting at a time. The hotel ledger shows the actual rooms held.</p>
 <form id="retry" data-cases="{escape(json.dumps(cases))}">{fields}</form>
 <section class="answer" aria-live="polite"><h2 id="verdict">Test result</h2>
 <p id="summary"></p><strong>Hotel ledger</strong><p id="ledger"></p></section>
-<a href="{GIT}/blob/main/docs/demos/comparison.md">See all recorded outcomes ↗</a></article>""")
+<a href="{GIT}/blob/main/docs/demos/comparison.md">See all recorded outcomes ↗</a></article>"""
+    page("demos/retry", "Retry experiment", body)
+    page("hotel", "Hotel booking", body)
     path = OUT / "demos/retry.html"
     # Keep local navigation, assets and anchors relative when opened from a ZIP.
     html = path.read_text()
-    for name in ("site.css", "benchmark.html", "support.html", "site.js", "winni.png", "index.html", "retry.html", "demos/m6-matrix.html"):
+    for name in ("site.css", "benchmark.html", "site.js", "winni.png", "index.html", "retry.html", "demos/m6-matrix.html"):
         html = html.replace(f'="{name}', f'="../{name}')
     path.write_text(html)
 
@@ -510,8 +604,10 @@ def checkout():
 
 if __name__ == "__main__":
     assets()
+    study()
     dataset = support.snapshot_data()
     home(dataset["runs"])
+    guide()
     checkout()
     for asset in ("profiles.css", "profiles.js"):
         shutil.copy(profiles.HERE / asset, OUT)

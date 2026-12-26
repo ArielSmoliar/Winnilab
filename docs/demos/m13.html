@@ -378,11 +378,12 @@ function timeline(){
   attempts.forEach((a,i)=>{
     const b=node("button","","span");
     b.dataset.attempt=a.attempt;
-    b.setAttribute("aria-label",attemptName(a.attempt)+" from "+time(a.start_ms)+" to "+time(a.end_ms));
+    const outcome=(i?"Success":"Timeout")+" · "+time(a.end_ms);
+    b.setAttribute("aria-label",outcome+" · "+attemptName(a.attempt)+" from "+time(a.start_ms));
     b.style.cssText="left:"+pos(a.start_ms)+";width:"+pos(a.end_ms-a.start_ms)+";top:"+(i?98:46)+"px";
     const right = px*(1-a.end_ms/max);
     const inside = px*(a.end_ms-a.start_ms)/max>125 && right<130;
-    if (right>130 || inside) b.append(node("i",(i?"Success":"Timeout")+" · "+time(a.end_ms),inside?"inside":""));
+    if (right>130 || inside) b.append(node("i",outcome,inside?"inside":""));
     b.onclick=()=>select(a.attempt);
     marks.append(b);
   });

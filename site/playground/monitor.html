@@ -1,0 +1,58 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <title>Monitor and improve your agent · Winnilab</title>
+  <meta name="description" content="Collect optional feedback, improve one behavior, test a new version and compare results.">
+  <meta property="og:title" content="Monitor and improve your agent with Winni">
+  <meta property="og:image" content="https://arielsmoliar.github.io/Winnilab/monitor.png">
+  <link rel="icon" href="winni.png">
+  <link rel="preload" href="dm-sans.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="stylesheet" href="design.css">
+  <link rel="stylesheet" href="guide.css">
+  <link rel="stylesheet" href="deploy.css">
+  <script defer src="navigation.js"></script>
+  <link rel="stylesheet" href="monitor.css">
+  <script defer src="agent-options.js"></script>
+  <script defer src="shopper.js"></script>
+  <script defer src="monitor.js"></script>
+</head>
+<body>
+<a href="#lesson" class="skip">Skip to lesson</a>
+{{header}}
+<main class="shell">
+  <noscript>Turn on JavaScript to monitor your shopper.</noscript>
+  <div class="topline">
+    <span id="counter"></span>
+    <div id="path" role="group" aria-label="Lesson steps"></div>
+    <button id="restart">Start over</button>
+  </div>
+  <div id="lesson">
+    <section aria-labelledby="title" class="task">
+      <h1 id="title" tabindex="-1"></h1>
+      <div id="instructions"></div>
+      <div id="controls"></div>
+      <p id="hint" role="status"></p>
+    </section>
+    <aside aria-label="Monitoring workbook">
+      <img id="shop" src="monitor.png" alt="Winni and the robot reviewing a chart together" width="1672" height="941">
+      <div id="preview"></div>
+    </aside>
+    <div id="actions">
+      <button id="back">Back</button>
+      <button id="next" class="primary"></button>
+      <span id="save-note"></span>
+    </div>
+  </div>
+</main>
+<dialog id="continue"><h2>Keep the new version?</h2>
+<p>Save your comparison first. The next round will use your new version and its replies as the starting point. Older replies will be removed from this browser.</p>
+<form method="dialog"><button value="cancel">Go back</button><button value="yes" class="primary">Keep and continue</button></form></dialog>
+<dialog id="confirm"><h2>Restart the guide?</h2>
+<p>This clears the feedback and comparison saved in this browser. Your published shopper stays online.</p>
+<form method="dialog"><button value="cancel">Keep going</button><button value="yes" class="primary">Restart guide</button></form></dialog>
+
+<script id="file" type="application/json">{{file}}</script>
+</body>
+</html>

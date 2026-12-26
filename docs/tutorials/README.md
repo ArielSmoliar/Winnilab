@@ -1,10 +1,28 @@
 # Winnilab tutorials
 
-New here? [Try the camera](https://arielsmoliar.github.io/Winnilab/#checkout) or [use Python](https://arielsmoliar.github.io/Winnilab/#python). Then [inspect the Agent Security Lab preview](https://arielsmoliar.github.io/Winnilab/agent-security.html) and [compare seven configurations](../benchmark.md).
+**First time working with agents?** [Build your first agent](https://arielsmoliar.github.io/Winnilab/build.html) before choosing a tutorial. You’ll make decisions in a simulated camera shop, test the results, and get a Python example you can change.
+
+Continue with [Connect your agent to an LLM](https://arielsmoliar.github.io/Winnilab/llm.html). Run the LLM in your browser. Try a request, review the suggested camera and test your original budget and checkout rules. Allow about 400 MB for the initial download.
+
+Then [test your agent in Winnilab](https://arielsmoliar.github.io/Winnilab/llm.html#test). Use a live or recorded LLM answer. Check the match and the budget, spot a second purchase and replay the failure with your original rule. The guided test uses the same fictional store as [the camera connector](../../labs/bring/SHOPPING.md).
+
+[Deploy your agent](https://arielsmoliar.github.io/Winnilab/deploy.html). Take your passing shopper to a public URL, verify a simulated order and learn to update or unpublish it. [Open the live example](https://arielsmoliar.github.io/Winnilab/shopper.html).
+
+After launch, [monitor and improve your shopper](https://arielsmoliar.github.io/Winnilab/monitor.html). Ask for feedback, pick one change, verify the checkout rules and compare two versions. The practice path uses fictional replies and needs no deployment.
+
+Have a task of your own? [Bring your own workflow](https://arielsmoliar.github.io/Winnilab/workflow.html) starts with plain English. Try the Refunds example to see how a lost reply can lead to paying twice. Review the steps, run the simulation, then compare a retry with checking the record first.
+
+New to multi-agent systems? [Swarm Lab](https://arielsmoliar.github.io/Winnilab/swarm.html) introduces roles, delegation, parallel tasks and shared memory. Start with the four-agent customer support team. Follow one case from arrival to final answer, then change one rule. For a larger test, choose the enterprise invoice workload and check where work queues up.
+
+Already have an agent? [Production trace import](https://arielsmoliar.github.io/Winnilab/trace.html) shows how to bring in a recorded run, check overlapping calls and replay events. Try the built-in support example first, then use your own sanitized export. Compare two timing assumptions before drawing conclusions about a slow call.
+
+For coding teams, the independent [PR Review Lab](https://arielsmoliar.github.io/Winnilab/pr-review.html) walks through a swarm’s review queue. Choose a team and workload, measure a baseline, change the handoff and review order, then inspect individual PRs and export the comparison.
+
+Start in the [playground](https://arielsmoliar.github.io/Winnilab/). [Try the camera](https://arielsmoliar.github.io/Winnilab/#checkout) or [use Python](https://arielsmoliar.github.io/Winnilab/#python). Then [inspect the Agent Security Lab preview](https://arielsmoliar.github.io/Winnilab/agent-security.html) and [compare seven configurations](../benchmark.md).
 
 Maya received one hotel confirmation. The hotel held two rooms. Follow the same incident from a paper investigation through a controlled experiment.
 
-[Try the browser exercises](https://arielsmoliar.github.io/Winnilab/#tutorials) without installing Python, or use the full guides below.
+[Search all 27 browser tutorials](https://arielsmoliar.github.io/Winnilab/#tutorials) without installing Python, or use the full guides below.
 
 ## Available now
 

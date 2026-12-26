@@ -1,0 +1,95 @@
+#w-links a[href="build.html"]{color:inherit}
+#w-links a[href="index.html#playground"],#kicker{color:#174dcd}
+#kicker{font-weight:750;margin-bottom:10px}
+#lesson{column-gap:5%;padding-top:clamp(28px,3vw,46px)}
+h1{font-size:clamp(2.28rem,3.75vw,3.48rem)}
+h3{margin:24px 0 0;font-size:1.24rem;letter-spacing:-.035em}
+#controls label:not(.choice),legend{font-weight:700;display:block;min-width:0}
+#lesson #controls input[type=number],#caseId,select{background-color:white;border:1px solid #a9bdd6;border-radius:10px;width:100%;font:inherit;font-size:1rem;font-weight:500;margin-top:5px;padding:10px 12px}
+#lesson select{padding-right:34px}
+#controls fieldset,#controls .pair+fieldset,#controls details,#controls .pick+small,#controls #setting label{margin-top:20px}
+#controls fieldset:first-child{margin-top:0}
+#controls small,#controls details label{margin-top:9px}
+#controls .choice small{margin-top:1px}
+#controls .choice{padding:12px 14px;justify-content:start;gap:12px;flex-direction:row}
+.sizes,.pick,.pair{display:grid;gap:10px}
+.sizes,.pair{grid-template-columns:repeat(2,minmax(0,1fr))}
+.sizes label{border-radius:15px;border:1px solid #bfcee4;background:white;padding:13px 14px;cursor:pointer;position:relative}
+.sizes label:hover{border-color:#4e75dd}
+.sizes label:has(:checked){background:#e9f2ff;border-color:var(--blue);box-shadow:inset 0 0 0 1px var(--blue)}
+.sizes input{margin:0;position:absolute;right:10px;top:14px;min-height:0;width:17px;height:17px;accent-color:var(--blue)}
+.sizes span{display:block;font-size:.9rem;color:#35547e;padding-right:13px}
+.sizes b{display:block;font-size:1.23rem;letter-spacing:-.035em;margin-top:4px}
+#controls .sizes small{margin-top:0;font-weight:500}
+.eyebrow{text-transform:uppercase;font-size:.79rem;letter-spacing:.11em;color:#126050;font-weight:790;margin-bottom:7px}
+.overview,.exports,.pager,.setting,.jumps,.branch,.lane>div:first-child{display:flex;gap:9px;align-items:center;justify-content:space-between;flex-wrap:wrap}
+.overview{margin-top:20px;justify-content:start}
+.overview b{background:#e1f7ed;border-radius:9px;color:#0a5947;padding:7px 13px}
+#controls .pair:not(:first-child),#preview .pair{margin-top:18px}
+#agentPanel{margin-top:18px;padding-bottom:0}
+#agentPanel .pair{margin-top:16px}
+#lastCase{margin-top:10px}
+.pair label{min-width:0;font-weight:710}
+.pair{align-items:end}
+#lesson .rule{margin-top:18px}
+.node{background:#eaf1ff;border-radius:13px;padding:12px;display:flex;justify-content:center;align-items:center;gap:12px}
+h2+.node{margin-top:22px}
+.branches{display:grid;gap:7px;padding:21px 0;position:relative}
+.branches:before{content:"";position:absolute;left:50%;top:0;bottom:0;width:2px;background:#bbcfea}
+.branch{position:relative;padding:13px 15px;border-radius:10px;background:var(--light);border-left:5px solid var(--accent)}
+.branch span{font-weight:650;font-size:.93rem}
+.tone0,.tone4{--light:#eaf1ff;--accent:#2859eb}
+.tone1{--light:#d9f7f1;--accent:#078574}
+.tone2{--light:#fff1cb;--accent:#e5970d}
+.tone3{--light:#f1eaff;--accent:#8a60d2}
+.bars{display:grid;gap:6px;margin:16px -6px 10px}
+.lane{padding:6px;border-radius:8px;font-size:.97rem}
+.lane.active{background:var(--light)}
+.lane>div:first-child span{font-variant-numeric:tabular-nums;font-size:.91rem;color:#425472}
+.track{height:10px;margin-top:6px;border-radius:5px;position:relative;background:#e7eef7;overflow:hidden}
+.track span{position:absolute;border-radius:5px;background:var(--accent);height:100%;min-width:2px}
+.pager button,.secondary,.jumps button{background:white;border:1px solid #bfcee5;color:#184abf;padding:9px 14px}
+.pager button{min-width:44px;font-size:1.1rem}
+.jumps,.exports{justify-content:flex-start;margin-top:12px}
+.jumps button{font-size:.91rem;padding:6px 10px}
+#case .offer{flex-wrap:wrap}
+.playback{margin-top:18px;border-radius:16px;background:#0d2548;color:white;padding:14px 17px}
+.pager b{color:#fff}
+#cursor{display:block;width:100%;margin:0;accent-color:#6fe5c5}
+#event{min-height:4.6em;font-size:1rem}
+#preview>small{display:block;margin-top:15px}
+#controls table{border-spacing:0;width:100%;text-align:left;font-size:1rem;line-height:1.35;font-variant-numeric:tabular-nums}
+th,td{padding:10px 6px;border-bottom:1px solid var(--line)}
+th{font-weight:640}
+thead th{font-size:.95em;color:var(--muted)}
+td,thead th:not(:first-child){text-align:right;font-weight:750}
+tbody tr:first-child{background:#e3eeff}
+#adopt{margin-top:14px}
+@media(max-width:1000px){
+ .sizes label{padding:12px 9px}
+ .sizes span{font-size:.84rem}
+ .sizes b{font-size:1.1rem}
+ #controls table{font-size:.92rem}
+}
+@media(max-width:760px){
+ #lesson{padding-top:24px}
+ #actions{gap:8px}
+ #path{gap:2px}
+ #preview{padding:18px}
+}
+@media(max-width:440px),(min-width:761px) and (max-width:850px){
+ .shell{width:92%}
+ .sizes label{padding:11px 8px}
+ .sizes input{right:7px;width:14px;height:14px}
+ .sizes b{font-size:1rem}
+ .sizes small{font-size:.86rem}
+ .sizes span{font-size:.8rem}
+ .pair{gap:8px}
+ .pair label{font-size:.94rem}
+ #controls table{font-size:.88rem}
+ th,td{padding:9px 3px}
+ #preview{padding:15px}
+ .lane,.lane>div:first-child span{font-size:.88rem}
+ .secondary,#back,.primary{padding-inline:10px}
+}
+@media(max-width:365px){#path{gap:1px}.topline{gap:4px}.sizes span{padding-right:7px}.sizes input{top:8px}.sizes span{padding-top:15px}}

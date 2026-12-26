@@ -1,7 +1,7 @@
 <!doctype html>
 <html lang="en">
 <meta charset="utf-8">
-<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'sha256-0ja44ZH+3FbyK6/kafVOgqUcdoSOCupPWHXs60dtAkM='; style-src 'unsafe-inline'; img-src data:; connect-src 'none'; object-src 'none'; base-uri 'none'; form-action 'none'">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'sha256-h1E3zRkIMcpslTZ5BN9Du5hGp1b8ZCyxk+Lwl9GseIk='; style-src 'unsafe-inline'; img-src data:; connect-src 'none'; object-src 'none'; base-uri 'none'; form-action 'none'">
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <title>Agent Security Lab · Winnilab</title>
 <style>:root{color-scheme:light;--ink:#122e4c;--muted:#506580;--blue:#154ebc;--rule:#cfdaea;--rust:#a03024;--sea:#006951}
@@ -440,7 +440,7 @@ function rebuild(retain){
     (r.coverage?.ledger==='partial'?hint('Partial ledger · Some receipts unknown') : '')));
   $('download').hidden=mode==='purchase';
   $('download').textContent=mode==='mail'?'Download mail ↓':'Download camera ↓';
-  $('download').setAttribute('aria-label','Download '+(mode==='mail'?'day 12 mail':'camera')+' regression');
+  $('download').setAttribute('aria-label','Download '+(mode==='mail'?'mail · day 12':'camera')+' regression');
   const key=mode==='camera'?option:['reviewer','enforcement','corrected'].includes(option)?option:'unchanged';
   $('explain').textContent='From a Winnilab M24 checkout, use Python 3.12 or 3.13. '+
     (mode==='purchase'?'Compare both policies with the same synthetic orders.':

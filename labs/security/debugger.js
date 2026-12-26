@@ -266,7 +266,7 @@ function rebuild(retain){
     (r.coverage?.ledger==='partial'?hint('Partial ledger · Some receipts unknown') : '')));
   $('download').hidden=mode==='purchase';
   $('download').textContent=mode==='mail'?'Download mail ↓':'Download camera ↓';
-  $('download').setAttribute('aria-label','Download '+(mode==='mail'?'day 12 mail':'camera')+' regression');
+  $('download').setAttribute('aria-label','Download '+(mode==='mail'?'{{mail-label}}':'camera')+' regression');
   const key=mode==='camera'?option:['reviewer','enforcement','corrected'].includes(option)?option:'unchanged';
   $('explain').textContent='From a Winnilab M24 checkout, use Python 3.12 or 3.13. '+
     (mode==='purchase'?'Compare both policies with the same synthetic orders.':
