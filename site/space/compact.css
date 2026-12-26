@@ -1,0 +1,11 @@
+/* Space layout for short embedded views on phones. */
+@media (max-width: 600px) and (max-height: 760px) {
+  #checkout {max-height: 96dvh; max-width: 96vw; padding: 14px 16px; line-height: 1.35}
+  #checkout h2 {margin: 10px 0 6px; font-size: 1.5rem}
+  #checkout p {line-height: 1.35; font-size: .95rem}
+  #checkout .policies {margin: 12px 0; gap: 6px}
+  #checkout .policies button {min-height: 44px; padding: 7px 8px}
+  #checkout #outcome {padding: 10px 12px}
+  #checkout #outcome small {font-size: .79rem; margin-top: 6px}
+  #checkout .end {font-size: .875rem; margin-top: 10px; gap: 10px}
+}

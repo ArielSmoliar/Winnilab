@@ -1,0 +1,35 @@
+---
+title: Winnilab – Would you buy it again?
+emoji: 📷
+colorFrom: blue
+colorTo: green
+sdk: static
+app_file: index.html
+fullWidth: true
+license: apache-2.0
+short_description: Replay a lost receipt and stop an AI agent from buying twice.
+tags:
+  - agents
+  - evaluation
+  - simulation
+  - debugging
+  - transformers.js
+models:
+  - HuggingFaceTB/SmolLM2-360M-Instruct
+---
+
+# Would you buy it again?
+
+An agent orders one camera. Checkout times out. Order history looks empty. What would you have the agent do next?
+
+Try **Buy again** and count the receipts. Then choose **Check the order again** or **Retry with duplicate protection**. Each choice starts at the same point in a saved simulation. Compare the number of checkout attempts with the number of purchases.
+
+Select **Run in Python** to reproduce all three outcomes, or **Compare agents** to explore an experiment with 84 fictional orders. The results describe seven configurations on a single task. The [method and limitations](https://github.com/ArielSmoliar/Winnilab/blob/main/docs/benchmark.md) explain why they cannot establish a model ranking.
+
+## How it runs
+
+The camera replay runs in your browser with no API key, model download or real transaction. Close it to explore the rest of Winnilab. In the optional LLM lesson, **Load model** downloads about 400 MB on first use to run [SmolLM2](https://huggingface.co/HuggingFaceTB/SmolLM2-360M-Instruct) in your browser via Transformers.js. You can also try the testing exercise with recorded replies. Saved lesson progress is specific to this site and browser.
+
+[Winnilab source](https://github.com/ArielSmoliar/Winnilab) · [Playground](https://arielsmoliar.github.io/Winnilab/) · [Test a Python agent](https://arielsmoliar.github.io/Winnilab/connect.html#camera-agent)
+
+GitHub Actions publishes the [site build](https://github.com/ArielSmoliar/Winnilab/tree/main/site) from Winnilab’s main branch. Winnilab is licensed under Apache 2.0. See the included DM Sans license for the font.
