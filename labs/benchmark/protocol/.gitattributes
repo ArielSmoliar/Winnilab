@@ -1,0 +1,6 @@
+# compare.frozen and registration.register verify the exact committed bytes.
+v1.json         text eol=lf
+SCORING.md      text eol=lf
+compare.py      text eol=lf
+coverage-v1.csv text eol=lf
+DESIGN.md       text eol=lf
