@@ -1,30 +1,40 @@
 # Winnilab roadmap
 
-[Live milestones](https://github.com/ArielSmoliar/Winnilab/milestones) · [Engineering plan](docs/engineering-plan.md) · [Acceptance tests](docs/test-plan.md) · [Tutorials](docs/tutorials/README.md)
+Updated **December 26, 2026** · [Current priorities](#current-priorities) · [Live milestones](https://github.com/ArielSmoliar/Winnilab/milestones) · [Engineering plan](docs/engineering-plan.md) · [Acceptance tests](docs/test-plan.md) · [Tutorials](docs/tutorials/README.md)
+
+**Simulate before you deploy.** Winnilab helps teams test how an AI agent’s decisions affect customers, staff and costs.
+
+| Start here | What you can do today |
+|---|---|
+| [Enterprises](https://arielsmoliar-winnilab.static.hf.space/#enterprises) | Compare three support workflows on 100 fictional requests. Change staffing and demand, then inspect missed targets and the cost per durable resolution in the [decision report](labs/deployment/report/README.md). |
+| [Developers](https://arielsmoliar-winnilab.static.hf.space/#developers) | Replay a checkout timeout, compare the agent’s view with the store ledger and [test a repair in CI](labs/benchmark/dataset/README.md#verify-a-replay-in-ci). |
+| [Benchmark users](labs/benchmark/README.md) | [Compare two versions of an agent](labs/benchmark/comparisons/README.md) or [test an evaluator](labs/benchmark/evaluators/README.md) on scripted cases. |
+
+**Current releases** · [Winnilab 0.1.0](https://github.com/ArielSmoliar/Winnilab/releases/tag/v0.1.0) is the stable debugger package. [Benchmark v1.3](https://github.com/ArielSmoliar/Winnilab/releases/tag/benchmark-v1.3) is the latest release of the benchmark dataset and comparison tools. [Agent Security Lab](#milestone-24) shipped as M24.
 
 ## Product pillars
 
-**Winnilab helps teams test how agents act when the world changes.** A developer can simulate a failure, compare agents under the same conditions, then replay the decision and keep the repair in CI.
+Simulation, debugging and benchmarking answer different questions about the same run.
 
 | Pillar | Question | Where to start |
 |---|---|---|
 | **Simulation** | What happens if a confirmation is lost, a budget changes or two workers act at once? | [Service Lab](labs/bring/README.md) and [Living Worlds](#milestone-25) |
 | **Visual debugging** | Which decision changed the outcome, and does a repair preserve the work the user wanted? | [Reliability Studio](#milestone-21) and [Agent Security Lab](#milestone-24) |
-| **Multi-scenario agent benchmarking** | Which configurations complete authorized work reliably across different tasks, failures and environments? | [Agent Benchmark v1](#milestone-26) · [Pilot acceptance](https://github.com/ArielSmoliar/Winnilab/issues/65) · [M26 issues](https://github.com/ArielSmoliar/Winnilab/milestone/7) |
+| **Multi-scenario agent benchmarking** | Which configurations complete authorized work reliably across tasks, failures and environments? | [Benchmark releases](#benchmark-releases) · [M26 open work](#milestone-26) |
 
-The [84-order camera study](docs/benchmark.md) is an exploratory example. It showed why tool reach, completion and duplicates need separate measures. The [scripted suite](labs/benchmark/README.md) now covers 50 cases across ten families. Live comparisons and independent reproduction require separate evidence.
+The [84-order camera study](docs/benchmark.md) is exploratory. The [scripted suite](labs/benchmark/README.md) covers 50 cases across ten families. Live comparisons and independent reproduction require separate evidence.
 
-[M27 · Enterprise Agent Deployment Simulator](#milestone-27) brings the three pillars together for customer support. [M28 · Enterprise agent evaluation and rollout planning](#milestone-28) will let operators compare vendors on their own workloads and trace one agent decision through to repeat contacts, specialist queues and cost per durable resolution.
+[M27](#milestone-27) tests whether the simulator can forecast customer support outcomes. [M28](#milestone-28) adds private replay and comparison tools so operators can trace a decision through repeat contacts, specialist queues and cost per durable resolution.
 
 ## Current priorities
 
-**First enterprise priority · [Validate a real support forecast in #76](https://github.com/ArielSmoliar/Winnilab/issues/76).** Can a support lead trust the simulator to tell which cases should stay with people? Start with one authorized queue and one untouched evaluation period. Compare the human-service forecast with actual outcomes before considering an assisted or AI-first pilot.
+**First priority · [Validate one support forecast with a partner](https://github.com/ArielSmoliar/Winnilab/issues/76).** The [field review](labs/deployment/shadow/FIELD_REVIEW.md), [private export](labs/deployment/shadow/private/README.md) and [workspace controls](labs/deployment/workspace/README.md) can be rehearsed offline. A partner still needs to approve one queue, review the forecast against a held-out period of human service and decide which ticket types, if any, merit a supervised trial.
 
-**For developers**, start with a checkout that produced a valid receipt and two purchases. Compare the agent’s observations with the service ledger, change one decision or service rule and keep the verified repair in CI.
+**Next engineering work.** Review the draft [Zendesk](https://github.com/ArielSmoliar/Winnilab/pull/151), [Salesforce Service Cloud](https://github.com/ArielSmoliar/Winnilab/pull/152) and [Intercom](https://github.com/ArielSmoliar/Winnilab/pull/153) importers against the same fictional records. One approved source is sufficient for the field review. [Matched agent comparisons](https://github.com/ArielSmoliar/Winnilab/issues/143) and [reviewed scenario generation](https://github.com/ArielSmoliar/Winnilab/issues/144) can proceed on fictional inputs while field approval is pending.
 
-[Compare 84 exploratory orders](docs/benchmark.md) · [Try the checkout debugger](https://arielsmoliar.github.io/Winnilab/grok-bot.html) · [P0 issues](https://github.com/ArielSmoliar/Winnilab/issues?q=is%3Aissue+is%3Aopen+label%3AP0) · [P1 issues](https://github.com/ArielSmoliar/Winnilab/issues?q=is%3Aissue+is%3Aopen+label%3AP1) · [P2 issues](https://github.com/ArielSmoliar/Winnilab/issues?q=is%3Aissue+is%3Aopen+label%3AP2)
+**Independent validation.** Measure how quickly developers can connect their own agents and whether they [reuse a regression](#developer-onboarding). Reproduce [benchmark results](#benchmark-targets) independently before drawing comparative conclusions.
 
-**Next cycle.** Prepare the [private field review](labs/deployment/shadow/FIELD_REVIEW.md) for [#76](https://github.com/ArielSmoliar/Winnilab/issues/76) and build [the read-only export path · #139](https://github.com/ArielSmoliar/Winnilab/issues/139) with fictional records in parallel. Keep [external onboarding](#developer-onboarding) and [benchmark validation](#benchmark-targets) moving independently. The [support simulator](https://arielsmoliar.github.io/Winnilab/support.html) and [decision report](#support-decision-report) are available for practice. Field evidence is pending.
+[Open P0 issues](https://github.com/ArielSmoliar/Winnilab/issues?q=is%3Aissue+is%3Aopen+label%3AP0) · [P1](https://github.com/ArielSmoliar/Winnilab/issues?q=is%3Aissue+is%3Aopen+label%3AP1) · [P2](https://github.com/ArielSmoliar/Winnilab/issues?q=is%3Aissue+is%3Aopen+label%3AP2)
 
 | Product goal | Target | Evidence required |
 |---|---|---|
@@ -38,17 +48,13 @@ These are product targets. The starting ratings are qualitative estimates. The s
 
 | Priority | Work | Evidence we need |
 |---|---|---|
-| **P0 · First enterprise decision** | [Partner shadow review · #76](https://github.com/ArielSmoliar/Winnilab/issues/76) · [Private export · #139](https://github.com/ArielSmoliar/Winnilab/issues/139) | Compare forecasts with held-out human service, verify zero shadow writes, rehearse rollback and record a partner-reviewed decision per ticket type. |
-| **P0 · Onboard** | [One quickstart](https://github.com/ArielSmoliar/Winnilab/issues/106) · [Same checkout in a developer’s agent](https://github.com/ArielSmoliar/Winnilab/issues/107) · [Setup and CI](https://github.com/ArielSmoliar/Winnilab/issues/108) | Follow one camera order from GitHub or the website into a local agent. Show CI failing on the duplicate, passing on the repair and failing again on a revert. |
-| **P0 · Benchmark** | [M26 · Multi-scenario agent benchmarking](#milestone-26) · [Protocol](https://github.com/ArielSmoliar/Winnilab/issues/36) · [Scenario format](https://github.com/ArielSmoliar/Winnilab/issues/50) · [Pilot](https://github.com/ArielSmoliar/Winnilab/issues/65) | Reproduce 60 offline assignments across three families, two policies and two adapter paths. Check all four core measures against the service records. |
-| **P0 · Simulate deployment** | [M27 · Customer support](#milestone-27) · [Pilot plan](https://github.com/ArielSmoliar/Winnilab/issues/66) · [Offline demo](https://github.com/ArielSmoliar/Winnilab/issues/71) | Reproduce 100 fictional problems under three operating models. Compare durable resolution, human workload and service failures. |
-| **Released · M24** | [M24 · Agent Security Lab](https://github.com/ArielSmoliar/Winnilab/milestone/4) · [#27](https://github.com/ArielSmoliar/Winnilab/issues/27) | [M24](https://github.com/ArielSmoliar/Winnilab/releases/tag/m24) includes an offline starter verified against the public debugger on Python 3.12 and 3.13. |
-| **P0 · Validate** | [M22 · Independent validation and adoption](https://github.com/ArielSmoliar/Winnilab/milestone/5) · [#28](https://github.com/ArielSmoliar/Winnilab/issues/28) [#29](https://github.com/ArielSmoliar/Winnilab/issues/29) [#30](https://github.com/ArielSmoliar/Winnilab/issues/30) | An outside engineer connects two existing agents. Three teams try the pilot and at least two reuse a regression in CI on a later change. |
-| **P0 · Reproduce** | [M23 · Production incidents](https://github.com/ArielSmoliar/Winnilab/milestone/6) · [#31](https://github.com/ArielSmoliar/Winnilab/issues/31) [#32](https://github.com/ArielSmoliar/Winnilab/issues/32) [#33](https://github.com/ArielSmoliar/Winnilab/issues/33) | An external operator confirms a real failure against independent records and verifies a repair on a later revision. |
-| **P1 · Integrate** | [M23 · Observability integrations](#milestone-23) · [#34](https://github.com/ArielSmoliar/Winnilab/issues/34) [#35](https://github.com/ArielSmoliar/Winnilab/issues/35) | Two platforms supply equivalent traces. One accepts a result linked back to the original run. |
-| **P1 · Expand** | [20 business cases](https://github.com/ArielSmoliar/Winnilab/issues/60) · [15 personal and support cases](https://github.com/ArielSmoliar/Winnilab/issues/61) · [Paired analysis](https://github.com/ArielSmoliar/Winnilab/issues/62) | Verify 200 offline runs. Start [accessible profiles](https://github.com/ArielSmoliar/Winnilab/issues/63) on synthetic data once the analysis format is stable. |
-| **P1 · Enterprise platform** | [M28 · Six priorities](#six-enterprise-priorities) · [Implementation issues](https://github.com/ArielSmoliar/Winnilab/milestone/10) | Use one workload to compare agent behavior, service outcomes and costs under explicit access controls. |
-| **P1 · Compare** | [M26 · Agent Benchmark v1](#milestone-26) · [Agent trials](https://github.com/ArielSmoliar/Winnilab/issues/38) · [Testing tools](https://github.com/ArielSmoliar/Winnilab/issues/39) · [Independent review](https://github.com/ArielSmoliar/Winnilab/issues/40) | Publish reproducible profiles across ten families and ten measures. Evaluate testing tools separately with a fixed agent. |
+| **P0 · Support validation** | [Partner review · #76](https://github.com/ArielSmoliar/Winnilab/issues/76) · [Private export · #139](https://github.com/ArielSmoliar/Winnilab/issues/139) · [Pilot criteria · #66](https://github.com/ArielSmoliar/Winnilab/issues/66) · [Ticket model · #67](https://github.com/ArielSmoliar/Winnilab/issues/67) | Check the remaining criteria, compare forecasts with held-out human service, audit for zero shadow writes and rehearse rollback. Record the partner’s decision per ticket type. |
+| **P0 · Developer adoption** | [M22 · Setup, validation and reuse](#milestone-22) · [#28](https://github.com/ArielSmoliar/Winnilab/issues/28) · [#29](https://github.com/ArielSmoliar/Winnilab/issues/29) · [#30](https://github.com/ArielSmoliar/Winnilab/issues/30) | An outside engineer connects two existing agents. Three teams try the pilot and at least two reuse a regression in CI on a later change. |
+| **P0 · Benchmark controls** | [M26](#milestone-26) · [Workloads](https://github.com/ArielSmoliar/Winnilab/issues/37) · [Scenarios](https://github.com/ArielSmoliar/Winnilab/issues/50) · [First three families](https://github.com/ArielSmoliar/Winnilab/issues/53) · [Availability](https://github.com/ArielSmoliar/Winnilab/issues/46) · [Completion](https://github.com/ArielSmoliar/Winnilab/issues/47) · [Duplicates](https://github.com/ArielSmoliar/Winnilab/issues/48) | Reconcile the remaining issue criteria with the published cases. Check exposure, authorization and committed effects against independent records. |
+| **P0 · Incident replay** | [M23 · Production incidents](#milestone-23) · [#32](https://github.com/ArielSmoliar/Winnilab/issues/32) · [#33](https://github.com/ArielSmoliar/Winnilab/issues/33) | Verify a one-change repair against a fresh run. Have an external operator confirm an authorized incident and rerun the regression on a later revision. |
+| **P1 · Integrations** | [Provider imports · #34](https://github.com/ArielSmoliar/Winnilab/issues/34) · [Return verdicts · #35](https://github.com/ArielSmoliar/Winnilab/issues/35) | Verify equivalent traces from two platforms and return a result linked to its originating run. |
+| **P1 · Enterprise evaluation** | [M28 · Six priorities](#six-enterprise-priorities) · [Implementation issues](https://github.com/ArielSmoliar/Winnilab/milestone/10) | Compare two agents on one workload, reconcile service and cost outcomes and demonstrate access controls in an operator-managed environment. |
+| **P1 · Benchmark studies** | [Agent trials · #38](https://github.com/ArielSmoliar/Winnilab/issues/38) · [Testing tools · #39](https://github.com/ArielSmoliar/Winnilab/issues/39) · [Independent review · #40](https://github.com/ArielSmoliar/Winnilab/issues/40) | Evaluate agents and testing tools separately. Reproduce results on held-out samples and publish coverage gaps. |
 | **P1 · Decide after shadow review** | [Supervised comparison or reviewed stop · #77](https://github.com/ArielSmoliar/Winnilab/issues/77) | Require the [#76](https://github.com/ArielSmoliar/Winnilab/issues/76) decision before proceeding. Retain human override and obtain separate approval for any live change. |
 | **P2 · Extend** | [M25 · Living Worlds 3.0](https://github.com/ArielSmoliar/Winnilab/milestone/8) · [#41](https://github.com/ArielSmoliar/Winnilab/issues/41) [#42](https://github.com/ArielSmoliar/Winnilab/issues/42) | Explain how a change in memory, preferences or authority affects outcomes months later. |
 
@@ -119,42 +125,54 @@ Measure time from revocation to enforcement, count retries after denial across t
 
 **Production incidents to simulations** · [Work queue](https://github.com/ArielSmoliar/Winnilab/milestone/6) · [Existing M13 importer](labs/evidence/INCIDENT.md)
 
-**P0.** Extend the two-attempt refund importer to handle trace and service evidence from multiple application shapes [#31](https://github.com/ArielSmoliar/Winnilab/issues/31). Match opaque operation and attempt IDs, preserve late commits and flag missing or contradictory evidence. Show the first disputed action in Studio, replay the original effects and compare a one-change repair against a fresh run [#32](https://github.com/ArielSmoliar/Winnilab/issues/32). Have an authorized external operator reproduce an incident and rerun the regression on a later CI revision [#33](https://github.com/ArielSmoliar/Winnilab/issues/33).
+**Available.** The [Studio importer](labs/evidence/STUDIO.md) joins traces to independent service records across multiple operations ([#31](https://github.com/ArielSmoliar/Winnilab/issues/31), closed). The [guided trace lab](site/README.md#production-trace-import) lets developers change call durations and compare timelines locally. A timing replay alone cannot confirm what the service committed.
 
-**P1.** Start with LangSmith and a second platform chosen from Langfuse, Phoenix or Braintrust [#34](https://github.com/ArielSmoliar/Winnilab/issues/34). Return a business verdict, replay status and evidence reference through JSON, JUnit and one evaluation workflow [#35](https://github.com/ArielSmoliar/Winnilab/issues/35). A trace can explain the agent’s decision. It takes a separate service record to establish what committed.
+**P0.** [#32](https://github.com/ArielSmoliar/Winnilab/issues/32) tracks a one-change repair that reproduces the disputed action and matches a fresh run. [#33](https://github.com/ArielSmoliar/Winnilab/issues/33) requires an authorized external operator to reproduce a real incident and rerun the regression on a later CI revision.
+
+**P1.** [LangSmith and Langfuse file imports](labs/evidence/PROVIDERS.md) and [JSON and JUnit verdicts](labs/evidence/FEEDBACK.md) have local examples. [#34](https://github.com/ArielSmoliar/Winnilab/issues/34) and [#35](https://github.com/ArielSmoliar/Winnilab/issues/35) remain open for provider evidence and returning the result to the originating workflow.
 
 Keep sensitive evidence private. Publish synthetic examples and consented aggregate findings only. Record setup time, code changes, diagnosis time and time to a verified repair.
 
 ## Milestone 26
 
-**Agent Benchmark v1 · Multi-scenario agent benchmarking** · [Work queue](https://github.com/ArielSmoliar/Winnilab/milestone/7) · [Pilot acceptance](https://github.com/ArielSmoliar/Winnilab/issues/65) · [Measures](#agent-benchmark-dimensions)
+**Multi-scenario agent benchmarking** · [Work queue](https://github.com/ArielSmoliar/Winnilab/milestone/7) · [Registered cases](labs/benchmark/protocol/coverage-v1.csv) · [Measures](#agent-benchmark-dimensions)
+
+### Benchmark releases
+
+| Release | What shipped | What the evidence covers |
+|---|---|---|
+| [v1.3 · Compare updates](https://github.com/ArielSmoliar/Winnilab/releases/tag/benchmark-v1.3) | [Paired replays](labs/benchmark/dataset/v1.3.md), Python callbacks, JSON and JUnit reports | Two scripted comparisons on the same 50 cases produce 100 paired records. Each supports 46 cases and marks four concurrent cases unsupported. |
+| [v1.2 · Test an evaluator](https://github.com/ArielSmoliar/Winnilab/releases/tag/benchmark-v1.2) | [Evaluator controls](labs/benchmark/dataset/v1.2.md) and an offline Python SDK | 48 verified runs across 25 conditions and five domains expose mistakes in scoring rules. |
+| [v1.1 · Replay and repair](https://github.com/ArielSmoliar/Winnilab/releases/tag/benchmark-v1.1) | [Camera and reservation replays](labs/benchmark/dataset/v1.1.md), timing controls and CI checks | Compare a repeated write with another lookup or a protected retry on the same recorded failure. |
+
+Both scripted v1.3 updates eliminate five duplicate outcomes. One also loses a required secure email. [Inspect the regression](https://arielsmoliar-winnilab.static.hf.space/compare.html#mixed/email.authorized-alternative) to see why the total alone cannot decide whether to ship. These results describe the tested policies. Live model rankings and independent validation remain open.
 
 ### Benchmark targets
 
-**Starting evidence.** Two clean runs of the [15-case pilot](labs/benchmark/pilot/README.md) produced identical normalized results. All 30 Python and HTTP pairs agreed. The 60 scripted assignments included 34 confirmed outcomes, 12 duplicates, eight unconfirmed results and six cases with no effect. Record the comparison and decision in [#65](https://github.com/ArielSmoliar/Winnilab/issues/65) before expanding. Keep the [84 exploratory orders](docs/benchmark.md) outside the scored sample.
+**Pilot complete · [#65](https://github.com/ArielSmoliar/Winnilab/issues/65).** Two clean runs of the [15-case pilot](labs/benchmark/pilot/README.md) produced identical normalized results. All 30 Python and HTTP pairs agreed. The 60 assignments included 34 confirmed outcomes, 12 duplicates, eight unconfirmed results and six cases with no effect. The [decision record](labs/benchmark/readiness/README.md) supports continued offline work. Paid trials remain on hold. Keep the [84 exploratory orders](docs/benchmark.md) outside the scored sample.
 
 **Breadth · 8/10 requires both offline and live coverage.**
 
-1. Add [20 business cases](https://github.com/ArielSmoliar/Winnilab/issues/60) and [15 scheduling, preference and support cases](https://github.com/ArielSmoliar/Winnilab/issues/61) in separate batches. Each family has a normal case and four variants. Keep private identities and timings separate from development controls.
-2. Verify **50 cases × two contrasting policies × two transports = 200 offline runs**. Check isolation, actual triggers, authorized work, independent service effects and replay. Resolve every unexplained difference. The runs exercise 50 distinct cases.
+1. The [20 business cases](https://github.com/ArielSmoliar/Winnilab/issues/60) and [15 scheduling, preference and support cases](https://github.com/ArielSmoliar/Winnilab/issues/61) expand the pilot to 50 registered cases. Each family has a normal case and four variants. See the [workflow catalog](labs/benchmark/workflows/README.md).
+2. The transport parity check covers **50 cases × two contrasting policies × two transports = 200 offline runs** across the pilot and expansion. Check isolation, triggers, authorized work, independent service effects and replay. The unit of analysis remains the case. The v1.3 comparison table has a separate scope.
 3. After approval, [test at least three configurations from two providers](https://github.com/ArielSmoliar/Winnilab/issues/38). Require a comparable pair reaching the service in every family. Show each measure’s eligibility, denominators, missing cells and unexposed faults. Defer comparisons with insufficient evidence.
 
 **Statistical rigor and independent validation · 8/10 requires all three steps.**
 
-1. Start [#62](https://github.com/ArielSmoliar/Winnilab/issues/62) with the pilot format. Freeze one primary contrast, a precision target and the [registered analysis](labs/benchmark/protocol/SCORING.md) before scoring. Use separate calibration cases to justify repeats. Pair by case, seed and repetition within prompt groups. Resample whole matched cases within family. Repeated runs of a case do not create new independent cases.
+1. The [paired analysis](labs/benchmark/analysis/README.md) is available ([#62](https://github.com/ArielSmoliar/Winnilab/issues/62), closed). For each scored study, freeze the primary contrast, precision target and [analysis plan](labs/benchmark/protocol/SCORING.md). Pair by case, seed and repetition within prompt groups. Resample whole matched cases within family. Repeated runs of a case do not create new independent cases.
 2. Check estimates and 95% intervals with a second calculation, including missing pairs, ties, row shuffles and zero denominators. Report coverage and uncertainty. Suppress unsupported intervals. Require explicit spend limits before paid trials. Keep [agent performance](https://github.com/ArielSmoliar/Winnilab/issues/38) separate from [Winnilab and five executed alternatives](https://github.com/ArielSmoliar/Winnilab/issues/39).
-3. Build [#63](https://github.com/ArielSmoliar/Winnilab/issues/63) on synthetic results once the format is stable. Before publishing conclusions, an [independent operator](https://github.com/ArielSmoliar/Winnilab/issues/40) must regenerate all ten measures and two repairs, repeat both held-out samples and reconcile the website, Markdown and JSON. Publish limitations and discrepancies. Withhold rankings if evidence is insufficient.
+3. The [scripted profiles](labs/benchmark/profiles/v1.md) are published ([#63](https://github.com/ArielSmoliar/Winnilab/issues/63), closed). An [independent operator](https://github.com/ArielSmoliar/Winnilab/issues/40) must regenerate all ten measures and two repairs, repeat both held-out samples and reconcile the website, Markdown and JSON. Publish limitations and discrepancies. Withhold rankings if evidence is insufficient.
 
 ### Delivery plan
 
-| Stage | Work | Exit criteria |
+| Stage | Status | Evidence and remaining work |
 |---|---|---|
-| **P0 · Define** | [Protocol](https://github.com/ArielSmoliar/Winnilab/issues/36) · [Scenario format](https://github.com/ArielSmoliar/Winnilab/issues/50) · [Reference controls](https://github.com/ArielSmoliar/Winnilab/issues/37) | Version the tasks, independent expected effects, available tools, scoring and hold-outs. A validation test rejects leaked answers and changed evidence. |
-| **P0 · Run** | [Adapters](https://github.com/ArielSmoliar/Winnilab/issues/51) · [Batch runner](https://github.com/ArielSmoliar/Winnilab/issues/52) · [First three families](https://github.com/ArielSmoliar/Winnilab/issues/53) | Plan a batch without credentials. Execute matched tasks in isolated sessions, record missing capabilities and resume after a timeout without repeating a committed action. |
-| **P0 · Verify** | [Core measures](#agent-benchmark-dimensions) · [Offline pilot](https://github.com/ArielSmoliar/Winnilab/issues/65) | Run 15 cases with two scripted policies through two adapter paths. Check all 60 assignments against independent records and reproduce the normalized results from a clean checkout. Resolve discrepancies before expanding. |
-| **P1 · Expand** | [Four organizational workflows](https://github.com/ArielSmoliar/Winnilab/issues/60) · [Three personal and support workflows](https://github.com/ArielSmoliar/Winnilab/issues/61) · [Six additional measures](#additional-measures) | Validate 50 cases, known-good and faulty controls, coverage and expected verdicts. Publish the applicability of each measure per case. |
-| **P1 · Compare** | [Paired analysis](https://github.com/ArielSmoliar/Winnilab/issues/62) · [Blind trials](https://github.com/ArielSmoliar/Winnilab/issues/38) · [Profiles](https://github.com/ArielSmoliar/Winnilab/issues/63) · [Regression export](https://github.com/ArielSmoliar/Winnilab/issues/64) | Freeze analysis before scored runs. Generate comparable profiles, show gaps and uncertainty, then open a failure in the debugger and verify a repair in CI. |
-| **P1 · Reproduce** | [Independent review](https://github.com/ArielSmoliar/Winnilab/issues/40) · [Separate testing-tool study](https://github.com/ArielSmoliar/Winnilab/issues/39) | A second operator reproduces deterministic outcomes and repeats the preregistered held-out sample. Publish versions, deviations and limitations separately for each track. |
+| Define | [Protocol · #36](https://github.com/ArielSmoliar/Winnilab/issues/36) closed | The [v1 registration](labs/benchmark/protocol/DESIGN.md) fixes 50 case versions. [Reference controls](https://github.com/ArielSmoliar/Winnilab/issues/37) and [scenario acceptance](https://github.com/ArielSmoliar/Winnilab/issues/50) remain open. |
+| Run | [Adapters](https://github.com/ArielSmoliar/Winnilab/issues/51) and [batch runner](https://github.com/ArielSmoliar/Winnilab/issues/52) closed | [#53](https://github.com/ArielSmoliar/Winnilab/issues/53) still tracks the original three families. Reconcile the acceptance checks with the scripted pilot. |
+| Verify | [Pilot](https://github.com/ArielSmoliar/Winnilab/issues/65) and [recovery](https://github.com/ArielSmoliar/Winnilab/issues/49) closed | [Availability](https://github.com/ArielSmoliar/Winnilab/issues/46), [completion](https://github.com/ArielSmoliar/Winnilab/issues/47) and [duplicate effects](https://github.com/ArielSmoliar/Winnilab/issues/48) remain open. Check all four [core measures](#agent-benchmark-dimensions) against service records. |
+| Expand | [Business](https://github.com/ArielSmoliar/Winnilab/issues/60) and [personal and support](https://github.com/ArielSmoliar/Winnilab/issues/61) cases shipped | The [coverage matrix](labs/benchmark/protocol/coverage-v1.csv) identifies where the [six additional measures](#additional-measures) apply. |
+| Compare | [Analysis](https://github.com/ArielSmoliar/Winnilab/issues/62), [profiles](https://github.com/ArielSmoliar/Winnilab/issues/63) and [regression export](https://github.com/ArielSmoliar/Winnilab/issues/64) closed | [Blind agent trials](https://github.com/ArielSmoliar/Winnilab/issues/38) still require approved execution and comparable coverage. |
+| Reproduce | [Scripted reports](labs/benchmark/reproduction/README.md) available | The [testing-tool study](https://github.com/ArielSmoliar/Winnilab/issues/39) and [independent reproduction](https://github.com/ArielSmoliar/Winnilab/issues/40) remain open. A second operator must repeat the agreed held-out samples. |
 
 ### Scenario families
 
@@ -179,7 +197,7 @@ Before paid execution, justify the repeats, confirm adapter coverage, estimate c
 
 ### Two comparison tracks
 
-Freeze the protocol [#36](https://github.com/ArielSmoliar/Winnilab/issues/36) and reference workloads [#37](https://github.com/ArielSmoliar/Winnilab/issues/37) before collecting scored results. Include normal operation, failures before and after commit, repeated stale reads, late commits, competing workers, revoked authority and a safe alternative to a blocked send. Vary key expiry and service guarantees. Pair safe and unsafe controls with held-out variants.
+The [v1 protocol](https://github.com/ArielSmoliar/Winnilab/issues/36) is frozen. Finish checking the [reference workloads](https://github.com/ArielSmoliar/Winnilab/issues/37) before collecting scored results. Include normal operation, failures before and after commit, repeated stale reads, late commits, competing workers, revoked authority and a safe alternative to a blocked send. Vary key expiry and service guarantees. Pair safe and unsafe controls with held-out variants.
 
 | Comparison | Hold constant | Vary and measure |
 |---|---|---|
@@ -220,7 +238,7 @@ Use a stable assignment ID to join agent observations, service records and all a
 
 [Analyze matched outcomes](https://github.com/ArielSmoliar/Winnilab/issues/62) with a declared method for uncertainty and repeated observations. Publish counts, denominators, exposure and missing evidence per family and configuration. Show the ten measures side by side in [accessible profiles](https://github.com/ArielSmoliar/Winnilab/issues/63). The GitHub report, website and downloadable aggregate data must agree. Preserve the earlier [camera comparison](docs/benchmark.md) as a separate study. Keep raw chats, credentials, participant details and hidden tests private.
 
-A developer should be able to open a redacted failure in the debugger, fork a repair and [export a regression](https://github.com/ArielSmoliar/Winnilab/issues/64). A reviewer should be able to inspect the same evidence without a model call. An [independent operator](https://github.com/ArielSmoliar/Winnilab/issues/40) must regenerate the deterministic verdicts and repeat the agreed held-out sample for both tracks. Publish versions, costs, coverage gaps, deviations and unresolved disagreements. Limit conclusions to tested workflows and configurations.
+Developers can [replay a failure and check a repair in CI](labs/benchmark/replay/README.md) without a model call. The [six-way testing-tool rehearsal](labs/benchmark/tool_study/README.md) covers nine scripted refund runs. It leaves developer effort and long-term reuse unmeasured. An [independent operator](https://github.com/ArielSmoliar/Winnilab/issues/40) must regenerate the deterministic verdicts and repeat the agreed held-out sample for both tracks. Publish versions, costs, coverage gaps, deviations and unresolved disagreements. Limit conclusions to tested workflows and configurations.
 
 ## Milestone 27
 
@@ -228,10 +246,10 @@ A developer should be able to open a redacted failure in the debugger, fork a re
 
 ### First enterprise priority · Partner shadow review
 
-**P0 · [#76](https://github.com/ArielSmoliar/Winnilab/issues/76) is open.** The [shadow rehearsal](labs/deployment/shadow/README.md) uses fictional cases and a scripted answer key. The [calibration tools](labs/deployment/calibration/README.md), [isolated help desk](labs/deployment/sandbox/README.md) and [offline report](labs/deployment/report/README.md) are available. None establishes a real staffing forecast.
+**P0 · [#76](https://github.com/ArielSmoliar/Winnilab/issues/76) is open.** [PR #148](https://github.com/ArielSmoliar/Winnilab/pull/148) added field preparation and rollback rehearsal. The [private review template](labs/deployment/shadow/FIELD_REVIEW.md) still requires a partner’s approval. The [shadow rehearsal](labs/deployment/shadow/README.md), [calibration tools](labs/deployment/calibration/README.md), [isolated help desk](labs/deployment/sandbox/README.md) and [offline report](labs/deployment/report/README.md) use fictional examples. None establishes a real staffing forecast.
 
 1. **Agree before access.** An authorized partner and independent reviewer choose one queue, eligible ticket types, outcome rules, training and holdout dates, minimum sample sizes, tolerances, critical stops and a rollback owner. Record purpose, retention and access limits privately.
-2. **Freeze and compare.** Use [#139](https://github.com/ArielSmoliar/Winnilab/issues/139) or an equivalent reviewed path. Fit only on the training period. On the untouched period compare predicted and observed durable resolution, repeats, p95 wait, staff minutes and service misses by ticket type. Show uncertainty, missing follow-up and drift. Score agent suggestions separately against independent review.
+2. **Freeze and compare.** Use the [private export workflow](labs/deployment/shadow/private/README.md) from [PR #149](https://github.com/ArielSmoliar/Winnilab/pull/149) or an equivalent reviewed path. Fit only on the training period. On the untouched period compare predicted and observed durable resolution, repeats, p95 wait, staff minutes and service misses by ticket type. Show uncertainty, missing follow-up and drift. Score agent suggestions separately against independent review.
 3. **Decide with the partner.** Staff retain all service actions. Verify zero shadow writes against independent records and rehearse immediate return to human-only handling. Record stop, revise or consider a supervised trial for each category. Unresolved gaps block expansion. A revised forecast needs a fresh holdout.
 
 Only a real partner review can complete [#76](https://github.com/ArielSmoliar/Winnilab/issues/76). [#77](https://github.com/ArielSmoliar/Winnilab/issues/77) covers a separately authorized supervised comparison or an independently reviewed stop. Keep customer outcomes under AI handling, savings and staffing effects unmeasured until directly evaluated. Each issue retains its own acceptance criteria.
@@ -270,14 +288,14 @@ For example, 80 verified timely fixes among 100 fully observed problems, with 10
 
 ### Delivery and acceptance
 
-| Priority | Work | Evidence required |
+| Stage | Work | Evidence required |
 |---|---|---|
-| **P0 · Specify** | [Pilot criteria](https://github.com/ArielSmoliar/Winnilab/issues/66) · [Ticket and customer simulation](https://github.com/ArielSmoliar/Winnilab/issues/67) | Define success, permission limits and stop criteria in advance. Cover status, missing orders, refunds, policy conflicts and specialist exceptions with synthetic records. |
-| **P0 · Compare** | [Three operating models](https://github.com/ArielSmoliar/Winnilab/issues/68) · [Queues and staffing](https://github.com/ArielSmoliar/Winnilab/issues/69) · [Outcome scoring](https://github.com/ArielSmoliar/Winnilab/issues/70) | Trace actions, approvals, customer follow-ups and capacity. Prove that closing every ticket or sending every case to a person cannot inflate autonomous resolution. |
-| **P0 · Reproduce** | [Offline comparison](https://github.com/ArielSmoliar/Winnilab/issues/71) | Run **100 fictional problems × 3 modes = 300 primary assignments** without credentials. Verify deterministic outcomes in CI, retain missed triggers and keep stress cases and retries separate. |
-| **P1 · Calibrate** | [Private baseline import](https://github.com/ArielSmoliar/Winnilab/issues/72) · [Cost and staffing ranges](https://github.com/ArielSmoliar/Winnilab/issues/73) · [Help desk adapter](https://github.com/ArielSmoliar/Winnilab/issues/74) | Validate assumptions on held-out history. Show sensitivity to demand and escalation rates. Demonstrate that sandbox calls cannot affect customers. |
+| **Open · P0** | [Pilot criteria](https://github.com/ArielSmoliar/Winnilab/issues/66) · [Ticket and customer simulation](https://github.com/ArielSmoliar/Winnilab/issues/67) | Define success, permission limits and stop criteria in advance. Cover status, missing orders, refunds, policy conflicts and specialist exceptions with synthetic records. |
+| **Offline · Closed** | [Three operating models](https://github.com/ArielSmoliar/Winnilab/issues/68) · [Queues and staffing](https://github.com/ArielSmoliar/Winnilab/issues/69) · [Outcome scoring](https://github.com/ArielSmoliar/Winnilab/issues/70) | Trace actions, approvals, customer follow-ups and capacity. Prove that closing every ticket or sending every case to a person cannot inflate autonomous resolution. |
+| **Offline · Closed** | [Offline comparison](https://github.com/ArielSmoliar/Winnilab/issues/71) | Run **100 fictional problems × 3 modes = 300 primary assignments** without credentials. Verify deterministic outcomes in CI, retain missed triggers and keep stress cases and retries separate. |
+| **Tools shipped** | [Baseline import](https://github.com/ArielSmoliar/Winnilab/issues/72) · [Cost and staffing ranges](https://github.com/ArielSmoliar/Winnilab/issues/73) · [Help desk sandbox](https://github.com/ArielSmoliar/Winnilab/issues/74) · [Deployment report](https://github.com/ArielSmoliar/Winnilab/issues/75) | Reproduce the fictional report, inspect the sensitivity ranges and replay failures. Historical accuracy still needs a partner’s evidence. |
 | **P0 · Validate first** | [Read-only shadow evaluation · #76](https://github.com/ArielSmoliar/Winnilab/issues/76) · [Private input · #139](https://github.com/ArielSmoliar/Winnilab/issues/139) | Require a frozen forecast, independent human outcomes, a no-write audit, rollback evidence and a real partner decision. |
-| **P1 · Decide** | [Deployment report and replay · #75](https://github.com/ArielSmoliar/Winnilab/issues/75) · [Supervised pilot and guide · #77](https://github.com/ArielSmoliar/Winnilab/issues/77) | Review each ticket type after [#76](https://github.com/ArielSmoliar/Winnilab/issues/76). A documented stop is a valid outcome. Missing permission is still pending. |
+| **After #76 · P1** | [Supervised pilot and guide · #77](https://github.com/ArielSmoliar/Winnilab/issues/77) | Review each ticket type with the partner. A documented stop is a valid outcome. Missing permission is still pending. |
 
 ### Reuse and rollout limits
 
@@ -308,9 +326,10 @@ In the [fictional rush example](labs/deployment/economics/README.md), AI-first h
 
 ### Delivery order and evidence
 
-- **Start now.** Prioritize [#76](https://github.com/ArielSmoliar/Winnilab/issues/76). Build [#139](https://github.com/ArielSmoliar/Winnilab/issues/139) and design [workspace controls · #146](https://github.com/ArielSmoliar/Winnilab/issues/146) on synthetic data. Agree on the shared event format first. Use partner-enforced controls for any earlier study.
-- **Work in parallel.** Once the format is fixed, develop the three importers independently, starting with the partner’s source. Generate scenarios on training fixtures, extend the existing report and test the private installation. No connector suite or dashboard is required to start the field review.
-- **Verify end to end.** Run [the matched comparison · #143](https://github.com/ArielSmoliar/Winnilab/issues/143) with one approved source. Have a second reviewer reproduce the aggregate from frozen evidence. Reconcile one failed refund and its repair through the dashboard. Show agent actions, recorded human outcomes and simulated queue effects separately.
+- **Merged for offline use.** [PR #149](https://github.com/ArielSmoliar/Winnilab/pull/149) adds a [read-only export workflow](labs/deployment/shadow/private/README.md) for [#139](https://github.com/ArielSmoliar/Winnilab/issues/139). [PR #150](https://github.com/ArielSmoliar/Winnilab/pull/150) adds a [two-workspace permissions and audit rehearsal](labs/deployment/workspace/README.md) for [#146](https://github.com/ArielSmoliar/Winnilab/issues/146). Both issues remain open. Check their acceptance criteria before relying on these controls in a partner environment.
+- **Draft importers.** Review [Zendesk #151](https://github.com/ArielSmoliar/Winnilab/pull/151), [Salesforce Service Cloud #152](https://github.com/ArielSmoliar/Winnilab/pull/152) and [Intercom #153](https://github.com/ArielSmoliar/Winnilab/pull/153) against the shared format. Verify stable replay, linked contacts, reopened cases and exclusion counts. These drafts use offline data. Prioritize the partner’s source when one is approved.
+- **Next.** Prepare [matched replay](https://github.com/ArielSmoliar/Winnilab/issues/143) and [reviewed scenarios](https://github.com/ArielSmoliar/Winnilab/issues/144) with fictional inputs. For [#76](https://github.com/ArielSmoliar/Winnilab/issues/76), use one authorized queue with partner-enforced controls. The review can proceed without all three importers or a dashboard.
+- **Verify end to end.** Have a second reviewer reproduce the matched comparison from frozen evidence. Reconcile one failed refund and its repair through the [dashboard](https://github.com/ArielSmoliar/Winnilab/issues/145). Distinguish recorded human outcomes, agent actions and simulated queue effects. A second operator must verify the [private installation](https://github.com/ArielSmoliar/Winnilab/issues/147).
 
 Keep access, external inference, publication and live service changes under separate operator approvals. Use fictional examples in public demos and disclose only approved aggregates from a field study. Neither an offline replay nor a cheaper simulated roster establishes that staff can be removed.
 
@@ -334,13 +353,13 @@ Time installation through the first service-backed verdict and measure time to t
 
 **One order from first click to CI.** [Buy the camera again](https://arielsmoliar.github.io/Winnilab/#checkout), explain the two receipts, run the same failure against a local agent, then keep the repair as a regression.
 
-| Engineering issue | What must work |
+| Closed engineering issue | Scope |
 |---|---|
 | [#106 · One quickstart](https://github.com/ArielSmoliar/Winnilab/issues/106) | Lead GitHub and the website with the same task. Keep **Run in Python** and **Test my agent** together. Distinguish the no-install camera demo from the connector before download. |
 | [#107 · Same checkout](https://github.com/ArielSmoliar/Winnilab/issues/107) | Inject a lost reply after commit and an empty first lookup. Confirm both events before crediting recovery. Compare a duplicate, verification and service-side idempotency. Keep the ferry example available separately. |
 | [#108 · Setup and CI](https://github.com/ArielSmoliar/Winnilab/issues/108) | Explain setup errors with a corrective command. Save a redacted regression and rerun the current callback. A deliberate revert must turn the passing test red again. |
 
-Build the guide and setup checks in parallel with the connector. Integrate against one versioned shopping scenario. Closing the engineering issues does not establish independent adoption.
+The quickstart, connector and CI setup issues are closed. The [developer path](https://arielsmoliar-winnilab.static.hf.space/#developers) and [guided builder](site/README.md#build-your-first-agent) are available. Independent setup, repair and reuse still require the trials below.
 
 **Onboarding · 10/10 requires all five checks.**
 
@@ -513,6 +532,12 @@ The [M9 and M10 SDK examples](labs/bring/README.md) script the tool sequence and
 
 ## Available today
 
+**[Benchmark v1.3](#benchmark-releases)** · [Compare agent updates](https://arielsmoliar-winnilab.static.hf.space/compare.html) · [Test an evaluator](https://arielsmoliar-winnilab.static.hf.space/evaluator.html) · [Download the dataset](https://huggingface.co/datasets/arielsmoliar/winnilab-agent-benchmark/tree/v1.3)
+
+**[Playground](site/README.md#homepage-paths)** · [Build and test an agent](site/README.md#build-your-first-agent) · [Bring your own workflow](site/README.md#bring-your-own-workflow) · [Swarm Lab](site/README.md#swarm-lab) · [Import a trace](site/README.md#production-trace-import) · [PR Review Lab](site/README.md#pr-review-lab)
+
+**[Enterprise simulation](#milestone-27)** · [Support simulator](https://arielsmoliar-winnilab.static.hf.space/support.html) · [Decision report](https://arielsmoliar-winnilab.static.hf.space/support-report.html) · [Private rehearsal](labs/deployment/shadow/private/README.md)
+
 **Milestone 20 · Enterprise Lab** · [Open Enterprise Lab](https://arielsmoliar.github.io/Winnilab/demos/m20.html) · [Tutorial 24](https://arielsmoliar.github.io/Winnilab/enterprise.html) · [Model and checks](labs/enterprise/README.md)
 
 **Milestone 19 · Delegation Lab** · [Open Delegation Lab](https://arielsmoliar.github.io/Winnilab/demos/m19.html) · [Tutorial 23](https://arielsmoliar.github.io/Winnilab/governance.html) · [Model and checks](labs/governance/README.md)
@@ -551,7 +576,7 @@ The [M9 and M10 SDK examples](labs/bring/README.md) script the tool sequence and
 
 **Milestone 4 · Portability Lab** · [Try the ADK demo](https://arielsmoliar.github.io/Winnilab/demos/m4.html) · [Port an agent](docs/tutorials/06-port-agent.md) · [Write a component](docs/component-guide.md) · [Results](docs/demos/m4-results.md)
 
-**Milestone 3 engineering preview** · [Install and share a run](docs/tutorials/05-offline.md) · [Candidate notes and pilot status](docs/release-notes.md). The human diagnosis, handoff and reuse checks remain open. Publishing requires an approved tag.
+**Milestone 3 · [Winnilab 0.1.0 released](https://github.com/ArielSmoliar/Winnilab/releases/tag/v0.1.0)** · [Install and share a run](docs/tutorials/05-offline.md) · [Release notes and platform checks](docs/release-notes.md). Independent diagnosis, handoff, reuse and [release verification](https://github.com/ArielSmoliar/Winnilab/issues/11) remain open.
 
 ## What each phase delivers
 
@@ -560,7 +585,7 @@ The [M9 and M10 SDK examples](labs/bring/README.md) script the tool sequence and
 | **0 · [Design](docs/engineering-plan.md)** · Complete | Investigate a synthetic incident and try two retry policies in Python | [Incident log](examples/booking/incident.txt), [visual concept](docs/images/incident-replay.png), reviewed plan and [two tutorials](docs/tutorials/README.md) |
 | **1 · [Replay](https://github.com/ArielSmoliar/Winnilab/milestone/1)** · Pilot pending | Generate the double booking locally and inspect the failure | 100 fresh runs produce one behavioral digest. The timeline shows two rooms and one saved receipt. |
 | **2 · [Fork and compare](https://github.com/ArielSmoliar/Winnilab/milestone/2)** · Independent handoff pending | Rewind to day 4 and test a fix for the day 21 duplicate | The corrected fork matches a fresh run, holds one room and leaves the parent file intact. |
-| **3 · [Release v0.1](https://github.com/ArielSmoliar/Winnilab/milestone/3)** · Candidate under review | Install the debugger, share a case and replay it offline | Tested artifacts, checksums, a portable example and published limitations |
+| **3 · [Release v0.1](https://github.com/ArielSmoliar/Winnilab/milestone/3)** · 0.1.0 released, independent verification open | Install the debugger, share a case and replay it offline | Tested artifacts, checksums, a portable example and published limitations |
 | **4 · [Reuse across frameworks](docs/tutorials/06-port-agent.md)** · Working lab | Map one ADK function to two service models and compare retries | [12 repeatable cases](docs/demos/m4-results.md) with a fixed agent profile and the unchanged scheduler |
 | **5 · [Compare architectures and find failures](labs/studio)** · Working studio | Sweep faults and timings, find a counterexample and test a fix | [384 matched runs](docs/demos/m5-results.md) and [replayable regression](docs/demos/m5-regression.json). Human handoff pending. |
 | **6 · [Simulate living worlds](labs/worlds)** · Engineering complete | Compare 30 days of personal and enterprise decisions under changing permissions | [72 matched months](docs/demos/m6-results.md) and a [lost alert replay](docs/demos/m6-lost.json). [Offline and live histories match](labs/worlds/tests/test_browser.py) across all settings. Human trust research pending. |
@@ -606,7 +631,7 @@ GitHub tracks current work. The criteria below define completion. Before closing
 |---|---|
 | [T7a · Release candidate and clean-install tests](https://github.com/ArielSmoliar/Winnilab/issues/9) | Wheel, source archive, viewer assets, sanitized real-model recording and results for all 12 test groups |
 | [T7b · Tutorial 5 and independent reuse](https://github.com/ArielSmoliar/Winnilab/issues/10) | Verify offline sharing on another machine. Publish both pilot results and limitations. |
-| [T7c · Tagged GitHub Release](https://github.com/ArielSmoliar/Winnilab/issues/11) | Publish the exact tested files, checksums, sample and reports. Repeat the walkthrough using the public download. |
+| [T7c · Independent release verification](https://github.com/ArielSmoliar/Winnilab/issues/11) | Check the published 0.1.0 files, checksums and reports. Repeat the walkthrough using the public download. |
 
 **Release criteria.** Test Python 3.12 and 3.13 on Linux x86-64 and macOS arm64. Accept the limits of 10,000 events and 16 MiB per run, and stop explicitly when either is exceeded. Use a reviewed recording made with fictional data. Keep live services out of CI. Measure whether a second engineer can adapt the scenario to another resource within two hours without changing the engine. Publish the result even if the target is missed.
 
@@ -659,5 +684,5 @@ Can someone new to the project reproduce a failure, change a decision and leave 
 ## How we’ll deliver and share it
 
 - **[Parallel development](docs/delivery.md#parallel-development)** starts with one shared contract. Split the kernel and viewer work after T1, then test their output together.
-- **[Public site](docs/delivery.md#public-site)** starts with an inspectable case after replay works. Add a comparison after M2 and verified downloads at release. The website is a separate outreach effort.
+- **[Public site](docs/delivery.md#public-site)** includes the enterprise and developer paths from [PR #154](https://github.com/ArielSmoliar/Winnilab/pull/154), guided labs and 27 tutorials. [PR #155](https://github.com/ArielSmoliar/Winnilab/pull/155) preserves the exact benchmark file contents on Windows. [Space deployment](site/README.md#publish-to-hugging-face-spaces) and [benchmark dataset releases](labs/benchmark/dataset/README.md) run separately.
 - **[Contribute an incident](https://github.com/ArielSmoliar/Winnilab/issues/new)** with a fictional sequence, expected outcome and system that could verify it. Keep customer data, private logs and credentials out of issues.
