@@ -1,5 +1,7 @@
 [![Winnilab · A playground for AI agents](docs/images/winnilab.png)](https://arielsmoliar.github.io/Winnilab/)
 
+[![Open Winnilab in Hugging Face Spaces](https://huggingface.co/datasets/huggingface/badges/resolve/main/open-in-hf-spaces-md.svg)](https://huggingface.co/spaces/arielsmoliar/Winnilab)
+
 **Winnilab is an open-source simulator and visual debugger for AI agents.** Run weeks of activity on a virtual clock, trace a failure back to an earlier decision, then test a change against the same events.
 
 [Open the playground](https://arielsmoliar.github.io/Winnilab/) · [Browse 27 tutorials](https://arielsmoliar.github.io/Winnilab/#tutorials) · [Test your agent](https://arielsmoliar.github.io/Winnilab/connect.html#camera-agent) · [Compare agent results](https://arielsmoliar.github.io/Winnilab/benchmark.html) · [Open in Sites](https://winnilab.ariel-smoliar.chatgpt.site/)
@@ -28,7 +30,7 @@ Follow one PR to see where it waited, then download the comparison. The lab runs
 
 You ask an agent to buy one camera. The store never replies. Your order history looks empty.
 
-[Try the camera checkout](https://arielsmoliar.github.io/Winnilab/#checkout). Choose **Buy again**, then **Check the order again**. Compare the receipts. Choose **Retry with duplicate protection** to see what changes when the store recognizes the original order. Each choice starts at the same point in a saved simulation. No sign-in, code, or payment is needed.
+Try the camera checkout in [the playground](https://arielsmoliar.github.io/Winnilab/#checkout) or on [Hugging Face Spaces](https://huggingface.co/spaces/arielsmoliar/Winnilab). Choose **Buy again**, then **Check the order again**. Compare the receipts. Choose **Retry with duplicate protection** to see what changes when the store recognizes the original order. Each choice starts at the same point in a saved simulation. No sign-in, code, or payment is needed.
 
 Try another failure in the [hotel booking simulator](https://arielsmoliar.github.io/Winnilab/hotel.html) or [budget email exercise](https://arielsmoliar.github.io/Winnilab/play.html#mail).
 
