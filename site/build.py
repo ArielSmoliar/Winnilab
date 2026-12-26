@@ -16,6 +16,7 @@ import support
 from labs.security import debugger, forks
 from labs.bring.bring import shopping
 from labs.benchmark import profiles
+from labs.benchmark.replay import case as replay, timing, viewer
 from labs.deployment import report as support_report
 
 HERE = Path(__file__).resolve().parent
@@ -626,3 +627,8 @@ if __name__ == "__main__":
     lessons()
     retry()
     style_site(OUT)
+    # Also ship the standalone, offline-capable benchmark viewers in the Space.
+    (OUT / "replays").mkdir(exist_ok=True)
+    for family in replay.FAMILIES:
+        write(f"replays/{family}.html", viewer.render(replay.export(family)))
+    write("replays/timing.html", timing.render())

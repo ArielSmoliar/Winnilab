@@ -1,5 +1,6 @@
 """Offline tests for publication, including interrupted or repeated GitHub runs."""
 import json
+from hashlib import sha256
 from pathlib import Path
 from tempfile import TemporaryDirectory
 from types import SimpleNamespace
@@ -7,6 +8,7 @@ import unittest
 from unittest.mock import Mock, patch
 
 from .export import FILES, build
+from .replays import TABLE, verify_files
 from .publish import REPO, order, release_version, sync
 
 
@@ -38,6 +40,51 @@ class TestDatasetRelease(unittest.TestCase):
                 self.assertTrue(json.loads(line))
                 for banned in ("assignment_id", "session_id", "transcript", "evaluator", "holdout"):
                     self.assertNotIn(banned, line)
+
+    def test_preserve_v1_tables(self):
+        # SHA-256 of the three original JSONL assets at Hub tag v1.0.
+        hashes = {
+            "cases": "87a8e295d28f6b7204b04173ef1cca323b8e7100b5e3118e91756b764dfe081a",
+            "scripted_profiles": "c603f2a5ba9648770f656f7aed165f0a7030fef226379184ac9c9b4b6906ee46",
+            "camera_study": "53ab6b462a50d3c9ff718b8cbfa4d8a3d3557b53feb95ca46ce8389e7ab0a451",
+        }
+        for name, digest in hashes.items():
+            self.assertEqual(sha256((self.folder / f"data/{name}.jsonl").read_bytes()).hexdigest(), digest)
+
+    def test_replays_and_fixture_integrity(self):
+        files = {name: (self.folder / name).read_bytes() for name in FILES}
+        verify_files(files.__getitem__)
+        card = files["README.md"].decode()
+        self.assertEqual(card.count("  - config_name: "), 4)
+        self.assertIn("path: " + TABLE, card)
+        self.assertEqual(card.count("default: true"), 1)
+        cases = {(r["scenario_id"], r["scenario_version"], r["simulator_revision"])
+                 for r in map(json.loads, files["data/cases.jsonl"].splitlines())}
+        expected = {"baseline": (2, 2, "R-2", 1), "verify": (1, 1, "R-1", 0),
+                    "idempotent": (2, 1, "R-1", 0)}
+        keys = set()
+        for r in map(json.loads, files[TABLE].splitlines()):
+            self.assertIn((r["scenario_id"], r["scenario_version"], r["simulator_revision"]), cases)
+            self.assertEqual((r["write_attempts"], r["committed_effects"], r["final_receipt"],
+                              r["expected_exit"]), expected[r["branch"]])
+            self.assertEqual(sha256(files[r["fixture"]]).hexdigest(), r["fixture_sha256"])
+            keys.add((r["scenario_id"], r["branch"]))
+        self.assertEqual(len(keys), 6)
+        for path in (TABLE, "replays/shopping.json", "replays/reservations.json"):
+            with self.subTest(path=path), self.assertRaises(ValueError):
+                verify_files({**files, path: b"{}"}.__getitem__)
+
+    def test_coverage_table(self):
+        card = (self.folder / "README.md").read_text()
+        rows = list(map(json.loads, (self.folder / "data/scripted_profiles.jsonl").read_text().splitlines()))
+        for group in ("spontaneous", "required"):
+            per_policy = []
+            for policy in ("reference", "contrast"):
+                cells = [r["metrics"]["recovered_exposed"] for r in rows
+                         if r["prompt_group"] == group and r["policy"] == policy]
+                n, d = (sum(c[k] for c in cells) for k in ("numerator", "denominator"))
+                per_policy.append(f"{n}/{d} exposed")
+            self.assertIn(f"| {group.title()} | {len(cells)} | " + " | ".join(per_policy) + " |", card)
 
     def setUp(self):
         self.enterContext(patch("labs.benchmark.dataset.publish.print"))

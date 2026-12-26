@@ -35,6 +35,12 @@ Select **Run in Python** to reproduce all three outcomes, or **Compare agents** 
 
 Explore the [Winnilab Agent Benchmark on Hugging Face](https://huggingface.co/datasets/arielsmoliar/winnilab-agent-benchmark) to compare scripted policies across 50 public cases. The separate `camera_study` table summarizes the 84 orders by configuration.
 
+## Replay a failure
+
+[Camera checkout](https://arielsmoliar-winnilab.static.hf.space/replays/shopping.html) · [Room reservation](https://arielsmoliar-winnilab.static.hf.space/replays/reservations.html) · [Late bookings and expired keys](https://arielsmoliar-winnilab.static.hf.space/replays/timing.html)
+
+Choose **Verify before retry** or **Reuse the receipt**, then **Fork & compare**. The first changes the agent’s decision. The second changes the service guarantee. Export the regression and [check it in CI](https://github.com/ArielSmoliar/Winnilab/blob/main/labs/benchmark/dataset/README.md#verify-a-replay-in-ci).
+
 ## How it runs
 
 The camera replay runs in your browser with no API key, model download or real transaction. Close it to explore the rest of Winnilab. In the optional LLM lesson, **Load model** downloads about 400 MB on first use to run [SmolLM2](https://huggingface.co/HuggingFaceTB/SmolLM2-360M-Instruct) in your browser via Transformers.js. You can also try the testing exercise with recorded replies. Saved lesson progress is specific to this site and browser.

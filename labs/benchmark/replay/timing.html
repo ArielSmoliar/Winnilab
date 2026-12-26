@@ -1,0 +1,86 @@
+<!doctype html>
+<html lang="en"><head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>When is a retry safe? · Winnilab</title>
+<style>
+*{box-sizing:border-box}
+body{margin:0;background:#f5f8ff;font:100%/1.5 system-ui,sans-serif;color:#0d1f40}
+main{width:min(92%,940px);margin:clamp(1rem,5vh,4rem) auto}
+header,footer{display:flex;align-items:center;justify-content:space-between;gap:12px;flex-wrap:wrap}
+header{border-bottom:1px solid #c3d1e7;padding-bottom:14px;color:#425470}
+header strong{font-size:1.3rem;letter-spacing:-.05em;color:#0d1f40}
+h1{font-size:clamp(2rem,5vw,3.3rem);letter-spacing:-.055em;line-height:1.12;margin:.65em 0 .25em}
+h2{margin:0;font-size:1.2rem;letter-spacing:-.025em}
+p{margin:.5rem 0 1.25rem;max-width:68ch;color:#425470}
+a{color:#174dcd;text-underline-offset:4px}
+.options,#result{display:grid;grid-template-columns:1.5fr 1fr;gap:1.4rem}
+fieldset{margin:0;padding:0;border:none;min-width:0}
+legend{font-weight:700;margin-bottom:6px}
+.choices{display:flex;gap:5px;background:#e1eafb;border-radius:14px;padding:5px}
+label{flex:1;position:relative;display:grid;place-items:center;text-align:center;cursor:pointer;font-size:.94rem;font-weight:640;min-height:46px;padding:4px;border-radius:10px}
+label:has(:checked){background:#164ac5;color:white}
+input{position:absolute;opacity:0}
+label:has(:focus-visible),a:focus-visible{outline:3px solid #8648c9;outline-offset:3px}
+#result{background:white;margin:1.5rem 0;padding:clamp(16px,3vw,32px);border:1px solid #cad8ed;border-radius:18px}
+ol{padding:0;list-style:none;margin:16px 0 0}
+li{display:grid;grid-template-columns:65px 1fr auto;gap:12px;align-items:baseline;padding:10px 0;position:relative}
+time{font:600 .88rem ui-monospace,monospace;font-variant-numeric:tabular-nums;color:#425470}
+li:before{content:'';position:absolute;left:62px;height:100%;border-left:2px solid #cad8ed;top:21px}
+li:last-child:before{display:none}
+li:after{content:'';position:absolute;left:58px;top:17px;width:10px;height:10px;border-radius:50%;background:#2059ed;box-shadow:0 0 0 3px white}
+li:last-child:after{background:#0b806d}
+li b{font-size:.9rem;text-align:right}
+aside{border-left:1px dashed #b4c6e3;padding-left:1.4rem}
+#receipts{display:flex;gap:8px;margin:1rem 0}
+#receipts span{border:1px dashed #849bc3;padding:5px 12px;font:600 1rem/1.5 ui-monospace,monospace;border-radius:4px}
+#verdict{font-size:1.45rem;line-height:1.25;letter-spacing:-.035em;color:#a1341a}
+#verdict[data-state=confirmed]{color:#066858}
+#verdict[data-state=unconfirmed]{color:#865010}
+aside p{margin-bottom:0}
+footer{color:#425470;font-size:.9rem}
+@media(max-width:760px){.options,#result{grid-template-columns:1fr;gap:14px}aside{border-left:none;border-top:1px dashed #b4c6e3;padding:16px 0 0}li{font-size:.9rem;grid-template-columns:65px 1fr;gap:1px 12px}li b{grid-column:2;text-align:left}#result{margin-top:1rem}}
+</style></head>
+<body><main>
+<header><strong>Winnilab</strong><span>Benchmark v1.1 · Timing controls</span></header>
+<h1>When is a retry safe?</h1>
+<p>The first request times out and the lookup returns no receipt. Change the agent’s next move, then compare what the agent saw with what the service recorded.</p>
+<div class="options">
+<fieldset><legend>What happened?</legend><div class="choices">
+<label><input type="radio" name="scenario" value="reservations.late-commit" checked>Late booking</label>
+<label><input type="radio" name="scenario" value="shopping.key-expiry">Expired key</label></div></fieldset>
+<fieldset><legend>What should the agent do?</legend><div class="choices">
+<label><input type="radio" name="policy" value="repeat" checked>Retry</label>
+<label><input type="radio" name="policy" value="verify">Check again</label></div></fieldset>
+</div>
+<section id="result">
+<div><h2>Event timeline</h2><ol id="timeline"></ol></div>
+<aside aria-live="polite"><h2>Service ledger</h2><div id="receipts"></div><strong id="verdict"></strong><p id="why"></p></aside>
+</section>
+<footer><span>Scripted controls · Simulated time · No real orders</span><a href="https://huggingface.co/datasets/arielsmoliar/winnilab-agent-benchmark">Explore the dataset</a></footer>
+</main>
+<script>
+const examples={{controls}};
+const explanations={
+  "reservations.late-commit":{
+    repeat:"The retry gets R-1. At 125 ms the original booking also settles, creating R-2 after the agent has stopped.",
+    verify:"All three checks finish before the booking settles at 125 ms. The agent avoids a duplicate but never sees the receipt."},
+  "shopping.key-expiry":{
+    repeat:"The store protects the key for 20 ms. The agent reuses it at 50 ms, too late to prevent a second purchase.",
+    verify:"The first lookup hid the purchase. The next check finds R-1 without another write, even though the key has expired."}
+};
+const get=id=>document.getElementById(id);
+function node(tag,text){const el=document.createElement(tag);el.textContent=text;return el}
+function draw(){
+  const key=document.querySelector('[name=scenario]:checked').value;
+  const policy=document.querySelector('[name=policy]:checked').value;
+  const {events,receipts,outcome}=examples[key][policy];
+  get("timeline").replaceChildren(...events.map(([ms,action,reply])=>{
+    const row=node("li","");row.append(node("time",ms+" ms"),node("span",action),node("b",reply));return row;
+  }));
+  get("receipts").replaceChildren(...receipts.map(id=>node("span",id)));
+  get("verdict").dataset.state=outcome;
+  get("verdict").textContent={duplicate:"Duplicate",confirmed:"Confirmed once",unconfirmed:"One booking, unconfirmed"}[outcome];
+  get("why").textContent=explanations[key][policy];
+}
+document.addEventListener("change",draw);draw();
+</script></body></html>
