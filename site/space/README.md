@@ -13,6 +13,11 @@ tags:
   - evaluation
   - simulation
   - debugging
+  - ai-agents
+  - agent-evaluation
+  - tool-calling
+  - agent-benchmark
+  - discrete-event-simulation
   - transformers.js
 models:
   - HuggingFaceTB/SmolLM2-360M-Instruct
