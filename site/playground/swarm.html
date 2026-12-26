@@ -1,0 +1,54 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <title>Swarm Lab · Winnilab</title>
+  <meta name="description" content="Learn to coordinate a team of 4 to 10,000 simulated agents. Delegate work, share updates and compare the results.">
+  <meta property="og:title" content="Swarm Lab with Winni">
+  <meta property="og:image" content="https://arielsmoliar.github.io/Winnilab/swarm.png">
+  <link rel="icon" href="winni.png">
+  <link rel="preload" href="dm-sans.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="stylesheet" href="design.css">
+  <link rel="stylesheet" href="guide.css">
+  <link rel="stylesheet" href="swarm.css">
+  <script defer src="navigation.js"></script>
+  <script defer src="swarm-model.js"></script>
+  <script defer src="swarm.js"></script>
+</head>
+<body>
+<a href="#lesson" class="skip">Skip to lesson</a>
+{{header}}
+<main class="shell">
+  <noscript>Turn on JavaScript to simulate your swarm.</noscript>
+  <div class="topline">
+    <span id="counter"></span>
+    <div id="path" role="group" aria-label="Lesson steps"></div>
+    <button id="restart">Start over</button>
+  </div>
+  <div id="lesson">
+    <section aria-labelledby="title" class="task">
+      <div id="kicker"></div>
+      <h1 id="title" tabindex="-1"></h1>
+      <div id="instructions"></div>
+      <div id="controls"></div>
+      <p id="hint" role="status"></p>
+    </section>
+    <aside aria-label="Swarm details">
+      <img id="shop" src="swarm.png" alt="Winni and three robots making a plan together" width="1672" height="941">
+      <div id="preview"></div>
+    </aside>
+    <div id="actions">
+      <button id="back">Back</button>
+      <button id="next" class="primary"></button>
+      <span id="save-note"></span>
+    </div>
+  </div>
+</main>
+<dialog id="confirm">
+  <h2>Start a new swarm?</h2>
+  <p>This clears your settings and results in this tab. Downloaded files stay on your device.</p>
+  <form method="dialog"><button value="cancel">Keep going</button><button value="yes" class="primary">Reset lab</button></form>
+</dialog>
+</body>
+</html>

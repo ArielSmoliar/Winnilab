@@ -47,6 +47,7 @@ def assets():
                   "trials.js", "trials.css", "camera-model.js", "deploy.js", "deploy.css", "launch.png",
                   "monitor.js", "monitor.css", "monitor.png", "agent-options.js",
                   "pr-review.js", "review-model.js", "pr-review.css", "review-lab.png",
+                  "swarm.js", "swarm-model.js", "swarm.css", "swarm.png",
                   "workflow.js", "workflow-model.js", "workflow-language.js", "workflow.css", "workflow.png",
                   "model-shop.png", "shop.png", "items.png", "dm-sans.woff2", "dm-sans-license.txt"):
         shutil.copy(PLAYGROUND / asset, OUT)
@@ -244,6 +245,8 @@ def guide():
     write("pr-review.html", lab.replace("{{header}}", HEADER))
     workflow = (PLAYGROUND / "workflow.html").read_text(encoding="utf-8")
     write("workflow.html", workflow.replace("{{header}}", HEADER))
+    swarm = (PLAYGROUND / "swarm.html").read_text(encoding="utf-8")
+    write("swarm.html", swarm.replace("{{header}}", HEADER))
 
 
 def study():

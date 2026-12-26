@@ -24,6 +24,12 @@ Next, [connect your shopper to an LLM](https://arielsmoliar.github.io/Winnilab/l
 
 Change one setting, compare the two timelines and download both runs. The lab uses simple rules in your browser and needs no account or API key. The results depend on the times and assumptions you choose.
 
+## Swarm Lab
+
+[Build a simulated swarm](https://arielsmoliar.github.io/Winnilab/swarm.html) one step at a time. Start with four agents handling refunds. Split each request into three tasks and see what happens when the return window changes while agents are working. Compare private copies with a shared record.
+
+For an enterprise exercise, pick invoice reconciliation, IT rollout or order fulfillment. Try up to 10,000 agents and 100,000 cases. Adjust arrival rates and staffing, inspect individual agents and export the results. The lab simulates work in your browser without connecting to any live business systems.
+
 ## Running a swarm of coding agents?
 
 [Open the PR Review Lab](https://arielsmoliar.github.io/Winnilab/pr-review.html). Set the number of coding agents and human reviewers. Replay 24 sample pull requests or enter your own anonymous timings. Compare code alone, a summary and a review brief. Try taking the oldest PR first, matching code areas or prioritizing shorter checks.

@@ -117,6 +117,20 @@ A disruption affects the first attempt only. A lost reply records an effect, a f
 
 The JSON export contains both plans, events, item histories and metrics, including any text used in action names. Opening the file loads the changed plan only and recomputes its results on the next run. Use fictional or anonymized inputs. Run `python site/check.py` for [browser and event tests](check_workflow.py).
 
+## Swarm Lab
+
+Open `dist/site/swarm.html` after building. The [seven-step guide](playground/swarm.js) runs the [discrete-event model](playground/swarm-model.js) locally. Large batches use a browser worker where available. The lab simulates timing and information sharing with fictional inputs. It does not invoke real agents or measure LLM quality, cost, network failures or production capacity.
+
+1. Pick customer support, invoice reconciliation, IT rollout or order fulfillment. The starting sizes range from 4 agents and 6 cases to 10,000 agents and 100,000 cases.
+2. Set total agents and coordinators. A coordinator takes one second to delegate a case. The same pool combines results when all three answers are ready. All roles take the oldest ready assignment, breaking ties by insertion order. The earliest available agent wins, with ties going to the lowest ID. Dedicated workers split as evenly as possible across three tasks. Extra workers go to earlier tasks. A shared queue lets any worker do any task at the same speed.
+3. Set the number of cases, arrival rate and task times. Cases enter in groups each second starting at zero. A zero rate means one burst. Parallel tasks become ready together after delegation. Serial tasks wait for their predecessor to finish.
+4. Set a target and one instruction change. Zero disables the change. Private copies capture instructions when delegation finishes and take one second to combine. Shared records are read when task three starts and checked again at the start of combining. Combining takes two seconds with a shared record, plus two more for a correction. Changes at the exact read time count as current.
+5. Inspect the results. A case passes when its instruction matches the version at the start of combining and it finishes within its own target from arrival. Late and outdated counts can overlap. The 95th percentile uses nearest rank. Utilization divides total busy seconds by elapsed seconds times configured agents. Individual wait times may overlap. The timeline shows absolute seconds from the start of the batch.
+6. Change one setting while keeping the incoming cases, task times, target and update fixed.
+7. Compare the results. Save a JSON report with the selected case, export per-agent and per-case CSVs or adopt the changed run as the next baseline. Agent IDs belong to each run. Reallocating roles may assign the same ID a different job.
+
+The [browser checks](check_swarm.py) cover small hand-calculated cases, the maximum enterprise workload, individual lookups, input validation, comparisons, reset and export totals. Run them with `python site/check.py`.
+
 ## PR Review Lab
 
 [Run the guided lab](https://arielsmoliar.github.io/Winnilab/pr-review.html) or inspect the [queue model](playground/review-model.js). The page uses memory in the current tab. It never reads a repository. The optional JSON export contains the input rows and all four runs.
