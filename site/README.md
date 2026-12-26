@@ -63,6 +63,12 @@ The [monitor](playground/monitor.js) retains the active comparison in local brow
 
 Match, cost, checkout and speed feedback lead to different changes in the [shopper](playground/agent.js). Each preview shares the original spending and receipt checks. Feedback is excluded from the exported site. Keep a backup before publishing. Run [the browser tests](check_monitor.py) for all four changes, then try the real model with Travel and Lost reply. Rate checkout as unclear and try the new explanation. Check the original and updated codes against their respective versions.
 
+## Homepage paths
+
+The [homepage](playground/home.html) links to two [interactive previews](paths.html). Enterprises can open `support.html` and developers can open the checkout dialog at `index.html#checkout` or start the guided builder. The demand buttons use the same normal and rush results as the simulator for one generalist, one specialist and threshold 80. The selected demand follows the visitor into the simulator. The cost report has its own example settings.
+
+The agent and store views show the first three calls from the verified camera replay. The tester link `study.html?brief=1` bypasses these previews so the store record stays hidden until the tester makes a choice. [Browser checks](check_paths.py) cover the two paths on mobile and desktop.
+
 ## Customer support simulator
 
 [Try a rush of requests](https://arielsmoliar.github.io/Winnilab/support.html). Change the number of generalists from one to two, then compare resolutions, staff time and how many people left. Choose a single request type to check its service targets. Copy link always uses the public simulator address with the settings and request type. Local file paths and query parameters stay private. The CSV covers all five types and totals for the selected setup.

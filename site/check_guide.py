@@ -9,7 +9,8 @@ def check_guide(page, visit, fits):
     for width in (320, 390, 820, 1360):
         page.set_viewport_size({"width": width, "height": 850})
         visit("index.html")
-        page.locator(".pitch a[href='build.html']").click()
+        page.locator(".pitch a[href='#developers']").click()
+        page.locator("#developers a[href='build.html']").click()
         page.wait_for_url("**/build.html")
         next_step = page.locator("#next")
 

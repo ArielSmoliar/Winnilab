@@ -8,7 +8,7 @@
 }
 .first-top,.store-heading,.command-line {justify-content:space-between}
 .first-top a {font-size:.94rem}
-#first-title {font-size:4.3rem;letter-spacing:-.05em;line-height:1;margin:1.4rem 0}
+#first-title {font-size:4.3rem;letter-spacing:-.03em;line-height:1;margin:1.4rem 0}
 .decision .lead {font-size:1.18rem;max-width:40ch}
 .choices {scroll-margin-top:.75rem;margin:1.6rem 0 .85rem;flex-wrap:wrap;gap:.6rem}
 .choices button,.systems button,#save-notes {
@@ -64,6 +64,8 @@
 #next-example:focus-visible {outline-color:var(--focus-dark)}
 #store-total {scroll-margin-top:.75rem}
 .next-test {flex-wrap:wrap;padding:1.2rem 0;gap:.65rem 2rem;border-block:1px solid var(--line);font-size:.95rem}
+.dev-tools {display:grid}
+.dev-tools a {display:flex;align-items:center;min-height:44px}
 .next-test span {margin-left:auto}
 .next-test small {display:block}
 .next-test small a[href$="#own-reservation"] {display:inline-flex;align-items:center;min-height:44px}

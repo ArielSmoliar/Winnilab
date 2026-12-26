@@ -22,6 +22,7 @@ from check_swarm import check_swarm
 from check_trace import check_trace
 from check_support import check_support
 from check_profiles import check_profiles
+from check_paths import check_paths
 from lessons import LESSONS
 
 ROOT = Path(__file__).resolve().parents[1] / "dist/site"
@@ -51,7 +52,8 @@ with sync_playwright() as pw:
         visit("index.html")
         fits()
         assert "{{" not in page.inner_text("main")
-        page.locator(".pitch a[href='#checkout']").press("Enter")
+        page.locator(".pitch a[href='#developers']").press("Enter")
+        page.locator("#developers a[href='#checkout']").press("Enter")
         for key, verdict, receipts in (("unchanged", "fail", "R-1, R-2"),
                                         ("verify-first", "pass", "R-1"),
                                         ("idempotent", "pass", "R-1")):
@@ -105,6 +107,7 @@ with sync_playwright() as pw:
     assert "10 minutes" in page.inner_text("#insight")
     fits()
     check_profiles(page, visit, fits, ROOT)
+    check_paths(page, visit, fits)
     check_support(page, visit, fits)
     visit("study.html")
     page.locator('.start a[href="benchmark.html"]').press("Enter")
@@ -139,6 +142,7 @@ with sync_playwright() as pw:
         trial.set_default_timeout(8000)
         trial.wait_for_url(urljoin(url, "study.html?brief=1"))
         assert trial.inner_text("#store-total") == "Purchase unconfirmed"
+        assert trial.locator("#paths").count() == 0
         prompt = trial.locator("#task-prompt")
         assert "Predict" in prompt.inner_text()
         trial.locator("a.skip").press("Enter")

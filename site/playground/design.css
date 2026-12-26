@@ -14,7 +14,7 @@ button{cursor:pointer}
 .w-bar a,.w-logo{color:var(--ink);text-decoration:none;font-weight:660;letter-spacing:-.025em;font-size:1rem}
 .w-bar .w-logo,.w-logo{gap:9px;letter-spacing:-.06em;font-weight:850;font-size:1.8rem}
 .w-logo img{width:1.6em;height:1.6em}
-#w-links{gap:clamp(22px,3vw,50px);position:absolute;left:50%;transform:translateX(-50%);flex-wrap:nowrap}
+#w-links{gap:clamp(12px,1.7vw,28px);flex-wrap:nowrap}
 #w-links a:hover,.w-bar .w-git:hover{color:var(--blue)}
 .w-bar .w-git,#w-toggle{border:1px solid #172e5429;border-radius:12px;gap:9px;padding:9px 18px;background:#ffffffb8;box-shadow:0 2px 2px #20396909}
 #w-toggle{display:none}
@@ -33,8 +33,10 @@ button{cursor:pointer}
 @media(max-width:940px){
 .shell,.wrap{width:90%}
 }
-@media(max-width:1120px){
-#w-links{gap:20px;position:static;transform:none}
+@media(min-width:941px) and (max-width:1120px){
+.w-bar{width:94%}
+#w-links{gap:12px}
+#w-links a{font-size:.9rem}
 .w-bar .w-logo{font-size:1.55rem}
 }
 @media(max-width:940px){

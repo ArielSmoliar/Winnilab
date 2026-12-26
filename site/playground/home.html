@@ -2,32 +2,33 @@
 <html lang="en"><head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
-<title>Winnilab · A playground for AI agents</title>
-<meta property="og:title" content="Winnilab · A playground for AI agents">
+<title>Winnilab · Simulate before you deploy</title>
+<meta property="og:title" content="Winnilab · Simulate before you deploy">
 <meta property="og:image" content="https://arielsmoliar.github.io/Winnilab/winni-hills.png">
 <meta property="og:url" content="https://arielsmoliar.github.io/Winnilab/">
-<meta name="description" content="Simulate weeks of agent behavior, replay failures and test fixes. Explore Winnilab’s open-source visual debugger, interactive simulations and {{count}} tutorials.">
+<meta name="description" content="Compare support staffing, service and cost. Replay agent failures, test fixes and explore {{count}} tutorials in Winnilab’s open-source simulator.">
 <link rel="icon" href="winni.png">
 <link rel="preload" href="winni-hills.png" as="image">
 <link rel="preload" as="font" href="dm-sans.woff2" type="font/woff2" crossorigin>
 <link rel="stylesheet" href="design.css"><script defer src="navigation.js"></script>
-<link rel="stylesheet" href="home.css"><script defer src="home.js"></script></head>
+<link rel="stylesheet" href="home.css"><link rel="stylesheet" href="paths.css"><script defer src="home.js"></script></head>
 <body class="home">
-<a class="skip" href="#playground">Skip to simulations</a>
+<a class="skip" href="#paths">Skip to simulations</a>
 {{header}}
 <main>
 <section class="hero">
 <div class="shell">
 <div class="pitch">
-<h1>A playground for<br>AI agents<span class="cursor" aria-hidden="true"></span></h1>
-<p>Simulate weeks of agent activity, replay failures, and test fixes in an open-source visual debugger.</p>
+<h1>Simulate before<br>you deploy<span class="cursor" aria-hidden="true"></span></h1>
+<p>See how AI agents affect service, staffing and costs. Replay each decision in Winnilab’s open-source simulator.</p>
 <div class="buttons">
-<a class="btn blue" href="build.html">Build your first agent</a>
-<a class="btn" href="#checkout"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" aria-hidden="true" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path fill="currentColor" d="M6 4.8Q6 3 7.6 4L20 11Q21.5 12 20 13L7.6 20Q6 21 6 19Z"/></svg>Try the demo</a>
+<a class="btn blue" href="#enterprises">For enterprises</a>
+<a class="btn" href="#developers">For developers</a>
 </div>
 </div>
 </div>
 </section>
+{{paths}}
 <section class="shell games" id="playground">
 <div class="section-title">
 <h2>Try a simulation</h2>
@@ -188,6 +189,7 @@
 <div class="end">
 <a href="#python">Run in Python</a>
 <a href="benchmark.html">Compare agents</a>
+<a href="demos/m21.html">Export a regression test</a>
 <button id="reset" hidden>Reset</button>
 </div></dialog>
 <script id="camera-results" type="application/json">{{results}}</script>
