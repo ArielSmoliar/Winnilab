@@ -1,0 +1,74 @@
+#w-links a[href="build.html"]{color:inherit}
+#w-links a[href="index.html#playground"],#kicker,.link{color:#174dcd}
+#kicker{font-weight:750;margin-bottom:10px}
+#lesson{padding-top:clamp(24px,3vw,44px);column-gap:5%}
+h1{font-size:clamp(2.15rem,3.9vw,3.6rem)}
+textarea{display:block;resize:vertical;width:100%;border:1px solid #95adca;color:inherit;padding:14px 16px;border-radius:14px;font:inherit;font-size:1.06rem;line-height:1.5}
+textarea::placeholder{color:#576b87}
+.samples,.strip,.tools{display:flex;align-items:center;flex-wrap:wrap;gap:8px}
+.samples{margin:12px 0 0;font-size:.93rem}
+.samples b{width:100%}
+.samples button,.secondary{border:1px solid #bbceea;background:white;color:#184bbd;padding:8px 13px}
+.samples button{border-radius:22px}
+.link{font-size:.94rem;text-decoration:underline;text-underline-offset:4px}
+.strip{color:#184bbd;font-size:.93rem;font-weight:750;justify-content:space-between;margin-top:20px}
+.strip span{padding:7px 12px;border-radius:10px;background:#ebf3ff}
+.strip span:last-child{background:#d7f9ec;color:#08604d}
+#actions{margin-top:18px}
+[data-step="0"] #actions{margin-top:10px}
+#controls label,#preview label{display:block;min-width:0;font-weight:700}
+#lesson #controls input:not([type=radio]),#preview input,select{background-color:white;border:1px solid #a9bdd6;border-radius:10px;width:100%;font:inherit;font-size:1rem;font-weight:480;margin-top:4px;padding:9px 11px}
+#lesson select{padding-right:32px}
+.fields{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px}
+.fields,#risk label,#edit label,details,.step{margin-top:14px}
+#preview small,#controls small{margin-top:10px}
+#risk{padding-top:20px;border-top:1px solid var(--line)}
+#risk .fields label{margin:0}
+.step{background:white;border-radius:16px;border:1px solid #c7d8ee;padding:6px 18px 8px}
+.step legend{background:#e3eeff;color:#1447b7;font-size:.95rem;border-radius:8px;padding:3px 10px}
+.tools{justify-content:space-between;margin-top:3px;font-size:.92rem;align-items:start}
+.tools button{color:#a43a2e}
+button:disabled{opacity:.55;cursor:default}
+.tools details{padding:0;margin:0;border:0;max-width:60%}
+.tools summary{font-size:inherit;line-height:44px;color:#174dcd}
+#add,#download{margin-top:16px}
+table{border-spacing:0;width:100%;text-align:left;font-size:1rem;line-height:1.35;margin-top:16px;font-variant-numeric:tabular-nums}
+th,td{padding:11px 6px;border-bottom:1px solid var(--line)}
+th{font-weight:650}
+thead th{color:var(--muted);font-size:.95em}
+td,thead th:not(:first-child){text-align:right;font-weight:750}
+tbody tr:first-child{background:#e2ecfe}
+#timeline{margin-top:18px}
+#timeline strong{font-size:.95rem;color:#1649aa}
+#timeline ol{list-style:none;padding:0;margin:14px 0 0;position:relative}
+#preview #timeline li{display:flex;align-items:baseline;gap:14px;font-size:.95rem;line-height:1.4;border:none;padding:0}
+#timeline time{color:#475b77;font-variant-numeric:tabular-nums;flex:none;width:20%;text-align:right}
+#timeline li span{border-left:2px solid #d5e5fb;padding:0 0 16px 18px;position:relative}
+#timeline li span:before{content:"";position:absolute;top:5px;left:-6px;background:#4773df;width:10px;height:10px;border-radius:50%;box-shadow:0 0 0 3px white}
+#timeline li:last-child span{border-color:transparent;padding-bottom:0}
+#timeline :is(.fault,.repeat,.duplicate,.paused) span{color:#a43320;font-weight:700}
+#timeline :is(.fault,.repeat,.duplicate,.paused) span:before{background:#e4532a}
+#timeline :is(.done,.check) span{color:#076249;font-weight:700}
+#timeline :is(.done,.check) span:before{background:#0b9972}
+@media(min-width:761px){
+ [data-step="2"] #lesson,[data-step="4"] #lesson{grid-template-rows:auto 1fr}
+ [data-step="2"] #actions,[data-step="4"] #actions{align-self:start}
+ [data-step="1"] #actions{grid-area:3/1/4/3}
+}
+@media(max-width:760px){
+ #actions{margin-top:0}
+ [data-step="0"] #actions{grid-area:2/1;margin-top:0}
+ [data-step="0"] aside{grid-area:3/1}
+ .strip{font-size:.84rem;gap:4px}
+ .strip span{padding:7px}
+}
+@media(max-width:420px),(min-width:761px) and (max-width:890px){
+ .shell{width:92%}
+ .samples button{padding:6px 10px}
+ th,td{font-size:.88rem;padding:10px 4px}
+ .step{padding-inline:12px}
+ #preview{padding:16px}
+ .fields{gap:9px}
+ #lesson select{padding-left:7px}
+ .tools summary,.tools button{font-size:.87rem}
+}

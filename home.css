@@ -164,3 +164,23 @@ h2{font-size:1.85rem}
  .pitch .btn{padding-inline:10px;font-size:.9rem}
  .pitch .btn svg{display:none}
 }
+
+.guided-labs{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:18px;margin-bottom:18px}
+.workflow-link{display:grid;grid-template-columns:40% 1fr;align-items:center;background:#10264b;color:white;border-radius:22px;overflow:hidden}
+.workflow-link.trace-link{background:#33265e}
+.workflow-link.swarm-link{background:#103f46}
+.workflow-link img{width:100%;height:100%;object-fit:cover}
+.workflow-link:not(.swarm-link) img{object-position:23% center}
+.workflow-link h3{font-size:clamp(1.35rem,1.9vw,1.6rem);color:white}
+.workflow-link p{color:#e4f1ff;font-weight:440;margin:8px 0 16px;line-height:1.45}
+.workflow-link div{padding:22px}
+.workflow-link span{display:inline-block;background:white;border-radius:10px;color:#123c9d;font-size:.93rem;padding:10px 14px;font-weight:750}
+.workflow-link:hover{text-decoration:none}
+.workflow-link:hover span{background:#c8e5ff}
+@media(min-width:941px),(max-width:600px){
+ .workflow-link{display:flex;flex-direction:column;align-items:stretch}
+ .workflow-link img{height:auto;aspect-ratio:2.2/1}
+ .workflow-link div{display:flex;flex-direction:column;align-items:start;flex:1;padding:20px}
+ .workflow-link span{margin-top:auto}
+}
+@media(max-width:940px){.guided-labs{grid-template-columns:1fr}}

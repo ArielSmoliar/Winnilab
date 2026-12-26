@@ -76,6 +76,8 @@ more.onclick=()=>{
  else list[6].focus();
 };
 search.oninput=filter;
+// History traversal may restore form values after pageshow without an input event.
+window.addEventListener('pageshow',()=>setTimeout(filter,0));
 filter();
 document.querySelectorAll('.copy').forEach(button=>{
  const code=button.closest('.snippet').querySelector('code');

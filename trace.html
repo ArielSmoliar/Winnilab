@@ -1,0 +1,58 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <title>Production trace import · Winnilab</title>
+  <meta name="description" content="Replay a recorded agent run in your browser, inspect a slow call and simulate a timing change. Start with an example or a local export.">
+  <meta property="og:title" content="Production trace import with Winni">
+  <meta property="og:image" content="https://arielsmoliar.github.io/Winnilab/trace.png">
+  <link rel="icon" href="winni.png">
+  <link rel="preload" href="dm-sans.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="stylesheet" href="design.css">
+  <link rel="stylesheet" href="guide.css">
+  <link rel="stylesheet" href="trace.css">
+  <script defer src="navigation.js"></script>
+  <script defer src="trace-model.js"></script>
+  <script defer src="trace.js"></script>
+</head>
+<body>
+<a href="#lesson" class="skip">Skip to lesson</a>
+<header class="w-header"><div class="shell w-bar"><a class="w-logo" href="index.html"><img width="48" height="48" src="winni.png" alt="">Winnilab</a>
+<nav id="w-links" aria-label="Main"><a href="build.html">Start here</a><a href="index.html#playground">Playground</a><a href="index.html#tutorials">Tutorials</a><a href="benchmark.html">Benchmarks</a><a href="index.html#python">Quickstart</a></nav>
+<a class="w-git" href="https://github.com/ArielSmoliar/Winnilab"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" aria-hidden="true" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path stroke="none" fill="currentColor" d="M12 .8a11.5 11.5 0 0 0-3.64 22.4c.58.11.79-.25.79-.55v-2.14c-3.2.7-3.88-1.36-3.88-1.36-.52-1.33-1.28-1.68-1.28-1.68-1.05-.72.08-.7.08-.7 1.16.08 1.77 1.19 1.77 1.19 1.03 1.77 2.7 1.26 3.36.96.1-.75.4-1.26.73-1.55-2.56-.29-5.25-1.28-5.25-5.69 0-1.26.45-2.29 1.19-3.09-.12-.29-.51-1.46.11-3.05 0 0 .97-.31 3.17 1.18a11.1 11.1 0 0 1 5.77 0c2.2-1.49 3.17-1.18 3.17-1.18.63 1.59.23 2.76.12 3.05.74.8 1.18 1.83 1.18 3.09 0 4.42-2.69 5.39-5.26 5.68.42.36.79 1.06.79 2.14v3.15c0 .31.21.67.8.55A11.5 11.5 0 0 0 12 .8Z"/></svg>GitHub</a>
+<button id="w-toggle" aria-label="Navigation menu" aria-controls="w-links" aria-expanded="false"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" aria-hidden="true" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 6h18M3 12h18M3 18h18"/></svg></button></div></header>
+
+<main class="shell">
+  <noscript>Turn on JavaScript to replay a trace.</noscript>
+  <div class="topline">
+    <span id="counter"></span>
+    <div id="path" role="group" aria-label="Lesson steps"></div>
+    <button id="restart">Start over</button>
+  </div>
+  <div id="lesson" data-recorder="IiIiT3B0aW9uYWwgV2lubmlsYWIgdGltaW5nIHJlY29yZGVyLiBSdW4gd2l0aCBQeXRob24gMy45KyBpbiBhIHByaXZhdGUgZm9sZGVyLgoKV3JhcCBpbmRpdmlkdWFsIGNhbGxzIGluICd3aXRoIHRyYWNlLmNhbGwoKScuIEF2b2lkIHdyYXBwaW5nIHRoZSB3aG9sZSBhZ2VudCBhcwp3ZWxsIGFzIGl0cyBjYWxscy4gQSBjb250ZXh0IHJlY29yZHMgZWxhcHNlZCB0aW1lIGFuZCBzdGF0dXMsIG5ldmVyIGFyZ3VtZW50cywKcmV0dXJuIHZhbHVlcyBvciBleGNlcHRpb24gbWVzc2FnZXMuIEV4Y2VwdGlvbnMgc3RpbGwgcmVhY2ggdGhlIGNhbGxpbmcgY29kZS4KIiIiCmZyb20gY29udGV4dGxpYiBpbXBvcnQgY29udGV4dG1hbmFnZXIKaW1wb3J0IGpzb24KZnJvbSB0ZW1wZmlsZSBpbXBvcnQgTmFtZWRUZW1wb3JhcnlGaWxlCmZyb20gdGltZSBpbXBvcnQgcGVyZl9jb3VudGVyX25zCgoKY2xhc3MgVHJhY2U6CiAgICBkZWYgX19pbml0X18oc2VsZik6CiAgICAgICAgc2VsZi5fc3RhcnQgPSBwZXJmX2NvdW50ZXJfbnMoKQogICAgICAgIHNlbGYuX3Jvd3MgPSBbXQoKICAgIEBjb250ZXh0bWFuYWdlcgogICAgZGVmIGNhbGwoc2VsZik6CiAgICAgICAgcm93ID0geyJuYW1lIjogZiJDYWxsIHtsZW4oc2VsZi5fcm93cykgKyAxfSIsCiAgICAgICAgICAgICAgICJzdGFydF9tcyI6IChwZXJmX2NvdW50ZXJfbnMoKSAtIHNlbGYuX3N0YXJ0KSAvIDFfMDAwXzAwMH0KICAgICAgICBzZWxmLl9yb3dzLmFwcGVuZChyb3cpCiAgICAgICAgdHJ5OgogICAgICAgICAgICB5aWVsZAogICAgICAgIGV4Y2VwdCBUaW1lb3V0RXJyb3I6CiAgICAgICAgICAgIHJvd1sic3RhdHVzIl0gPSAidGltZW91dCIKICAgICAgICAgICAgcmFpc2UKICAgICAgICBleGNlcHQgQmFzZUV4Y2VwdGlvbjoKICAgICAgICAgICAgcm93WyJzdGF0dXMiXSA9ICJlcnJvciIKICAgICAgICAgICAgcmFpc2UKICAgICAgICBlbHNlOgogICAgICAgICAgICByb3dbInN0YXR1cyJdID0gIm9rIgogICAgICAgIGZpbmFsbHk6CiAgICAgICAgICAgIHJvd1siZW5kX21zIl0gPSAocGVyZl9jb3VudGVyX25zKCkgLSBzZWxmLl9zdGFydCkgLyAxXzAwMF8wMDAKCiAgICBkZWYgc2F2ZShzZWxmKToKICAgICAgICBpZiBub3Qgc2VsZi5fcm93cyBvciBhbnkoImVuZF9tcyIgbm90IGluIHJvdyBmb3Igcm93IGluIHNlbGYuX3Jvd3MpOgogICAgICAgICAgICByYWlzZSBWYWx1ZUVycm9yKCJGaW5pc2ggYXQgbGVhc3Qgb25lIGNhbGwgYW5kIGNsb3NlIGFsbCBjYWxsIGJsb2NrcyBiZWZvcmUgc2F2aW5nLiIpCiAgICAgICAgd2l0aCBOYW1lZFRlbXBvcmFyeUZpbGUobW9kZT0idyIsIGRpcj0iLiIsIHByZWZpeD0idHJhY2UtIiwgc3VmZml4PSIuanNvbiIsCiAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgZW5jb2Rpbmc9InV0Zi04IiwgZGVsZXRlPUZhbHNlKSBhcyBmaWxlOgogICAgICAgICAgICBqc29uLmR1bXAoc2VsZi5fcm93cywgZmlsZSwgaW5kZW50PTIpCiAgICAgICAgICAgIHJldHVybiBmaWxlLm5hbWUKCgppZiBfX25hbWVfXyA9PSAiX19tYWluX18iOgogICAgIyBPZmZsaW5lIHByYWN0aWNlLiBSZXBsYWNlIHRoZSBzdGF0ZW1lbnRzIGluc2lkZSB0aGUgYmxvY2tzIGluIHlvdXIgdGVzdC4KICAgIHRyYWNlID0gVHJhY2UoKQogICAgd2l0aCB0cmFjZS5jYWxsKCk6CiAgICAgICAgb3JkZXJzID0gW3siaWQiOiBpLCAic2hpcHBlZCI6IGkgJSAzID09IDB9IGZvciBpIGluIHJhbmdlKDEwMDAwKV0KICAgIHdpdGggdHJhY2UuY2FsbCgpOgogICAgICAgIHNoaXBwZWQgPSBbb3JkZXIgZm9yIG9yZGVyIGluIG9yZGVycyBpZiBvcmRlclsic2hpcHBlZCJdXQogICAgd2l0aCB0cmFjZS5jYWxsKCk6CiAgICAgICAgcmVwbHkgPSBmIntsZW4oc2hpcHBlZCl9IG9yZGVycyBoYXZlIHNoaXBwZWQuIgogICAgcHJpbnQoIk9wZW4gdGhpcyBmaWxlIGluIFdpbm5pbGFiJ3MgUHJvZHVjdGlvbiB0cmFjZSBpbXBvcnQgZ3VpZGUiKQogICAgcHJpbnQodHJhY2Uuc2F2ZSgpKQo=">
+    <section aria-labelledby="title" class="task">
+      <div id="kicker"></div>
+      <h1 id="title" tabindex="-1"></h1>
+      <div id="instructions"></div>
+      <div id="controls"></div>
+      <p id="hint" role="status"></p>
+    </section>
+    <aside aria-label="Trace details">
+      <img id="shop" src="trace.png" alt="Winni and a robot following a line of clocks with a magnifying glass" width="1672" height="941">
+      <div id="preview"></div>
+    </aside>
+    <div id="actions">
+      <button id="back">Back</button>
+      <button id="next" class="primary"></button>
+      <span id="save-note"></span>
+    </div>
+  </div>
+</main>
+<dialog id="confirm">
+  <h2>Clear this trace?</h2>
+  <p>This clears the loaded calls, notes and results in this tab. Downloaded files stay on your device.</p>
+  <form method="dialog"><button value="cancel">Keep going</button><button value="yes" class="primary">Reset lab</button></form>
+</dialog>
+</body>
+</html>
