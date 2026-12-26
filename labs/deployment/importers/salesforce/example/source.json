@@ -1,0 +1,29 @@
+{
+  "format": "winnilab-salesforce/1",
+  "workspace": "lab-a",
+  "organization": "org-a",
+  "specialist_queues": ["queue-refunds"],
+  "cases": [
+    {"Id": "case-a", "CreatedDate": "2027-01-18T06:00:00Z", "ParentId": null},
+    {"Id": "case-b", "CreatedDate": "2027-01-19T06:00:00Z", "ParentId": "case-a",
+     "parent_organization": "org-a", "same_problem": true}
+  ],
+  "history": [
+    {"Id": "h1", "CaseId": "case-a", "CreatedDate": "2027-01-18T06:02:00Z", "accessible": true,
+     "Field": "Status", "OldValue": "New", "NewValue": "Working"},
+    {"Id": "h2", "CaseId": "case-a", "CreatedDate": "2027-01-18T06:05:00Z", "accessible": true,
+     "Field": "ownerAssignment", "DataType": "Text"},
+    {"Id": "h3", "CaseId": "case-a", "CreatedDate": "2027-01-18T06:05:00Z", "accessible": true,
+     "Field": "ownerAssignment", "DataType": "EntityId", "OldValue": "queue-general", "NewValue": "queue-refunds"},
+    {"Id": "h4", "CaseId": "case-a", "CreatedDate": "2027-01-18T06:09:00Z", "accessible": true,
+     "Field": "ownerAccepted", "DataType": "EntityId", "OldValue": "queue-refunds", "NewValue": "agent-a"},
+    {"Id": "h5", "CaseId": "case-a", "CreatedDate": "2027-01-18T06:30:00Z", "accessible": true,
+     "Field": "Status", "OldValue": "Working", "NewValue": "Closed"},
+    {"Id": "h6", "CaseId": "case-a", "CreatedDate": "2027-01-19T06:02:00Z", "accessible": true,
+     "Field": "Status", "OldValue": "Closed", "NewValue": "Working"}
+  ],
+  "milestones": [
+    {"Id": "m1", "CaseId": "case-a", "CreatedDate": "2027-01-18T06:00:00Z",
+     "IsCompleted": true, "CompletionDate": "2027-01-18T01:10:00.000-0500"}
+  ]
+}
