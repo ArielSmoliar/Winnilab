@@ -2,6 +2,8 @@
 import json
 from urllib.parse import urljoin
 
+from playwright.sync_api import expect
+
 
 def check_monitor(browser, root):
     page = browser.new_page(offline=root.startswith("file:"), reduced_motion="reduce")
@@ -24,6 +26,9 @@ def check_monitor(browser, root):
     def reset():
         page.click("#restart")
         page.click('#confirm button[value="yes"]')
+        # Importing a shopper already leaves us on step 1. Wait for the
+        # dialog's close handler to restore Scout before navigating away.
+        expect(page.locator("#identity")).to_have_text("Scout · $150 limit · DEMO")
         step(1)
 
     def model(tab, reply):
