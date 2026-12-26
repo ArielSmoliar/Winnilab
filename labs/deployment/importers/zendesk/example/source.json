@@ -1,0 +1,30 @@
+{
+  "format": "winnilab-zendesk/1",
+  "workspace": "lab-a",
+  "tickets": [
+    {"id": 80301, "created_at": "2027-01-18T06:00:00Z", "followup_ids": [80302]},
+    {"id": 80302, "created_at": "2027-01-22T08:00:00Z", "followup_ids": []}
+  ],
+  "pages": [
+    {"audits": [
+      {"id": 705, "ticket_id": 80301, "created_at": "2027-01-18T06:10:00Z", "events": [
+        {"id": 905, "type": "Change", "field_name": "status", "previous_value": "pending", "value": "solved"}
+      ]},
+      {"id": 703, "ticket_id": 80301, "created_at": "2027-01-18T06:03:00Z", "events": [
+        {"id": 903, "type": "Change", "field_name": "group_id", "previous_value": "40", "value": "44"}
+      ]},
+      {"id": 701, "ticket_id": 80301, "created_at": "2027-01-18T06:01:00Z", "events": [
+        {"id": 901, "type": "Comment"},
+        {"id": 902, "type": "Notification"}
+      ]}
+    ]},
+    {"audits": [
+      {"id": 704, "ticket_id": 80301, "created_at": "2027-01-18T06:05:00Z", "events": [
+        {"id": 904, "type": "Change", "field_name": "status", "previous_value": "open", "value": "pending"}
+      ]},
+      {"id": 706, "ticket_id": 80301, "created_at": "2027-01-21T06:10:00Z", "events": [
+        {"id": 906, "type": "Change", "field_name": "status", "previous_value": "solved", "value": "closed"}
+      ]}
+    ]}
+  ]
+}

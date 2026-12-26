@@ -1,0 +1,19 @@
+{
+  "workspace": "lab-a",
+  "cases": [
+    {
+      "ticket": "80301",
+      "case_id": "c-000016",
+      "segment": "normal",
+      "person_requested": false,
+      "workers": 1,
+      "staff_minutes": 10,
+      "touches": 1,
+      "wait_minutes": 0,
+      "resolution_minutes": 10,
+      "remedy_evidence": "service-ledger",
+      "follow_up": "complete",
+      "review": "report-status"
+    }
+  ]
+}

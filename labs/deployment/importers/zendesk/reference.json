@@ -1,0 +1,22 @@
+{
+  "timeline": [
+    {"case_id":"c-000016","at":"2027-01-18T08:00:00+02:00","kind":"opened"},
+    {"case_id":"c-000016","at":"2027-01-18T08:01:00+02:00","kind":"updated"},
+    {"case_id":"c-000016","at":"2027-01-18T08:03:00+02:00","kind":"transfer"},
+    {"case_id":"c-000016","at":"2027-01-18T08:05:00+02:00","kind":"pending"},
+    {"case_id":"c-000016","at":"2027-01-18T08:10:00+02:00","kind":"solved"},
+    {"case_id":"c-000016","at":"2027-01-21T08:10:00+02:00","kind":"closed"},
+    {"case_id":"c-000016","at":"2027-01-22T10:00:00+02:00","kind":"linked"}
+  ],
+  "reconciliation": {
+    "source": 8, "accepted": 7, "excluded": 1, "incomplete": 0,
+    "duplicates": 0, "problems": 1, "repeats": 1, "transfers": 1, "unknown": 0
+  },
+  "outcome": {
+    "case_id":"c-000016", "workers":1, "staff_minutes":10, "touches":1,
+    "wait_minutes":0, "resolution_minutes":10, "remedy_evidence":"service-ledger",
+    "follow_up":"complete", "reopened":false, "repeat":true, "escalated":true
+  },
+  "durable": {"count": 0, "n": 1},
+  "repeat": {"count": 1, "n": 1}
+}
