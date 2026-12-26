@@ -17,6 +17,14 @@ Visit [the preview](http://127.0.0.1:8080/), or open `dist/site/index.html` dire
 
 The final build step in `site/hosted.py` applies shared colors, keyboard focus, mobile target sizes and accessible markup to the website copies of the labs. It runs after packaging the offline starter. Each standalone page keeps its own styles and scripts. When updating a lab template, check the corresponding markup in the build step and run the browser checks below.
 
+## Publish to Hugging Face Spaces
+
+[Publish Winnilab to Hugging Face](../.github/workflows/huggingface.yml) runs on pushes to `main` and manual runs on that branch. It builds from source and mirrors only `dist/space` to the public static Space. Edit the [Space card](space/README.md) and site sources here. The next sync replaces manual edits on the Hub and removes retired files.
+
+After building the website in a clean checkout, run `python site/space/build.py` once and open `dist/space/index.html`. The Space opens the camera replay on arrival. Confirm all three receipt outcomes, close it and check that `index.html#python` opens directly. The regular Pages output in `dist/site` stays separate.
+
+The GitHub repository variable `HF_SPACE_ID` selects the destination (`owner/space-name`). To set up a new destination, create a Static HTML Space, then [trust GitHub Actions](https://huggingface.co/docs/hub/trusted-publishers) for this repository, branch `main` and workflow `huggingface.yml` in its settings. Set the variable and dispatch the workflow from `main`. No stored Hugging Face token is needed. Unset the variable to pause deployment.
+
 ## Build your first agent
 
 The [seven-step guide](https://arielsmoliar.github.io/Winnilab/build.html) runs locally in the browser. The [lesson](playground/guide.js) simulates a fictional store and keeps its receipts separate from what the shopper sees. Only the learner’s choices and progress are saved to local storage on that website. The optional planning worksheet stays in the open page unless downloaded.
