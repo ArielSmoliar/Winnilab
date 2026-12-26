@@ -1,7 +1,9 @@
 """Publish a tagged checkout. Manual dispatch exercises the read-only path."""
+import base64
 import os
 from pathlib import Path
 import re
+import subprocess
 from tempfile import TemporaryDirectory
 
 from .export import FILES, build
@@ -31,6 +33,41 @@ def matches(api, folder, revision):
     return True
 
 
+def push_tag(version, head, token):
+    """Push just the verified commit's tag, without storing a Git credential."""
+    if not VERSION.fullmatch(version) or not re.fullmatch(r"[0-9a-f]{40}", head) or not token:
+        raise ValueError("Missing or invalid release tag, commit or publisher credential")
+    url = f"https://huggingface.co/datasets/{DATASET}"
+    auth = base64.b64encode(f"hf_user:{token}".encode()).decode()
+    # Pass the short-lived credential only to push, outside the URL and argv.
+    env = dict(os.environ, GIT_TERMINAL_PROMPT="0", GIT_CONFIG_COUNT="1",
+               GIT_CONFIG_KEY_0=f"http.{url}.extraHeader",
+               GIT_CONFIG_VALUE_0=f"Authorization: Basic {auth}")
+    with TemporaryDirectory() as repo:
+        def git(*args, **kwargs):
+            subprocess.run(["git", *args], cwd=repo, check=True, timeout=90, **kwargs)
+
+        git("init", "--quiet", "--bare")
+        git("fetch", "--quiet", "--no-tags", "--depth=1", url, head)
+        git("-c", "credential.helper=", "-c", "http.followRedirects=false",
+            "push", url, f"{head}:refs/tags/{version}", env=env)
+
+
+def tag_snapshot(api, version, head):
+    try:
+        api.create_tag(**REPO, tag=version, revision=head)
+    except Exception as error:
+        # The Hub accepted the v1.1 OIDC upload but returned 401 on POST /tag.
+        # Try Git with the same dataset-scoped identity. Never force an update.
+        if (getattr(getattr(error, "response", None), "status_code", None) != 401
+                or os.environ.get("HF_OIDC_RESOURCE") != f"datasets/{DATASET}"):
+            raise
+        from huggingface_hub import get_token
+
+        print("Hub tag API returned 401. Publishing the verified tag via Git.")
+        push_tag(version, head, get_token())
+
+
 def sync(api, folder, version, *, publish=False):
     tags = {t.name for t in api.list_repo_refs(**REPO).tags if VERSION.fullmatch(t.name)}
     head = api.dataset_info(DATASET).sha
@@ -58,7 +95,7 @@ def sync(api, folder, version, *, publish=False):
         head = commit.oid
     if not matches(api, folder, head):
         raise ValueError("Uploaded dataset differs from the release build")
-    api.create_tag(**REPO, tag=version, revision=head)
+    tag_snapshot(api, version, head)
     if api.dataset_info(DATASET, revision=version).sha != head:
         raise ValueError("Dataset tag did not resolve to the verified commit")
     print(f"Verified https://huggingface.co/datasets/{DATASET}/tree/{version} at {head}")

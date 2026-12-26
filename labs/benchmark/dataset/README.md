@@ -39,6 +39,8 @@ The branch checker returns 0 for a confirmed single effect, 1 for a failed regre
 
 ## Recover a failed run
 
+If the Hub tag API returns HTTP 401 during trusted publishing, the job tries a Git tag push with the same short-lived credential. It only pushes the verified commit to the requested tag and never forces an update. Both paths check the resulting Hub revision.
+
 Re-run the original release job after a transient error. Matching tags are left alone. If the upload succeeded but tagging failed, a retry can finish tagging the same files. A conflicting tag, an older version or unexpected untagged edits stop the job. Inspect the Hub history before resolving an unexpected change. For corrected source files publish a higher version. Versions `v1.1` and `v1.1.0` have equal precedence.
 
 Hugging Face [Trusted Publishing](https://huggingface.co/docs/hub/trusted-publishers) grants content write access for this dataset only. The issuer is GitHub Actions. The publisher matches repository `ArielSmoliar/Winnilab` (ID `1501045866`), event `release`, ref prefix `refs/tags/benchmark-v` and workflow ref prefix `ArielSmoliar/Winnilab/.github/workflows/benchmark-dataset.yml@refs/tags/benchmark-v`. Keep release tag creation limited to trusted maintainers. No stored Hub token is required.

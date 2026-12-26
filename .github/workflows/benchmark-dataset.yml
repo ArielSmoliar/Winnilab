@@ -8,7 +8,7 @@ on:
         description: Candidate benchmark tag to preview without publishing
         required: true
         type: string
-        default: benchmark-v1.1
+        default: benchmark-v1.2
 
 permissions:
   contents: read

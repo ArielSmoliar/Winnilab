@@ -1,5 +1,7 @@
 """Offline tests for publication, including interrupted or repeated GitHub runs."""
 import json
+import os
+import sys
 from hashlib import sha256
 from pathlib import Path
 from tempfile import TemporaryDirectory
@@ -9,7 +11,7 @@ from unittest.mock import Mock, patch
 
 from .export import FILES, build
 from .replays import TABLE, verify_files
-from .publish import REPO, order, release_version, sync
+from .publish import DATASET, REPO, order, push_tag, release_version, sync
 
 
 class TestDatasetRelease(unittest.TestCase):
@@ -119,6 +121,48 @@ class TestDatasetRelease(unittest.TestCase):
         sync(self.api, self.folder, "v1.1", publish=True)
         self.api.upload_folder.assert_not_called()
         self.api.create_tag.assert_called_once_with(**REPO, tag="v1.1", revision="new")
+
+    def test_tag_fallback_is_scoped_and_verified(self):
+        error = RuntimeError("tag API")
+        error.response = SimpleNamespace(status_code=401)
+        self.api.create_tag.side_effect = error
+        self.revisions[None] = "new"
+        hub = SimpleNamespace(get_token=Mock(return_value="short-lived"))
+        with patch.dict(sys.modules, huggingface_hub=hub), patch.dict(os.environ, HF_OIDC_RESOURCE=""), \
+                patch("labs.benchmark.dataset.publish.push_tag") as push:
+            with self.assertRaises(RuntimeError):
+                sync(self.api, self.folder, "v1.1", publish=True)
+            os.environ["HF_OIDC_RESOURCE"] = f"datasets/{DATASET}"
+            error.response.status_code = 409
+            with self.assertRaises(RuntimeError):
+                sync(self.api, self.folder, "v1.1", publish=True)
+            push.assert_not_called()
+            hub.get_token.assert_not_called()
+            error.response.status_code = 401
+            sync(self.api, self.folder, "v1.1", publish=True)
+            push.assert_called_once_with("v1.1", "new", "short-lived")
+            self.revisions["v1.1"] = "unexpected"
+            with self.assertRaisesRegex(ValueError, "did not resolve"):
+                sync(self.api, self.folder, "v1.1", publish=True)
+        self.api.upload_folder.assert_not_called()
+
+    def test_git_tag_only_pushes_verified_commit_without_force(self):
+        head = "a" * 40
+        with patch("subprocess.run") as run:
+            for tag, revision in [("main", head), ("v1.2", "HEAD"), ("v1.2:main", head)]:
+                with self.assertRaises(ValueError):
+                    push_tag(tag, revision, "secret")
+            run.assert_not_called()
+            push_tag("v1.2", head, "secret")
+            init, fetch, push = run.call_args_list
+            self.assertNotIn("env", init.kwargs)
+            self.assertNotIn("env", fetch.kwargs)
+            self.assertEqual(fetch.args[0][-1], head)
+            self.assertEqual(push.args[0][-3:], ["push", f"https://huggingface.co/datasets/{DATASET}",
+                                                f"{head}:refs/tags/v1.2"])
+            self.assertNotIn("--force", push.args[0])
+            self.assertNotIn("secret", str(push.args))
+            self.assertTrue(push.kwargs["check"])
 
     def test_reject_overwrite_rollback_and_foreign_edits(self):
         self.api.hf_hub_download.side_effect = None
