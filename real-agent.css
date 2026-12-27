@@ -1,0 +1,61 @@
+#w-links a[href="build.html"]{color:inherit}
+#w-links a[href="index.html#playground"],#kicker{color:#174dcd}
+#kicker{font-weight:740;margin-bottom:10px}
+#lesson{padding-top:clamp(22px,3vw,44px);column-gap:5%}
+h1{font-size:clamp(2.1rem,3.85vw,3.45rem);max-width:19ch}
+#lesson .choice{margin:10px 0;flex-direction:row;justify-content:start;padding:13px;gap:13px}
+.choice small{margin-top:3px}
+#controls .choice b{font-size:1.05rem}
+#shop{object-fit:cover;max-height:272px}
+#preview{position:relative}
+.ticket{display:flex;gap:14px;align-items:center;padding:14px 0;margin:12px 0;border-block:2px dashed #cedbea}
+.ticket div:last-child{margin-left:auto;text-align:right}
+.ticket b{font-size:1.25rem;display:block;line-height:1.3;letter-spacing:-.025em}
+.camera{width:62px;flex:none}
+#lesson .steps{padding-left:1.3em;line-height:1.5}
+#lesson .steps li{padding:0 0 12px}
+#preview .steps li+li{border:0}
+#preview .tag{margin:0 0 14px}
+.neutral{color:#65430a;background:#fff1d1}
+#lesson .sub,#file::file-selector-button{background:white;border:1px solid #adc3e0;border-radius:10px;font-weight:700;color:#154bb9;text-decoration:none;display:inline-block;padding:11px 14px;margin-top:12px;cursor:pointer;font-family:inherit}
+#lesson .sub:hover,#file::file-selector-button:hover{background:#ecf3ff}
+#controls #file{font-size:.97rem;border:none;background:none;padding:0;display:block;margin:2px 0 12px}
+#file::file-selector-button{margin:0 10px 0 0}
+details{margin-top:16px;padding-block:12px}
+details+details{margin-top:0}
+pre{white-space:pre-wrap;overflow-wrap:anywhere;padding:14px;font-size:.94rem;line-height:1.55;margin:10px 0}
+#lesson .snippet{background:var(--ink);border-radius:12px;padding:13px 14px;margin:12px 0;display:flex;gap:9px;align-items:center;flex-wrap:wrap;color:white}
+.snippet code{min-width:10em;flex:1}
+.snippet button{color:#fff;background:#314569;padding-inline:12px}
+.snippet button:hover:enabled{background:#466192}
+#controls select{margin-bottom:14px}
+#controls .choices{margin:16px 0}
+#cases .case{display:grid;width:100%;text-align:left;grid-template-columns:minmax(0,1fr) auto;gap:9px;align-items:center;margin-top:10px;border:1px solid var(--line);padding:11px 13px}
+#cases .case small{font-weight:480}
+#cases .case[aria-pressed="true"]{border-color:var(--blue);background:var(--paper);box-shadow:0 0 0 1px var(--blue)}
+.case strong{font-size:1rem;border-radius:7px;padding:4px 9px}
+#preview .tape{padding:0;list-style:none;counter-reset:turn;margin:15px 0;max-height:410px;overflow:auto}
+#preview .tape li{display:grid;grid-template-columns:28px 1fr;gap:0 10px;position:relative;padding-block:12px}
+.tape li:before{counter-increment:turn;content:counter(turn);grid-row:1/4;text-align:center;color:#15479f;background:#e5eeff;border-radius:50%;height:28px;line-height:28px;font-weight:740}
+.tape li.duplicate:before{color:#a53316;background:#ffe4d7}
+.tape span{color:var(--muted)}
+.tape em{color:#08634d;font-style:normal;font-weight:650}
+.tape .duplicate em{color:#a13218}
+#preview h3{margin:24px 0 6px}
+#preview .compare{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin:15px 0}
+.compare div{padding:14px;border-radius:12px}
+.compare strong{display:block;font-size:1.35rem;letter-spacing:-.03em}
+#lesson pre+small{margin-bottom:15px}
+#lesson .rule{margin-top:16px}
+#lesson button:disabled{background:#e0e7f2;color:#52627b;border-color:#c1cee0;box-shadow:none;cursor:default}
+#lesson .task,#controls,aside{min-width:0}
+#lesson a,#lesson button{overflow-wrap:anywhere}
+@media(max-width:760px){
+  .camera{width:47px}
+  .ticket b{font-size:1.05rem}
+  #cases .case{padding:10px}
+  .compare div{padding:10px}
+  .compare strong{font-size:1.12rem}
+  #lesson[data-step="4"] aside{grid-area:2/1}
+  #lesson[data-step="4"] #actions{grid-area:3/1}
+}
