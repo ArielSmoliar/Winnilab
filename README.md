@@ -21,6 +21,12 @@ Next, [connect your shopper to an LLM](https://arielsmoliar.github.io/Winnilab/l
 
 [Monitor and improve your agent](https://arielsmoliar.github.io/Winnilab/monitor.html). Collect feedback codes visitors choose to share or practice with fictional replies. Compare ratings, wait times and errors, change one behavior, test the updated shopper and check whether the next group had a better experience.
 
+## Test my real agent
+
+[Start the guided test](https://arielsmoliar.github.io/Winnilab/real-agent.html). Follow a shopper through a lost reply, a misleading lookup and a handoff. Compare the agent’s answer with the store’s receipts. Try the two fixes separately or together.
+
+You can stay in the browser, test the `my_agent.py` you built earlier or connect your own offline Python checkout function. The [test kit](site/agent_kit/README.md) needs Python 3.12 or 3.13 and no extra packages. Open the before and after reports locally, then download a GitHub Actions workflow to repeat the checks. These four simulations test a single camera order with a sequential handoff.
+
 ## Bring your own workflow
 
 [Start the guided lab](https://arielsmoliar.github.io/Winnilab/workflow.html). Describe what your agent does in plain English, review the steps and run a batch. Try “10 orders arrive. An agent checks stock in 1 minute, then a person packs each order in 4 minutes.” Follow one order through the queue. Would a second packer help?
