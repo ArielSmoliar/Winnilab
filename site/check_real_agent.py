@@ -35,7 +35,10 @@ def check_real_agent(browser, root):
     for width in (320, 390, 820, 1280):
         page.set_viewport_size({"width": width, "height": 840})
         page.goto(urljoin(root, "index.html"))
-        click(".real-link" if width < 740 else '#developers a[href="real-agent.html"]')
+        page.click(".real-link" if width < 740 else '#developers a[href="real-agent.html"]')
+        # A remote navigation can commit before the deferred lesson script runs.
+        page.wait_for_selector('#lesson[data-step="0"]')
+        assert page.evaluate("document.documentElement.scrollWidth <= innerWidth")
         advance(1)
         click('[value="reply"]')
         click("#next")
