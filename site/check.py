@@ -20,6 +20,7 @@ from check_review import check_review
 from check_workflow import check_workflow
 from check_swarm import check_swarm
 from check_trace import check_trace
+from check_real_agent import check_real_agent
 from check_support import check_support
 from check_profiles import check_profiles
 from check_paths import check_paths
@@ -79,6 +80,7 @@ with sync_playwright() as pw:
     check_workflow(browser, url)
     check_swarm(browser, url)
     check_trace(browser, url)
+    check_real_agent(browser, url)
 
     # Stress text enlargement separately from viewport resizing.
     page.set_viewport_size({"width": 375, "height": 667})
@@ -955,4 +957,4 @@ with sync_playwright() as pw:
             page.get_by_text("Could not open this report", exact=False).wait_for()
     browser.close()
 assert not errors, errors
-print("Passed: trace, swarm, workflow and PR labs, five guided agent lessons, 54 support setups, camera decisions and Python shortcuts, 5 viewport sizes, 27 tutorials, 12 retry checks, 28 standalone demo pages, M24 preview, forks and downloads")
+print("Passed: real agent, trace, swarm, workflow and PR labs, five guided agent lessons, 54 support setups, camera decisions and Python shortcuts, 5 viewport sizes, 27 tutorials, 12 retry checks, 28 standalone demo pages, M24 preview, forks and downloads")

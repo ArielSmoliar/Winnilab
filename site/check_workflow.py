@@ -9,7 +9,7 @@ def check_workflow(browser, root):
     errors = []
     page.on("pageerror", lambda exc: errors.append(str(exc)))
     page.goto(urljoin(root, "index.html"))
-    page.click("a.workflow-link")
+    page.click('a.workflow-link[href="workflow.html"]')
     page.wait_for_selector("#description")
 
     def advance():

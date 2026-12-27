@@ -9,6 +9,7 @@ from pathlib import Path
 
 import benchmark
 import camera_guide
+import real_agent
 from hosted import style_site
 from lessons import LESSONS
 from quickstart import walkthrough
@@ -49,6 +50,7 @@ def assets():
                   "trials.js", "trials.css", "camera-model.js", "deploy.js", "deploy.css", "launch.png",
                   "monitor.js", "monitor.css", "monitor.png", "agent-options.js",
                   "pr-review.js", "review-model.js", "pr-review.css", "review-lab.png",
+                  "real-agent.js", "real-agent.css",
                   "trace.js", "trace-model.js", "trace.css", "trace.png",
                   "swarm.js", "swarm-model.js", "swarm.css", "swarm.png",
                   "workflow.js", "workflow-model.js", "workflow-language.js", "workflow.css", "workflow.png",
@@ -282,6 +284,9 @@ def guide():
     write("workflow.html", workflow.replace("{{header}}", HEADER))
     swarm = (PLAYGROUND / "swarm.html").read_text(encoding="utf-8")
     write("swarm.html", swarm.replace("{{header}}", HEADER))
+    test_agent = (PLAYGROUND / "real-agent.html").read_text(encoding="utf-8")
+    write("real-agent.html", test_agent.replace("{{header}}", HEADER)
+          .replace("{{examples}}", real_agent.build(OUT)))
     trace = (PLAYGROUND / "trace.html").read_text(encoding="utf-8")
     recorder = b64encode((PLAYGROUND / "record_trace.py").read_bytes()).decode()
     write("trace.html", trace.replace("{{header}}", HEADER).replace("{{recorder}}", recorder))
