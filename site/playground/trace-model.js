@@ -71,7 +71,7 @@ const TraceLab=(()=>{
     });
   }
 
-  function parse(raw) {
+  function parse(raw, projectSpan=null) {
     check(typeof raw==="string"&&raw.trim(),"Choose a file or paste an export first.");
     check(raw.length<=maxBytes&&new Blob([raw]).size<=maxBytes,"Choose a file under 10 MB. Export fewer runs and omit request bodies.");
     const text=raw.trim();
@@ -134,7 +134,8 @@ const TraceLab=(()=>{
       status=["ok","success","completed"].includes(key)?"ok":["failed","failure","error","cancelled","canceled"].includes(key)?"error":
         key==="timeout"?"timeout":"unknown";
       if(!groups.has(group)) groups.set(group,[]);
-      groups.get(group).push({id,parent,start,end,status,name:typeof name==="string"?name.slice(0,100).replace(/[\u0000-\u001f\u202a-\u202e\u2066-\u2069]/g," ").trim():""});
+      const link=otel&&projectSpan?projectSpan(r):undefined;
+      groups.get(group).push({id,parent,start,end,status,link,name:typeof name==="string"?name.slice(0,100).replace(/[\u0000-\u001f\u202a-\u202e\u2066-\u2069]/g," ").trim():""});
     }
     if(data?.format==="winnilab-trace-replay/1") {
       saved=data.experiment;
@@ -189,7 +190,7 @@ const TraceLab=(()=>{
       check(total<=BigInt(7*day*units),`Run ${i+1} spans more than seven days. Select a shorter period.`);
       const leaves=sorted.filter(r=>!containers.has(r.id));
       const origin=leaves[0].start;
-      const calls=leaves.map(r=>({name:r.name,start:Number(r.start-origin),end:Number(r.end-origin),status:r.status}));
+      const calls=leaves.map(r=>({name:r.name,start:Number(r.start-origin),end:Number(r.end-origin),status:r.status,...(r.link?{link:r.link}:{})}));
       return {calls,total:Number(total),missing,parents:containers.size};
     });
     if(saved) {

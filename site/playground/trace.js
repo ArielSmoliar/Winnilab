@@ -264,7 +264,8 @@ finally:
       ${diff===0?"Another call still sets the finish time.":""} The recording can’t tell us which calls depend on one another. Try the other timing rule to see how much that matters.</p>
       <p>${m.errors?"Changing a duration doesn’t fix an error. ":""}Before changing a live agent, repeat the test on several runs and verify the dependencies with your team.</p>
       <button id="save" class="secondary">Save replay file</button>
-      <small>Choose “Bring my own trace” to reopen this JSON file. It includes relative timings, statuses and settings. Review it before sharing. Names, source IDs and payloads are left out.</small>`,
+      <small>Choose “Bring my own trace” to reopen this JSON file. It includes relative timings, statuses and settings. Review it before sharing. Names, source IDs and payloads are left out.</small>
+      <p><b>Did a retry change something twice?</b> <a href="simulation.html">Build an executable simulation</a> with a saved replay of a write like a booking or refund, or try the fictional refund.</p>`,
       `<h2>Same calls, two timelines</h2><div class="key"><span>Recorded</span><span>Simulated</span></div><div id="chart"></div>`);
     chart(x.index,alt);
     $("save").onclick=()=>download("winnilab-replay.json",JSON.stringify(report(rows,x),null,2),"application/json");
