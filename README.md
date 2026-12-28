@@ -45,6 +45,14 @@ For an enterprise exercise, pick invoice reconciliation, IT rollout or order ful
 
 Bring a **sanitized** export from OpenTelemetry, LangSmith, Langfuse or Winnilab Studio, or use CSV or JSON. The guide includes a [small Python recorder](site/playground/record_trace.py) for a local test. Files stay in the browser. The simulation changes timing only. Use independent service records to verify real effects such as refunds.
 
+## Production trace to executable simulation
+
+[Investigate a double refund](https://arielsmoliar.github.io/Winnilab/simulation.html). A customer requests $48. The agent times out, tries again and sees success. Step through the store’s records to see how $96 arrived, then test five recovery strategies against four scenarios.
+
+Bring a sanitized trace in any of the formats above. Select a timeout and successful retry of one refund, order, booking or message. For refunds, you can match a separate complete service record using the [two-attempt OpenTelemetry format](labs/evidence/INCIDENT.md). Without that record, service effects are assumptions.
+
+Save a JSON simulation to reopen in the guide. Optionally download the standalone test and run `node check-retry.cjs` offline. Each scenario must produce one effect and confirm it by the deadline. To test another saved configuration, run `node check-retry.cjs winnilab-retry.json`. These checks exercise the simulation. Verify your agent and service separately before release.
+
 ## Running a swarm of coding agents?
 
 [Open the PR Review Lab](https://arielsmoliar.github.io/Winnilab/pr-review.html). Set the number of coding agents and human reviewers. Replay 24 sample pull requests or enter your own anonymous timings. Compare code alone, a summary and a review brief. Try taking the oldest PR first, matching code areas or prioritizing shorter checks.

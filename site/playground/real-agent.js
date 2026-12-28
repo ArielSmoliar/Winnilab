@@ -376,7 +376,8 @@
         <p>${n===4?"The shopper met the goal in these four simulations. Real shops can have longer delays or workers acting at the same time.":"Keep investigating the failed or incomplete tests before depending on this agent."}</p>
         <ul>${runs.map((row,i)=>`<li><b>${cases[i][1]}</b> · ${label[row.verdict]} · ${count(row.purchases)}</li>`).join("")}</ul>
         <p>This checks purchase decisions with pretend tools. It doesn’t evaluate a live LLM or guarantee safe deployment.</p>
-        <p><a href="trace.html">Investigate a recorded run</a> or <a href="compare.html">explore a bigger comparison</a>.</p>`,
+        <p>Have a recorded timeout? <a href="simulation.html">Turn a trace into an executable simulation</a> or <a href="trace.html">inspect call timing</a>.</p>
+        <p><a href="compare.html">Explore a bigger comparison →</a></p>`,
       sample()?"Test my Python shopper":"Test another agent");
     $("save-before").onclick=()=>save("before.json",state.before);
     if (state.after) $("save-after").onclick=()=>save("after.json",state.after);

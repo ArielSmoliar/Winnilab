@@ -51,6 +51,7 @@ def assets():
                   "monitor.js", "monitor.css", "monitor.png", "agent-options.js",
                   "pr-review.js", "review-model.js", "pr-review.css", "review-lab.png",
                   "real-agent.js", "real-agent.css",
+                  "simulation.js", "simulation-model.js", "simulation.css",
                   "trace.js", "trace-model.js", "trace.css", "trace.png",
                   "swarm.js", "swarm-model.js", "swarm.css", "swarm.png",
                   "workflow.js", "workflow-model.js", "workflow-language.js", "workflow.css", "workflow.png",
@@ -287,6 +288,12 @@ def guide():
     test_agent = (PLAYGROUND / "real-agent.html").read_text(encoding="utf-8")
     write("real-agent.html", test_agent.replace("{{header}}", HEADER)
           .replace("{{examples}}", real_agent.build(OUT)))
+    example = ROOT / "labs/evidence/examples/incident"
+    sample = {key: json.loads((example / f"{key}.json").read_text(encoding="utf-8"))
+              for key in ("trace", "ledger")}
+    simulation = (PLAYGROUND / "simulation.html").read_text(encoding="utf-8")
+    write("simulation.html", simulation.replace("{{header}}", HEADER)
+          .replace("{{example}}", json.dumps(sample).replace("<", r"\u003c")))
     trace = (PLAYGROUND / "trace.html").read_text(encoding="utf-8")
     recorder = b64encode((PLAYGROUND / "record_trace.py").read_bytes()).decode()
     write("trace.html", trace.replace("{{header}}", HEADER).replace("{{recorder}}", recorder))
