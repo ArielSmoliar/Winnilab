@@ -21,6 +21,7 @@ from check_workflow import check_workflow
 from check_swarm import check_swarm
 from check_trace import check_trace
 from check_simulation import check_simulation
+from check_production import check_production
 from check_economics import check_economics
 from check_real_agent import check_real_agent
 from check_support import check_support
@@ -83,6 +84,7 @@ with sync_playwright() as pw:
     check_swarm(browser, url)
     check_trace(browser, url)
     check_simulation(browser, url)
+    check_production(browser, url)
     check_economics(browser, url)
     check_real_agent(browser, url)
 
@@ -995,4 +997,4 @@ with sync_playwright() as pw:
             page.get_by_text("Could not open this report", exact=False).wait_for()
     browser.close()
 assert not errors, errors
-print("Passed: enterprise agent economics, real agent, trace simulation, trace import, swarm, workflow and PR labs, five guided agent lessons, 54 support setups, camera decisions and Python shortcuts, 5 viewport sizes, 27 tutorials, 12 retry checks, 28 standalone demo pages, M24 preview, forks and downloads")
+print("Passed: production environment, enterprise agent economics, real agent, trace simulation, trace import, swarm, workflow and PR labs, five guided agent lessons, 54 support setups, camera decisions and Python shortcuts, 5 viewport sizes, 27 tutorials, 12 retry checks, 28 standalone demo pages, M24 preview, forks and downloads")

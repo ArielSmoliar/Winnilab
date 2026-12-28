@@ -25,6 +25,25 @@ After building the website in a clean checkout, run `python site/space/build.py`
 
 The GitHub repository variable `HF_SPACE_ID` selects the destination (`owner/space-name`). To set up a new destination, create a Static HTML Space, then [trust GitHub Actions](https://huggingface.co/docs/hub/trusted-publishers) for this repository, branch `main` and workflow `huggingface.yml` in its settings. Set the variable and dispatch the workflow from `main`. No stored Hugging Face token is needed. Unset the variable to pause deployment.
 
+## Simulate my production environment
+
+Open [the eight-step lab](https://arielsmoliar.github.io/Winnilab/production.html) or the local build at `dist/site/production.html`. Start with Winni’s practice records. In step 2, choose the slower second shift to see the mismatch warning, or select **Use my own CSV** to download a working template. The [lesson](playground/production.js) processes files in memory. Refreshing or resetting clears the session. Check the description and aggregate results before sharing the downloaded text brief.
+
+Use one queue, a constant team and two distinct, comparable eight-hour shifts with no initial backlog. Include every arrival, including work completed after close. Only use authorized, sanitized histories with a known wait and a single uninterrupted work interval per request. Omit names, payloads and identifiers. Prepare a UTF-8 CSV up to 1 MB with the exact heading below, 20–5,000 rows per shift and five unquoted integers per row.
+
+```csv
+shift,minute,work,wait,people
+1,15,8,3,4
+```
+
+This illustrative row describes a request arriving 15 minutes after opening on the first shift. After a three-minute wait, one of four people spends eight minutes on it. Use shift 1 for the earlier day and 2 for the later day. Arrival minutes range from 0 to 479, work from 1 to 480, wait from 0 to 1,440 and people from 1 to 1,000. The importer checks concurrency and rejects identical shifts. Only the operator can confirm the shifts are complete and independent.
+
+The [event model](playground/production-model.js) replays known later arrivals using earlier service durations in arrival order, cycling if needed. People take the oldest ready work first. The later shift’s observed waits and durations are reserved for comparison. The exercise allows 10% variation from replayed mean work, five minutes in the nearest-rank 95th percentile of total elapsed time, and five percentage points in on-time completion. A miss marks subsequent experiments as practice. These teaching thresholds and a single comparison cannot establish forecast accuracy.
+
+The AI experiment routes requests by rounding cumulative shares. Each agent processes one task at a time for a fixed duration. A handoff joins the human queue when the agent finishes and needs the original work duration. Other AI attempts are assumed correct. A rush adds requests at existing arrival times. Staffing cost includes the full shift and active overtime at the same hourly rate. AI cost includes a full shift for every configured agent if any attempt occurs, plus per-attempt fees. The four cases illustrate sensitivity to assumptions. The model excludes breaks, priorities, abandonment, errors, follow-up and setup costs.
+
+For multi-day evidence with remedy checks, use the separate [calibration lab](../labs/deployment/calibration/README.md) and [private support replay](../labs/deployment/shadow/private/README.md). The simplified CSV is specific to this browser lesson. [Browser checks](check_production.py) run as part of `python site/check.py`.
+
 ## Enterprise Agent Economics
 
 Open [the guided planner](https://arielsmoliar.github.io/Winnilab/economics.html) or build the site and open `dist/site/economics.html`. The [shift model](playground/economics-model.js) uses fictional scenarios. The support preset borrows the per-call price and supervisor wage from [Harbor’s example price sheet](../labs/deployment/economics/prices.json) and the middle [review duration](../labs/deployment/examples/operations.json). Other inputs are illustrative. Use the [support report](https://arielsmoliar.github.io/Winnilab/support-report.html) for the detailed case mix and follow-up outcomes.

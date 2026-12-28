@@ -51,6 +51,7 @@ def assets():
                   "monitor.js", "monitor.css", "monitor.png", "agent-options.js",
                   "pr-review.js", "review-model.js", "pr-review.css", "review-lab.png",
                   "real-agent.js", "real-agent.css",
+                  "production.js", "production-model.js", "production.css",
                   "economics.js", "economics-model.js", "economics.css",
                   "simulation.js", "simulation-model.js", "simulation.css",
                   "trace.js", "trace-model.js", "trace.css", "trace.png",
@@ -292,6 +293,8 @@ def guide():
     desk = ROOT / "labs/deployment"
     rates = json.loads((desk / "economics/prices.json").read_text(encoding="utf-8"))["cents"]
     handling = json.loads((desk / "examples/operations.json").read_text(encoding="utf-8"))["handling_minutes"]
+    production = (PLAYGROUND / "production.html").read_text(encoding="utf-8")
+    write("production.html", production.replace("{{header}}", HEADER))
     economics = (PLAYGROUND / "economics.html").read_text(encoding="utf-8")
     write("economics.html", economics.replace("{{header}}", HEADER)
           .replace("{{price}}", str(rates["model_call"] / 100))

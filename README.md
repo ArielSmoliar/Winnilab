@@ -21,6 +21,12 @@ Next, [connect your shopper to an LLM](https://arielsmoliar.github.io/Winnilab/l
 
 [Monitor and improve your agent](https://arielsmoliar.github.io/Winnilab/monitor.html). Collect feedback codes visitors choose to share or practice with fictional replies. Compare ratings, wait times and errors, change one behavior, test the updated shopper and check whether the next group had a better experience.
 
+## Simulate my production environment
+
+[Replay two work shifts](https://arielsmoliar.github.io/Winnilab/production.html). Could AI help your team meet a time goal? Walk through eight steps with Winni’s fictional support queue or a sanitized CSV that stays in your browser. Use the earlier shift’s work times to replay the later arrivals, then reveal the recorded results. Try a slower shift to see when to question the model.
+
+Experiment with AI coverage, handoffs, staffing and costs. Stress the plan with a rush and download a pilot brief. The model assumes a single queue with one type of work and two complete eight-hour shifts. It checks human service timing. AI performance remains an assumption. [See the CSV format and limits](site/README.md#simulate-my-production-environment).
+
 ## Enterprise Agent Economics
 
 [Plan an agent rollout](https://arielsmoliar.github.io/Winnilab/economics.html). Start with a fictional support desk, invoice queue or IT desk. Set a daily goal, price each attempt and staff the review queue. Compare 100, 1,000 and 10,000 agents or test another size. Vary demand and failures, then save the assumptions and estimated payback for a pilot.

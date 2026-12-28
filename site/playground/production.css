@@ -1,0 +1,64 @@
+#w-links a[href="build.html"]{color:inherit}
+#w-links a[href="support.html"]{color:#174dcd}
+#lesson{column-gap:5%;padding-top:clamp(24px,3vw,46px)}
+#kicker{font-weight:740;color:#174dcd;margin-bottom:10px}
+h1{font-size:clamp(2.1rem,3.7vw,3.35rem);max-width:19ch}
+#controls input:not([type=radio]){padding:10px 12px}
+#controls input:invalid{border-color:#b34425;background:#fff3e8}
+#controls input+small,#controls button+small,.choice small{margin-top:6px}
+#controls .choice{padding:12px 15px;margin-top:10px;font-weight:720;justify-content:flex-start}
+.choice small{font-weight:450}
+.pair{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));align-items:end;gap:16px;margin-top:18px}
+.pair label{font-weight:680;line-height:1.35}
+.pair input{margin-top:8px;font-weight:500}
+#hint:not(:empty),.callout.caution{color:#852d14;background:#ffeddb}
+#import label{display:block;margin:20px 0 8px;font-weight:720}
+#controls #clock{padding:0;accent-color:#174dcd;cursor:pointer}
+#clockText{display:block;color:#174dcd;font-weight:740;margin-bottom:8px}
+#adjust{margin-top:12px}
+.outline{padding:10px 16px;color:#174dcd;background:white;border:1px solid #a8bedf}
+.primary:disabled{cursor:default;opacity:.5}
+#preview{padding:0;font-variant-numeric:tabular-nums}
+.chart{color:white;background:#112f57;padding:22px 28px}
+.caption,.ticks,.key,.row,.winni{display:flex;justify-content:space-between;align-items:center;gap:8px;flex-wrap:wrap}
+.caption{font-size:1.15rem;font-weight:680;letter-spacing:-.025em}
+.ticks,.caption span{color:#c8dcf7;font-weight:520;font-size:.9rem}
+.chart svg{width:100%;display:block;margin-block:13px 4px;overflow:visible}
+.key{justify-content:flex-start;margin-top:16px;gap:8px 22px;font-size:.94rem}
+.key span:before{content:"";display:inline-block;width:15px;height:4px;border-radius:6px;background:#63e3cd;vertical-align:middle;margin-right:8px}
+.key span+span:before{background:#ffd283}
+.sheet{padding:clamp(20px,2.3vw,32px)}
+.sheet h2{margin-bottom:12px}
+.row{border-bottom:1px solid var(--line);padding:10px 0;color:#425470}
+.row b{margin-left:auto}
+.winni{flex-wrap:nowrap;gap:14px;margin-top:21px}
+#preview .winni p{margin:0;font-size:1rem}
+.callout{border-radius:12px;padding:14px 16px;background:#e1f6ee;color:#075846;font-size:1rem;font-weight:620}
+table{width:100%;text-align:right;border-collapse:collapse;letter-spacing:-.01em}
+td,th{padding:11px 4px;border-bottom:1px solid var(--line)}
+th:first-child{text-align:left;padding-left:0}
+thead{font-size:.92rem;color:var(--muted)}
+.pass{color:#046653}
+.miss{color:#a13719}
+@media(min-width:761px) and (max-width:1090px){
+ #path button{font-size:0;padding:3px 6px;gap:0}
+ .sheet{padding:18px}
+ .sheet table{font-size:.91rem}
+}
+@media(max-width:760px){
+ #path button{padding:0}
+ .sheet,.chart{padding:19px}
+ .pair{gap:12px}
+ #lesson .choice{flex-direction:row;gap:12px}
+ #lesson #actions{grid-area:3/1}
+ #lesson aside{grid-area:2/1}
+ #lesson[data-step="0"] #actions{grid-area:2/1}
+ #lesson[data-step="0"] aside{grid-area:3/1}
+}
+@media(max-width:420px){
+ .sheet,.chart{padding:16px}
+ .sheet table{font-size:.9rem}
+ .pair label{font-size:.94rem}
+ .sheet th:first-child{width:39%}
+ .winni img{width:42px;height:42px}
+}
