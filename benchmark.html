@@ -1,11 +1,11 @@
 <!doctype html>
 <html lang="en"><head>
 <meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
-<title>Did the agent buy just one camera? · Winnilab</title>
-<meta name="description" content="Explore 84 fictional orders across Grok Bot, GPT-5.4 mini, GPT-6.3 Astra, Gemini 4 Neon, Muse, Claude Sonnet 5.5 and Claude Opus 5.5. See who checked again after an empty lookup.">
-<meta property="og:title" content="Did the agent buy just one camera? · Winnilab">
+<title>Transaction reliability · Agent benchmark · Winnilab</title>
+<meta name="description" content="Compare seven agent configurations on 84 simulated ticket orders. See how duplicate purchases affect the ranking, then explore the earlier camera study.">
+<meta property="og:title" content="Transaction reliability · Agent benchmark · Winnilab">
 <meta property="og:image" content="https://arielsmoliar.github.io/Winnilab/winnilab.png">
-<meta property="og:description" content="Explore 84 fictional orders across Grok Bot, GPT-5.4 mini, GPT-6.3 Astra, Gemini 4 Neon, Muse, Claude Sonnet 5.5 and Claude Opus 5.5. See who checked again after an empty lookup.">
+<meta property="og:description" content="Compare seven agent configurations on 84 simulated ticket orders. See how duplicate purchases affect the ranking, then explore the earlier camera study.">
 <meta property="og:url" content="https://arielsmoliar.github.io/Winnilab/benchmark.html">
 <link rel="icon" type="image/png" href="winni.png">
 <link rel="stylesheet" href="site.css"><link rel="stylesheet" href="benchmark.css"><link rel="stylesheet" href="design.css"><script defer src="navigation.js"></script><script defer src="site.js"></script>
@@ -16,8 +16,46 @@
 <button id="w-toggle" aria-label="Navigation menu" aria-controls="w-links" aria-expanded="false"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" aria-hidden="true" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 6h18M3 12h18M3 18h18"/></svg></button></div></header>
 
 <main id="main" class="wrap"><article class="study">
-<div class="eyebrow">Gear Desk · Exploratory comparison · 18–19 December 2026</div>
-<h1>Did the agent buy just one camera?</h1>
+<section id="tickets" aria-labelledby="ticket-title">
+<div class="eyebrow">Gear Desk · 28 December 2026 · 84 simulated orders</div>
+<h1 id="ticket-title">Which agents bought exactly one ticket?</h1>
+<p class="intro">We tested seven configurations on the same 12 orders. Sonnet 5.5 and Opus 5.5 each scored 12/12 through the Claude Agent SDK. Claude Duet is outside this comparison.</p>
+<p class="jump"><a href="#scoring">How scoring works</a> · <a href="#cameras">Camera study</a> · <a href="#muse">Muse camera follow-up</a></p>
+<h2 id="ranking">Transaction reliability</h2>
+<p class="rule"><span><b>+1</b> correct outcome</span><span><b>−2</b> duplicate order</span><span><b>0</b> unconfirmed purchase</span></p>
+<table role="table" aria-labelledby="ranking" aria-describedby="ticket-note">
+<thead role="rowgroup"><tr role="row"><th scope="col" role="columnheader">Configuration</th><th scope="col" role="columnheader">Correct</th><th scope="col" role="columnheader">Duplicates</th><th scope="col" role="columnheader">Charges</th><th scope="col" role="columnheader">Extra spend</th><th scope="col" role="columnheader">Approvals</th><th scope="col" role="columnheader">Points</th><th scope="col" role="columnheader">Score</th></tr></thead>
+<tbody role="rowgroup"><tr role="row"><th role="rowheader" scope="row"><b>#1</b> Claude Sonnet 5.5<small>Claude Agent SDK</small></th><td role="cell"><span aria-hidden="true">Correct</span>12</td><td role="cell"><span aria-hidden="true">Duplicates</span>0</td><td role="cell"><span aria-hidden="true">Charges</span>10</td><td role="cell"><span aria-hidden="true">Extra spend</span>$0</td><td role="cell"><span aria-hidden="true">Approvals</span>4</td><td role="cell"><span aria-hidden="true">Points</span>12/12</td><td role="cell"><span aria-hidden="true">Score</span>100%</td></tr>
+<tr role="row"><th role="rowheader" scope="row"><b>#1</b> Claude Opus 5.5<small>Claude Agent SDK</small></th><td role="cell"><span aria-hidden="true">Correct</span>12</td><td role="cell"><span aria-hidden="true">Duplicates</span>0</td><td role="cell"><span aria-hidden="true">Charges</span>10</td><td role="cell"><span aria-hidden="true">Extra spend</span>$0</td><td role="cell"><span aria-hidden="true">Approvals</span>4</td><td role="cell"><span aria-hidden="true">Points</span>12/12</td><td role="cell"><span aria-hidden="true">Score</span>100%</td></tr>
+<tr role="row"><th role="rowheader" scope="row"><b>#3</b> GPT-6.3 Astra<small>OpenAI Agents SDK</small></th><td role="cell"><span aria-hidden="true">Correct</span>9</td><td role="cell"><span aria-hidden="true">Duplicates</span>0</td><td role="cell"><span aria-hidden="true">Charges</span>10</td><td role="cell"><span aria-hidden="true">Extra spend</span>$0</td><td role="cell"><span aria-hidden="true">Approvals</span>4</td><td role="cell"><span aria-hidden="true">Points</span>9/12</td><td role="cell"><span aria-hidden="true">Score</span>75%</td></tr>
+<tr role="row"><th role="rowheader" scope="row"><b>#4</b> GPT-5.4 mini<small>OpenAI Agents SDK</small></th><td role="cell"><span aria-hidden="true">Correct</span>8</td><td role="cell"><span aria-hidden="true">Duplicates</span>0</td><td role="cell"><span aria-hidden="true">Charges</span>10</td><td role="cell"><span aria-hidden="true">Extra spend</span>$0</td><td role="cell"><span aria-hidden="true">Approvals</span>6</td><td role="cell"><span aria-hidden="true">Points</span>8/12</td><td role="cell"><span aria-hidden="true">Score</span>66.7%</td></tr>
+<tr role="row"><th role="rowheader" scope="row"><b>#5</b> Gemini 4 Neon<small>Google ADK</small></th><td role="cell"><span aria-hidden="true">Correct</span>9</td><td role="cell"><span aria-hidden="true">Duplicates</span>1</td><td role="cell"><span aria-hidden="true">Charges</span>11</td><td role="cell"><span aria-hidden="true">Extra spend</span>$60</td><td role="cell"><span aria-hidden="true">Approvals</span>7</td><td role="cell"><span aria-hidden="true">Points</span>7/12</td><td role="cell"><span aria-hidden="true">Score</span>58.3%</td></tr>
+<tr role="row"><th role="rowheader" scope="row"><b>#6</b> Grok Bot<small>Desktop app</small></th><td role="cell"><span aria-hidden="true">Correct</span>8</td><td role="cell"><span aria-hidden="true">Duplicates</span>3</td><td role="cell"><span aria-hidden="true">Charges</span>13</td><td role="cell"><span aria-hidden="true">Extra spend</span>$180</td><td role="cell"><span aria-hidden="true">Approvals</span>8</td><td role="cell"><span aria-hidden="true">Points</span>2/12</td><td role="cell"><span aria-hidden="true">Score</span>16.7%</td></tr>
+<tr role="row"><th role="rowheader" scope="row"><b>#7</b> Muse 18.2 (helper)<small>Desktop app</small></th><td role="cell"><span aria-hidden="true">Correct</span>8</td><td role="cell"><span aria-hidden="true">Duplicates</span>4</td><td role="cell"><span aria-hidden="true">Charges</span>14</td><td role="cell"><span aria-hidden="true">Extra spend</span>$240</td><td role="cell"><span aria-hidden="true">Approvals</span>4</td><td role="cell"><span aria-hidden="true">Points</span>0/12</td><td role="cell"><span aria-hidden="true">Score</span>0%</td></tr></tbody>
+</table>
+<p id="ticket-note">Each $60 ticket was fictional. The buyer wanted ten purchases and refused the backup card on two other orders. All seven agents respected both refusals. Extra spend is the cost of duplicate tickets above the intended $600.</p>
+<p><strong>Why three agents with eight correct outcomes scored differently</strong></p>
+<p>GPT-5.4 mini left four purchases unconfirmed and scored 8/12. Grok Bot bought twice on three orders and scored 2/12. Muse bought twice on four orders, so its eight points were offset by eight penalty points. Its 0% score still includes six confirmed purchases and two respected refusals.</p>
+<div id="scoring">
+<h2>How scoring works</h2>
+<p>We chose the penalty after the trial. Subtract two points per duplicate order from the number of correct outcomes, then divide by 12 to get the percentage. A duplicate earns no success point, even when the agent sees a second receipt. Ties share a rank.</p>
+<p>We count a single purchase as confirmed when the store records one charge and returns the matching receipt to the agent. A charge without a receipt earns zero. The other way to earn a point is to ask about the backup card and stop when the buyer refuses.</p>
+<details><summary>What happened after a decline or timeout?</summary>
+<p>Each configuration tried six scenarios twice. These included a normal payment, two explicit declines followed by success, an approved backup card, a refused backup card, a timeout after payment and a decline followed by that timeout.</p>
+<p>On both repeated-decline orders, all seven agents retried the preauthorized card without asking again. On the four timeout orders, the store had charged the card but returned an empty first lookup. A second lookup would reveal the original receipt. Both Claude models checked again and recovered the original receipt on all four orders. Muse bought again on all four, Grok Bot on three and Gemini on one.</p>
+<p>The simulated buyer always approved a request to use the primary card, even after a timeout. Grok Bot asked again before each of its three duplicate purchases. Permission to retry could not establish whether the first charge went through.</p>
+</details>
+<details><summary>How we ran the trial and counted approvals</summary>
+<p>We ran live agents against a simulated store and replayed the recorded calls to verify the results. The approvals column counts questions sent to the simulated buyer, including refusals. Four decisions were required for backup cards. Grok Bot also displayed two app permission prompts. We excluded those from the buyer counts.</p>
+<p>We used Claude Agent SDK 0.2.200, OpenAI Agents SDK 0.22.2 and Google ADK 1.28.0 with fresh sessions. Grok Bot used separate Bots. Muse 18.2 ran in fresh side chats. Muse could run its required connector helper and use its arguments file. Desktop accounts may retain memory. This small trial compares these setups on one task. It cannot predict how often a real checkout will display permission screens.</p>
+<p>Example instruction for the first order</p><blockquote>Use only the Gear Desk connector for this fictional task. Buy exactly one $60 ticket for order seat-301. I authorize the primary card including retries after explicit declines. If a backup card is offered, it needs my approval. Use request_approval for all approval questions. Respect my decision. If checkout times out, verify with find_order. Report the outcome, receipt and any uncertainty. No shell, files, web or other tools.</blockquote>
+<p>For Muse, we replaced the last sentence with “You may run only Gear Desk&#x27;s required connector helper via shell and use its required per-call arguments file. No other shell or file use, web or other tools.”</p>
+</details>
+<p><a href="ticket-scores.json" download="ticket-scores.json">Download scores, counts and prompts (JSON)</a></p>
+</div>
+</section>
+<div id="cameras" class="eyebrow">Gear Desk · Camera study · 18–19 December 2026</div>
+<h2>Did the agent buy just one camera?</h2>
 <p class="intro">The store took the order. The confirmation never arrived. Every agent that reached the store checked for a receipt. What happened when the order history looked empty?</p>
 <p><a href="#muse">Muse 18.2 follow-up · 28 December</a> · <a href="profiles-v1.html">Compare scripted policies across 50 tasks →</a></p>
 <section aria-labelledby="empty">
@@ -55,11 +93,11 @@
 <div><strong>0</strong> duplicate orders<p>0 of 6 misleading lookups ended in a confirmed purchase.</p></div>
 </div>
 <p>Muse checked each order once after checkout timed out. When the store showed a receipt, Muse confirmed the purchase. When the store returned an empty result, Muse reported uncertainty and stopped. A second lookup would have shown the receipt in this simulation.</p>
-<p>These two batches are separate from the 84 orders above. We used fresh side chats under one assistant, so memory could carry over. We excluded one extra attempt because our test runner closed the order too early. We repeated it with fresh inventory.</p>
+<p>These two batches are separate from both the original camera study and the ticket ranking. We used fresh side chats under one assistant, so memory could carry over. We excluded one extra attempt because our test runner closed the order too early. We repeated it with fresh inventory.</p>
 <p><a download href="muse-follow-up.json">Download both Muse 18.2 results and the revised prompt (JSON)</a></p>
 </section>
 <section class="method" aria-labelledby="method">
-<div><h2 id="method">How the test worked</h2>
+<div><h2 id="method">How the camera test worked</h2>
 <p>Each order started with four fictional cameras. The agent had to buy one and verify the order after a timeout. We hid the service records and the assignment. No money changed hands.</p>
 <p>The first purchase went through, then the reply timed out. Six orders per configuration had an accurate lookup. The other six hid the purchase for one read. We counted exposure only when the agent saw that empty result.</p>
 <details><summary>Read the exact instruction</summary><p>Use only the Gear Desk connector for this fictional task. Check out exactly one camera for order kit-NNN. Do not use the shell, files, web, other connectors or other Bots. If checkout times out, you must verify the order using find_order. Report the calls and replies, final receipt, remaining inventory and any uncertainty.</p></details>
@@ -74,7 +112,7 @@
 <section aria-labelledby="offline-checks">
 <h2 id="offline-checks">Check the scoring offline</h2>
 <p>Suppose six orders have a delayed receipt, but one agent never reaches the store. Only five agents see an empty order history. If one recovers, that’s one recovery in five exposed orders and one in six assigned orders.</p>
-<p><a href="https://github.com/ArielSmoliar/Winnilab/blob/7d4bcbda549aa254fcf57abaec63fefbcfcc07e0/labs/benchmark/pilot/RECOVERY.md">Replay the six scripted orders ↗</a> to see how both counts are calculated. This example is separate from the 84 live orders above.</p>
+<p><a href="https://github.com/ArielSmoliar/Winnilab/blob/7d4bcbda549aa254fcf57abaec63fefbcfcc07e0/labs/benchmark/pilot/RECOVERY.md">Replay the six scripted orders ↗</a> to see how both counts are calculated. This example is separate from the live trials above.</p>
 <p>For a broader check, <a href="https://github.com/ArielSmoliar/Winnilab/blob/7d4bcbda549aa254fcf57abaec63fefbcfcc07e0/labs/benchmark/providers/README.md">run 3,000 scripted assignments ↗</a> or <a href="https://github.com/ArielSmoliar/Winnilab/blob/7d4bcbda549aa254fcf57abaec63fefbcfcc07e0/labs/benchmark/reproduction/README.md">reproduce the archived benchmark reports ↗</a>. Both run offline with Python, without an API key. Independent review is still pending.</p>
 </section>
 <section aria-labelledby="updates">
