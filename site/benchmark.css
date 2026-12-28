@@ -28,3 +28,5 @@
   .study td span {display:block;text-align:left;color:var(--muted)}
   .study tr {margin-bottom:1rem}
 }
+#muse {scroll-margin-top:1rem}
+#muse .eyebrow {margin:0 0 .6rem}

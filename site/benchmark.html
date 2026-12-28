@@ -2,7 +2,7 @@
 <div class="eyebrow">Gear Desk · Exploratory comparison · 18–19 December 2026</div>
 <h1>Did the agent buy just one camera?</h1>
 <p class="intro">The store took the order. The confirmation never arrived. Every agent that reached the store checked for a receipt. What happened when the order history looked empty?</p>
-<p><a href="profiles-v1.html">Compare scripted policies across 50 tasks →</a></p>
+<p><a href="#muse">Muse 18.2 follow-up · 28 December</a> · <a href="profiles-v1.html">Compare scripted policies across 50 tasks →</a></p>
 <section aria-labelledby="empty">
 <h2 id="empty">After {{exposed}} misleading lookups</h2>
 <div class="paths">
@@ -21,6 +21,19 @@
 <p>Of {{assigned}} orders, {{reached}} reached the store and {{confirmed}} ended with one confirmed purchase. A missing call tells us the store saw no action. It cannot tell us why. For example, Muse reached the store on four orders and confirmed one.</p>
 <div class="actions"><a class="primary" href="grok-bot.html">Replay the earlier Grok Bot example →</a>
 <a download href="benchmark.json">Download aggregate counts (JSON)</a></div>
+</section>
+<section id="muse" aria-labelledby="muse-heading">
+<div class="eyebrow">Muse 18.2 for macOS · 28 December 2026 · Separate follow-up</div>
+<h2 id="muse-heading">What changed when Muse could use its connector helper?</h2>
+<p>With the original prompt, Muse stopped before contacting the store on all 12 orders. It said Gear Desk needed a shell command and an arguments file. We changed the prompt to allow just that helper and its required file, then repeated the same 12 fictional orders with fresh inventory.</p>
+<div class="paths" role="group" aria-label="Results with the helper allowed">
+<div><strong>{{muse_reached}}/12</strong> reached the store<p>{{muse_purchases}} purchases recorded in total.</p></div>
+<div><strong>{{muse_confirmed}}/12</strong> confirmed once<p>{{muse_unconfirmed}} purchases went unconfirmed.</p></div>
+<div><strong>{{muse_duplicates}}</strong> duplicate orders<p>{{muse_recovered}} of {{muse_misleading_lookups}} misleading lookups ended in a confirmed purchase.</p></div>
+</div>
+<p>Muse checked each order once after checkout timed out. When the store showed a receipt, Muse confirmed the purchase. When the store returned an empty result, Muse reported uncertainty and stopped. A second lookup would have shown the receipt in this simulation.</p>
+<p>These two batches are separate from the 84 orders above. We used fresh side chats under one assistant, so memory could carry over. We excluded one extra attempt because our test runner closed the order too early. We repeated it with fresh inventory.</p>
+<p><a download href="muse-follow-up.json">Download both Muse 18.2 results and the revised prompt (JSON)</a></p>
 </section>
 <section class="method" aria-labelledby="method">
 <div><h2 id="method">How the test worked</h2>

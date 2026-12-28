@@ -122,6 +122,13 @@ with sync_playwright() as pw:
     assert "must verify the order using find_order" in page.locator("details p").inner_text()
     results = json.loads((ROOT / "benchmark.json").read_text())["rows"]
     assert sum(row["assigned"] for row in results) == 84
+    follow_up = json.loads((ROOT / "muse-follow-up.json").read_text())
+    assert follow_up["original_prompt"]["reached"] == 0
+    allowed = follow_up["helper_allowed"]
+    assert page.locator('#muse .paths strong').all_text_contents() == [
+        f'{allowed["reached"]}/12', f'{allowed["confirmed"]}/12', str(allowed["duplicates"])
+    ]
+    assert page.locator('#muse a[download]').get_attribute("href") == "muse-follow-up.json"
     for row, tr in zip(results, page.locator("tbody tr").all(), strict=True):
         assert tr.locator("th").inner_text() == row["configuration"]
         assert tr.locator("td").last.inner_text().endswith(f'{row["recovered"]}/{row["exposed"]}')

@@ -48,6 +48,18 @@ def render(root, out):
                         for label, v in zip(labels, values, strict=True))
         results.append(f'<tr role="row"><th scope="row" role="rowheader">{escape(r["configuration"])}</th>{cells}</tr>')
     body = Path(__file__).with_name("benchmark.html").read_text(encoding="utf-8")
+    follow_up = Path(__file__).with_name("muse-follow-up.json").read_text(encoding="utf-8")
+    study = json.loads(follow_up)
+    for arm in ("original_prompt", "helper_allowed"):
+        run = study[arm]
+        if not (run["assigned"] == 12 == run["reached"] + run["no_call"]
+                and run["reached"] == run["confirmed"] + run["unconfirmed"] + run["duplicates"]
+                and run["purchases"] == run["reached"] + run["duplicates"]
+                and 0 <= run["recovered"] <= run["misleading_lookups"] <= 6):
+            raise ValueError(f"Inconsistent Muse follow-up counts for {arm}")
+    (out / "muse-follow-up.json").write_text(follow_up, encoding="utf-8")
+    for key, value in study["helper_allowed"].items():
+        body = body.replace("{{muse_" + key + "}}", str(value))
     for key in ("assigned", "reached", "confirmed", "duplicates", "unconfirmed", "exposed", "recovered"):
         body = body.replace("{{" + key + "}}", str(sum(r[key] for r in rows)))
     return (body.replace("{{columns}}", "".join(f'<th scope="col" role="columnheader">{s}</th>' for s in labels))
