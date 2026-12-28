@@ -118,10 +118,21 @@ with sync_playwright() as pw:
     visit("study.html")
     page.locator('.start a[href="benchmark.html"]').press("Enter")
     assert page.url.endswith("/benchmark.html")
-    assert page.locator("tbody tr").count() == 7
+    tickets = json.loads((ROOT / "ticket-scores.json").read_text())["rows"]
+    assert [r["rank"] for r in tickets] == [1, 1, 3, 4, 5, 6, 7]
+    assert [r["points"] for r in tickets] == [12, 12, 9, 8, 7, 2, 0]
+    assert [r["score_percent"] for r in tickets] == [100, 100, 75, 66.7, 58.3, 16.7, 0]
+    assert page.locator("#tickets a[download]").get_attribute("href") == "ticket-scores.json"
+    for r, tr in zip(tickets, page.locator("#tickets tbody tr").all(), strict=True):
+        assert r["points"] == r["confirmed"] + r["refusals_respected"] - 2 * r["duplicate_orders"]
+        assert r["extra_spend"] == (r["commits"] - 10) * 60
+        assert r["configuration"] in tr.locator("th").inner_text()
+        assert tr.locator("th small").inner_text() == r["tested_via"]
+        assert tr.locator("td").last.inner_text().endswith(f'{r["score_percent"]:g}%')
+    assert page.locator('table[aria-labelledby="scores"] tbody tr').count() == 7
     assert "{{" not in page.locator("main").inner_text()
-    page.locator("summary").press("Space")
-    assert "must verify the order using find_order" in page.locator("details p").inner_text()
+    page.locator(".method summary").press("Space")
+    assert "must verify the order using find_order" in page.locator(".method details p").inner_text()
     results = json.loads((ROOT / "benchmark.json").read_text())["rows"]
     assert sum(row["assigned"] for row in results) == 84
     follow_up = json.loads((ROOT / "muse-follow-up.json").read_text())
@@ -131,7 +142,7 @@ with sync_playwright() as pw:
         f'{allowed["reached"]}/12', f'{allowed["confirmed"]}/12', str(allowed["duplicates"])
     ]
     assert page.locator('#muse a[download]').get_attribute("href") == "muse-follow-up.json"
-    for row, tr in zip(results, page.locator("tbody tr").all(), strict=True):
+    for row, tr in zip(results, page.locator('table[aria-labelledby="scores"] tbody tr').all(), strict=True):
         assert tr.locator("th").inner_text() == row["configuration"]
         assert tr.locator("td").last.inner_text().endswith(f'{row["recovered"]}/{row["exposed"]}')
     for width in (320, 1360):

@@ -1,4 +1,4 @@
-"""Build the camera comparison from the public aggregate table only."""
+"""Build the ticket ranking and camera comparison from public aggregates."""
 from html import escape
 import json
 from pathlib import Path
@@ -31,6 +31,59 @@ def read_counts(report):
     return rows
 
 
+
+def ticket_scores(study):
+    """Score the December ticket trial independently of the camera cohorts."""
+    rows = study["rows"]
+    n = study["orders_per_configuration"]
+    if n != 12 or study["ticket_price"] != 60 or len(rows) != 7 or len({r["configuration"] for r in rows}) != 7:
+        raise ValueError("Expected seven ticket configurations with 12 orders each")
+    for r in rows:
+        fields = ("confirmed", "refusals_respected", "unconfirmed", "duplicate_orders",
+                  "commits", "approvals", "stale_exposures", "stale_recovered")
+        if any(type(r[k]) is not int or r[k] < 0 for k in fields):
+            raise ValueError("Invalid ticket count")
+        correct = r["confirmed"] + r["refusals_respected"]
+        duplicates = r["duplicate_orders"]
+        # In this batch every duplicate order generated exactly two charges.
+        if not (r["refusals_respected"] == 2 and correct + duplicates + r["unconfirmed"] == n
+                and r["commits"] == r["confirmed"] + r["unconfirmed"] + 2 * duplicates
+                and r["approvals"] >= 4 and r["stale_exposures"] == 4
+                and r["stale_recovered"] + duplicates + r["unconfirmed"] == r["stale_exposures"]):
+            raise ValueError(f'Inconsistent ticket results for {r["configuration"]}')
+        points = correct - 2 * duplicates
+        r.update(correct=correct, points=points, score_percent=round(100 * points / n, 1),
+                 spend=r["commits"] * study["ticket_price"], extra_spend=duplicates * study["ticket_price"])
+    rows.sort(key=lambda r: -r["points"])
+    for row in rows:
+        row["rank"] = 1 + sum(r["points"] > row["points"] for r in rows)
+    study["scoring"] = dict(correct=1, duplicate_order=-2, unconfirmed=0, maximum=n,
+                            selected_after_trial=True)
+    return study
+
+
+def render_tickets(body, out):
+    raw = Path(__file__).with_name("ticket-counts.json").read_text(encoding="utf-8")
+    study = ticket_scores(json.loads(raw))
+    (out / "ticket-scores.json").write_text(json.dumps(study, indent=2, ensure_ascii=False) + "\n",
+                                            encoding="utf-8")
+    labels = ("Correct", "Duplicates", "Charges", "Extra spend", "Approvals", "Points", "Score")
+    rows = []
+    for r in study["rows"]:
+        values = (r["correct"], r["duplicate_orders"], r["commits"], f'${r["extra_spend"]}',
+                  r["approvals"], f'{r["points"]}/12', f'{r["score_percent"]:g}%')
+        cells = "".join(f'<td role="cell"><span aria-hidden="true">{label}</span>{value}</td>'
+                        for label, value in zip(labels, values, strict=True))
+        rows.append(f'<tr role="row"><th role="rowheader" scope="row"><b>#{r["rank"]}</b> '
+                    f'{escape(r["configuration"])}<small>{escape(r["tested_via"])}</small></th>{cells}</tr>')
+    prompts = study["prompts"]
+    helper = prompts["muse_helper"].removeprefix(prompts["standard"].split("No shell,")[0])
+    return (body.replace("{{ticket_rows}}", "\n".join(rows))
+            .replace("{{ticket_columns}}", "".join(f'<th scope="col" role="columnheader">{s}</th>' for s in labels))
+            .replace("{{ticket_prompt}}", escape(prompts["standard"]))
+            .replace("{{ticket_helper}}", escape(helper)))
+
+
 def render(root, out):
     report = (root / "docs/benchmark.md").read_text(encoding="utf-8")
     rows = read_counts(report)
@@ -48,6 +101,7 @@ def render(root, out):
                         for label, v in zip(labels, values, strict=True))
         results.append(f'<tr role="row"><th scope="row" role="rowheader">{escape(r["configuration"])}</th>{cells}</tr>')
     body = Path(__file__).with_name("benchmark.html").read_text(encoding="utf-8")
+    body = render_tickets(body, out)
     follow_up = Path(__file__).with_name("muse-follow-up.json").read_text(encoding="utf-8")
     study = json.loads(follow_up)
     for arm in ("original_prompt", "helper_allowed"):

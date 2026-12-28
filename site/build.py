@@ -328,8 +328,8 @@ def study():
 <li><b>Replay · Shared key</b>Preserve <code>trip-482</code> at the handoff. Both workers now get HH-831, even with the same crash.</li></ol>
 <p><a href="fork.html">Compare the fork →</a> · Download the <a download href="demos/release.json">original</a> or <a download href="demos/handoff.json">corrected run</a>.</p></details>
 <section class="start" aria-labelledby="start-title"><div>
-<h2 id="start-title">Did the agent buy just one camera?</h2>
-<p>Compare seven agent configurations across 84 fictional orders. Then step through the earlier Grok Bot example and try two simulated fixes in the Agent Security Lab preview.</p>
+<h2 id="start-title">Which agents avoided duplicate purchases?</h2>
+<p>See how seven agent configurations handled 84 simulated ticket orders. Then step through the earlier Grok Bot example and try two simulated fixes in the Agent Security Lab preview.</p>
 <div class="actions"><a class="primary" href="benchmark.html">Compare agent results</a>
 <a href="evaluator.html">Test your evaluator</a>
 <a href="grok-bot.html">Debug the Grok Bot checkout</a>
@@ -637,8 +637,8 @@ if __name__ == "__main__":
         shutil.copy(profiles.HERE / asset, OUT)
     page("profiles-v1", "Agent profiles · v1", profiles.render(OUT),
          "Explore ten measures across 50 fictional tasks and replay a duplicate purchase.")
-    page("benchmark", "Did the agent buy just one camera?", benchmark.render(ROOT, OUT),
-         "Explore 84 fictional orders across Grok Bot, GPT-5.4 mini, GPT-6.3 Astra, Gemini 4 Neon, Muse, Claude Sonnet 5.5 and Claude Opus 5.5. See who checked again after an empty lookup.")
+    page("benchmark", "Transaction reliability · Agent benchmark", benchmark.render(ROOT, OUT),
+         "Compare seven agent configurations on 84 simulated ticket orders. See how duplicate purchases affect the ranking, then explore the earlier camera study.")
     page("support", "Enterprise AI support simulator", support.render(dataset),
          "Try three ways to handle 100 fictional support requests. Change staffing, demand and how often AI calls for help.",
          preview="winni-large")
