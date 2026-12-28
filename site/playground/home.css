@@ -187,6 +187,8 @@ h2{font-size:1.85rem}
 }
 @media(max-width:940px){.guided-labs{grid-template-columns:1fr}}
 
+.workflow-link.economics-link{background:#0b4e4a;grid-column:1/-1}
+.workflow-link.economics-link img{max-height:235px;object-position:38% center}
 .simulation-link{grid-column:1/-1;display:flex;align-items:center;justify-content:space-between;gap:5%;padding:clamp(22px,3vw,40px);background:#e7f1ff;border-radius:22px;border:1px solid #c5dafc;color:#102750}
 .simulation-link h3{font-size:clamp(1.45rem,2.1vw,1.8rem)}
 .simulation-link p{margin:9px 0 18px;max-width:57ch;line-height:1.48}

@@ -21,6 +21,12 @@ Next, [connect your shopper to an LLM](https://arielsmoliar.github.io/Winnilab/l
 
 [Monitor and improve your agent](https://arielsmoliar.github.io/Winnilab/monitor.html). Collect feedback codes visitors choose to share or practice with fictional replies. Compare ratings, wait times and errors, change one behavior, test the updated shopper and check whether the next group had a better experience.
 
+## Enterprise Agent Economics
+
+[Plan an agent rollout](https://arielsmoliar.github.io/Winnilab/economics.html). Start with a fictional support desk, invoice queue or IT desk. Set a daily goal, price each attempt and staff the review queue. Compare 100, 1,000 and 10,000 agents or test another size. Vary demand and failures, then save the assumptions and estimated payback for a pilot.
+
+This browser model follows one working day. It counts completed outcomes, charges for idle capacity and keeps unserved work visible. The examples are illustrative. Check the inputs and results against historical days before making staffing or spending decisions.
+
 ## Test my real agent
 
 [Start the guided test](https://arielsmoliar.github.io/Winnilab/real-agent.html). Follow a shopper through a lost reply, a misleading lookup and a handoff. Compare the agent’s answer with the store’s receipts. Try the two fixes separately or together.

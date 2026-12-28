@@ -25,6 +25,18 @@ After building the website in a clean checkout, run `python site/space/build.py`
 
 The GitHub repository variable `HF_SPACE_ID` selects the destination (`owner/space-name`). To set up a new destination, create a Static HTML Space, then [trust GitHub Actions](https://huggingface.co/docs/hub/trusted-publishers) for this repository, branch `main` and workflow `huggingface.yml` in its settings. Set the variable and dispatch the workflow from `main`. No stored Hugging Face token is needed. Unset the variable to pause deployment.
 
+## Enterprise Agent Economics
+
+Open [the guided planner](https://arielsmoliar.github.io/Winnilab/economics.html) or build the site and open `dist/site/economics.html`. The [shift model](playground/economics-model.js) uses fictional scenarios. The support preset borrows the per-call price and supervisor wage from [Harbor’s example price sheet](../labs/deployment/economics/prices.json) and the middle [review duration](../labs/deployment/examples/operations.json). Other inputs are illustrative. Use the [support report](https://arielsmoliar.github.io/Winnilab/support-report.html) for the detailed case mix and follow-up outcomes.
+
+Each comparison uses one initial queue, identical agents and a fixed number of people. Every agent finishes one task per service interval for seven hours. We round the cumulative number of escalations to the nearest whole task at each completion. People can start a review as soon as a task arrives or a previous review ends. Reviews ending exactly at hour eight count. For each arrival time, divide the remaining handoffs by the number of whole review slots per person until close, rounding up. The maximum across those times gives the minimum roster for clearing this queue. Unserved work is visible and carries no additional cost or credit.
+
+The daily bill adds all hosted agents, eight hours for each reviewer and the model calls on every attempted task. The model rounds the aggregate call charge to cents. Success counts unassisted completions plus reviews that fix a task. Cost per success is unavailable if no task succeeds. Among the compared plans meeting the service goal, we choose the lowest unrounded cost per success, breaking ties by daily spend then agent count. The one-time setup cost is separate. Payback divides that expense by positive daily savings against the current unit cost for the same number of successes and rounds up to a full workday. Validate which costs are actually avoidable.
+
+Stress cases vary demand and escalation rates individually and together. The resulting range describes only those scenarios. The model assumes constant handling times and excludes retries, carryover and longer-term quality effects. Check it against historical operations before interpreting any estimates as predictive.
+
+The JSON plan stores the example ID and numeric inputs. Reopening recalculates the comparison and ignores supplied outputs. The text brief summarizes the selected plan, alternatives and stress cases. The [offline checks](check_economics.py) cover both downloads, a hand-calculated day, queue boundaries, minimum staffing, missing successes and payback.
+
 ## Build your first agent
 
 The [seven-step guide](https://arielsmoliar.github.io/Winnilab/build.html) runs locally in the browser. The [lesson](playground/guide.js) simulates a fictional store and keeps its receipts separate from what the shopper sees. Only the learner’s choices and progress are saved to local storage on that website. The optional planning worksheet stays in the open page unless downloaded.

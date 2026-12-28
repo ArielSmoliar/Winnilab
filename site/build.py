@@ -51,6 +51,7 @@ def assets():
                   "monitor.js", "monitor.css", "monitor.png", "agent-options.js",
                   "pr-review.js", "review-model.js", "pr-review.css", "review-lab.png",
                   "real-agent.js", "real-agent.css",
+                  "economics.js", "economics-model.js", "economics.css",
                   "simulation.js", "simulation-model.js", "simulation.css",
                   "trace.js", "trace-model.js", "trace.css", "trace.png",
                   "swarm.js", "swarm-model.js", "swarm.css", "swarm.png",
@@ -288,6 +289,14 @@ def guide():
     test_agent = (PLAYGROUND / "real-agent.html").read_text(encoding="utf-8")
     write("real-agent.html", test_agent.replace("{{header}}", HEADER)
           .replace("{{examples}}", real_agent.build(OUT)))
+    desk = ROOT / "labs/deployment"
+    rates = json.loads((desk / "economics/prices.json").read_text(encoding="utf-8"))["cents"]
+    handling = json.loads((desk / "examples/operations.json").read_text(encoding="utf-8"))["handling_minutes"]
+    economics = (PLAYGROUND / "economics.html").read_text(encoding="utf-8")
+    write("economics.html", economics.replace("{{header}}", HEADER)
+          .replace("{{price}}", str(rates["model_call"] / 100))
+          .replace("{{wage}}", str(rates["supervision_hour"] / 100))
+          .replace("{{review}}", str(handling["review"][1])))
     example = ROOT / "labs/evidence/examples/incident"
     sample = {key: json.loads((example / f"{key}.json").read_text(encoding="utf-8"))
               for key in ("trace", "ledger")}
