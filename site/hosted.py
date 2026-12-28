@@ -64,7 +64,7 @@ def style_site(out):
                                 "#notice{background:var(--selected-bg);color:var(--selected-ink);padding:12px}")
         if name == "grok-bot.html":
             html = replace_once(html, "<footer>", '<footer><a href="benchmark.html" style="color:inherit">'
-                                'Compare the later live trials across seven configurations →</a><br>')
+                                'Compare consumer apps and SDK configurations →</a><br>')
         if name == "m15.html":
             html = replace_once(html, "<th></th>", '<th scope="col">Action</th>')
         if name == "m16.html":

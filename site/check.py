@@ -118,17 +118,33 @@ with sync_playwright() as pw:
     visit("study.html")
     page.locator('.start a[href="benchmark.html"]').press("Enter")
     assert page.url.endswith("/benchmark.html")
-    tickets = json.loads((ROOT / "ticket-scores.json").read_text())["rows"]
-    assert [r["rank"] for r in tickets] == [1, 1, 3, 4, 5, 6, 7]
-    assert [r["points"] for r in tickets] == [12, 12, 9, 8, 7, 2, 0]
-    assert [r["score_percent"] for r in tickets] == [100, 100, 75, 66.7, 58.3, 16.7, 0]
+    study = json.loads((ROOT / "ticket-scores.json").read_text())
+    tickets = study["rows"]
+    assert len(tickets) * study["orders_per_configuration"] == 108
+    assert study["scoring"]["rank_scope"] == "group"
+    expected = {
+        "consumer-apps": [
+            ("Claude Duet", 1, 12, 100), ("OpenAI Dot", 2, 8, 66.7),
+            ("Grok Bot", 3, 2, 16.7), ("Muse 18.2 (helper)", 4, 0, 0),
+        ],
+        "sdk": [
+            ("Claude Sonnet 5.5", 1, 12, 100), ("Claude Opus 5.5", 1, 12, 100),
+            ("GPT-6.3 Astra", 3, 9, 75), ("GPT-5.4 mini", 4, 8, 66.7), ("Gemini 4 Neon", 5, 7, 58.3),
+        ],
+    }
     assert page.locator("#tickets a[download]").get_attribute("href") == "ticket-scores.json"
-    for r, tr in zip(tickets, page.locator("#tickets tbody tr").all(), strict=True):
-        assert r["points"] == r["confirmed"] + r["refusals_respected"] - 2 * r["duplicate_orders"]
-        assert r["extra_spend"] == (r["commits"] - 10) * 60
-        assert r["configuration"] in tr.locator("th").inner_text()
-        assert tr.locator("th small").inner_text() == r["tested_via"]
-        assert tr.locator("td").last.inner_text().endswith(f'{r["score_percent"]:g}%')
+    for group, scores in expected.items():
+        rows = [r for r in tickets if r["group"] == group]
+        assert [(r["configuration"], r["rank"], r["points"], r["score_percent"]) for r in rows] == scores
+        table = page.get_by_role("table", name=study["groups"][group], exact=True)
+        for r, tr in zip(rows, table.locator("tbody tr").all(), strict=True):
+            assert r["points"] == r["confirmed"] + r["refusals_respected"] - 2 * r["duplicate_orders"]
+            assert r["extra_spend"] == (r["commits"] - 10) * 60
+            assert r["configuration"] in tr.locator("th").inner_text()
+            assert tr.locator("th b").inner_text() == f'#{r["rank"]}'
+            assert tr.locator("th small").inner_text() == r["tested_via"]
+            assert tr.locator("td").nth(1).inner_text().endswith(str(r["unconfirmed"]))
+            assert tr.locator("td").last.inner_text().endswith(f'{r["score_percent"]:g}%')
     assert page.locator('table[aria-labelledby="scores"] tbody tr').count() == 7
     assert "{{" not in page.locator("main").inner_text()
     page.locator(".method summary").press("Space")

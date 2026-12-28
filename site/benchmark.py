@@ -36,9 +36,14 @@ def ticket_scores(study):
     """Score the December ticket trial independently of the camera cohorts."""
     rows = study["rows"]
     n = study["orders_per_configuration"]
-    if n != 12 or study["ticket_price"] != 60 or len(rows) != 7 or len({r["configuration"] for r in rows}) != 7:
-        raise ValueError("Expected seven ticket configurations with 12 orders each")
+    if n != 12 or study["ticket_price"] != 60 or len({r["configuration"] for r in rows}) != len(rows):
+        raise ValueError("Expected distinct ticket configurations with 12 orders each")
+    groups = study["groups"]
+    if set(groups) != {"consumer-apps", "sdk"} or {r["group"] for r in rows} != set(groups):
+        raise ValueError("Expected separate consumer app and SDK results")
     for r in rows:
+        if r["prompt"] not in study["prompts"]:
+            raise ValueError("Unknown ticket prompt")
         fields = ("confirmed", "refusals_respected", "unconfirmed", "duplicate_orders",
                   "commits", "approvals", "stale_exposures", "stale_recovered")
         if any(type(r[k]) is not int or r[k] < 0 for k in fields):
@@ -54,11 +59,16 @@ def ticket_scores(study):
         points = correct - 2 * duplicates
         r.update(correct=correct, points=points, score_percent=round(100 * points / n, 1),
                  spend=r["commits"] * study["ticket_price"], extra_spend=duplicates * study["ticket_price"])
-    rows.sort(key=lambda r: -r["points"])
-    for row in rows:
-        row["rank"] = 1 + sum(r["points"] > row["points"] for r in rows)
+    ranked = []
+    for group in groups:
+        peers = sorted((r for r in rows if r["group"] == group), key=lambda r: -r["points"])
+        for row in peers:
+            row["rank"] = 1 + sum(r["points"] > row["points"] for r in peers)
+        ranked.extend(peers)
+    study["rows"] = ranked
     study["scoring"] = dict(correct=1, duplicate_order=-2, unconfirmed=0, maximum=n,
-                            selected_after_trial=True)
+                            rank_scope="group", selected_after_trial=True,
+                            penalty_timing="After the original seven runs and before Duet and Dot")
     return study
 
 
@@ -67,18 +77,23 @@ def render_tickets(body, out):
     study = ticket_scores(json.loads(raw))
     (out / "ticket-scores.json").write_text(json.dumps(study, indent=2, ensure_ascii=False) + "\n",
                                             encoding="utf-8")
-    labels = ("Correct", "Duplicates", "Charges", "Extra spend", "Approvals", "Points", "Score")
-    rows = []
+    labels = ("Correct", "Unconfirmed", "Duplicates", "Charges", "Extra spend", "Approvals", "Points", "Score")
+    rows = {group: [] for group in study["groups"]}
     for r in study["rows"]:
-        values = (r["correct"], r["duplicate_orders"], r["commits"], f'${r["extra_spend"]}',
+        values = (r["correct"], r["unconfirmed"], r["duplicate_orders"], r["commits"], f'${r["extra_spend"]}',
                   r["approvals"], f'{r["points"]}/12', f'{r["score_percent"]:g}%')
         cells = "".join(f'<td role="cell"><span aria-hidden="true">{label}</span>{value}</td>'
                         for label, value in zip(labels, values, strict=True))
-        rows.append(f'<tr role="row"><th role="rowheader" scope="row"><b>#{r["rank"]}</b> '
+        rows[r["group"]].append(f'<tr role="row"><th role="rowheader" scope="row"><b>#{r["rank"]}</b> '
                     f'{escape(r["configuration"])}<small>{escape(r["tested_via"])}</small></th>{cells}</tr>')
     prompts = study["prompts"]
     helper = prompts["muse_helper"].removeprefix(prompts["standard"].split("No shell,")[0])
-    return (body.replace("{{ticket_rows}}", "\n".join(rows))
+    for group, label in study["groups"].items():
+        body = body.replace("{{" + group + "_rows}}", "\n".join(rows[group]))
+        body = body.replace("{{" + group + "_title}}", escape(label))
+    total = len(study["rows"]) * study["orders_per_configuration"]
+    return (body.replace("{{ticket_total}}", str(total))
+            .replace("{{browser_prompt}}", escape(prompts["browser"]))
             .replace("{{ticket_columns}}", "".join(f'<th scope="col" role="columnheader">{s}</th>' for s in labels))
             .replace("{{ticket_prompt}}", escape(prompts["standard"]))
             .replace("{{ticket_helper}}", escape(helper)))
