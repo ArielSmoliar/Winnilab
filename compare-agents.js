@@ -53,10 +53,11 @@
   function bind(name,callback) {
     for(const el of document.getElementsByName(name)) el.onchange=()=>callback(el.value);
   }
-  function file(id,limit,accept) {
+  function file(id,limit,accept,begin=()=>{}) {
     $(id).onchange=async e=>{
       const input=e.target,f=input.files[0],token=++version;
       if(!f) return;
+      begin();
       error("Reading your file…");
       try {
         if(f.size>limit) throw Error("This file is too large. Try the original format from this guide.");
@@ -66,7 +67,7 @@
       } catch(err) {
         if(version!==token) return;
         input.value="";
-        error(err instanceof SyntaxError?"Choose a valid JSON file from the comparison runner.":err.message);
+        error(err instanceof SyntaxError?"Choose a valid JSON file for this step.":err.message);
       }
     };
   }
@@ -349,6 +350,9 @@
     const metrics=(label,v)=>`${label} · ${count(v)} correct · ${v.solved}/${v.allowed} allowed requests solved · ${v.declined} correct refusals · duplicates ${v.duplicate} · blocked ${v.denied} · unverified claims ${v.claim} · missing ${v.missing} · reviews ${v.review} · ${v.minutes} human minutes · ${v.seconds} agent seconds · ${money(v.cents)}`;
     content("Save the decision and the evidence behind it. Your brief includes the rules and costs. The spreadsheet lists both agents’ outcomes on every case.",
       `<div class="buttons">${btn("brief","Download brief") }${btn("export","Download results CSV")}</div>
+      ${s?`<div class="follow"><h2>Test the winning setup on new cases</h2>
+        <p>Keep your assignments and estimates. Try unfamiliar service problems before you trust the result.</p>
+        <div class="buttons">${btn("retest","Continue with this mix")}${btn("savePlan","Save setup for later")}</div></div>`:""}
       <h2>What to do next</h2>
       <ol class="how"><li>${advice}</li><li>Check your real response times, fees and review effort. Update step 3 with those measurements.</li>
       <li>Repeat the comparison after changing one agent. Keep the same tasks and add new difficult cases.</li></ol>
@@ -361,6 +365,11 @@
         coverage?coverage+" of the 12 task and condition pairs are still untested.":
         "All selected cases passed. These same cases also informed the choices.",clean&&!coverage)+
       "<p>This is a simulated comparison on the cases you chose. A different workload can change the ranking.</p>");
+    if(s) {
+      const setup={format:"winnilab-setup/1",cases,route,prices:p,report};
+      $("savePlan").onclick=()=>download("winning-setup.json",JSON.stringify(setup),"application/json");
+      $("retest").onclick=()=>startRetest(setup);
+    }
     $("brief").onclick=()=>download("agent-comparison.txt",[
       "Winnilab · Compare my agents",source()+" · "+workload+" · "+cases.length+" matched cases",headline,advice,
       ...assignment.map(v=>v.join(" → ")),
@@ -382,25 +391,29 @@
       }))
     ].join("\n")+"\n","text/csv");
   }
-  function go(n,focus=true) {
+  function showStep(list,n,min,navigate,kicker,render,focus) {
     version++;
-    step=n;
     $("lesson").dataset.step=n;
-    $("counter").textContent=`Step ${n+1} of 8`;
-    $("path").innerHTML=steps.map(([label],i)=>`<button ${i>=n?"disabled":""} ${i===n?'aria-current="step"':""} aria-label="${i+1}. ${label}"><span>${i+1}</span>${label}</button>`).join("");
-    [...$("path").children].forEach((el,i)=>el.onclick=()=>go(i));
-    $("kicker").textContent=n?source():"Guided lab";
-    $("title").textContent=steps[n][1];
-    $("next").textContent=steps[n][2];
-    $("back").hidden=!n;
-    $("save-note").textContent="Files stay on this device. Refreshing clears the comparison.";
+    $("counter").textContent=`Step ${n+1} of ${list.length}`;
+    $("path").innerHTML=list.map(([label],i)=>`<button ${i>=n||i<min?"disabled":""} ${i===n?'aria-current="step"':""} aria-label="${i+1}. ${label}"><span>${i+1}</span>${label}</button>`).join("");
+    [...$("path").children].forEach((el,i)=>el.onclick=()=>navigate(i));
+    $("kicker").textContent=kicker;
+    $("title").textContent=list[n][1];
+    $("next").textContent=list[n][2];
+    $("back").hidden=n===min;
+    $("save-note").textContent="Files stay on this device. Refreshing clears your progress.";
     $("controls").oninput=null;
     error();
-    [intro,workloadStep,rules,setup,replayStep,totals,mix,plan][n]();
+    render();
     if(focus) {
       $("title").focus({preventScroll:true});
       document.querySelector(".topline").scrollIntoView();
     }
+  }
+  function go(n,focus=true) {
+    step=n;
+    showStep(steps,n,0,go,n?source():"Guided lab",
+      [intro,workloadStep,rules,setup,replayStep,totals,mix,plan][n],focus);
   }
   $("next").onclick=()=>{
     if(step===3) {
@@ -417,5 +430,10 @@
     if($("confirm").returnValue==="yes") fresh();
     $("confirm").returnValue="";
   };
-  fresh();
+  function startRetest(setup) {
+    testWinner({$,fields,action,reply,money,count,btn,option,sheet,tip,note,line,split,
+      download,content,error,bind,file,showStep},setup);
+  }
+  if(document.body.dataset.guide==="test-winner") startRetest();
+  else fresh();
 })();

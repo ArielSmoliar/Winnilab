@@ -18,6 +18,14 @@ h1{font-size:clamp(2.1rem,3.7vw,3.35rem);max-width:19ch}
 .buttons{margin:20px 0}
 .outline{padding:10px 15px;border:1px solid #abc0df;background:white;color:#174dcd}
 #controls button:disabled,#next:disabled{opacity:.5;cursor:default}
+body[data-guide="test-winner"] .stage .split{grid-template-columns:repeat(auto-fit,minmax(min(7.3rem,100%),1fr))}
+body[data-guide="test-winner"] table th:first-child{width:44%}
+.follow{padding:20px;background:#e2f6f4;border-radius:16px;margin:24px 0}
+.follow .buttons{margin-bottom:0}
+.trail{display:flex;gap:5px;margin:16px 0}
+.trail span{flex:1;text-align:center;background:#244c7d;color:#e3edff;border-radius:8px;padding:4px 0;font-weight:740}
+.trail .taken{color:#10325c;background:#70e6ce}
+.trail .double{color:#702b0e;background:#ffd283}
 .how{padding-left:23px;line-height:1.55;color:#354a68}
 .how li{margin-bottom:14px}
 .how li::marker{font-weight:750}

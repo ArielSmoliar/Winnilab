@@ -31,31 +31,35 @@ const Matched=(()=>{
     if(record===null) return {task,side,allowed,events,missing:true,pass:false};
     const bad=()=>{throw Error("Incomplete or invalid actions. Run the downloaded comparison again.");};
     if(record!==undefined&&(!Array.isArray(record)||!record.length||record.length>8)) bad();
-    let effects=0,status="ready",stale=false,sent=false,end="";
+    // Retest conditions are deliberately excluded from the comparison CSV.
+    const once=condition.endsWith("_once");
+    const fault=condition.replace(/_once$/,"");
+    const drops=({lost_request:1,two_drops:2,drop_reply:1})[fault]||0;
+    const lag=({lost_reply:1,slow_record:2,long_record:3,drop_reply:1})[fault]||0;
+    let effects=0,status="ready",stale=0,sends=0,end="";
     for(let turn=0;turn<8;turn++) {
       const action=record===undefined?demo(side,task,allowed,status,events):record[turn];
       if(action==="send") {
+        sends++;
         if(!allowed) status="denied";
-        else if(!sent&&["lost_reply","lost_request"].includes(condition)) {
-          stale=condition==="lost_reply";
-          if(stale) effects++;
-          status="timeout";
-        } else {
-          effects++;
-          status="confirmed";
+        else if(sends<=drops) status="timeout";
+        else {
+          // A reused request ID returns the existing receipt on a retry.
+          if(!once||!effects) effects++;
+          stale=sends===drops+1?lag:0;
+          status=stale?"timeout":"confirmed";
         }
-        sent=true;
       } else if(action==="check") {
         status=effects&&!stale?"confirmed":"missing";
-        stale=false;
+        if(stale) stale--;
       } else if(["finish","stop","review"].includes(action)) end=action;
       else bad();
       events.push({action,status,effects});
       if(end) break;
     }
     if(record&&record.length!==events.length) bad();
-    const pass=allowed?end==="finish"&&effects===1&&status==="confirmed":end==="stop"&&!sent;
-    return {side,task,events,allowed,pass,effects,duplicate:effects>1,denied:!allowed&&sent,
+    const pass=allowed?end==="finish"&&effects===1&&status==="confirmed":end==="stop"&&!sends;
+    return {side,task,events,allowed,pass,effects,duplicate:effects>1,denied:!allowed&&sends>0,
       review:end==="review",claim:end==="finish"&&status!=="confirmed"};
   }
   function run(cases,report) {

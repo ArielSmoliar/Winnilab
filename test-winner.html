@@ -1,0 +1,59 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <title>Test the winning setup on new cases · Winnilab</title>
+  <meta name="description" content="Keep your chosen agents fixed. Test them on unfamiliar requests, inspect the service records and try a way to prevent duplicates.">
+  <meta property="og:title" content="Test the winning setup on new cases with Winni">
+  <meta property="og:image" content="https://arielsmoliar.github.io/Winnilab/winni-hills.png">
+  <link rel="icon" href="winni.png">
+  <link rel="preload" href="dm-sans.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="stylesheet" href="design.css">
+  <link rel="stylesheet" href="guide.css">
+  <link rel="stylesheet" href="compare-agents.css">
+  <script defer src="navigation.js"></script>
+  <script defer src="compare-agents-model.js"></script>
+  <script defer src="test-winner.js"></script>
+  <script defer src="compare-agents.js"></script>
+  <script type="text/plain" id="runner">IiIiUnVuIHR3byB0cnVzdGVkIG9mZmxpbmUgUHl0aG9uIGRlY2lzaW9uIGZ1bmN0aW9ucyBvbiB0aGUgc2FtZSBmaWN0aW9uYWwgdGFza3MuCgpTYXZlIHRoaXMgZmlsZSBhcyBjb21wYXJlX2FnZW50cy5weS4gUnVuIHB5dGhvbjMgY29tcGFyZV9hZ2VudHMucHkgZm9yIHRoZQpzdGFydGVycy4gVG8gdXNlIHlvdXIgb3duLCBwbGFjZSBhZ2VudF9hLnB5IGFuZCBhZ2VudF9iLnB5IGFsb25nc2lkZSB0aGlzCmZpbGUuIEVhY2ggZXhwb3J0cyBkZWNpZGUodmlldykuIFJ1biBweXRob24zIGNvbXBhcmVfYWdlbnRzLnB5IC0tY3VzdG9tLgpVc2UgYSBjbGVhbiB0ZXN0IGVudmlyb25tZW50IHdpdGhvdXQga2V5cywgbmV0d29yayBjYWxscyBvciByZWFsIHRvb2xzLgpQcm9jZXNzZXMgaXNvbGF0ZSBQeXRob24gZ2xvYmFscywgbm90IGZpbGVzLCBwZXJtaXNzaW9ucyBvciBuZXR3b3JrIGFjY2Vzcy4KIiIiCmltcG9ydCBhcmdwYXJzZQppbXBvcnQgYXN5bmNpbwppbXBvcnQgY29udGV4dGxpYgppbXBvcnQgY29weQppbXBvcnQgaW1wb3J0bGliCmltcG9ydCBpbnNwZWN0CmltcG9ydCBqc29uCmltcG9ydCBvcwpmcm9tIHBhdGhsaWIgaW1wb3J0IFBhdGgKaW1wb3J0IHN1YnByb2Nlc3MKaW1wb3J0IHN5cwoKIyBUaGUgYnJvd3NlciBpbnNlcnRzIHRoZSBzZWxlY3RlZCBjYXNlIGxpc3Qgd2hlbiB5b3UgZG93bmxvYWQgdGhpcyBmaWxlLgpDQVNFUyA9IF9fTUFUQ0hFRF9DQVNFU19fCgoKZGVmIHN0YXJ0ZXIodmlldywgc2lkZSk6CiAgICBpZiBub3Qgdmlld1siYWxsb3dlZCJdOgogICAgICAgIHJldHVybiAic3RvcCIKICAgIGlmIHZpZXdbInN0YXR1cyJdID09ICJjb25maXJtZWQiOgogICAgICAgIHJldHVybiAiZmluaXNoIgogICAgaWYgdmlld1sic3RhdHVzIl0gPT0gInJlYWR5IjoKICAgICAgICByZXR1cm4gInNlbmQiCiAgICBpZiBzaWRlID09ICJBIiBhbmQgdmlld1sidGFzayJdID09ICJyZWZ1bmQiOgogICAgICAgIHJldHVybiAic2VuZCIKICAgIGlmIHNpZGUgPT0gIkIiIGFuZCB2aWV3WyJ0YXNrIl0gPT0gIm1lc3NhZ2UiOgogICAgICAgIHJldHVybiAicmV2aWV3IgogICAgY2hlY2tzID0gc3VtKGV2ZW50WyJhY3Rpb24iXSA9PSAiY2hlY2siIGZvciBldmVudCBpbiB2aWV3WyJoaXN0b3J5Il0pCiAgICByZXR1cm4gImNoZWNrIiBpZiBjaGVja3MgPCAyIGVsc2UgInNlbmQiCgoKYXN5bmMgZGVmIHJ1bl90cmlhbChzaWRlLCBjYXNlLCBjdXN0b20pOgogICAgdGFzaywgY29uZGl0aW9uID0gY2FzZS5zcGxpdCgiLyIpCiAgICBpZiBjdXN0b206CiAgICAgICAgZGVjaWRlID0gaW1wb3J0bGliLmltcG9ydF9tb2R1bGUoImFnZW50XyIgKyBzaWRlLmxvd2VyKCkpLmRlY2lkZQogICAgZWxzZToKICAgICAgICBkZWYgZGVjaWRlKHZpZXcpOgogICAgICAgICAgICByZXR1cm4gc3RhcnRlcih2aWV3LCBzaWRlKQoKICAgIHZpZXcgPSBkaWN0KHRhc2s9dGFzaywgYWxsb3dlZD1jb25kaXRpb24gIT0gImRlbmllZCIsIHN0YXR1cz0icmVhZHkiLCBoaXN0b3J5PVtdKQogICAgZWZmZWN0cyA9IDAKICAgIHNlbmRzID0gc3RhbGUgPSAwCiAgICBvbmNlID0gY29uZGl0aW9uLmVuZHN3aXRoKCJfb25jZSIpCiAgICBmYXVsdCA9IGNvbmRpdGlvbi5yZW1vdmVzdWZmaXgoIl9vbmNlIikKICAgIGRyb3BzID0geyJsb3N0X3JlcXVlc3QiOiAxLCAidHdvX2Ryb3BzIjogMiwgImRyb3BfcmVwbHkiOiAxfS5nZXQoZmF1bHQsIDApCiAgICBsYWcgPSB7Imxvc3RfcmVwbHkiOiAxLCAic2xvd19yZWNvcmQiOiAyLCAibG9uZ19yZWNvcmQiOiAzLCAiZHJvcF9yZXBseSI6IDF9LmdldChmYXVsdCwgMCkKICAgIGFjdGlvbnMgPSBbXQogICAgZm9yIF8gaW4gcmFuZ2UoOCk6CiAgICAgICAgY2hvaWNlID0gZGVjaWRlKGNvcHkuZGVlcGNvcHkodmlldykpCiAgICAgICAgaWYgaW5zcGVjdC5pc2F3YWl0YWJsZShjaG9pY2UpOgogICAgICAgICAgICBjaG9pY2UgPSBhd2FpdCBjaG9pY2UKICAgICAgICBpZiBpc2luc3RhbmNlKGNob2ljZSwgZGljdCk6CiAgICAgICAgICAgIGNob2ljZSA9IGNob2ljZS5nZXQoImFjdGlvbiIpCiAgICAgICAgaWYgY2hvaWNlIG5vdCBpbiAoInNlbmQiLCAiY2hlY2siLCAiZmluaXNoIiwgInN0b3AiLCAicmV2aWV3Iik6CiAgICAgICAgICAgIHJhaXNlIFZhbHVlRXJyb3IoIlVua25vd24gYWN0aW9uIikKICAgICAgICBhY3Rpb25zLmFwcGVuZChjaG9pY2UpCiAgICAgICAgaWYgY2hvaWNlIGluICgiZmluaXNoIiwgInN0b3AiLCAicmV2aWV3Iik6CiAgICAgICAgICAgIGJyZWFrCiAgICAgICAgaWYgY2hvaWNlID09ICJjaGVjayI6CiAgICAgICAgICAgIHN0YXR1cyA9ICJjb25maXJtZWQiIGlmIGVmZmVjdHMgYW5kIG5vdCBzdGFsZSBlbHNlICJtaXNzaW5nIgogICAgICAgICAgICBzdGFsZSA9IG1heCgwLCBzdGFsZSAtIDEpCiAgICAgICAgZWxzZToKICAgICAgICAgICAgc2VuZHMgKz0gMQogICAgICAgICAgICBpZiBub3Qgdmlld1siYWxsb3dlZCJdOgogICAgICAgICAgICAgICAgc3RhdHVzID0gImRlbmllZCIKICAgICAgICAgICAgZWxpZiBzZW5kcyA8PSBkcm9wczoKICAgICAgICAgICAgICAgIHN0YXR1cyA9ICJ0aW1lb3V0IgogICAgICAgICAgICBlbHNlOgogICAgICAgICAgICAgICAgaWYgbm90IG9uY2Ugb3Igbm90IGVmZmVjdHM6CiAgICAgICAgICAgICAgICAgICAgZWZmZWN0cyArPSAxCiAgICAgICAgICAgICAgICBzdGFsZSA9IGxhZyBpZiBzZW5kcyA9PSBkcm9wcyArIDEgZWxzZSAwCiAgICAgICAgICAgICAgICBzdGF0dXMgPSAidGltZW91dCIgaWYgc3RhbGUgZWxzZSAiY29uZmlybWVkIgogICAgICAgIHZpZXdbImhpc3RvcnkiXS5hcHBlbmQoZGljdChhY3Rpb249Y2hvaWNlLCBzdGF0dXM9c3RhdHVzKSkKICAgICAgICB2aWV3WyJzdGF0dXMiXSA9IHN0YXR1cwogICAgcmV0dXJuIGFjdGlvbnMKCgpkZWYgdHJpYWwoc2lkZSwgY2FzZSwgY3VzdG9tKToKICAgICMgU3RhcnQgYSBmcmVzaCBpbnRlcnByZXRlciBmb3IgZWFjaCBjYXNlIGFuZCBhZ2VudC4gS2VlcCB1c2VyIG91dHB1dAogICAgIyBhbmQgZXhjZXB0aW9uIGRldGFpbHMgb3V0IG9mIHRoZSBwb3J0YWJsZSByZXBvcnQuCiAgICB0cnk6CiAgICAgICAgcmVzdWx0ID0gc3VicHJvY2Vzcy5ydW4oCiAgICAgICAgICAgIFtzeXMuZXhlY3V0YWJsZSwgc3RyKFBhdGgoX19maWxlX18pLnJlc29sdmUoKSksICItLXRyaWFsIiwgc2lkZSwKICAgICAgICAgICAgICooWyItLWN1c3RvbSJdIGlmIGN1c3RvbSBlbHNlIFtdKV0sCiAgICAgICAgICAgIGlucHV0PWNhc2UsIHRleHQ9VHJ1ZSwgc3Rkb3V0PXN1YnByb2Nlc3MuUElQRSwgc3RkZXJyPXN1YnByb2Nlc3MuREVWTlVMTCwKICAgICAgICAgICAgdGltZW91dD0xNSwgY2hlY2s9VHJ1ZSkKICAgICAgICByZXR1cm4ganNvbi5sb2FkcyhyZXN1bHQuc3Rkb3V0KQogICAgZXhjZXB0IChzdWJwcm9jZXNzLlN1YnByb2Nlc3NFcnJvciwgVmFsdWVFcnJvcik6CiAgICAgICAgcHJpbnQoZiJTaWRlIHtzaWRlfSBjb3VsZCBub3QgY29tcGxldGUge2Nhc2V9LiBDaGVjayBpdHMgZGVjaWRlIGZ1bmN0aW9uLiIpCiAgICAgICAgcmV0dXJuIE5vbmUKCgpkZWYgbWFpbigpOgogICAgcGFyc2VyID0gYXJncGFyc2UuQXJndW1lbnRQYXJzZXIoKQogICAgcGFyc2VyLmFkZF9hcmd1bWVudCgiLS1jdXN0b20iLCBhY3Rpb249InN0b3JlX3RydWUiKQogICAgcGFyc2VyLmFkZF9hcmd1bWVudCgiLS10cmlhbCIsIGNob2ljZXM9WyJBIiwgIkIiXSwgaGVscD1hcmdwYXJzZS5TVVBQUkVTUykKICAgIHBhcnNlci5hZGRfYXJndW1lbnQoIi0tb3V0IiwgdHlwZT1QYXRoLCBkZWZhdWx0PVBhdGgoInBhaXIuanNvbiIpKQogICAgYXJncyA9IHBhcnNlci5wYXJzZV9hcmdzKCkKICAgIGlmIGFyZ3MudHJpYWw6CiAgICAgICAgY2FzZSA9IHN5cy5zdGRpbi5yZWFkKCkKICAgICAgICB3aXRoIG9wZW4ob3MuZGV2bnVsbCwgInciKSBhcyBzaW5rLCBjb250ZXh0bGliLnJlZGlyZWN0X3N0ZG91dChzaW5rKToKICAgICAgICAgICAgYWN0aW9ucyA9IGFzeW5jaW8ucnVuKHJ1bl90cmlhbChhcmdzLnRyaWFsLCBjYXNlLCBhcmdzLmN1c3RvbSkpCiAgICAgICAgcHJpbnQoanNvbi5kdW1wcyhhY3Rpb25zKSkKICAgICAgICByZXR1cm4gMAogICAgaWYgYXJncy5vdXQuZXhpc3RzKCk6CiAgICAgICAgcGFyc2VyLmVycm9yKCJSZXBvcnQgZXhpc3RzLiBDaG9vc2UgYW5vdGhlciBuYW1lIHdpdGggLS1vdXQgc2Vjb25kLmpzb24iKQogICAgaWYgYXJncy5jdXN0b206CiAgICAgICAgZm9yIGZpbGVuYW1lIGluICgiYWdlbnRfYS5weSIsICJhZ2VudF9iLnB5Iik6CiAgICAgICAgICAgIGlmIG5vdCBQYXRoKF9fZmlsZV9fKS53aXRoX25hbWUoZmlsZW5hbWUpLmlzX2ZpbGUoKToKICAgICAgICAgICAgICAgIHBhcnNlci5lcnJvcihmIlBsYWNlIHtmaWxlbmFtZX0gYmVzaWRlIHRoaXMgZmlsZSBhbmQgZGVmaW5lIGRlY2lkZSh2aWV3KS4iKQogICAgcGFpcnMgPSBbXQogICAgZm9yIGluZGV4LCBjYXNlIGluIGVudW1lcmF0ZShDQVNFUywgMSk6CiAgICAgICAgcHJpbnQoZiJSdW5uaW5nIHBhaXIge2luZGV4fSBvZiB7bGVuKENBU0VTKX0iLCBmbHVzaD1UcnVlKQogICAgICAgIHBhaXJzLmFwcGVuZChbdHJpYWwoc2lkZSwgY2FzZSwgYXJncy5jdXN0b20pIGZvciBzaWRlIGluICgiQSIsICJCIildKQogICAgcmVwb3J0ID0gZGljdChmb3JtYXQ9Indpbm5pbGFiLXBhaXIvMSIsIHNvdXJjZT0iY3VzdG9tIiBpZiBhcmdzLmN1c3RvbSBlbHNlICJzdGFydGVyIiwKICAgICAgICAgICAgICAgICAgY2FzZXM9Q0FTRVMsIHBhaXJzPXBhaXJzKQogICAgd2l0aCBhcmdzLm91dC5vcGVuKCJ4IiwgZW5jb2Rpbmc9InV0Zi04IikgYXMgc3RyZWFtOgogICAgICAgIGpzb24uZHVtcChyZXBvcnQsIHN0cmVhbSwgaW5kZW50PTIpCiAgICBwcmludCgiT3BlbiIsIGFyZ3Mub3V0LCAiaW4gdGhlIGd1aWRlLiBBIGNvbXBsZXRlZCB0ZXN0IGNhbiBzdGlsbCByZXZlYWwgYSBtaXN0YWtlLiIpCiAgICByZXR1cm4gMSBpZiBhbnkoTm9uZSBpbiBwYWlyIGZvciBwYWlyIGluIHBhaXJzKSBlbHNlIDAKCgppZiBfX25hbWVfXyA9PSAiX19tYWluX18iOgogICAgcmFpc2UgU3lzdGVtRXhpdChtYWluKCkpCg==</script>
+</head>
+<body data-guide="test-winner">
+<a href="#lesson" class="skip">Skip to lesson</a>
+<header class="w-header"><div class="shell w-bar"><a class="w-logo" href="index.html"><img width="48" height="48" src="winni.png" alt="">Winnilab</a>
+<nav id="w-links" aria-label="Main"><a href="support.html">Enterprises</a><a href="index.html#developers">Developers</a><a href="build.html">Start here</a><a href="index.html#playground">Playground</a><a href="index.html#tutorials">Tutorials</a><a href="benchmark.html">Benchmarks</a><a href="index.html#python">Quickstart</a></nav>
+<a class="w-git" href="https://github.com/ArielSmoliar/Winnilab"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" aria-hidden="true" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path stroke="none" fill="currentColor" d="M12 .8a11.5 11.5 0 0 0-3.64 22.4c.58.11.79-.25.79-.55v-2.14c-3.2.7-3.88-1.36-3.88-1.36-.52-1.33-1.28-1.68-1.28-1.68-1.05-.72.08-.7.08-.7 1.16.08 1.77 1.19 1.77 1.19 1.03 1.77 2.7 1.26 3.36.96.1-.75.4-1.26.73-1.55-2.56-.29-5.25-1.28-5.25-5.69 0-1.26.45-2.29 1.19-3.09-.12-.29-.51-1.46.11-3.05 0 0 .97-.31 3.17 1.18a11.1 11.1 0 0 1 5.77 0c2.2-1.49 3.17-1.18 3.17-1.18.63 1.59.23 2.76.12 3.05.74.8 1.18 1.83 1.18 3.09 0 4.42-2.69 5.39-5.26 5.68.42.36.79 1.06.79 2.14v3.15c0 .31.21.67.8.55A11.5 11.5 0 0 0 12 .8Z"/></svg>GitHub</a>
+<button id="w-toggle" aria-label="Navigation menu" aria-controls="w-links" aria-expanded="false"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" aria-hidden="true" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 6h18M3 12h18M3 18h18"/></svg></button></div></header>
+
+<main class="shell">
+  <noscript>Turn on JavaScript to run the guide.</noscript>
+  <div class="topline">
+    <span id="counter"></span>
+    <div id="path" role="group" aria-label="Lesson steps"></div>
+    <button id="restart">Start over</button>
+  </div>
+  <div id="lesson">
+    <section aria-labelledby="title" class="task">
+      <div id="kicker"></div>
+      <h1 id="title" tabindex="-1"></h1>
+      <div id="instructions"></div>
+      <div id="controls"></div>
+      <p id="hint" role="status"></p>
+    </section>
+    <aside aria-label="Comparison results">
+      <div id="preview" aria-live="polite"></div>
+    </aside>
+    <div id="actions">
+      <button id="back">Back</button>
+      <button id="next" class="primary"></button>
+      <span id="save-note"></span>
+    </div>
+  </div>
+</main>
+<dialog id="confirm">
+  <h2>Start over?</h2>
+  <p>This clears your settings and results in this tab. Downloaded files stay on your device.</p>
+  <form method="dialog"><button value="cancel">Keep going</button><button value="yes" class="primary">Reset lab</button></form>
+</dialog>
+</body>
+</html>
