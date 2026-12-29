@@ -3,6 +3,8 @@ from html import escape
 import json
 from pathlib import Path
 
+import benchmark_v3
+
 
 def read_counts(report):
     header = "| Configuration | Confirmed once | Duplicate | Unconfirmed | No call | Reached store | Recovered after empty lookup |"
@@ -163,6 +165,8 @@ def render_consumer(body, out):
         rows = consumer_results(data, study)
         data[study]["totals"] = rows
         body = body.replace("{{" + study + "_table}}", consumer_table(study, rows))
+    points = {r["app"]: r["points"] for r in data["v2"]["totals"]}
+    body = benchmark_v3.render(body, out, {key: points[name] for key, name in data["apps"].items()})
     chart = []
     for r in data["reliability"]["totals"]:
         cells = []

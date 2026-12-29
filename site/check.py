@@ -124,6 +124,20 @@ with sync_playwright() as pw:
     visit("study.html")
     page.locator('.start a[href="benchmark.html"]').press("Enter")
     assert page.url.endswith("/benchmark.html")
+    assert page.locator("h1").count() == 1
+    assert page.locator("#v3 table tbody tr td:last-child").all_text_contents() == [
+        "v3 score100%", "v3 score90%", "v3 score72.67%", "v3 score22.67%"]
+    assert page.locator(".v3-data .batch-grid li").count() == 60
+    assert page.locator(".v3-data .batch-grid .duplicate").count() == 9
+    assert page.locator(".v3-data a[download]").get_attribute("href") == "gear-desk-v3.csv"
+    page.locator('#v3 a[href="#efficiency"]').press("Enter")
+    assert page.url.endswith("#efficiency")
+    page.locator("#token-sources").press("Enter")
+    for width in (320, 390, 768, 1024, 1360):
+        page.set_viewport_size({"width": width, "height": 820})
+        fits()
+        assert page.locator(".v3-data td").evaluate_all(
+            "cells => cells.every(el => el.scrollWidth <= el.clientWidth + 1)")
     consumer = json.loads((ROOT / "consumer-results.json").read_text())
     for key, count, expected_scores in (
         ("v2", 15, [100, 90, 58.67, 30]), ("reliability", 12, [100, 90, 75, -17.5])

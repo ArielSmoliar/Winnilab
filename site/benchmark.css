@@ -32,7 +32,7 @@
 #muse .eyebrow {margin:0 0 .6rem}
 #tickets {border-top:2px solid var(--line);padding-top:2rem;margin:0;scroll-margin-top:1rem}
 #tickets .eyebrow {margin:0}
-#v2 h1 {font-size:clamp(2rem,4vw,3.25rem);letter-spacing:-.045em}
+#v3 h1 {font-size:clamp(2rem,4vw,3.25rem);letter-spacing:-.045em}
 #tickets .intro {max-width:80ch}
 :is(#tickets,.consumer) .jump {margin-bottom:1.25rem;font-size:.94rem}
 #consumer-apps,#sdk {scroll-margin-top:1rem;margin-top:2rem}
@@ -71,7 +71,7 @@
   #tickets td:last-child span {display:block}
 }
 
-#v2 {margin:0}
+#v3 {margin:0}
 .consumer,.consumer h3 {scroll-margin-top:1rem}
 .consumer .eyebrow {margin:0 0 .65rem}
 .consumer h3 {font-size:1.26rem;letter-spacing:-.02em;margin:1.55rem 0 .6rem}
@@ -81,7 +81,7 @@
 .consumer thead th:last-child {width:auto}
 .consumer th b {color:var(--muted);display:inline-block;font:600 .85rem var(--mono);width:1.8rem}
 .consumer td:last-child {color:#1249c3;background:#edf4ff;font-size:1.1rem;font-weight:750}
-#reliability {border-top:2px solid var(--line);padding-top:2rem}
+#v2,#reliability {border-top:2px solid var(--line);padding-top:2rem}
 .batch-grid {display:grid;gap:.45rem;font-variant-numeric:tabular-nums}
 .batch-grid div {display:grid;grid-template-columns:9rem 1fr;align-items:center}
 .batch-grid ol {display:grid;grid-template-columns:repeat(12,minmax(0,1fr));list-style:none;padding:0;gap:.25rem;margin:0}
@@ -101,4 +101,34 @@
 @media(max-width:44rem) {
   .batch-grid ol {grid-template-columns:repeat(6,minmax(0,1fr))}
   .batch-grid li {font-size:clamp(.74rem,3.5vw,.88rem)}
+}
+
+#v3 .jump {margin:.65rem 0}
+#v3 table {margin-top:1.2rem}
+#v3 tbody tr:first-child td:last-child {color:#125940;background:#d8f2e9}
+.v3-data h2 {border-top:2px solid var(--line);padding-top:1.7rem;margin-top:2.1rem;scroll-margin-top:.7rem}
+.v3-data h3 {margin:1.5rem 0 .7rem;font-size:1.15rem}
+.v3-data p {max-width:88ch}
+.v3-data .caption {font-size:.93rem;color:var(--muted)}
+.v3-data .metric-scroll {overflow-x:auto;margin:1.2rem 0}
+.v3-data .metrics {table-layout:fixed;display:table;line-height:1.3;min-width:16.9rem;margin:0}
+.v3-data .metrics tr {background:#fff}
+.v3-data .metrics tr th:first-child {position:sticky;left:0;background:inherit}
+.v3-data .metrics thead tr {background:#edf4ff}
+.v3-data .metrics thead {display:table-header-group;position:static;clip-path:none;height:auto;width:auto}
+.v3-data .metrics tbody {display:table-row-group}
+.v3-data .metrics tr {display:table-row}
+.v3-data .metrics :is(th,td) {display:table-cell;text-align:right;width:auto;padding:.57rem .7rem}
+.v3-data .metrics thead th:last-child {width:auto}
+.v3-data .metrics th:first-child {width:32%;text-align:left}
+.v3-data .metrics tbody th {font-weight:550}
+.v3-data .metrics tbody tr:nth-child(even) {background:#f0f5fb}
+.v3-data .batch-grid ol {grid-template-columns:repeat(15,minmax(0,1fr))}
+@media(max-width:51rem) {
+  .v3-data .batch-grid ol {grid-template-columns:repeat(5,minmax(0,1fr))}
+  .v3-data .batch-grid div {margin-top:.35rem}
+  .v3-data .metrics :is(th,td) {font-size:clamp(.7rem,3.25vw,.94rem);padding:.5rem .14rem}
+  .v3-data .metrics th:first-child {width:29%}
+  #v3 tbody tr:first-child td:last-child {background:transparent}
+  .v3-data .metrics td {white-space:nowrap;letter-spacing:-.03em}
 }

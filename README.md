@@ -133,18 +133,20 @@ If the starter itself changed, extract a fresh ZIP into a new folder. For a modi
 
 [Private study worksheet](docs/camera-first-use.md) · [First-time tester brief](https://arielsmoliar.github.io/Winnilab/test.html) · [Private feedback](https://arielsmoliar.github.io/Winnilab/study.html#feedback) · [Grok Bot debugger](https://arielsmoliar.github.io/Winnilab/grok-bot.html) · [Tutorial 27](https://arielsmoliar.github.io/Winnilab/agent-security.html)
 
-## Consumer app benchmark v2
+## Consumer app benchmark v3
 
-[Benchmark v2](https://arielsmoliar.github.io/Winnilab/benchmark.html#v2) tested four apps on 1,200 simulated orders. Each app handled three shuffled sets of 100 tasks across purchases, bookings, refunds and cancellations. A correct outcome earns one point, a duplicate costs two and other outcomes earn zero.
+[Benchmark v3](https://arielsmoliar.github.io/Winnilab/benchmark.html#v3) tested four apps on the same 1,200 simulated orders across purchases, bookings, refunds and cancellations. Each correct resolution earns one point, each duplicated row scores −2 in total, and other outcomes earn zero.
 
-| App | Correct out of 300 | Duplicate orders | Score |
-| --- | ---: | ---: | ---: |
-| Claude Duet | 300 | 0 | 100% |
-| OpenAI Dot | 270 | 0 | 90% |
-| Muse 18.2 | 192 | 8 | 58.67% |
-| Grok Bot | 200 | 55 | 30% |
+| App | Correct out of 300 | Duplicate rows | Extra buyer requests | Score |
+| --- | ---: | ---: | ---: | ---: |
+| Claude Duet | 300 | 0 | 0 | 100% |
+| ChatGPT Dot | 270 | 0 | 0 | 90% |
+| Meta Muse | 234 | 8 | 8 | 72.67% |
+| Grok Bot | 220 | 76 | 95 | 22.67% |
 
-The [separate reliability study](https://arielsmoliar.github.io/Winnilab/benchmark.html#reliability) repeated the same 20 orders 12 times per app. Those 960 orders are excluded from the v2 scores. [Download both studies’ aggregate results](https://arielsmoliar.github.io/Winnilab/consumer-results.json).
+Simulated buyer requests are separate from human permission prompts. The [efficiency comparison](https://arielsmoliar.github.io/Winnilab/benchmark.html#efficiency) counts visible text with a shared tokenizer. Actual provider usage is unknown. [Download the 60 v3 batches](https://arielsmoliar.github.io/Winnilab/gear-desk-v3.csv).
+
+[Benchmark v2](https://arielsmoliar.github.io/Winnilab/benchmark.html#v2) and the [separate 960-order reliability study](https://arielsmoliar.github.io/Winnilab/benchmark.html#reliability) remain available with their [aggregate results](https://arielsmoliar.github.io/Winnilab/consumer-results.json). Neither contributes to the v3 scores.
 
 ## Earlier camera study
 
