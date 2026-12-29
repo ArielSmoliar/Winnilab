@@ -268,6 +268,7 @@
       ${row("One-time setup",dollars(x.setup*100))}
       ${row("Days meeting the goal",stress(x).filter(t=>t.meets).length+" of 4")}
       <small>Comparison assumes you can avoid today’s costs for the same output. Missed work has no dollar penalty here. Check the service goal first.</small>
+      <p><a href="optimize.html">Find the best team for my goals</a></p>
       <details><summary>How the simulation works</summary>
       <p>All requests arrive at opening. Agents work for seven hours and finish in batches. We round cumulative handoffs to whole tasks. People take the next available task until hour eight, with no overtime. Unfinished work stays on that day’s report.</p>
       <p>Each attempt uses the same number of calls. All agents and reviewers are paid even when idle. Only completed reviews can recover failures. No extra tools, retries, demand spikes within a day or later repeat requests are modeled.</p>

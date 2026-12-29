@@ -38,7 +38,7 @@ const Economics=(()=>{
   // The first batch starts at opening. Group simultaneous arrivals so runtime
   // depends on minutes per shift, not on the number of requests or agents.
   function simulate(x,agents=x.agents,demand=x.demand,fail=x.fail) {
-    const arrivals=new Array(481).fill(0), finishes=new Array(481).fill(0);
+    const arrivals=new Array(481).fill(0);
     let tried=0, escalated=0;
     for(let t=x.duration;t<=420&&tried<demand;t+=x.duration) {
       tried+=Math.min(agents,demand-tried);
@@ -46,6 +46,23 @@ const Economics=(()=>{
       arrivals[t]=total-escalated;
       escalated=total;
     }
+    const {queue,waiting,peak,reviewed,needed}=reviewQueue(x,arrivals);
+    const fixed=Math.round(x.hosting*100)*agents;
+    const people=Math.round(x.wage*100)*8*x.staff;
+    const llm=Math.round(tried*x.calls*Math.round(x.price*10000)/100);
+    const daily=fixed+people+llm;
+    const direct=tried-escalated, rescued=Math.round(reviewed*x.recovery/100);
+    const success=direct+rescued, unstarted=demand-tried, unresolved=reviewed-rescued;
+    const meets=success*100>=demand*x.target;
+    const equivalent=Math.round(x.baseline*100)*success;
+    const margin=equivalent-daily, upfront=Math.round(x.setup*100);
+    const payback=margin>0?Math.ceil(upfront/margin):null;
+    const unit=success?daily/success:null;
+    return {queue,agents,demand,fail,tried,escalated,reviewed,peak,waiting,needed,unstarted,unresolved,
+      direct,rescued,success,meets,unit,llm,fixed,people,daily,equivalent,margin,payback};
+  }
+  function reviewQueue(x,arrivals) {
+    const finishes=new Array(481).fill(0);
     const queue=[0];
     let waiting=0,peak=0,free=x.staff,reviewed=0,suffix=0,needed=0;
     for(let t=1;t<=480;t++) {
@@ -67,19 +84,7 @@ const Economics=(()=>{
       suffix+=arrivals[t];
       if(arrivals[t]) needed=Math.max(needed,Math.ceil(suffix/Math.floor((480-t)/x.review)));
     }
-    const fixed=Math.round(x.hosting*100)*agents;
-    const people=Math.round(x.wage*100)*8*x.staff;
-    const llm=Math.round(tried*x.calls*Math.round(x.price*10000)/100);
-    const daily=fixed+people+llm;
-    const direct=tried-escalated, rescued=Math.round(reviewed*x.recovery/100);
-    const success=direct+rescued, unstarted=demand-tried, unresolved=reviewed-rescued;
-    const meets=success*100>=demand*x.target;
-    const equivalent=Math.round(x.baseline*100)*success;
-    const margin=equivalent-daily, upfront=Math.round(x.setup*100);
-    const payback=margin>0?Math.ceil(upfront/margin):null;
-    const unit=success?daily/success:null;
-    return {queue,agents,demand,fail,tried,escalated,reviewed,peak,waiting,needed,unstarted,unresolved,
-      direct,rescued,success,meets,unit,llm,fixed,people,daily,equivalent,margin,payback};
+    return {queue,waiting,peak,reviewed,needed,finishes};
   }
   function compare(x) {
     const rows=[...new Set([...sizes,x.agents])].sort((a,b)=>a-b).map(n=>simulate(x,n));
@@ -91,5 +96,5 @@ const Economics=(()=>{
     return [["Normal",x.demand,x.fail],["Demand change",load,x.fail],["Failure change",x.demand,x.fault],
       ["Both changes",load,x.fault]].map(([label,d,f])=>({label,...simulate(x,x.agents,d,f)}));
   }
-  return {format,fields,sizes,read,simulate,compare,stress};
+  return {format,fields,sizes,read,reviewQueue,simulate,compare,stress};
 })();
