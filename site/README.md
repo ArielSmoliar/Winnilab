@@ -25,6 +25,21 @@ After building the website in a clean checkout, run `python site/space/build.py`
 
 The GitHub repository variable `HF_SPACE_ID` selects the destination (`owner/space-name`). To set up a new destination, create a Static HTML Space, then [trust GitHub Actions](https://huggingface.co/docs/hub/trusted-publishers) for this repository, branch `main` and workflow `huggingface.yml` in its settings. Set the variable and dispatch the workflow from `main`. No stored Hugging Face token is needed. Unset the variable to pause deployment.
 
+## Connect any agent
+
+Open [the eight-step guide](https://arielsmoliar.github.io/Winnilab/connect-any.html) or `dist/site/connect-any.html`. The [builder](connect_any.py) bundles [the kit](connect_kit/README.md) as `winnilab-connect.zip` and runs its Python starter twice for each task. The expected failure is a duplicate after a lost reply. The repair looks twice when the first check is empty. The normal reply, lost request and denied request provide controls. All three tasks use the same simulated service semantics.
+
+The [browser lesson](playground/connect-any.js) replays only bounded action sequences. Practice mode uses the packaged starter’s saved runs and a one-check experiment. Local mode requires matching task, connector and starter or custom reports. The browser rejects extra fields and invalid or incomplete sequences and recomputes service effects and pass/fail outcomes. It cannot authenticate the originating agent. A comparison download is for review and is separate from the individual input reports.
+
+Start a fresh Python 3.12 or 3.13 environment for each optional SDK. The [connector recipes](connect_kit/README.md#connector-recipes) list the tested versions and required entry points. The SDK starters use scripted models, the REST starter uses loopback and the MCP starter uses a local process. User code can still access real resources, so only run trusted test copies with live tools and external calls removed.
+
+Run `python site/check.py` for [browser and kit tests](check_connect_any.py), including a custom async function, loopback HTTP, file validation, Windows command rendering, all task choices, duplicate detection and recovery. To smoke-test an optional SDK, install the corresponding package in an isolated environment, extract the kit and run both commands below. Replace langgraph with the chosen connector. Expect exit codes 1 and 0, respectively.
+
+```sh
+python connect_agent.py langgraph refund --out before.json
+python connect_agent.py langgraph refund --repair --out after.json
+```
+
 ## Simulate my production environment
 
 Open [the eight-step lab](https://arielsmoliar.github.io/Winnilab/production.html) or the local build at `dist/site/production.html`. Start with Winni’s practice records. In step 2, choose the slower second shift to see the mismatch warning, or select **Use my own CSV** to download a working template. The [lesson](playground/production.js) processes files in memory. Refreshing or resetting clears the session. Check the description and aggregate results before sharing the downloaded text brief.

@@ -1,0 +1,71 @@
+#w-links a[href="build.html"]{color:inherit}
+#w-links a[href="index.html#developers"]{color:#174dcd}
+#lesson{column-gap:5%;padding-top:clamp(22px,3vw,42px)}
+#kicker{font-weight:740;color:#174dcd;margin-bottom:10px}
+h1{font-size:clamp(2.1rem,3.8vw,3.45rem);max-width:19ch}
+#lesson .choice{margin-top:11px;padding:14px 16px;justify-content:flex-start;gap:13px}
+fieldset+small{margin-top:12px}
+.choice b{font-size:1.08rem;letter-spacing:-.02em}
+#controls label{display:block;font-weight:720}
+#controls label.choice{display:flex}
+.choice small,#controls button+small,#controls input+small,#modeHelp{display:block;margin-top:5px;font-weight:450}
+#controls legend,#controls label:not(.choice){margin-bottom:8px}
+#picker,#controls details,#controls .rule,#controls p+label,.command+label{margin-top:20px}
+#lesson .outline,.command button{display:inline-flex;align-items:center;justify-content:center;border:1px solid #a8bedf;border-radius:10px;color:#164dc8;background:white;padding:10px 16px;text-decoration:none;font-weight:730}
+#lesson .outline:hover:enabled,.command button:hover,#lesson a.outline:hover{background:#e8f1ff}
+#lesson button:disabled{opacity:.5;cursor:default}
+#hint:not(:empty){color:#18416a;background:#e4eefc}
+#preview{padding:0}
+.body{padding:clamp(20px,2.3vw,34px)}
+.body h2{margin-bottom:14px}
+.wire{background:#102d55;color:white;padding:clamp(21px,3vw,39px);background-image:radial-gradient(#7098bb40 1px,transparent 1px);background-size:15px 15px}
+.nodes{display:grid;grid-template-columns:23% 1fr 23%;align-items:center;gap:5%}
+.nodes img,.nodes svg{width:100%;height:auto;display:block}
+.nodes img{padding:6%;background:#d9ebff;border-radius:50%}
+.wire path{fill:none;stroke-width:4;stroke-linecap:round;stroke-linejoin:round}
+.wire .service path:first-child{fill:#edf6ff}
+.ends,.case-list button,.scores>div,.total,.command{display:flex;align-items:center;justify-content:space-between;gap:10px}
+.ends{margin-top:17px;font-size:1.07rem;letter-spacing:-.02em;font-weight:700}
+.ends span:last-child{text-align:right}
+.body .rule{font-weight:560;background:#ddf7ef;color:#075c50}
+#preview .cases{margin:0;padding-left:22px}
+#preview .cases small{margin-top:4px}
+dt{font-weight:750;color:#174dcd}
+dd{margin:0 0 10px}
+#preview dl{margin-bottom:0}
+#preview pre{white-space:pre-wrap;font-size:.94rem}
+.command{background:#122d51;color:white;border-radius:12px;padding:12px 14px;margin:12px 0 18px}
+.command code{white-space:pre-wrap;font-weight:500;font-size:.91rem;flex:1;min-width:0}
+.command button{padding:6px 12px;flex:none}
+#file{font-size:.95rem;padding:10px}
+#file::file-selector-button{font:inherit;cursor:pointer}
+.case-list{display:grid;gap:10px}
+.case-list button,.scores>div,.total{padding:14px 0;border-bottom:1px solid var(--line);text-align:left}
+.case-list button{background:white;border:1px solid #cbd8eb;padding:12px 16px}
+.case-list [aria-pressed=true]{background:#e8f1ff;border-color:#2059ed;box-shadow:inset 0 0 0 1px #2059ed}
+.pass{color:#03634d}
+.miss{color:#a3371c}
+#timeline>div{display:grid;grid-template-columns:30px 1fr 36%;gap:10px;align-items:center;border-bottom:1px solid var(--line);padding:14px 0}
+#timeline strong{font-size:.95rem;text-align:right}
+#timeline>div>span{border-radius:50%;text-align:center;font-weight:700;line-height:30px;background:#e3eeff;color:#1851ba}
+.total{font-size:1.1rem}
+table{width:100%;text-align:right;border-collapse:collapse}
+td,th{padding:14px 2px;border-bottom:1px solid var(--line)}
+th:first-child{text-align:left;width:34%}
+td{font-weight:720}
+td small{font-weight:500}
+@media(min-width:761px) and (max-width:1070px){
+ #path button{font-size:0;gap:0;padding-inline:4px}
+ .body{padding:18px}
+}
+@media(max-width:760px){
+ #lesson{padding-top:22px}
+ #lesson .choice{flex-direction:row;padding:12px;gap:11px}
+ .body{padding:18px}
+ .command{flex-wrap:wrap;padding:12px}
+ .command code{font-size:.85rem}
+ #preview table{font-size:.93rem}
+ #preview td small{font-size:.85rem}
+ #timeline>div{gap:7px}
+ #lesson .outline{max-width:100%}
+}

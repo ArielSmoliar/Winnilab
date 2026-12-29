@@ -9,6 +9,7 @@ from pathlib import Path
 
 import benchmark
 import camera_guide
+import connect_any
 import real_agent
 from hosted import style_site
 from lessons import LESSONS
@@ -50,6 +51,7 @@ def assets():
                   "trials.js", "trials.css", "camera-model.js", "deploy.js", "deploy.css", "launch.png",
                   "monitor.js", "monitor.css", "monitor.png", "agent-options.js",
                   "pr-review.js", "review-model.js", "pr-review.css", "review-lab.png",
+                  "connect-any.js", "connect-any.css",
                   "real-agent.js", "real-agent.css",
                   "production.js", "production-model.js", "production.css",
                   "economics.js", "economics-model.js", "economics.css",
@@ -287,6 +289,9 @@ def guide():
     write("workflow.html", workflow.replace("{{header}}", HEADER))
     swarm = (PLAYGROUND / "swarm.html").read_text(encoding="utf-8")
     write("swarm.html", swarm.replace("{{header}}", HEADER))
+    connect = (PLAYGROUND / "connect-any.html").read_text(encoding="utf-8")
+    write("connect-any.html", connect.replace("{{header}}", HEADER)
+          .replace("{{examples}}", connect_any.build(OUT)))
     test_agent = (PLAYGROUND / "real-agent.html").read_text(encoding="utf-8")
     write("real-agent.html", test_agent.replace("{{header}}", HEADER)
           .replace("{{examples}}", real_agent.build(OUT)))

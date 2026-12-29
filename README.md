@@ -21,6 +21,12 @@ Next, [connect your shopper to an LLM](https://arielsmoliar.github.io/Winnilab/l
 
 [Monitor and improve your agent](https://arielsmoliar.github.io/Winnilab/monitor.html). Collect feedback codes visitors choose to share or practice with fictional replies. Compare ratings, wait times and errors, change one behavior, test the updated shopper and check whether the next group had a better experience.
 
+## Connect any agent
+
+[Start the connection guide](https://arielsmoliar.github.io/Winnilab/connect-any.html). Give Winni a fictional refund, reservation or reminder. Find out why the same timeout can mean two different things. Try a change and compare the agent’s replies with what the service recorded. Practice runs need no installation or account.
+
+Use the [connection kit](site/connect_kit/README.md) to run the same four cases on your computer with Python, a local REST API, an MCP decision tool, LangGraph, OpenAI Agents SDK, Google ADK or CrewAI. Your agent must accept a decision request and return one proposed action at a time. Use a trusted test copy without live tools or keys. Open the small action reports in your browser to inspect and compare them.
+
 ## Simulate my production environment
 
 [Replay two work shifts](https://arielsmoliar.github.io/Winnilab/production.html). Could AI help your team meet a time goal? Walk through eight steps with Winni’s fictional support queue or a sanitized CSV that stays in your browser. Use the earlier shift’s work times to replay the later arrivals, then reveal the recorded results. Try a slower shift to see when to question the model.
