@@ -25,6 +25,16 @@ After building the website in a clean checkout, run `python site/space/build.py`
 
 The GitHub repository variable `HF_SPACE_ID` selects the destination (`owner/space-name`). To set up a new destination, create a Static HTML Space, then [trust GitHub Actions](https://huggingface.co/docs/hub/trusted-publishers) for this repository, branch `main` and workflow `huggingface.yml` in its settings. Set the variable and dispatch the workflow from `main`. No stored Hugging Face token is needed. Unset the variable to pause deployment.
 
+## Optimize my agent architecture
+
+Open [the guided search](https://arielsmoliar.github.io/Winnilab/optimize.html) or `dist/site/optimize.html`. No account, API key or model download is required. The [lesson](playground/optimize.js) starts with practice numbers. A text brief includes the decision, inputs, stress tests and pilot checklist. Step 1 validates a saved JSON plan and recomputes the search from inputs and preferences. Refreshing clears the tab.
+
+The [simulation](playground/optimize-model.js) groups completions by minute for up to 10 million starting requests, 10,000 agents and 100,000 reviewers. All requests arrive at opening. One agent handles one request at a time. Model calls must finish within seven hours. Handoffs use rounded cumulative counts and assume every failure is detected. Quick and Expert can work alone or in sequence with a separate failure rate on forwarded requests. The [review queue](playground/economics-model.js) works until hour eight. Unfinished work counts against the deadline. Daily cost includes both models’ completed calls, full-day hosting and eight hours per reviewer. Tool fees, retries and repeat requests are excluded.
+
+The search samples team sizes across the permitted range and near estimated capacity. Two-stage teams assign approximately 10%, 25% or 50% of agents to Expert. The guide ranks matching plans by normal-day cost, time to reach the goal or number resolved by the deadline. A stricter search requires the same team to pass on all four days. The variations add 25% demand, five percentage points to each model handoff rate, or both. These scenarios have no probability weights. The best sampled plan can miss a better untested combination. Check measured rates and undetected errors in a supervised pilot.
+
+Run `python site/check.py` after building. The [architecture checks](check_optimize.py) cover handoff timing, late reviews, charges, team limits, infeasible targets, ranking, stress search, saved files and small screens.
+
 ## Connect any agent
 
 Open [the eight-step guide](https://arielsmoliar.github.io/Winnilab/connect-any.html) or `dist/site/connect-any.html`. The [builder](connect_any.py) bundles [the kit](connect_kit/README.md) as `winnilab-connect.zip` and runs its Python starter twice for each task. The expected failure is a duplicate after a lost reply. The repair looks twice when the first check is empty. The normal reply, lost request and denied request provide controls. All three tasks use the same simulated service semantics.

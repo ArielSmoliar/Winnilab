@@ -1,0 +1,59 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <title>Optimize my agent architecture · Winnilab</title>
+  <meta name="description" content="Set a budget and success goal. Simulate different models, routing strategies and team sizes, then test your plan on a busy day.">
+  <meta property="og:title" content="Optimize my agent architecture with Winni">
+  <meta property="og:image" content="https://arielsmoliar.github.io/Winnilab/winni-hills.png">
+  <link rel="icon" href="winni.png">
+  <link rel="preload" href="dm-sans.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="stylesheet" href="design.css">
+  <link rel="stylesheet" href="guide.css">
+  <script defer src="navigation.js"></script>
+  <link rel="stylesheet" href="optimize.css">
+  <script defer src="economics-model.js"></script>
+  <script defer src="optimize-model.js"></script>
+  <script defer src="optimize.js"></script>
+</head>
+<body>
+<a href="#lesson" class="skip">Skip to lesson</a>
+{{header}}
+<main class="shell">
+  <noscript>Turn on JavaScript to compare plans.</noscript>
+  <div class="topline">
+    <span id="counter"></span>
+    <div id="path" role="group" aria-label="Lesson steps"></div>
+    <button id="restart">Start over</button>
+  </div>
+  <div id="lesson">
+    <section aria-labelledby="title" class="task">
+      <div id="kicker"></div>
+      <h1 id="title" tabindex="-1"></h1>
+      <div id="instructions"></div>
+      <div id="controls"></div>
+      <p id="hint" role="status"></p>
+    </section>
+    <aside aria-label="Architecture simulation">
+      <div id="preview" aria-live="polite"></div>
+    </aside>
+    <div id="actions">
+      <button id="back">Back</button>
+      <button id="next" class="primary"></button>
+      <span id="save-note"></span>
+      <details id="import">
+        <summary>Reopen a saved plan</summary>
+        <label for="file">Choose the JSON file from step 8</label>
+        <input id="file" type="file" accept=".json,application/json">
+      </details>
+    </div>
+  </div>
+</main>
+<dialog id="confirm">
+  <h2>Start a new simulation?</h2>
+  <p>This clears your goals, assumptions and results in this tab. Downloaded files stay on your device.</p>
+  <form method="dialog"><button value="cancel">Keep going</button><button value="yes" class="primary">Reset lab</button></form>
+</dialog>
+</body>
+</html>

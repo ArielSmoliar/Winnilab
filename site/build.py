@@ -53,6 +53,7 @@ def assets():
                   "pr-review.js", "review-model.js", "pr-review.css", "review-lab.png",
                   "connect-any.js", "connect-any.css",
                   "real-agent.js", "real-agent.css",
+                  "optimize.js", "optimize-model.js", "optimize.css",
                   "production.js", "production-model.js", "production.css",
                   "economics.js", "economics-model.js", "economics.css",
                   "simulation.js", "simulation-model.js", "simulation.css",
@@ -298,6 +299,8 @@ def guide():
     desk = ROOT / "labs/deployment"
     rates = json.loads((desk / "economics/prices.json").read_text(encoding="utf-8"))["cents"]
     handling = json.loads((desk / "examples/operations.json").read_text(encoding="utf-8"))["handling_minutes"]
+    optimize = (PLAYGROUND / "optimize.html").read_text(encoding="utf-8")
+    write("optimize.html", optimize.replace("{{header}}", HEADER))
     production = (PLAYGROUND / "production.html").read_text(encoding="utf-8")
     write("production.html", production.replace("{{header}}", HEADER))
     economics = (PLAYGROUND / "economics.html").read_text(encoding="utf-8")

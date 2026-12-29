@@ -21,6 +21,12 @@ Next, [connect your shopper to an LLM](https://arielsmoliar.github.io/Winnilab/l
 
 [Monitor and improve your agent](https://arielsmoliar.github.io/Winnilab/monitor.html). Collect feedback codes visitors choose to share or practice with fictional replies. Compare ratings, wait times and errors, change one behavior, test the updated shopper and check whether the next group had a better experience.
 
+## Optimize my agent architecture
+
+[Find a team for your workload](https://arielsmoliar.github.io/Winnilab/optimize.html). Start with a support desk, a help desk or an invoice queue. Set your budget, deadline and success goal. See when one model is enough and when to send harder requests to a second model or a person.
+
+Compare the lowest cost, fastest time to goal and most requests resolved on time. Try a rush and a higher need for help, then search for a team that meets your goals on all four simulated days. Download a pilot brief or save a plan to reopen. The eight-step guide runs locally in your browser with fictional, editable model estimates. [See the search assumptions](site/README.md#optimize-my-agent-architecture).
+
 ## Connect any agent
 
 [Start the connection guide](https://arielsmoliar.github.io/Winnilab/connect-any.html). Give Winni a fictional refund, reservation or reminder. Find out why the same timeout can mean two different things. Try a change and compare the agent’s replies with what the service recorded. Practice runs need no installation or account.
