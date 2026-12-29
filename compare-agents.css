@@ -1,0 +1,83 @@
+#w-links a[href="build.html"]{color:inherit}
+#lesson{column-gap:5%;padding-top:clamp(24px,3vw,44px)}
+#kicker{font-weight:740;color:#174dcd;margin-bottom:10px}
+h1{font-size:clamp(2.1rem,3.7vw,3.35rem);max-width:19ch}
+#controls .choice{padding:12px 15px;margin-top:10px;font-weight:720;justify-content:flex-start;flex-direction:row;gap:13px}
+.choice small{margin-top:6px;font-weight:440}
+.split{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:16px;align-items:end}
+#controls .split{margin-top:16px}
+#controls .split label,.route label{font-weight:680;line-height:1.3}
+#controls input[type=number]{margin-top:7px;padding:10px 12px}
+#controls input:invalid{background:#fff4ee;border-color:#b34425}
+#controls>label,.route{margin-top:18px}
+.route select{margin:6px 0}
+.route+button{margin-top:14px}
+#controls small{font-size:.97rem}
+#hint:not(:empty),.notice.warn{background:#ffeddb;color:#852d14}
+.buttons,.winni,.line{display:flex;align-items:center;gap:10px;flex-wrap:wrap}
+.buttons{margin:20px 0}
+.outline{padding:10px 15px;border:1px solid #abc0df;background:white;color:#174dcd}
+#controls button:disabled,#next:disabled{opacity:.5;cursor:default}
+.how{padding-left:23px;line-height:1.55;color:#354a68}
+.how li{margin-bottom:14px}
+.how li::marker{font-weight:750}
+.how button{display:block;margin-top:10px}
+pre{white-space:pre-wrap;word-break:break-word;line-height:1.5;font-size:.92rem}
+#preview{padding:0;font-variant-numeric:tabular-nums}
+.stage{padding:clamp(16px,2.2vw,28px);background:#112f57;color:#fff}
+.stage .split{align-items:stretch}
+.stage svg{width:100%;display:block}
+.fork,.caption{font-weight:680;letter-spacing:-.02em;text-align:center}
+.fork{border:1px solid #496995;background:#1d426f;padding:8px 16px;border-radius:28px;width:fit-content;margin:auto;font-size:1.2rem}
+.caption{color:#d2e4ff}
+.caption+.split{margin-top:15px}
+.split+.caption{margin-top:18px}
+.receipt{background:#fff;color:var(--ink);padding:18px 9px 26px;border-radius:9px 9px 0 0;border-top:6px solid #ffd283;text-align:center;mask:linear-gradient(#000 0 0) top/100% calc(100% - 7px) no-repeat,radial-gradient(circle at 50% 100%,transparent 5px,#000 5.5px) bottom/16px 8px repeat-x}
+.receipt+.receipt{border-color:#63e3cd}
+.receipt b{font-size:1.22rem}
+.receipt strong,.receipt span,.receipt em{display:block}
+.receipt strong{font-weight:800;margin:13px 0 7px;border-top:2px dashed #c7d3e5;padding-top:10px;font-size:clamp(1.15rem,1.8vw,1.6rem);line-height:1.2;letter-spacing:-.035em}
+[data-step="0"] .receipt strong{font-size:clamp(2rem,3.4vw,3rem)}
+.receipt em{font-size:.95rem;font-style:normal;font-weight:650;color:#174dcd}
+.receipt span{font-size:.94rem;color:#11604d}
+.receipt span.badText{color:#9a301b}
+.sheet{padding:clamp(18px,2.3vw,32px)}
+.sheet h2{margin-bottom:14px}
+.line{padding:11px 0;border-bottom:1px solid var(--line);justify-content:space-between;color:#425470}
+.line b{margin-left:auto}
+.winni{flex-wrap:nowrap;gap:14px;margin-top:20px}
+#lesson .winni p{margin:0;font-size:1rem}
+.notice{background:#def5eb;color:#075846;border-radius:12px;padding:14px 16px;font-size:1rem;font-weight:620}
+table{width:100%;border-collapse:collapse;font-size:1rem;text-align:right}
+th,td{padding:10px 3px;border-bottom:1px solid var(--line);line-height:1.35}
+th:first-child{text-align:left;padding-left:0}
+tbody th{font-weight:550;color:#425470}
+thead th:not(:first-child){background:#fff1cf}
+thead th:nth-child(3){background:#dff8f2}
+thead th:nth-child(4){background:#e4eeff}
+tbody tr:first-child td{font-weight:760;color:#174dcd}
+table+small{margin-top:14px}
+@media(min-width:761px) and (max-width:1100px){
+ #path button{font-size:0;padding:3px 6px;gap:0}
+ .sheet{padding:16px}
+}
+@media(max-width:760px){
+ #path button{padding:0}
+ #lesson .split{gap:10px}
+ #controls .split label{font-size:.97rem}
+ #lesson #actions{grid-area:3/1}
+ #lesson aside{grid-area:2/1}
+ #lesson[data-step="0"] #actions{grid-area:2/1}
+ #lesson[data-step="0"] aside{grid-area:3/1}
+}
+@media(max-width:400px),(min-width:761px) and (max-width:900px){
+ .sheet{padding:15px}
+ table{font-size:.91rem}
+ .receipt{padding-inline:5px}
+ .buttons{gap:8px}
+ .outline{padding:10px}
+}
+@media(min-width:941px){
+ .w-bar{height:auto;min-height:clamp(78px,6.6vw,104px);gap:12px;padding-block:10px}
+ #w-links{flex-wrap:wrap;row-gap:4px}
+}
