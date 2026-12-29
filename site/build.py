@@ -46,6 +46,11 @@ def assets():
     demos = OUT / "demos"
     demos.mkdir(parents=True, exist_ok=True)
     write(".nojekyll", "")
+    for asset in ("compare-agents.css", "compare-agents-model.js", "compare-agents.js"):
+        shutil.copy(PLAYGROUND / asset, OUT)
+    comparison = (PLAYGROUND / "compare-agents.html").read_text(encoding="utf-8")
+    runner = b64encode((PLAYGROUND / "compare_agents.py").read_bytes()).decode("ascii")
+    write("compare-agents.html", comparison.replace("{{header}}", HEADER).replace("{{runner}}", runner))
     for asset in ("design.css", "home.css", "home.js", "navigation.js",
                   "guide.css", "guide.js", "shopper.js", "llm.css", "llm.js",
                   "trials.js", "trials.css", "camera-model.js", "deploy.js", "deploy.css", "launch.png",

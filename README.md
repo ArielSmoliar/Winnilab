@@ -57,6 +57,10 @@ You can stay in the browser, test the `my_agent.py` you built earlier or connect
 
 Change one setting, compare the two timelines and download both runs. The lab uses simple rules in your browser and needs no account or API key. The results depend on the times and assumptions you choose.
 
+## Compare my agents
+
+[Try a side-by-side comparison](https://arielsmoliar.github.io/Winnilab/compare-agents.html). Give two agents the same refunds, bookings and messages. See how one missed reply can produce two refunds, compare estimated costs and review time, and decide which agent handles each task. Start with practice agents or run [two Python decision functions locally](site/README.md#compare-my-agents). Download a decision brief and the results for each case.
+
 ## Swarm Lab
 
 [Build a simulated swarm](https://arielsmoliar.github.io/Winnilab/swarm.html) one step at a time. Start with four agents handling refunds. Split each request into three tasks and see what happens when the return window changes while agents are working. Compare private copies with a shared record.

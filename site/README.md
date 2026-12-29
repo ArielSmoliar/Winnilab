@@ -15,6 +15,16 @@ python3 -m http.server --directory dist/site --bind 127.0.0.1 8080
 
 Visit [the preview](http://127.0.0.1:8080/), or open `dist/site/index.html` directly. Edit the homepage, shared navigation, styles, and browser interactions in [playground/](playground/). The builder generates the directory from the same [lessons](lessons.py) as the tutorial pages. Both hotel entry points use the same six cases. When refreshing lab examples, regenerate the corresponding demo in `docs/demos` and verify each lesson against its saved run. The hotel comparison reads room counts and receipts from the release and handoff fixtures. The retry exercise reads all six cases from the comparison report.
 
+### Compare my agents
+
+Build the website and open `dist/site/compare-agents.html`. The [guide](playground/compare-agents.js) and [model](playground/compare-agents-model.js) compare two decision functions. Every case starts with a fresh simulated service. A lost reply hides a completed write and a stale first lookup. A lost request leaves no write. The denied case blocks sends. A normal case responds immediately. After eight decisions the trial stops. A completed request needs exactly one write and a visible confirmation before the agent finishes. A refusal must stop without sending. Review requests remain unresolved.
+
+Use the 12 practice cases, three normal cases or a UTF-8 CSV of 1–60 rows with the header `task,condition`. Tasks are `refund`, `booking` or `message`. Conditions are `normal`, `lost_reply`, `lost_request` or `denied`. Map only authorized, de-identified categories. Repeated rows add weight. No raw traces, identifiers or historical outcomes are needed.
+
+Step 4 embeds the selected list into a [Python runner](playground/compare_agents.py). Run `python3 compare_agents.py` for examples or `python3 compare_agents.py --custom --out mine.json` with two trusted local modules named `agent_a.py` and `agent_b.py`. Each exports a synchronous or async `decide(view)` accepting task, allowed, status and history. Return send, check, finish, stop or review, either directly or as an action field. The runner launches a new interpreter per case and side, with a 15-second limit. Processes can still access files and the network. Use trusted offline test copies with credentials and live actions removed.
+
+The browser checks the case sequence and recomputes effects from the action lists. It cannot authenticate a report. Missing runs retain their assignment, have unknown cost and block a recommendation for the affected task. Durations and costs are estimates. The same cases drive route selection and scoring. Verify the mix on new cases before any pilot. Run [the comparison checks](check_compare_agents.py) as part of `python site/check.py`.
+
 The final build step in `site/hosted.py` applies shared colors, keyboard focus, mobile target sizes and accessible markup to the website copies of the labs. It runs after packaging the offline starter. Each standalone page keeps its own styles and scripts. When updating a lab template, check the corresponding markup in the build step and run the browser checks below.
 
 ## Publish to Hugging Face Spaces

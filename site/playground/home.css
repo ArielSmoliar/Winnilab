@@ -22,6 +22,19 @@ h1{font-size:clamp(3.45rem,5.72vw,5.65rem);line-height:1.01;letter-spacing:-.068
 h2{font-size:clamp(2rem,3vw,2.75rem)}
 .games,.library,.start{padding-block:clamp(50px,5vw,82px)}
 .games{padding-top:clamp(38px,3.75vw,66px)}
+.compare-agents-link{display:flex;align-items:center;justify-content:space-between;gap:24px;padding:clamp(22px,3vw,40px);border-radius:22px;color:white;background:#112f57;margin-bottom:30px}
+.compare-agents-link h2{color:white;font-size:clamp(1.55rem,2.1vw,1.85rem)}
+.compare-agents-link p{margin:10px 0 18px;max-width:54ch;color:#e2edff}
+.compare-agents-link span{display:inline-block;background:white;color:#174dcd;padding:10px 16px;border-radius:11px}
+.compare-agents-link:hover{text-decoration:none}
+.compare-agents-link:hover span{background:#d7e9ff}
+.compare-agents-link>div+div{flex:0 0 36%;text-align:center}
+.compare-agents-link strong{display:block;margin-bottom:10px}
+.compare-agents-link div div{display:flex;gap:10px}
+.compare-agents-link b{flex:1;border-top:5px solid #ffd283;border-radius:10px;background:white;color:#112f57;padding:14px 6px}
+.compare-agents-link b+b{border-color:#63e3cd}
+@media(max-width:760px){.compare-agents-link{display:block}.compare-agents-link>div+div{margin-top:22px}}
+.technical .sample .compare-entry{color:var(--accent);text-decoration:underline}
 .section-title{justify-content:space-between;margin-bottom:28px}
 .inline{gap:9px;letter-spacing:-.015em}
 .scenarios{display:grid;grid-template-columns:repeat(4,1fr);gap:18px}
