@@ -14,6 +14,7 @@ from playwright.sync_api import sync_playwright
 import camera_guide
 from check_links import check
 from check_compare_agents import check_compare_agents
+from check_winner import check_winner
 from check_guide import check_guide
 from check_llm import check_llm
 from check_monitor import check_monitor
@@ -80,6 +81,7 @@ with sync_playwright() as pw:
         fits()
 
     check_compare_agents(browser, url)
+    check_winner(browser, url)
     check_guide(page, visit, fits)
     check_llm(browser, url)
     check_monitor(browser, url)

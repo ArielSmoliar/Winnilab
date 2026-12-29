@@ -3,9 +3,9 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width,initial-scale=1">
-  <title>Compare my agents · Winnilab</title>
-  <meta name="description" content="Give two agents identical requests, replay their decisions and compare service outcomes, cost and review time. Practice first or run two Python agents locally.">
-  <meta property="og:title" content="Compare my agents with Winni">
+  <title>{{name}} · Winnilab</title>
+  <meta name="description" content="{{description}}">
+  <meta property="og:title" content="{{name}} with Winni">
   <meta property="og:image" content="https://arielsmoliar.github.io/Winnilab/winni-hills.png">
   <link rel="icon" href="winni.png">
   <link rel="preload" href="dm-sans.woff2" as="font" type="font/woff2" crossorigin>
@@ -14,14 +14,15 @@
   <link rel="stylesheet" href="compare-agents.css">
   <script defer src="navigation.js"></script>
   <script defer src="compare-agents-model.js"></script>
+  <script defer src="test-winner.js"></script>
   <script defer src="compare-agents.js"></script>
   <script type="text/plain" id="runner">{{runner}}</script>
 </head>
-<body>
+<body data-guide="{{guide}}">
 <a href="#lesson" class="skip">Skip to lesson</a>
 {{header}}
 <main class="shell">
-  <noscript>Turn on JavaScript to compare your agents.</noscript>
+  <noscript>Turn on JavaScript to run the guide.</noscript>
   <div class="topline">
     <span id="counter"></span>
     <div id="path" role="group" aria-label="Lesson steps"></div>
@@ -46,7 +47,7 @@
   </div>
 </main>
 <dialog id="confirm">
-  <h2>Start a new comparison?</h2>
+  <h2>Start over?</h2>
   <p>This clears your settings and results in this tab. Downloaded files stay on your device.</p>
   <form method="dialog"><button value="cancel">Keep going</button><button value="yes" class="primary">Reset lab</button></form>
 </dialog>

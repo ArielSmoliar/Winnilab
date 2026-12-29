@@ -61,6 +61,10 @@ Change one setting, compare the two timelines and download both runs. The lab us
 
 [Try a side-by-side comparison](https://arielsmoliar.github.io/Winnilab/compare-agents.html). Give two agents the same refunds, bookings and messages. See how one missed reply can produce two refunds, compare estimated costs and review time, and decide which agent handles each task. Start with practice agents or run [two Python decision functions locally](site/README.md#compare-my-agents). Download a decision brief and the results for each case.
 
+## Test the winning setup on new cases
+
+[Try the next guided test](https://arielsmoliar.github.io/Winnilab/test-winner.html). Keep your team fixed and see how a delayed record can turn one $48 refund into two. Compare the same requests with and without duplicate protection. Start with the practice team or continue from the last step of Compare my agents.
+
 ## Swarm Lab
 
 [Build a simulated swarm](https://arielsmoliar.github.io/Winnilab/swarm.html) one step at a time. Start with four agents handling refunds. Split each request into three tasks and see what happens when the return window changes while agents are working. Compare private copies with a shared record.

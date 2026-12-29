@@ -25,6 +25,14 @@ Step 4 embeds the selected list into a [Python runner](playground/compare_agents
 
 The browser checks the case sequence and recomputes effects from the action lists. It cannot authenticate a report. Missing runs retain their assignment, have unknown cost and block a recommendation for the affected task. Durations and costs are estimates. The same cases drive route selection and scoring. Verify the mix on new cases before any pilot. Run [the comparison checks](check_compare_agents.py) as part of `python site/check.py`.
 
+### Test the winning setup on new cases
+
+Open `dist/site/test-winner.html` or choose **Continue with this mix** in the last comparison step. **Save setup for later** exports `winning-setup.json` with the original case labels, assignments, estimates and any local runner report. The [guide](playground/test-winner.js) checks those inputs and recomputes the earlier score. The file contains no agent code. Keep the same agents across rounds. The browser cannot authenticate imported actions.
+
+Lock the assignments before revealing either set. Only the assigned side counts for each task. The first test includes two missed lookups after a successful write and a separate case with two dropped sends. The final test uses three missed lookups or a dropped send followed by a successful write with a lost reply. Each final case runs twice, with and without service-side protection. Protection assumes the service stores one result per request ID and returns the receipt on a repeat send. Different requests get separate records.
+
+For Python, use the round-specific runner in a new folder each time. Use the same command and trusted offline agent modules as in the comparison. Open that round’s `pair.json` in the guide. A missing assigned result blocks a passing verdict. Costs exclude duplicate payments and the cost of implementing protection. These fixed fictional cases are new relative to the comparison. Once seen, they are regression examples, not independent evidence for a live rollout. The [browser checks](check_winner.py) exercise both paths.
+
 The final build step in `site/hosted.py` applies shared colors, keyboard focus, mobile target sizes and accessible markup to the website copies of the labs. It runs after packaging the offline starter. Each standalone page keeps its own styles and scripts. When updating a lab template, check the corresponding markup in the build step and run the browser checks below.
 
 ## Publish to Hugging Face Spaces

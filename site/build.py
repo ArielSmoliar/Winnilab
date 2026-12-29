@@ -46,11 +46,19 @@ def assets():
     demos = OUT / "demos"
     demos.mkdir(parents=True, exist_ok=True)
     write(".nojekyll", "")
-    for asset in ("compare-agents.css", "compare-agents-model.js", "compare-agents.js"):
+    for asset in ("compare-agents.css", "compare-agents-model.js", "compare-agents.js", "test-winner.js"):
         shutil.copy(PLAYGROUND / asset, OUT)
     comparison = (PLAYGROUND / "compare-agents.html").read_text(encoding="utf-8")
     runner = b64encode((PLAYGROUND / "compare_agents.py").read_bytes()).decode("ascii")
-    write("compare-agents.html", comparison.replace("{{header}}", HEADER).replace("{{runner}}", runner))
+    comparison = comparison.replace("{{header}}", HEADER).replace("{{runner}}", runner)
+    for guide, name, description in (
+        ("compare-agents", "Compare my agents",
+         "Give two agents identical requests, replay their decisions and compare service outcomes, cost and review time. Practice first or run two Python agents locally."),
+        ("test-winner", "Test the winning setup on new cases",
+         "Keep your chosen agents fixed. Test them on unfamiliar requests, inspect the service records and try a way to prevent duplicates."),
+    ):
+        write(guide + ".html", comparison.replace("{{guide}}", guide)
+              .replace("{{name}}", name).replace("{{description}}", description))
     for asset in ("design.css", "home.css", "home.js", "navigation.js",
                   "guide.css", "guide.js", "shopper.js", "llm.css", "llm.js",
                   "trials.js", "trials.css", "camera-model.js", "deploy.js", "deploy.css", "launch.png",

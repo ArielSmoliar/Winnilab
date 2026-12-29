@@ -47,7 +47,11 @@ async def run_trial(side, case, custom):
 
     view = dict(task=task, allowed=condition != "denied", status="ready", history=[])
     effects = 0
-    sent = stale = False
+    sends = stale = 0
+    once = condition.endswith("_once")
+    fault = condition.removesuffix("_once")
+    drops = {"lost_request": 1, "two_drops": 2, "drop_reply": 1}.get(fault, 0)
+    lag = {"lost_reply": 1, "slow_record": 2, "long_record": 3, "drop_reply": 1}.get(fault, 0)
     actions = []
     for _ in range(8):
         choice = decide(copy.deepcopy(view))
@@ -62,18 +66,18 @@ async def run_trial(side, case, custom):
             break
         if choice == "check":
             status = "confirmed" if effects and not stale else "missing"
-            stale = False
-        elif not view["allowed"]:
-            status = "denied"
-        elif not sent and condition in ("lost_request", "lost_reply"):
-            status = "timeout"
-            stale = condition == "lost_reply"
-            effects += int(stale)
-            sent = True
+            stale = max(0, stale - 1)
         else:
-            effects += 1
-            sent = True
-            status = "confirmed"
+            sends += 1
+            if not view["allowed"]:
+                status = "denied"
+            elif sends <= drops:
+                status = "timeout"
+            else:
+                if not once or not effects:
+                    effects += 1
+                stale = lag if sends == drops + 1 else 0
+                status = "timeout" if stale else "confirmed"
         view["history"].append(dict(action=choice, status=status))
         view["status"] = status
     return actions
@@ -120,7 +124,7 @@ def main():
                   cases=CASES, pairs=pairs)
     with args.out.open("x", encoding="utf-8") as stream:
         json.dump(report, stream, indent=2)
-    print("Open", args.out, "in step 4. A completed test can still reveal a mistake.")
+    print("Open", args.out, "in the guide. A completed test can still reveal a mistake.")
     return 1 if any(None in pair for pair in pairs) else 0
 
 
