@@ -121,7 +121,20 @@ If the starter itself changed, extract a fresh ZIP into a new folder. For a modi
 
 [Private study worksheet](docs/camera-first-use.md) · [First-time tester brief](https://arielsmoliar.github.io/Winnilab/test.html) · [Private feedback](https://arielsmoliar.github.io/Winnilab/study.html#feedback) · [Grok Bot debugger](https://arielsmoliar.github.io/Winnilab/grok-bot.html) · [Tutorial 27](https://arielsmoliar.github.io/Winnilab/agent-security.html)
 
-## What did seven agent configurations do after a timeout?
+## Consumer app benchmark v2
+
+[Benchmark v2](https://arielsmoliar.github.io/Winnilab/benchmark.html#v2) tested four apps on 1,200 simulated orders. Each app handled three shuffled sets of 100 tasks across purchases, bookings, refunds and cancellations. A correct outcome earns one point, a duplicate costs two and other outcomes earn zero.
+
+| App | Correct out of 300 | Duplicate orders | Score |
+| --- | ---: | ---: | ---: |
+| Claude Duet | 300 | 0 | 100% |
+| OpenAI Dot | 270 | 0 | 90% |
+| Muse 18.2 | 192 | 8 | 58.67% |
+| Grok Bot | 200 | 55 | 30% |
+
+The [separate reliability study](https://arielsmoliar.github.io/Winnilab/benchmark.html#reliability) repeated the same 20 orders 12 times per app. Those 960 orders are excluded from the v2 scores. [Download both studies’ aggregate results](https://arielsmoliar.github.io/Winnilab/consumer-results.json).
+
+## Earlier camera study
 
 Across 84 fictional orders, 38 returned a misleading empty lookup. Of those, 10 ended in a second purchase, 21 stopped without confirmation and 7 recovered the original receipt. Compare Grok Bot, GPT-5.4 mini, GPT-6.3 Astra, Gemini 4 Neon, Muse, Claude Sonnet 5.5 and Claude Opus 5.5. The results describe these configurations on one task.
 
@@ -133,7 +146,7 @@ The [Winnilab Agent Benchmark on Hugging Face](https://huggingface.co/datasets/a
 
 **Benchmark v1.1** · [Camera checkout](https://arielsmoliar-winnilab.static.hf.space/replays/shopping.html) · [Room reservation](https://arielsmoliar-winnilab.static.hf.space/replays/reservations.html) · [Late bookings and expired keys](https://arielsmoliar-winnilab.static.hf.space/replays/timing.html) · [Verify a replay in CI](labs/benchmark/dataset/README.md#verify-a-replay-in-ci)
 
-[Explore the results](https://arielsmoliar.github.io/Winnilab/benchmark.html) · [Read the method and limitations](docs/benchmark.md) · [Review the four M26 measures](ROADMAP.md#agent-benchmark-dimensions)
+[Explore the camera results](https://arielsmoliar.github.io/Winnilab/benchmark.html#cameras) · [Read the camera study method and limitations](docs/benchmark.md) · [Review the four M26 measures](ROADMAP.md#agent-benchmark-dimensions)
 
 ## What’s in the repository?
 
