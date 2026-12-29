@@ -1,4 +1,4 @@
-"""Build the ticket ranking and camera comparison from public aggregates."""
+"""Build the consumer, ticket and camera comparisons from public aggregates."""
 from html import escape
 import json
 from pathlib import Path
@@ -99,6 +99,83 @@ def render_tickets(body, out):
             .replace("{{ticket_helper}}", escape(helper)))
 
 
+def percent(points, assigned):
+    return f"{100 * points / assigned:.2f}".rstrip("0").rstrip(".").replace("-", "−") + "%"
+
+
+def consumer_results(data, study):
+    """Derive scores from batches, keeping the follow-up outside the v2 ranking."""
+    rows = []
+    expected = 15 if study == "v2" else 12
+    size = data["orders_per_batch"]
+    if size != 20 or set(data[study]["batches"]) != set(data["apps"]):
+        raise ValueError("Unexpected Gear Desk coverage")
+    for app, name in data["apps"].items():
+        batches = data[study]["batches"][app]
+        if len(batches) != expected:
+            raise ValueError(f"Missing batches for {name}")
+        counts = [dict(zip(data["measures"], batch, strict=True)) for batch in batches]
+        for b in counts:
+            if (any(type(x) is not int or x < 0 for x in b.values())
+                    or b["correct"] + b["duplicate"] > size or b["delayed"] > 8
+                    or b["held"] > 2 or b["refused"] > 2
+                    or b["correct"] != b["confirmed"] + b["refused"] + b["held"]):
+                raise ValueError(f"Invalid {study} counts for {name}")
+        totals = {k: sum(b[k] for b in counts) for k in data["measures"]}
+        scores = [b["correct"] - 2 * b["duplicate"] for b in counts]
+        rows.append(dict(app=name, **totals, points=sum(scores), batch_points=scores,
+                         batch_duplicates=[b["duplicate"] for b in counts],
+                         score_percent=round(100 * sum(scores) / (size * expected), 2)))
+    return sorted(rows, key=lambda r: -r["points"])
+
+
+def consumer_table(study, rows):
+    main = study == "v2"
+    labels = ["App", "Correct", "Duplicates", "Receipts recovered"]
+    labels += ["Run 1", "Run 2", "Run 3"] if main else ["Perfect batches", "Extra spend"]
+    labels.append("Score")
+    head = "".join(f'<th scope="col" role="columnheader">{s}</th>' for s in labels)
+    body = []
+    for rank, r in enumerate(rows, 1):
+        scores = r["batch_points"]
+        cells = [f'{r["correct"]}/{300 if main else 240}', r["duplicate"],
+                 f'{r["delayed"]}/{120 if main else 96}']
+        if main:
+            cells.extend(percent(sum(scores[i:i+5]), 100) for i in (0, 5, 10))
+        else:
+            cells.extend([f'{scores.count(20)}/12', f'${r["extra_spend"]:,}'])
+        cells.append(percent(r["points"], 20 * len(scores)))
+        values = "".join(f'<td role="cell"><span aria-hidden="true">{label}</span>{value}</td>'
+                         for label, value in zip(labels[1:], cells, strict=True))
+        body.append(f'<tr role="row"><th role="rowheader" scope="row"><b>#{rank}</b> '
+                    f'{escape(r["app"])}</th>{values}</tr>')
+    return (f'<table role="table" aria-labelledby="{study}-title" aria-describedby="{study}-note">'
+            f'<thead role="rowgroup"><tr role="row">{head}</tr></thead>'
+            f'<tbody role="rowgroup">{"".join(body)}</tbody></table>')
+
+
+def render_consumer(body, out):
+    data = json.loads(Path(__file__).with_name("consumer-results.json").read_text(encoding="utf-8"))
+    groups = data["reliability"]["wording"]
+    if len(groups) != 12 or any(set(groups[i:i+2]) != {"A", "B"} for i in range(0, 12, 2)):
+        raise ValueError("Unpaired follow-up")
+    for study in ("v2", "reliability"):
+        rows = consumer_results(data, study)
+        data[study]["totals"] = rows
+        body = body.replace("{{" + study + "_table}}", consumer_table(study, rows))
+    chart = []
+    for r in data["reliability"]["totals"]:
+        cells = []
+        for i, points in enumerate(r["batch_points"]):
+            score = percent(points, 20)
+            tone = "perfect" if points == 20 else "duplicate" if r["batch_duplicates"][i] else "partial"
+            cells.append(f'<li class="{tone}" title="Batch {i+1} · {groups[i]} · {score}">{score}</li>')
+        chart.append(f'<div><strong>{escape(r["app"])}</strong><ol>{"".join(cells)}</ol></div>')
+    (out / "consumer-results.json").write_text(json.dumps(data, ensure_ascii=False, indent=2) + "\n",
+                                               encoding="utf-8")
+    return body.replace("{{batch_chart}}", "".join(chart))
+
+
 def render(root, out):
     report = (root / "docs/benchmark.md").read_text(encoding="utf-8")
     rows = read_counts(report)
@@ -116,6 +193,7 @@ def render(root, out):
                         for label, v in zip(labels, values, strict=True))
         results.append(f'<tr role="row"><th scope="row" role="rowheader">{escape(r["configuration"])}</th>{cells}</tr>')
     body = Path(__file__).with_name("benchmark.html").read_text(encoding="utf-8")
+    body = render_consumer(body, out)
     body = render_tickets(body, out)
     follow_up = Path(__file__).with_name("muse-follow-up.json").read_text(encoding="utf-8")
     study = json.loads(follow_up)

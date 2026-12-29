@@ -332,7 +332,7 @@ def study():
 <p><a href="fork.html">Compare the fork →</a> · Download the <a download href="demos/release.json">original</a> or <a download href="demos/handoff.json">corrected run</a>.</p></details>
 <section class="start" aria-labelledby="start-title"><div>
 <h2 id="start-title">Which agents avoided duplicate purchases?</h2>
-<p>Compare four consumer apps and five SDK configurations across 108 simulated ticket orders. Then step through the earlier Grok Bot example and try two simulated fixes in the Agent Security Lab preview.</p>
+<p>Compare four consumer apps on 1,200 simulated orders and explore a separate 960-order reliability study. Then step through the earlier Grok Bot example and try two simulated fixes in the Agent Security Lab preview.</p>
 <div class="actions"><a class="primary" href="benchmark.html">Compare agent results</a>
 <a href="evaluator.html">Test your evaluator</a>
 <a href="grok-bot.html">Debug the Grok Bot checkout</a>
@@ -641,7 +641,7 @@ if __name__ == "__main__":
     page("profiles-v1", "Agent profiles · v1", profiles.render(OUT),
          "Explore ten measures across 50 fictional tasks and replay a duplicate purchase.")
     page("benchmark", "Transaction reliability · Agent benchmark", benchmark.render(ROOT, OUT),
-         "Compare Claude Duet, OpenAI Dot, Grok Bot and Muse on simulated ticket purchases. See separate rankings for consumer apps and five SDK configurations.")
+         "Compare Claude Duet, OpenAI Dot, Muse and Grok Bot on 1,200 simulated orders. Explore a separate 960-order study of duplicate transactions and receipt recovery.")
     page("support", "Enterprise AI support simulator", support.render(dataset),
          "Try three ways to handle 100 fictional support requests. Change staffing, demand and how often AI calls for help.",
          preview="winni-large")

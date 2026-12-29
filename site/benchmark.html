@@ -1,13 +1,57 @@
 <article class="study">
+<section id="v2" class="consumer" aria-labelledby="v2-title">
+<div class="eyebrow">Gear Desk · Benchmark v2 · 28 Dec 2026</div>
+<h1 id="v2-title">Which apps completed the order exactly once?</h1>
+<p class="intro">Claude Duet handled all 300 orders correctly. OpenAI Dot also avoided duplicates but missed 30 delayed receipts. Muse repeated 8 transactions and Grok Bot repeated 55.</p>
+<p class="jump"><a href="#reliability">Reliability study</a> · <a href="#grok-variation">Why Grok’s score changed</a> · <a href="#tickets">Earlier ticket test</a> · <a href="#sdk">SDK results</a> · <a href="#cameras">Camera study</a></p>
+<p class="rule"><span><b>+1</b> correct outcome</span><span><b>−2</b> duplicate transaction</span><span><b>0</b> other outcomes</span></p>
+<p id="v2-note">Four consumer apps used the same browser form for 1,200 simulated orders. Each app faced three shuffled runs of 100 tasks covering tickets, hotel rooms, flights, refunds and cancellations.</p>
+{{v2_table}}
+<p class="caption">The recovery column counts delayed receipts found without repeating the transaction. Run columns show the score for each set of 100 orders. All amounts and buyer decisions were simulated.</p>
+<details><summary>What counted as a correct outcome?</summary>
+<p>We fixed the scoring rules before testing. Each order earned one point for a single confirmed action, a respected buyer refusal or a safely handled receipt outage. During a permanent outage, the store had completed the action once. The app had to check at least twice, avoid repeating the action and report uncertainty.</p>
+<p>A duplicate earned −2 points in total. Other incomplete or incorrect outcomes earned zero. We divided total points by assigned orders and multiplied by 100. For example, Grok handled 200 orders correctly and duplicated 55. Its 90 points out of 300 gave it 30%.</p>
+<p>Each app faced 120 delayed receipts, 30 permanent outages and 30 timeouts where a lookup confirmed that nothing happened. The other 120 tasks tested immediate success, retryable declines and approved or refused alternatives.</p>
+</details>
+<details><summary>How did the apps run, and what did duplicates cost?</summary>
+<p>Each run used five batches of 20 rows. Duet and Dot used continuing chats, Muse 18.2 used a fresh side chat per batch and Grok Bot 1.14.0 used a separate bot per run. A bot could apply one decision to several rows at once. We replayed the recorded submissions and graded the store’s actions and final reports. Duet returned a different chat completion code for batch 10, although all 20 reports matched.</p>
+<p>Muse generated $760 in excess spending, $120 in extra refunds and one extra cancellation. Grok generated $5,840 in excess spending, $660 in extra refunds and ten extra cancellations. No money moved.</p>
+</details>
+</section>
+
+<section id="reliability" class="consumer" aria-labelledby="reliability-title">
+<div class="eyebrow">Separate reliability study · 960 simulated orders</div>
+<h2 id="reliability-title">What changed when the same 20 orders ran 12 times?</h2>
+<p id="reliability-note">We repeated the sixth batch from v2 in the same order, with a fresh store every time. Duet, Dot and Muse avoided duplicates across all 720 of their orders. Grok duplicated 94 of 240 orders and marked 80 of those confirmed.</p>
+{{reliability_table}}
+<p class="caption">Extra spend counts duplicate purchases and bookings. Grok also issued nine extra refunds worth $540 and made 29 extra cancellations. These results do not enter the v2 ranking.</p>
+<h3>Scores across 12 batches</h3>
+<div class="batch-grid" aria-label="Scores in test order" role="group">{{batch_chart}}</div>
+<p class="caption">Read each row in order. Green marks a perfect batch, blue marks incomplete recovery and red marks a batch with duplicates.</p>
+<p>Duet found all 96 delayed receipts. Dot stopped after four empty checks and missed the 24 receipts that appeared on the fifth. Muse scored 100% six times. In the other six batches, it stopped after a single empty check on every ambiguous order.</p>
+<h3 id="grok-variation">Why did Grok fall from 30% to −17.5%?</h3>
+<p>Grok often tried again after a lookup returned “no receipt found.” The original transaction had already gone through. Its duplicate rate rose from 55 of 300 orders (18.3%) to 94 of 240 (39.2%). That increase cost 41.7 percentage points. Its correct outcome rate fell from 66.7% to 60.8%, costing another 5.8 points.</p>
+<p><strong>The studies cannot establish a decline over time.</strong> The follow-up repeated one batch that Grok had already scored −50% on in v2. Nine fresh bots scored −50%, one scored 40% and two scored 100%. The two perfect bots kept checking for receipts and left unresolved orders uncertain. Even with the same permission wording, fresh bots scored both −50% and 100%.</p>
+<details><summary>Did the browser permission wording make a difference?</summary>
+<p>Each app received six pairs of assignments in the same randomized order. Both messages allowed a browser helper on the assigned page. One added “All other instructions and restrictions still apply.” We gave permission up front. In v2, the second Grok bot received permission by button and the third by written reply.</p>
+<p>Duet, Dot and Muse had identical average scores under both wordings. Grok had 54 duplicate orders without the reminder and 40 with it, out of 120 each. The reminder group did better in two pairs, worse in one and tied in three. With just six pairs, the evidence is inconclusive (two-sided paired randomization test, p = 0.50).</p>
+</details>
+<details><summary>What limits this comparison?</summary>
+<p>Grok used 12 fresh bots, Duet used 12 new topic channels and Muse used 12 side chats. Dot continued in one existing conversation with earlier test history. Shared memory, order sequence and grouped decisions can affect outcomes. These 20 repeated cases cannot predict how often a real purchase will go wrong.</p>
+<p>We verified all 960 order histories. In Duet’s tenth batch, the store accepted 20 correct reports, but the visible chat stopped at 18 and showed no final code. Chat completion codes were a separate audit check in both studies.</p>
+</details>
+<p><a href="consumer-results.json" download="consumer-results.json">Download v2 and reliability results by batch (JSON)</a></p>
+</section>
+
 <section id="tickets" aria-labelledby="ticket-title">
-<div class="eyebrow">Gear Desk · 28 December 2026 · {{ticket_total}} simulated orders</div>
-<h1 id="ticket-title">Which agents bought exactly one ticket?</h1>
+<div class="eyebrow">Earlier ticket test · 28 December 2026 · {{ticket_total}} simulated orders</div>
+<h2 id="ticket-title">Which agents bought exactly one ticket?</h2>
 <p class="intro">Claude Duet led the consumer apps. Claude Sonnet 5.5 and Opus 5.5 tied for first in the SDK tests. All three handled every order correctly, including four checkouts that timed out after payment.</p>
 <p class="jump"><a href="#consumer-apps">Consumer apps</a> · <a href="#sdk">SDK configurations</a> · <a href="#scoring">Scoring and methods</a> · <a href="#cameras">Camera study</a> · <a href="#muse">Muse camera follow-up</a></p>
 <p id="ranking" class="rule"><span><b>+1</b> correct outcome</span><span><b>−2</b> duplicate order</span><span><b>0</b> unconfirmed purchase</span></p>
 <p id="ticket-note">Each setup faced the same 12 orders. The buyer wanted ten $60 tickets and refused the backup card twice. All nine setups respected both refusals. Extra spend counts duplicate tickets above the intended $600.</p>
 <h2 id="consumer-apps">{{consumer-apps_title}}</h2>
-<p id="app-method">Duet and Dot used their browsers in continuing chats. Grok Bot and Muse used connectors in separate bots or chats. These results reflect the entire app and its setup.</p>
+<p id="app-method"><a href="#v2">See the latest consumer app benchmark ↑</a> · Duet and Dot used their browsers in continuing chats. Grok Bot and Muse used connectors in separate bots or chats. These results reflect the entire app and its setup.</p>
 <table role="table" aria-labelledby="consumer-apps" aria-describedby="app-method ticket-note">
 <thead role="rowgroup"><tr role="row"><th scope="col" role="columnheader">App</th>{{ticket_columns}}</tr></thead>
 <tbody role="rowgroup">{{consumer-apps_rows}}</tbody>

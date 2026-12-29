@@ -120,6 +120,26 @@ with sync_playwright() as pw:
     visit("study.html")
     page.locator('.start a[href="benchmark.html"]').press("Enter")
     assert page.url.endswith("/benchmark.html")
+    consumer = json.loads((ROOT / "consumer-results.json").read_text())
+    for key, count, expected_scores in (
+        ("v2", 15, [100, 90, 58.67, 30]), ("reliability", 12, [100, 90, 75, -17.5])
+    ):
+        totals = consumer[key]["totals"]
+        assert [r["score_percent"] for r in totals] == expected_scores
+        table = page.locator(f"#{key} table")
+        for r, tr in zip(totals, table.locator("tbody tr").all(), strict=True):
+            assert len(r["batch_points"]) == count
+            assert sum(r["batch_points"]) == r["correct"] - 2 * r["duplicate"]
+            assert r["app"] in tr.locator("th").inner_text()
+            score = f'{r["score_percent"]:g}%'.replace("-", "−")
+            assert tr.locator("td").last.inner_text().endswith(score)
+    assert page.locator("#reliability .batch-grid li").count() == 48
+    assert page.locator("#reliability .duplicate").count() == 10
+    page.locator('#v2 a[href="#reliability"]').click()
+    assert page.url.endswith("#reliability")
+    for width in (320, 768, 1024, 1360):
+        page.set_viewport_size({"width": width, "height": 820})
+        fits()
     study = json.loads((ROOT / "ticket-scores.json").read_text())
     tickets = study["rows"]
     assert len(tickets) * study["orders_per_configuration"] == 108

@@ -30,15 +30,15 @@
 }
 #muse {scroll-margin-top:1rem}
 #muse .eyebrow {margin:0 0 .6rem}
-#tickets {margin:0;scroll-margin-top:1rem}
+#tickets {border-top:2px solid var(--line);padding-top:2rem;margin:0;scroll-margin-top:1rem}
 #tickets .eyebrow {margin:0}
-#tickets h1 {font-size:clamp(2rem,4vw,3.25rem);letter-spacing:-.045em}
+#v2 h1 {font-size:clamp(2rem,4vw,3.25rem);letter-spacing:-.045em}
 #tickets .intro {max-width:80ch}
-#tickets .jump {margin-bottom:1.25rem;font-size:.94rem}
+:is(#tickets,.consumer) .jump {margin-bottom:1.25rem;font-size:.94rem}
 #consumer-apps,#sdk {scroll-margin-top:1rem;margin-top:2rem}
-#tickets .rule {background:#edf4ff;border-radius:.55rem;padding:.65rem 1rem;max-width:none;display:flex;flex-wrap:wrap;gap:.25rem 1.5rem;color:var(--ink)}
-#tickets .rule b {color:var(--blue);margin-right:.2rem}
-#tickets .rule span:nth-child(2) b {color:#a53822}
+:is(#tickets,.consumer) .rule {background:#edf4ff;border-radius:.55rem;padding:.65rem 1rem;max-width:none;display:flex;flex-wrap:wrap;gap:.25rem 1.5rem;color:var(--ink)}
+:is(#tickets,.consumer) .rule b {color:var(--blue);margin-right:.2rem}
+:is(#tickets,.consumer) .rule span:nth-child(2) b {color:#a53822}
 #tickets th small {color:var(--muted);display:block;margin-top:0;font-size:.8rem;font-weight:500;margin-left:2.25rem}
 #tickets table {margin:.9rem 0 .6rem}
 #tickets thead th {width:auto}
@@ -61,12 +61,44 @@
   #tickets td:last-child span {display:none}
 }
 @media(max-width:30rem) {
-  #tickets .rule {display:grid}
-  #tickets .rule b {display:inline-block;width:1.45rem}
+  :is(#tickets,.consumer) .rule {display:grid}
+  :is(#tickets,.consumer) .rule b {display:inline-block;width:1.45rem}
 }
 @media(max-width:23rem) {
   #tickets tbody tr {grid-template-columns:1fr}
   #tickets th:first-child {padding-right:.6rem}
   #tickets td:last-child {position:static;padding:.35rem .6rem}
   #tickets td:last-child span {display:block}
+}
+
+#v2 {margin:0}
+.consumer,.consumer h3 {scroll-margin-top:1rem}
+.consumer .eyebrow {margin:0 0 .65rem}
+.consumer h3 {font-size:1.26rem;letter-spacing:-.02em;margin:1.55rem 0 .6rem}
+.consumer .intro,.consumer p {max-width:88ch}
+.consumer .caption {color:var(--muted);font-size:.93rem;max-width:95ch}
+.consumer table {margin:.85rem 0}
+.consumer thead th:last-child {width:auto}
+.consumer th b {color:var(--muted);display:inline-block;font:600 .85rem var(--mono);width:1.8rem}
+.consumer td:last-child {color:#1249c3;background:#edf4ff;font-size:1.1rem;font-weight:750}
+#reliability {border-top:2px solid var(--line);padding-top:2rem}
+.batch-grid {display:grid;gap:.45rem;font-variant-numeric:tabular-nums}
+.batch-grid div {display:grid;grid-template-columns:9rem 1fr;align-items:center}
+.batch-grid ol {display:grid;grid-template-columns:repeat(12,minmax(0,1fr));list-style:none;padding:0;gap:.25rem;margin:0}
+.batch-grid li {background:#e0edff;color:#184e96;text-align:center;border-radius:.3rem;font-size:.86rem;font-weight:650;padding:.52rem 0}
+.batch-grid .perfect {background:#d8f2e9;color:#125940}
+.batch-grid .duplicate {background:#fee4dd;color:#892e1c}
+@media(max-width:60rem) {
+  .consumer tbody {display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,20rem),1fr));gap:.85rem}
+  .consumer tbody tr {border:1px solid var(--line);border-radius:.55rem;margin:0;overflow:hidden;position:relative}
+  .consumer th:first-child {width:auto;padding-right:5.35rem}
+  .consumer td {padding:.25rem .6rem;font-size:.94rem}
+  .consumer td:last-child {position:absolute;top:.34rem;right:.55rem;padding:0;border:0}
+  .consumer td:last-child span {display:none}
+  .batch-grid div {display:block}
+  .batch-grid ol {margin:.3rem 0}
+}
+@media(max-width:44rem) {
+  .batch-grid ol {grid-template-columns:repeat(6,minmax(0,1fr))}
+  .batch-grid li {font-size:clamp(.74rem,3.5vw,.88rem)}
 }
