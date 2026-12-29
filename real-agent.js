@@ -175,7 +175,7 @@
         reply = find_order(order)
     return reply</code></pre>
       <small>This minimal example can fail. Replace its decision with yours. Return a dictionary with receipt set to the observed ID or None. The kit accepts synchronous and async agents.</small>
-      <p>Testing something else? See <a href="connect.html#your-agent">reservation tools</a> or <a href="trace.html">import a recorded run</a>.</p>`),
+      <p>Testing something else? <a href="connect-any.html">Connect any agent</a>, see <a href="connect.html#your-agent">reservation tools</a> or <a href="trace.html">import a recorded run</a>.</p>`),
       "Show my test command");
     $("os").onchange=()=>{state.os=$("os").value;connect();$("os").focus();};
     if ($("entry")) $("entry").oninput=()=>{
