@@ -21,6 +21,34 @@ are involved.
 
 [Rehearse read-only shadow evaluation](shadow/README.md). Check the human-service forecast against a fictional holdout and stop advice after an attempted write. Field validation still requires partner approval and review.
 
+## Compare two scripted agents on reviewed cases
+
+From the repository root, use Python 3.12 or 3.13 and a fresh destination.
+
+```sh
+mkdir -p .work
+export PYTHONPATH=src
+python3 -S -m labs.deployment.study export .work/harbor
+python3 -S -m labs.deployment.study verify .work/harbor
+```
+
+Open `.work/harbor/index.html` offline. The companion `study.json` contains
+aggregate results only. The verifier rebuilds the walkthrough with the current
+code and fictional fixtures. Keep the folder intact for verification.
+
+1. [Generate scenarios](scenarios/README.md) from three fictional training timelines.
+   The scripted reviewer approves six variants. The reference control must pass
+   each one and the negative control must fail each one before comparison.
+2. [Compare agents](matched/README.md) on those six approved configurations.
+   Each trial starts with a fresh desk. Check the difference between a repeated
+   attempt and a duplicated service effect. No historical agent ran here.
+3. [Check staffing](dashboard/README.md) on a separate simulation of 100 problems.
+   Compare paid shifts, service limits and costs across operating modes. Its
+   staffing results cannot be attributed to the two scripted drivers.
+
+For field work, keep private histories outside this demo. Real-agent evaluation
+needs an authorized source and independent review. No step authorizes a pilot.
+
 ## Try the plan offline
 
 From the repository root with Python 3.12 or 3.13, run these commands.
