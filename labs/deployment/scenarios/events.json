@@ -1,0 +1,10 @@
+[
+  {"case_id":"c-000001","minute":0,"kind":"status"},
+  {"case_id":"c-000001","minute":10,"kind":"status-record"},
+  {"case_id":"c-000002","minute":0,"kind":"refund"},
+  {"case_id":"c-000003","minute":0,"kind":"specialist"},
+  {"case_id":"c-000002","minute":19,"kind":"credit-record"},
+  {"case_id":"c-000003","minute":3,"kind":"handoff"},
+  {"case_id":"c-000002","minute":240,"kind":"repeat"},
+  {"case_id":"c-000003","minute":20,"kind":"review-record"}
+]
