@@ -4,13 +4,16 @@ import json
 from itertools import product
 from pathlib import Path
 
+from seo import BASE
+
 
 def open_shared_setup(browser, link):
     # Open the exact copied URL in a clean context, serving only local site files.
     site = Path(__file__).resolve().parents[1] / "dist/site"
     other = browser.new_page(offline=True, service_workers="block")
-    for name in ("support.html", "site.css", "support.css", "support.js", "site.js", "design.css", "navigation.js", "dm-sans.woff2", "winni.png"):
-        other.route("https://arielsmoliar.github.io/Winnilab/" + name,
+    other.route(BASE + "support", lambda route: route.fulfill(path=site / "support.html", content_type="text/html"))
+    for name in ("site.css", "support.css", "support.js", "site.js", "design.css", "navigation.js", "dm-sans.woff2", "winni.png"):
+        other.route(BASE + name,
                     lambda route: route.fulfill(path=site / route.request.url.rsplit("/", 1)[1]))
     other.goto(link)
     assert other.url == link
@@ -64,7 +67,7 @@ def check_support(page, visit, fits):
                    value: {writeText: async text => {window.copied = text}}})""")
     page.click("#copy")
     copied = page.evaluate("window.copied")
-    assert copied == "https://arielsmoliar.github.io/Winnilab/support.html" + setup
+    assert copied == BASE + "support" + setup
     open_shared_setup(page.context.browser, copied)
     page.evaluate("Object.defineProperty(navigator, 'clipboard', {value: null})")
     page.click("#copy")
