@@ -8,7 +8,7 @@ import zipfile
 
 ROOT = Path(__file__).resolve().parents[1]
 SITE = ROOT / "dist/site"
-BASE = "https://arielsmoliar.github.io/Winnilab/"
+BASE = "https://winnilab.ariel-smoliar.chatgpt.site/"
 START, END = "<!-- camera:start -->", "<!-- camera:end -->"
 COMMANDS = ("camera.py", "camera.py camera-replay.json", "camera.py --stock 1")
 OUTPUT = """Buy again: FAIL (R-1, R-2)
@@ -20,7 +20,7 @@ VERIFIED = "Browser case verified. All three outcomes matched."
 
 def markdown():
     return f"""{START}
-**[Run in Python]({BASE}#python)** · **[Test my agent]({BASE}connect.html#camera-agent)**
+**[Run in Python]({BASE}#python)** · **[Test my agent]({BASE}connect#camera-agent)**
 
 The demo needs Python 3.12 or 3.13 and no packages, account or API key. Testing your own callback needs Python 3.13 and the extra connector install. Both use a fictional store.
 

@@ -1,15 +1,15 @@
 # Try the camera checkout
 
-[Try it in your browser](https://arielsmoliar.github.io/Winnilab/#checkout) or open `debugger.html` offline. Each choice replays the same fictional purchase.
+[Try it in your browser](https://winnilab.ariel-smoliar.chatgpt.site/#checkout) or open `debugger.html` offline. Each choice replays the same fictional purchase.
 
 ## Run locally
 
 <!-- camera:start -->
-**[Run in Python](https://arielsmoliar.github.io/Winnilab/#python)** · **[Test my agent](https://arielsmoliar.github.io/Winnilab/connect.html#camera-agent)**
+**[Run in Python](https://winnilab.ariel-smoliar.chatgpt.site/#python)** · **[Test my agent](https://winnilab.ariel-smoliar.chatgpt.site/connect#camera-agent)**
 
 The demo needs Python 3.12 or 3.13 and no packages, account or API key. Testing your own callback needs Python 3.13 and the extra connector install. Both use a fictional store.
 
-[Download the camera ZIP](https://arielsmoliar.github.io/Winnilab/winnilab-camera.zip), extract the whole folder and open a terminal beside `camera.py`. Keep `src/` and `labs/` in place. If `ls` (Windows `dir`) doesn't show `camera.py`, open the inner `winnilab-camera` folder first.
+[Download the camera ZIP](https://winnilab.ariel-smoliar.chatgpt.site/winnilab-camera.zip), extract the whole folder and open a terminal beside `camera.py`. Keep `src/` and `labs/` in place. If `ls` (Windows `dir`) doesn't show `camera.py`, open the inner `winnilab-camera` folder first.
 
 Check `python3 --version`. On macOS or Linux use `python3`, `python3.13` or `python3.12`. On Windows replace `python3` with `py -3.13` or `py -3.12` throughout.
 
@@ -25,7 +25,7 @@ Retry with duplicate protection: PASS (R-1)
 
 The expected FAIL and two PASS results mean the demo succeeded (exit 0). Look for **Camera test complete. All three outcomes matched.**
 
-Next, [save the case](https://arielsmoliar.github.io/Winnilab/demos/camera-replay.json) as `camera-replay.json` beside the script and run `python3 camera.py camera-replay.json`. Expect **Browser case verified. All three outcomes matched.** To experiment separately, run `python3 camera.py --stock 1`.
+Next, [save the case](https://winnilab.ariel-smoliar.chatgpt.site/demos/camera-replay.json) as `camera-replay.json` beside the script and run `python3 camera.py camera-replay.json`. Expect **Browser case verified. All three outcomes matched.** To experiment separately, run `python3 camera.py --stock 1`.
 <!-- camera:end -->
 
 ## Try one change
@@ -36,8 +36,8 @@ If the starter itself changed, extract a fresh ZIP into a new folder. For a modi
 
 [Connect your camera shopper](../labs/bring/SHOPPING.md) and [catch a duplicate in CI](../labs/bring/CAMERA_CI.md). The connector uses Python 3.13 and a separate install.
 
-[Test a reservation agent with Python](https://arielsmoliar.github.io/Winnilab/connect.html#your-agent) · Try the lost hotel confirmation locally without API keys or connect an existing reservation app.
+[Test a reservation agent with Python](https://winnilab.ariel-smoliar.chatgpt.site/connect#your-agent) · Try the lost hotel confirmation locally without API keys or connect an existing reservation app.
 
-For a separate example, [map a camera order to a ferry reservation](https://arielsmoliar.github.io/Winnilab/connect.html#shopping-adapter). The adapter handles a missing reply with up-to-date order history. The original camera test also simulates a delayed order history.
+For a separate example, [map a camera order to a ferry reservation](https://winnilab.ariel-smoliar.chatgpt.site/connect#shopping-adapter). The adapter handles a missing reply with up-to-date order history. The original camera test also simulates a delayed order history.
 
-[Send feedback without signing in](https://arielsmoliar.github.io/Winnilab/#feedback) or [try the email and procurement examples](https://arielsmoliar.github.io/Winnilab/play.html).
+[Send feedback without signing in](https://arielsmoliar.github.io/Winnilab/study.html#feedback) or [try the email and procurement examples](https://winnilab.ariel-smoliar.chatgpt.site/play).
