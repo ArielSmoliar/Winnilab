@@ -12,6 +12,7 @@ import camera_guide
 import connect_any
 import real_agent
 from hosted import style_site
+from seo import publish_metadata
 from lessons import LESSONS
 from quickstart import walkthrough
 import support
@@ -681,3 +682,4 @@ if __name__ == "__main__":
     write("replays/timing.html", timing.render())
     write("evaluator.html", evaluators.render())
     write("compare.html", comparisons.render())
+    publish_metadata(OUT)
