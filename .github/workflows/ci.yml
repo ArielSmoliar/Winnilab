@@ -29,7 +29,7 @@ jobs:
           sha256sum handoff.json m3.html 05-offline.md release-notes.md > EXTRAS.sha256
       - uses: actions/upload-artifact@bbbca2ddaa5d8feaa63e36b76fdaad77386f024f
         with:
-          name: winnilab-0.1.0-candidate
+          name: winnilab-core-candidate
           path: dist/
           if-no-files-found: error
   offline:
@@ -50,7 +50,7 @@ jobs:
           python-version: ${{ matrix.python }}
       - uses: actions/download-artifact@70fc10c6e5e1ce46ad2ea6f2b72d43f7d47b13c3
         with:
-          name: winnilab-0.1.0-candidate
+          name: winnilab-core-candidate
           path: dist
       - name: Prepare pinned test tools
         run: |

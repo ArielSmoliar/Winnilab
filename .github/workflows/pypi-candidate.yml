@@ -1,0 +1,36 @@
+name: PyPI candidate (no publication)
+on:
+  pull_request:
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  candidate:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@de0fac2e4500dabe0009e67214ff5f5447ce83dd
+        with:
+          persist-credentials: false
+      - uses: actions/setup-python@a309ff8b426b58ec0e2a45f0f869d46889d02405
+        with:
+          python-version: "3.13"
+      - run: python -m pip install -r tools/build-requirements.txt
+      - name: Reproducible build and offline installation
+        run: |
+          python tools/build_candidate.py --out dist
+          python tools/build_candidate.py --out duplicate
+          cmp dist/SHA256SUMS duplicate/SHA256SUMS
+          (cd dist && sha256sum -c SHA256SUMS)
+          python tools/check_candidate.py dist
+          python -m build --no-isolation --outdir dist/bring labs/bring
+      - name: Validate distribution metadata (no upload)
+        run: |
+          python -m pip install twine==6.2.0
+          python -m twine check --strict dist/*.whl dist/*.tar.gz dist/bring/*.whl dist/bring/*.tar.gz
+      - uses: actions/upload-artifact@bbbca2ddaa5d8feaa63e36b76fdaad77386f024f
+        with:
+          name: pypi-review-candidate
+          path: dist/
+          if-no-files-found: error
+          retention-days: 7
