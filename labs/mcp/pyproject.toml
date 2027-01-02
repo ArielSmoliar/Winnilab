@@ -1,0 +1,25 @@
+[build-system]
+requires = ["setuptools==80.9.0", "wheel==0.45.1"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "winnilab-mcp"
+version = "0.1.1"
+description = "Local MCP stdio runner for scripted Winnilab agent recovery tests"
+requires-python = ">=3.13"
+license = "Apache-2.0"
+license-files = ["LICENSE"]
+readme = "README.md"
+dependencies = ["winnilab-bring[mcp]==0.1.1"]
+keywords = ["mcp", "ai-agents", "simulation", "regression-testing"]
+classifiers = ["Programming Language :: Python :: 3.13", "Topic :: Software Development :: Testing"]
+
+[project.urls]
+Repository = "https://github.com/ArielSmoliar/Winnilab"
+Documentation = "https://github.com/ArielSmoliar/Winnilab/blob/main/labs/bring/RUNNER.md"
+
+[project.scripts]
+winnilab-mcp = "winnilab_mcp:main"
+
+[tool.setuptools.packages.find]
+where = ["src"]

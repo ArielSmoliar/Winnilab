@@ -1,0 +1,65 @@
+name: MCP package candidate (no publication)
+on:
+  pull_request:
+    paths:
+      - ".github/workflows/mcp-package.yml"
+      - "labs/mcp/**"
+      - "labs/bring/**"
+      - "src/**"
+      - "tools/**"
+      - "examples/**"
+      - "docs/demos/**"
+      - "README*"
+      - "pyproject.toml"
+      - "MANIFEST.in"
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  candidate:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@de0fac2e4500dabe0009e67214ff5f5447ce83dd
+        with:
+          persist-credentials: false
+      - uses: actions/setup-python@a309ff8b426b58ec0e2a45f0f869d46889d02405
+        with:
+          python-version: "3.13"
+      - run: python -m pip install -r tools/build-requirements.txt
+      - name: Build coordinated local distributions
+        run: |
+          python tools/build_candidate.py --out dist/core
+          python -m build --no-isolation --outdir dist/bring labs/bring
+          python -m build --no-isolation --outdir dist/mcp labs/mcp
+      - name: Check package and descriptor consistency
+        run: |
+          python -m pip install twine==6.2.0
+          python -m twine check --strict dist/core/*.whl dist/core/*.tar.gz dist/bring/*.whl dist/bring/*.tar.gz dist/mcp/*.whl dist/mcp/*.tar.gz
+          python - <<'PY'
+          import json, pathlib, tomllib, zipfile
+          root = pathlib.Path("labs/mcp")
+          project = tomllib.loads((root / "pyproject.toml").read_text())["project"]
+          server = json.loads((root / "server.candidate.json").read_text())
+          package, = server["packages"]
+          assert server["version"] == package["version"] == project["version"]
+          assert package["identifier"] == project["name"]
+          assert package["registryType"] == "pypi" and package["transport"] == {"type": "stdio"}
+          with zipfile.ZipFile(next(pathlib.Path("dist/mcp").glob("*.whl"))) as wheel:
+              metadata, = [n for n in wheel.namelist() if n.endswith(".dist-info/METADATA")]
+              assert ("mcp-name: " + server["name"]).encode() in wheel.read(metadata)
+          PY
+      - name: Test installed executable outside checkout
+        run: |
+          python -m venv "$RUNNER_TEMP/mcp-venv"
+          venv="$RUNNER_TEMP/mcp-venv"
+          "$venv/bin/python" -m pip install dist/core/*.whl dist/bring/*.whl dist/mcp/*.whl
+          "$venv/bin/python" -m pip check
+          cd "$RUNNER_TEMP"
+          "$venv/bin/python" -I "$GITHUB_WORKSPACE/labs/mcp/verify_installed.py"
+      - uses: actions/upload-artifact@bbbca2ddaa5d8feaa63e36b76fdaad77386f024f
+        with:
+          name: mcp-review-candidate
+          path: dist/
+          if-no-files-found: error
+          retention-days: 7
