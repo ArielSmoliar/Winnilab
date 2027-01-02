@@ -4,12 +4,26 @@ build-backend = "setuptools.build_meta"
 
 [project]
 name = "winnilab"
-version = "0.1.0"
+version = "0.1.1"
 description = "Offline discrete-event simulation and visual debugging for agent workflows"
 requires-python = ">=3.12"
 license = "Apache-2.0"
 license-files = ["LICENSE"]
-readme = "README.md"
+readme = "README-pypi.md"
+keywords = ["ai-agents", "simulation", "agent-testing", "replay", "debugging", "evaluation"]
+classifiers = [
+    "Programming Language :: Python :: 3",
+    "Programming Language :: Python :: 3.12",
+    "Programming Language :: Python :: 3.13",
+    "Topic :: Software Development :: Testing",
+    "Topic :: Scientific/Engineering :: Artificial Intelligence",
+]
+
+[project.urls]
+Homepage = "https://arielsmoliar.github.io/Winnilab/"
+Repository = "https://github.com/ArielSmoliar/Winnilab"
+Issues = "https://github.com/ArielSmoliar/Winnilab/issues"
+Releases = "https://github.com/ArielSmoliar/Winnilab/releases"
 
 [tool.setuptools.packages.find]
 where = ["src"]

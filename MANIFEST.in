@@ -1,4 +1,4 @@
-include LICENSE README.md pyproject.toml MANIFEST.in
+include LICENSE README.md README-pypi.md pyproject.toml MANIFEST.in
 include tools/build_candidate.py tools/check_candidate.py
 include examples/interventions/return.json
 include examples/booking/scenario.json examples/booking/recordings.json examples/booking/recordings-real.json

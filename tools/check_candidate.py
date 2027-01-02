@@ -8,9 +8,11 @@ import subprocess
 import sys
 import tarfile
 import tempfile
+import tomllib
 import zipfile
 
-NAME = "winnilab-0.1.0"
+PROJECT = tomllib.loads((Path(__file__).resolve().parents[1] / "pyproject.toml").read_text(encoding="utf-8"))["project"]
+NAME = f"{PROJECT['name']}-{PROJECT['version']}"
 WHEEL = NAME + "-py3-none-any.whl"
 SDIST = NAME + ".tar.gz"
 ASSETS = ("evaluator_controls.jsonl", "viewer/index.html", "viewer/viewer.css", "viewer/viewer.js", "viewer/winni.png",

@@ -1,5 +1,7 @@
 # Winnilab 0.1.0
 
+This document records the published 0.1.0 release, not later candidate validation. The unpublished 0.1.1 packaging plan and separate approval gates are described in [PyPI publishing readiness](pypi-publishing.md).
+
 [Winnilab 0.1.0](https://github.com/ArielSmoliar/Winnilab/releases/tag/v0.1.0) contains the portable wheel, core and optional native source archives, recorded samples and platform results. The maintainer approved the stable tag with independent human pilots still open. This distribution uses GitHub Releases.
 
 ## Install and verify
